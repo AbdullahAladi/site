@@ -1,13 +1,13 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>أدوات مجانية — رموز QR وروابط وتواريخ وحسابات · عبدالله آل عادي</title>
-<meta name="description" content="أدوات مجانية تعمل داخل متصفحك: رموز QR للروابط والواي فاي والهاتف وجهات الاتصال، اختصار الروابط وفحصها، تحويل التاريخ الهجري والميلادي، وحاسبات.">
+<meta name="description" content="أدوات مجانية تعمل داخل متصفحك: رموز QR، اختصار وفحص الروابط، تحويل التاريخ الهجري والميلادي، حسابات وتواريخ.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0B0D'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23C9A66B' font-family='serif'%3E%D8%B9%3C/text%3E%3C/svg%3E">
 <link rel="canonical" href="https://tools.abdullah-aladi.workers.dev/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_SA">
 <meta property="og:title" content="أدوات مجانية تعمل داخل متصفحك">
-<meta property="og:description" content="رموز QR · روابط · تواريخ هجرية/ميلادية · حسابات · تحقق أرقام.">
+<meta property="og:description" content="رموز QR · روابط · تواريخ هجرية/ميلادية · حسابات.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -24,8 +24,7 @@ color:var(--txt);font-family:Tajawal,"IBM Plex Sans Arabic","Segoe UI",Tahoma,sa
 .hero .chip{display:inline-block;margin-top:14px;font-size:11px;color:var(--gold2);border:1px solid var(--line);
 border-radius:900px;padding:5px 13px;background:rgba(201,166,107,.07)}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:26px}
-.tool{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#101215,#0C0E10);
-padding:16px}
+.tool{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#101215,#0C0E10);padding:16px}
 .tool h3{margin:0 0 4px;font-size:15px;font-weight:600}
 .tool .hint{font-size:11.5px;color:var(--dim);margin:0 0 10px}
 .tool label{display:block;font-size:11.5px;color:#B9B6AF;margin:8px 0 4px}
@@ -43,14 +42,11 @@ font-size:13px;font-weight:700;color:#14100A;background:linear-gradient(180deg,#
 .out .ok{color:var(--ok)}.out .bad{color:var(--bad)}
 .out a{color:var(--gold2)}
 .qr{margin-top:12px;text-align:center}
-.qr img{width:190px;height:190px;background:#fff;padding:8px;border-radius:10px}
+.qr img{width:180px;height:180px;background:#fff;padding:8px;border-radius:10px}
 .qr .dl{display:inline-block;margin-top:6px;font-size:11px;color:var(--gold2);text-decoration:none;border-bottom:1px dotted}
 .qr .raw{font-size:10.5px;color:var(--dim);direction:ltr;word-break:break-all;margin-top:4px}
-.soon{border-style:dashed;opacity:.92}
-.soon .tag{display:inline-block;font-size:10.5px;color:#14100A;background:var(--gold2);border-radius:5px;padding:2px 7px;margin-bottom:6px}
 .note{border:1px dashed var(--line);border-radius:12px;padding:14px;font-size:12px;color:#B9B6AF;margin:18px 0 0;line-height:1.9}
 a{color:var(--gold2)}
-/* تقويم بنفس نسق منتقي المتصفح */
 .hp-wrap{position:relative}
 .hp{position:absolute;top:calc(100% + 6px);right:0;z-index:60;background:#fff;color:#202124;
 border:1px solid #dadce0;border-radius:10px;padding:12px;width:272px;
@@ -113,29 +109,24 @@ cursor:pointer;font-size:16px;line-height:1}
   <section class="hero">
     <h1>أدوات مجانية تعمل داخل متصفحك</h1>
     <p>لا رفع ملفات، لا تسجيل، ولا مفاتيح. كل عملية تُنفَّذ على جهازك — إلا ما يُذكر صراحة أنه يحتاج استعلاماً خارجياً.</p>
-    <div class="chip">٢٤ أداة تعمل الآن · والمزيد يُضاف باستمرار</div>
+    <div class="chip">٢٠ أداة تعمل الآن · والمزيد يُضاف باستمرار</div>
   </section>
-
   <div class="grid">
-
-    <section class="tool">
-      <h3>١ · تحويل الرابط إلى رمز QR</h3>
-      <p class="hint">أي رابط → باركود جاهز للتحميل.</p>
-      <label>الرابط</label>
+<section class="tool" style="position:relative">
+  <h3>١ · تحويل الرابط إلى رمز QR</h3>
+  <p class="hint">أي رابط → باركود جاهز للتحميل.</p>
+  <label>الرابط</label>
       <input id="qrIn" placeholder="https://example.com" dir="ltr">
       <button class="btn" onclick="makeQR('qrIn','qrBox')">أنشئ الباركود</button>
       <div class="qr" id="qrBox"></div>
-    </section>
-
-    <section class="tool">
-      <h3>٢ · رمز QR لشبكة Wi‑Fi</h3>
-      <p class="hint">يمسحه الضيف فيدخل الشبكة بلا كتابة كلمة المرور.</p>
-      <label>اسم الشبكة (SSID)</label>
-      <input id="wSsid" placeholder="MyHome">
-      <label>كلمة المرور</label>
-      <input id="wPass" placeholder="••••••••">
+</section>
+<section class="tool" style="position:relative">
+  <h3>٢ · رمز QR لشبكة Wi‑Fi</h3>
+  <p class="hint">يمسحه الضيف فيدخل الشبكة بلا كتابة كلمة المرور.</p>
+  <label>اسم الشبكة (SSID)</label><input id="wSsid" placeholder="MyHome">
+      <label>كلمة المرور</label><input id="wPass" placeholder="••••••••">
       <div class="row2">
-        <div><label>نوع التشفير</label>
+        <div><label>التشفير</label>
           <select id="wEnc"><option value="WPA">WPA/WPA2</option><option value="WEP">WEP</option><option value="nopass">بدون</option></select>
         </div>
         <div><label>مخفية؟</label>
@@ -144,21 +135,18 @@ cursor:pointer;font-size:16px;line-height:1}
       </div>
       <button class="btn" onclick="makeWifi()">أنشئ الباركود</button>
       <div class="qr" id="wifiBox"></div>
-    </section>
-
-    <section class="tool">
-      <h3>٣ · رمز QR لرقم هاتف</h3>
-      <p class="hint">عند المسح يفتح الاتصال بالرقم مباشرة.</p>
-      <label>رقم الهاتف (بصيغة دولية)</label>
-      <input id="phNum" placeholder="+966556677188" dir="ltr">
+</section>
+<section class="tool" style="position:relative">
+  <h3>٣ · رمز QR لرقم هاتف</h3>
+  <p class="hint">عند المسح يفتح الاتصال بالرقم مباشرة.</p>
+  <label>رقم الهاتف (بصيغة دولية)</label><input id="phNum" placeholder="+966556677188" dir="ltr">
       <button class="btn" onclick="makePhone()">أنشئ الباركود</button>
       <div class="qr" id="phoneBox"></div>
-    </section>
-
-    <section class="tool">
-      <h3>٤ · رمز QR لبطاقة جهة اتصال</h3>
-      <p class="hint">vCard: الاسم والجوال والبريد — تُضاف لجهات الاتصال بمسحة.</p>
-      <label>الاسم</label><input id="vName" placeholder="عبدالله آل عادي">
+</section>
+<section class="tool" style="position:relative">
+  <h3>٤ · رمز QR لبطاقة جهة اتصال</h3>
+  <p class="hint">vCard: الاسم والجوال والبريد — تُضاف لجهات الاتصال بمسحة.</p>
+  <label>الاسم</label><input id="vName" placeholder="عبدالله آل عادي">
       <div class="row2">
         <div><label>الجوال</label><input id="vPhone" placeholder="+966556677188" dir="ltr"></div>
         <div><label>البريد</label><input id="vMail" placeholder="name@mail.com" dir="ltr"></div>
@@ -166,220 +154,170 @@ cursor:pointer;font-size:16px;line-height:1}
       <label>الجهة/العمل (اختياري)</label><input id="vOrg" placeholder="اسم النشاط">
       <button class="btn" onclick="makeVcard()">أنشئ الباركود</button>
       <div class="qr" id="vcardBox"></div>
-    </section>
-
-    <section class="tool">
-      <h3>٥ · اختصار الروابط</h3>
-      <p class="hint">خدمة خارجية مجانية (is.gd) — يُرسل الرابط إليها للاختصار.</p>
-      <label>الرابط الطويل</label>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٥ · اختصار الروابط</h3>
+  <p class="hint">خدمة خارجية مجانية (is.gd) — يُرسل الرابط إليها للاختصار.</p>
+  <label>الرابط الطويل</label>
       <input id="shIn" placeholder="https://example.com/very/long/link" dir="ltr">
       <button class="btn" onclick="shorten()">اختصر الرابط</button>
       <div class="out" id="shOut"></div>
-    </section>
-
-    <section class="tool">
-      <h3>٦ · فحص صلاحية الرابط</h3>
-      <p class="hint">يُفحص من خادم الموقع لا من جهازك، لتجاوز قيود المتصفح.</p>
-      <label>الرابط</label>
-      <input id="chkIn" placeholder="https://example.com" dir="ltr">
+</section>
+<section class="tool" style="position:relative">
+  <h3>٦ · فحص صلاحية الرابط</h3>
+  <p class="hint">يُفحص من خادم الموقع لا من جهازك، لتجاوز قيود المتصفح.</p>
+  <label>الرابط</label><input id="chkIn" placeholder="https://example.com" dir="ltr">
       <button class="btn" onclick="checkUrl()">افحص الرابط</button>
       <div class="out" id="chkOut"></div>
-    </section>
-
-    <section class="tool">
-      <h3>٧ · استخراج اسم النطاق من رابط</h3>
-      <label>الرابط</label>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٧ · استخراج اسم النطاق من رابط</h3>
+  <p class="hint">يفصل النطاق الأساسي والفرعي والامتداد والمسار.</p>
+  <label>الرابط</label>
       <input id="domIn" placeholder="https://blog.example.co.uk/page?x=1" dir="ltr">
       <button class="btn" onclick="extractDomain()">استخرج النطاق</button>
       <div class="out" id="domOut"></div>
-    </section>
-
-    <section class="tool">
-      <h3>٨ · رابط جاهز للمشاركة عبر واتساب</h3>
-      <p class="hint">يفتح واتساب مع النص والرابط جاهزين للإرسال.</p>
-      <label>الرابط</label><input id="waLink" placeholder="https://example.com" dir="ltr">
+</section>
+<section class="tool" style="position:relative">
+  <h3>٨ · رابط جاهز للمشاركة عبر واتساب</h3>
+  <p class="hint">يفتح واتساب مع النص والرابط جاهزين للإرسال.</p>
+  <label>الرابط</label><input id="waLink" placeholder="https://example.com" dir="ltr">
       <label>النص المرافق (اختياري)</label><input id="waText" placeholder="شاهد هذا">
       <button class="btn" onclick="waShare()">أنشئ رابط المشاركة</button>
       <div class="out" id="waShareOut"></div>
-    </section>
-
-    <section class="tool">
-      <h3>٩ · رابط مباشر لمحادثة واتساب</h3>
-      <p class="hint">يقبل 05… أو 9665… أو +9665…، مع رسالة جاهزة إن أردت.</p>
-      <label>رقم الواتساب</label><input id="waNum" placeholder="0556677188" dir="ltr">
+</section>
+<section class="tool" style="position:relative">
+  <h3>٩ · رابط مباشر لمحادثة واتساب</h3>
+  <p class="hint">يقبل 05… أو 9665… أو +9665…، مع رسالة جاهزة إن أردت.</p>
+  <label>رقم الواتساب</label><input id="waNum" placeholder="0556677188" dir="ltr">
       <label>رسالة جاهزة (اختياري)</label><input id="waMsg" placeholder="مرحباً، أستفسر عن…">
       <button class="btn" onclick="waChat()">أنشئ الرابط</button>
       <div class="out" id="waChatOut"></div>
-    </section>
-
-    <section class="tool">
-      <h3>١٠ · رمز QR لنص أو رسالة</h3>
-      <label>النص</label>
-      <textarea id="txtIn" placeholder="اكتب الرسالة…"></textarea>
+</section>
+<section class="tool" style="position:relative">
+  <h3>١٠ · رمز QR لنص أو رسالة</h3>
+  <p class="hint">أي نص قصير → باركود.</p>
+  <label>النص</label><textarea id="txtIn" placeholder="اكتب الرسالة…"></textarea>
       <button class="btn" onclick="makeQR('txtIn','txtBox')">أنشئ الباركود</button>
       <div class="qr" id="txtBox"></div>
-    </section>
-
-    <section class="tool" style="position:relative">
-      <h3>١١ · من هجري إلى ميلادي</h3>
-      <p class="hint">اضغط الحقل لتختار التاريخ من تقويم أم القرى.</p>
-      <label>التاريخ الهجري</label>
+</section>
+<section class="tool" style="position:relative">
+  <h3>١١ · تحويل التاريخ الهجري إلى ميلادي والعكس</h3>
+  <p class="hint">تقويم أم القرى — اختر هجرياً أو ميلادياً.</p>
+  <label>التاريخ الهجري (اضغط للاختيار)</label>
       <div class="hp-wrap">
-      <input id="hIn" readonly placeholder="اضغط لاختيار التاريخ" style="cursor:pointer">
-      <div class="hp" id="hp" hidden>
-        <div class="hp-head">
-          <button type="button" onclick="hpMove(-1)">›</button>
-          <span id="hpLabel"></span>
-          <button type="button" onclick="hpMove(1)">‹</button>
+        <input id="hIn" readonly placeholder="اضغط لاختيار التاريخ" style="cursor:pointer">
+        <div class="hp" id="hp" hidden>
+          <div class="hp-head">
+            <button type="button" onclick="hpMove(-1)">›</button>
+            <span id="hpLabel"></span>
+            <button type="button" onclick="hpMove(1)">‹</button>
+          </div>
+          <div class="hp-grid" id="hpGrid"></div>
         </div>
-        <div class="hp-grid" id="hpGrid"></div>
       </div>
-      </div>
-      <button class="btn" onclick="h2g()">حوّل إلى ميلادي</button>
       <div class="out" id="hOut"></div>
-      <p class="hint" style="margin:8px 0 0">المرجع: تقويم أم القرى (السعودي الرسمي).</p>
-    </section>
-
-    <section class="tool">
-      <h3>١٢ · من ميلادي إلى هجري</h3>
-      <label>التاريخ الميلادي</label><input id="gIn" type="date">
-      <button class="btn" onclick="g2h()">حوّل إلى هجري</button>
+      <label>أو التاريخ الميلادي</label><input id="gIn" type="date">
+      <button class="btn" onclick="g2h()">حوّل الميلادي إلى هجري</button>
       <div class="out" id="gOut"></div>
-    </section>
-
-    <section class="tool">
-      <h3>١٣ · حاسبة العمر</h3>
-      <p class="hint">بالسنوات والأشهر والأيام، مع التاريخ الهجري.</p>
-      <label>تاريخ الميلاد</label><input id="bIn" type="date">
-      <button class="btn" onclick="ageCalc()">احسب العمر</button>
-      <div class="out" id="ageOut"></div>
-    </section>
-
-    <section class="tool">
-      <h3>١٤ · الفرق بين تاريخين</h3>
-      <label>من</label><input id="d1" type="date">
+      <p class="hint" style="margin:8px 0 0">المرجع: تقويم أم القرى (السعودي الرسمي).</p>
+</section>
+<section class="tool" style="position:relative">
+  <h3>١٢ · معرفة يوم الأسبوع لأي تاريخ</h3>
+  <p class="hint">ميلادي أو هجري.</p>
+  <label>التاريخ</label><input id="wdIn" type="date">
+      <button class="btn" onclick="weekdayOf()">اعرف اليوم</button>
+      <div class="out" id="wdOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>١٣ · حساب الفرق بين تاريخين</h3>
+  <p class="hint">بالأيام والأسابيع والأشهر والسنوات.</p>
+  <label>من</label><input id="d1" type="date">
       <label>إلى</label><input id="d2" type="date">
       <button class="btn" onclick="diffDates()">احسب الفرق</button>
       <div class="out" id="diffOut"></div>
-    </section>
-
-    <section class="tool">
-      <h3>١٥ · النسبة المئوية</h3>
-      <label>النسبة ٪</label><input id="pP" type="number" placeholder="15">
-      <label>من الرقم</label><input id="pN" type="number" placeholder="200">
-      <button class="btn" onclick="pct()">احسب</button>
-      <div class="out" id="pctOut"></div>
-    </section>
-
-    <section class="tool">
-      <h3>١٦ · تحويل الوحدات</h3>
-      <label>القيمة</label><input id="uV" type="number" placeholder="10">
+</section>
+<section class="tool" style="position:relative">
+  <h3>١٤ · إضافة أيام أو أشهر إلى تاريخ</h3>
+  <p class="hint">احسب تاريخاً بعد مدة أو قبلها.</p>
+  <label>التاريخ</label><input id="adBase" type="date">
       <div class="row2">
-        <div><label>من</label><select id="uF"></select></div>
-        <div><label>إلى</label><select id="uT"></select></div>
+        <div><label>المقدار</label><input id="adNum" type="number" value="30"></div>
+        <div><label>الوحدة</label>
+          <select id="adUnit"><option value="d">أيام</option><option value="m">أشهر</option><option value="y">سنوات</option></select>
+        </div>
       </div>
-      <button class="btn" onclick="unit()">حوّل</button>
-      <div class="out" id="uOut"></div>
-    </section>
-
-    <section class="tool">
-      <h3>١٧ · عدّ الكلمات والحروف</h3>
-      <label>النص</label><textarea id="cT" placeholder="الصق النص هنا…"></textarea>
-      <button class="btn" onclick="count()">احسب</button>
-      <div class="out" id="cOut"></div>
-    </section>
-
-    <section class="tool">
-      <h3>١٨ · أرقام عربية ↔ لاتينية</h3>
-      <label>النص</label><input id="numIn" placeholder="١٢٣٤ أو 1234">
-      <div class="row2" style="margin-top:11px">
-        <button class="btn" onclick="toArabic()">إلى عربية</button>
-        <button class="btn ghost" onclick="toLatin()">إلى لاتينية</button>
+      <button class="btn" onclick="addDate()">احسب التاريخ</button>
+      <div class="out" id="adOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>١٥ · عدّ تنازلي لموعد يحدده المستخدم</h3>
+  <p class="hint">يحدّث نفسه كل ثانية.</p>
+  <label>الموعد</label><input id="cdDate" type="datetime-local">
+      <button class="btn" onclick="startCountdown()">ابدأ العد التنازلي</button>
+      <div class="out" id="cdOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>١٦ · حساب العمر بالسنوات والأشهر والأيام</h3>
+  <p class="hint">مع التاريخ الهجري وعدد الأيام.</p>
+  <label>تاريخ الميلاد</label><input id="bIn" type="date">
+      <button class="btn" onclick="ageCalc()">احسب العمر</button>
+      <div class="out" id="ageOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>١٧ · الوقت في مدن مختلفة</h3>
+  <p class="hint">الآن في عدة مدن، محدّث كل ثانية.</p>
+  <button class="btn" onclick="worldTime()">اعرض الأوقات</button>
+      <div class="out" id="wtOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>١٨ · تحويل الوقت بين المناطق الزمنية</h3>
+  <p class="hint">أدخل وقتاً في مدينة واعرف مقابله في أخرى.</p>
+  <label>التاريخ والوقت</label><input id="tzWhen" type="datetime-local">
+      <div class="row2">
+        <div><label>من منطقة</label><select id="tzFrom"></select></div>
+        <div><label>إلى منطقة</label><select id="tzTo"></select></div>
       </div>
-      <div class="out" id="numOut"></div>
-    </section>
-
-    <section class="tool">
-      <h3>١٩ · تحقق آيبان (IBAN)</h3>
-      <p class="hint">فحص الطول وخانة التحقق (mod-97).</p>
-      <label>الآيبان</label><input id="iban" placeholder="SA5280000649608016217348" dir="ltr">
-      <button class="btn" onclick="checkIBAN()">تحقق</button>
-      <div class="out" id="ibanOut"></div>
-    </section>
-
-    <section class="tool">
-      <h3>٢٠ · تحقق رقم جوال سعودي</h3>
-      <label>الرقم</label><input id="mob" placeholder="0556677188" inputmode="tel">
-      <button class="btn" onclick="checkMobile()">تحقق</button>
-      <div class="out" id="mobOut"></div>
-    </section>
-
-    <section class="tool">
-      <h3>٢١ · مولّد كلمة مرور</h3>
-      <label>الطول</label><input id="pwLen" type="number" value="16" min="6" max="64">
-      <button class="btn" onclick="genPw()">أنشئ</button>
-      <div class="out" id="pwOut" style="font-family:Consolas,monospace;direction:ltr;text-align:left"></div>
-    </section>
-
-    <section class="tool">
-      <h3>٢٢ · تشفير/فك Base64</h3>
-      <label>النص</label><textarea id="b64In" placeholder="النص…"></textarea>
-      <div class="row2" style="margin-top:11px">
-        <button class="btn" onclick="b64('enc')">تشفير</button>
-        <button class="btn ghost" onclick="b64('dec')">فك</button>
+      <button class="btn" onclick="convertTz()">حوّل الوقت</button>
+      <div class="out" id="tzOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>١٩ · مواعيد العطل والمناسبات الرسمية</h3>
+  <p class="hint">الأعياد واليوم الوطني والتأسيس — محسوبة للهجري.</p>
+  <label>السنة الميلادية</label><input id="holYear" type="number" value="2027">
+      <button class="btn" onclick="listHolidays()">اعرض المناسبات</button>
+      <div class="out" id="holOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٢٠ · إنشاء تقويم شهري قابل للطباعة</h3>
+  <p class="hint">ميلادي وهجري معاً، جاهز للطباعة.</p>
+  <div class="row2">
+        <div><label>السنة</label><input id="cpYear" type="number" value="2027"></div>
+        <div><label>الشهر</label><select id="cpMonth"></select></div>
       </div>
-      <div class="out" id="b64Out"></div>
-    </section>
-
-    <section class="tool">
-      <h3>٢٣ · معلومات الدومين أو الآي بي</h3>
-      <p class="hint">RDAP للدومين، و ipwho.is للآي بي (استعلام خارجي).</p>
-      <label>الدومين أو الآي بي</label><input id="netIn" placeholder="example.com أو 8.8.8.8" dir="ltr">
-      <button class="btn" onclick="netInfo()">استعلم</button>
-      <div class="out" id="netOut"></div>
-    </section>
-
-    <section class="tool">
-      <h3>٢٤ · روابط معرّفات التواصل</h3>
-      <p class="hint">اكتب المعرّف لتوليد روابط ملفاته العامة.</p>
-      <label>المعرّف (username)</label><input id="uname" placeholder="aladi188" dir="ltr">
-      <button class="btn" onclick="socialLinks()">أنشئ الروابط</button>
-      <div class="out" id="socOut"></div>
-    </section>
-
-    <section class="tool soon">
-      <span class="tag">قريباً</span>
-      <h3>وورد ← PDF</h3>
-      <p class="hint">التحويل الأمين يحتاج معالجة على الخادم (خطوط وتنسيق وصفحات).</p>
-      <a class="btn ghost" href="https://wa.me/966556677188?text=أرغب بأداة تحويل وورد إلى PDF">أبلغني عند الجاهزية</a>
-    </section>
-    <section class="tool soon">
-      <span class="tag">قريباً</span>
-      <h3>PDF ← وورد</h3>
-      <p class="hint">يحتاج مكتبة تحويل كاملة على الخادم.</p>
-      <a class="btn ghost" href="https://wa.me/966556677188?text=أرغب بأداة تحويل PDF إلى وورد">أبلغني عند الجاهزية</a>
-    </section>
+      <button class="btn" onclick="makeCalendar()">أنشئ التقويم</button>
+      <div class="out" id="cpOut"></div>
+</section>
   </div>
-
   <div class="note">
     الأدوات تعمل محلياً في متصفحك، ولا نُخزّن ما تكتبه. الاستثناءات المعلنة: اختصار الروابط (is.gd)، وفحص الروابط (عبر خادم الموقع)،
     ومعلومات الدومين/الآي بي.
   </div>
 </div>
-
 <script src="/qr.js"></script>
 <script>
+
 const $ = id => document.getElementById(id);
 const fmt = d => d.toLocaleDateString('ar-SA-u-ca-islamic-umalqura',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
 
-/* ---------- رموز QR ---------- */
+/* ---------- QR ---------- */
 function qrImage(box, text, alt, name){
   try{
     const qr = qrcode(0, 'M'); qr.addData(text); qr.make();
     const img = qr.createDataURL(6, 8);
-    box.innerHTML = `<img src="${img}" alt="${alt}"><br>
-      <a class="dl" download="${name}" href="${img}">تحميل الصورة</a>
-      <div class="raw">${text.replace(/</g,'&lt;')}</div>`;
+    box.innerHTML = '<img src="'+img+'" alt="'+alt+'"><br>'+
+      '<a class="dl" download="'+name+'" href="'+img+'">تحميل الصورة</a>'+
+      '<div class="raw">'+text.replace(/</g,'&lt;')+'</div>';
   }catch(e){ box.innerHTML = '<div class="out bad">المحتوى طويل جداً للباركود</div>'; }
 }
 function makeQR(srcId, boxId){
@@ -387,98 +325,15 @@ function makeQR(srcId, boxId){
   if(!v){ box.innerHTML = '<div class="out bad">اكتب المحتوى أولاً</div>'; return; }
   qrImage(box, v, 'QR', 'qr.png');
 }
-function makeWifi(){
-  const s=$('wSsid').value.trim(), p=$('wPass').value, e=$('wEnc').value, h=$('wHide').value;
-  const box=$('wifiBox');
-  if(!s){ box.innerHTML='<div class="out bad">اكتب اسم الشبكة</div>'; return; }
-  const esc = t => t.replace(/([\\;,":])/g, '\\$1');
-  const txt = (e==='nopass') ? `WIFI:T:nopass;S:${esc(s)};H:${h};;`
-                             : `WIFI:T:${e};S:${esc(s)};P:${esc(p)};H:${h};;`;
-  qrImage(box, txt, 'WiFi QR', 'wifi-qr.png');
-}
-function makePhone(){
-  const n=$('phNum').value.replace(/[^\d+]/g,''), box=$('phoneBox');
-  if(n.length<7){ box.innerHTML='<div class="out bad">أدخل رقماً صحيحاً</div>'; return; }
-  qrImage(box, 'tel:'+n, 'Phone QR', 'phone-qr.png');
-}
-function makeVcard(){
-  const n=$('vName').value.trim(), p=$('vPhone').value.trim(), m=$('vMail').value.trim(), o=$('vOrg').value.trim();
-  const box=$('vcardBox');
-  if(!n){ box.innerHTML='<div class="out bad">الاسم مطلوب</div>'; return; }
-  const v=['BEGIN:VCARD','VERSION:3.0','FN:'+n,'N:'+n+';;;;'];
-  if(o) v.push('ORG:'+o);
-  if(p) v.push('TEL;TYPE=CELL:'+p);
-  if(m) v.push('EMAIL:'+m);
-  v.push('END:VCARD');
-  qrImage(box, v.join('\n'), 'vCard QR', 'contact-qr.png');
-}
 
-/* ---------- روابط ---------- */
-async function shorten(){
-  const u=$('shIn').value.trim(), out=$('shOut');
-  if(!/^https?:\/\//i.test(u)){ out.innerHTML='<span class="bad">اكتب رابطاً يبدأ بـ http</span>'; return; }
-  out.textContent='جارٍ الاختصار…';
-  try{
-    const r = await fetch('https://is.gd/create.php?format=json&url='+encodeURIComponent(u));
-    const j = await r.json();
-    if(j.shorturl) out.innerHTML=`<a href="${j.shorturl}" target="_blank" rel="noopener" dir="ltr">${j.shorturl}</a>`;
-    else out.innerHTML='<span class="bad">'+(j.errormessage||'تعذّر الاختصار')+'</span>';
-  }catch(e){ out.innerHTML='<span class="bad">تعذّر الاتصال بالخدمة</span>'; }
-}
-async function checkUrl(){
-  const u=$('chkIn').value.trim(), out=$('chkOut');
-  if(!/^https?:\/\//i.test(u)){ out.innerHTML='<span class="bad">اكتب رابطاً يبدأ بـ http</span>'; return; }
-  out.textContent='جارٍ الفحص…';
-  try{
-    const j = await fetch('/api/check?url='+encodeURIComponent(u)).then(r=>r.json());
-    if(!j.ok){ out.innerHTML=`<span class="bad">✗ ${j.error||'غير متاح'}${j.status?' ('+j.status+')':''}</span>`; return; }
-    const good = j.status>=200 && j.status<400;
-    out.innerHTML=`<span class="${good?'ok':'bad'}">${good?'✓ الرابط يعمل':'✗ الرابط لا يعمل'}</span><br>
-      <span class="hint">الحالة: ${j.status} · الزمن: ${j.ms}ms</span><br>
-      <span class="hint" dir="ltr" style="display:inline-block">${j.final||u}</span>`;
-  }catch(e){ out.innerHTML='<span class="bad">تعذّر الفحص</span>'; }
-}
-function extractDomain(){
-  const v=$('domIn').value.trim(), out=$('domOut');
-  try{
-    const u = new URL(/^https?:\/\//i.test(v) ? v : 'https://'+v);
-    const host = u.hostname.replace(/^www\./,'');
-    const p = host.split('.');
-    /* لاحقات من مستويين: co.uk · com.sa · com.au … */
-    const twoLevel = p.length >= 3 && /^(co|com|org|net|gov|edu|ac|sch)$/.test(p[p.length-2]) && p[p.length-1].length === 2;
-    const suf = twoLevel ? 2 : 1;
-    const base = p.slice(-(suf+1)).join('.');
-    const sub = p.length > suf+1 ? p.slice(0, -(suf+1)).join('.') : 'لا يوجد';
-    out.innerHTML=`النطاق الأساسي: <b dir="ltr" style="display:inline-block">${base}</b><br>
-      <span class="hint">المضيف: ${u.hostname} · الامتداد: ${p.slice(-suf).join('.')} · النطاق الفرعي: ${sub}<br>
-      المسار: ${u.pathname || '/'}</span>`;
-  }catch(e){ out.innerHTML='<span class="bad">رابط غير صالح</span>'; }
-}
-function waShare(){
-  const u=$('waLink').value.trim(), t=$('waText').value.trim(), out=$('waShareOut');
-  if(!u){ out.innerHTML='<span class="bad">أدخل الرابط</span>'; return; }
-  const link='https://wa.me/?text='+encodeURIComponent((t? t+' ':'')+u);
-  out.innerHTML=`<a href="${link}" target="_blank" rel="noopener" dir="ltr">${link}</a>`;
-}
-function waChat(){
-  const raw=$('waNum').value.replace(/[^\d]/g,''), msg=$('waMsg').value.trim(), out=$('waChatOut');
-  let n=raw;
-  if(n.startsWith('00966')) n=n.slice(5);
-  else if(n.startsWith('966')) n=n.slice(3);
-  else if(n.startsWith('0')) n=n.slice(1);
-  if(!/^5\d{8}$/.test(n)){ out.innerHTML='<span class="bad">رقم غير صحيح — أدخل 05xxxxxxxx أو 9665xxxxxxxx</span>'; return; }
-  const link='https://wa.me/966'+n+(msg? '?text='+encodeURIComponent(msg) : '');
-  out.innerHTML=`<a href="${link}" target="_blank" rel="noopener" dir="ltr">${link}</a>`;
-}
-
-/* ---------- هجري / ميلادي ---------- */
+/* ---------- تقويم هجري ---------- */
 const hf = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric',timeZone:'UTC'});
 function hparts(ms){ const o={}; for(const p of hf.formatToParts(new Date(ms))) o[p.type]=p.value;
   return [parseInt(o.year),parseInt(o.month),parseInt(o.day)]; }
 function h2gDate(y,m,d){
   let lo = Date.UTC(1924,0,1)/864e5 | 0, hi = Date.UTC(2200,0,1)/864e5 | 0;
   while(lo <= hi){
-    const mid=(lo+hi)>>1, [hy,hm,hd]=hparts(mid*864e5);
+    const mid=(lo+hi)>>1, r=hparts(mid*864e5), hy=r[0], hm=r[1], hd=r[2];
     const c = hy===y ? (hm===m ? (hd===d?0:(hd<d?-1:1)) : (hm<m?-1:1)) : (hy<y?-1:1);
     if(c===0) return new Date(mid*864e5);
     if(c<0) lo=mid+1; else hi=mid-1;
@@ -497,11 +352,11 @@ function renderHP(){
   $('hpLabel').textContent = HMONTHS[hpM-1]+' '+hpY;
   const first=h2gDate(hpY,hpM,1); const off=first? first.getUTCDay() : 0;
   const len=hMonthLen(hpY,hpM);
-  let html=HDAYS.map(d=>`<span>${d}</span>`).join('');
+  let html=HDAYS.map(d=>'<span>'+d+'</span>').join('');
   for(let i=0;i<off;i++) html+='<span></span>';
   for(let d=1;d<=len;d++){
     const sel = hpSel && hpSel.y===hpY && hpSel.m===hpM && hpSel.d===d ? ' class="sel"' : '';
-    html+=`<b${sel} onclick="hpPick(${d})">${d}</b>`;
+    html+='<b'+sel+' onclick="hpPick('+d+')">'+d+'</b>';
   }
   $('hpGrid').innerHTML=html;
 }
@@ -513,25 +368,161 @@ function hpMove(dir){
 }
 function hpPick(d){
   hpSel={y:hpY,m:hpM,d:d};
-  $('hIn').value = `${String(d).padStart(2,'0')}/${String(hpM).padStart(2,'0')}/${hpY}هـ`;
-  hpClose(); $('hOut').innerHTML='';
+  if($('hIn')) $('hIn').value = String(d).padStart(2,'0')+'/'+String(hpM).padStart(2,'0')+'/'+hpY+'هـ';
+  hpClose();
+  if(typeof hpRender==='function') hpRender();
 }
-$('hIn').addEventListener('click',e=>{ e.stopPropagation(); hpEl().hidden? hpOpen(): hpClose(); });
-document.addEventListener('click',e=>{ if(!hpEl().hidden && !hpEl().contains(e.target)) hpClose(); });
-function h2g(){
+if($('hIn')){
+  $('hIn').addEventListener('click',e=>{ e.stopPropagation(); hpEl().hidden? hpOpen(): hpClose(); });
+  document.addEventListener('click',e=>{ if(hpEl() && !hpEl().hidden && !hpEl().contains(e.target)) hpClose(); });
+}
+
+
+function makeWifi(){
+  const s=$('wSsid').value.trim(), p=$('wPass').value, e=$('wEnc').value, h=$('wHide').value;
+  const box=$('wifiBox');
+  if(!s){ box.innerHTML='<div class="out bad">اكتب اسم الشبكة</div>'; return; }
+  const esc = t => t.replace(/([\\;,":])/g, '\\$1');
+  const txt = (e==='nopass') ? 'WIFI:T:nopass;S:'+esc(s)+';H:'+h+';;'
+                             : 'WIFI:T:'+e+';S:'+esc(s)+';P:'+esc(p)+';H:'+h+';;';
+  qrImage(box, txt, 'WiFi QR', 'wifi-qr.png');
+}
+
+function makePhone(){
+  const n=$('phNum').value.replace(/[^\d+]/g,''), box=$('phoneBox');
+  if(n.length<7){ box.innerHTML='<div class="out bad">أدخل رقماً صحيحاً</div>'; return; }
+  qrImage(box, 'tel:'+n, 'Phone QR', 'phone-qr.png');
+}
+
+function makeVcard(){
+  const n=$('vName').value.trim(), p=$('vPhone').value.trim(), m=$('vMail').value.trim(), o=$('vOrg').value.trim();
+  const box=$('vcardBox');
+  if(!n){ box.innerHTML='<div class="out bad">الاسم مطلوب</div>'; return; }
+  const v=['BEGIN:VCARD','VERSION:3.0','FN:'+n,'N:'+n+';;;;'];
+  if(o) v.push('ORG:'+o); if(p) v.push('TEL;TYPE=CELL:'+p); if(m) v.push('EMAIL:'+m);
+  v.push('END:VCARD');
+  qrImage(box, v.join('\n'), 'vCard QR', 'contact-qr.png');
+}
+
+async function shorten(){
+  const u=$('shIn').value.trim(), out=$('shOut');
+  if(!/^https?:\/\//i.test(u)){ out.innerHTML='<span class="bad">اكتب رابطاً يبدأ بـ http</span>'; return; }
+  out.textContent='جارٍ الاختصار…';
+  try{
+    const j = await fetch('https://is.gd/create.php?format=json&url='+encodeURIComponent(u)).then(r=>r.json());
+    if(j.shorturl) out.innerHTML='<a href="'+j.shorturl+'" target="_blank" rel="noopener" dir="ltr">'+j.shorturl+'</a>';
+    else out.innerHTML='<span class="bad">'+(j.errormessage||'تعذّر الاختصار')+'</span>';
+  }catch(e){ out.innerHTML='<span class="bad">تعذّر الاتصال بالخدمة</span>'; }
+}
+
+async function checkUrl(){
+  const u=$('chkIn').value.trim(), out=$('chkOut');
+  if(!/^https?:\/\//i.test(u)){ out.innerHTML='<span class="bad">اكتب رابطاً يبدأ بـ http</span>'; return; }
+  out.textContent='جارٍ الفحص…';
+  try{
+    const j = await fetch('/api/check?url='+encodeURIComponent(u)).then(r=>r.json());
+    if(!j.ok){ out.innerHTML='<span class="bad">✗ '+(j.error||'غير متاح')+(j.status?' ('+j.status+')':'')+'</span>'; return; }
+    const good = j.status>=200 && j.status<400;
+    out.innerHTML='<span class="'+(good?'ok':'bad')+'">'+(good?'✓ الرابط يعمل':'✗ الرابط لا يعمل')+'</span><br>'+
+      '<span class="hint">الحالة: '+j.status+' · الزمن: '+j.ms+'ms</span><br>'+
+      '<span class="hint" dir="ltr" style="display:inline-block">'+(j.final||u)+'</span>';
+  }catch(e){ out.innerHTML='<span class="bad">تعذّر الفحص</span>'; }
+}
+
+function extractDomain(){
+  const v=$('domIn').value.trim(), out=$('domOut');
+  try{
+    const u = new URL(/^https?:\/\//i.test(v) ? v : 'https://'+v);
+    const host = u.hostname.replace(/^www\./,'');
+    const p = host.split('.');
+    const twoLevel = p.length >= 3 && /^(co|com|org|net|gov|edu|ac|sch)$/.test(p[p.length-2]) && p[p.length-1].length === 2;
+    const suf = twoLevel ? 2 : 1;
+    const base = p.slice(-(suf+1)).join('.');
+    const sub = p.length > suf+1 ? p.slice(0, -(suf+1)).join('.') : 'لا يوجد';
+    out.innerHTML='النطاق الأساسي: <b dir="ltr" style="display:inline-block">'+base+'</b><br>'+
+      '<span class="hint">المضيف: '+u.hostname+' · الامتداد: '+p.slice(-suf).join('.')+' · النطاق الفرعي: '+sub+'<br>المسار: '+(u.pathname||'/')+'</span>';
+  }catch(e){ out.innerHTML='<span class="bad">رابط غير صالح</span>'; }
+}
+
+function waShare(){
+  const u=$('waLink').value.trim(), t=$('waText').value.trim(), out=$('waShareOut');
+  if(!u){ out.innerHTML='<span class="bad">أدخل الرابط</span>'; return; }
+  const link='https://wa.me/?text='+encodeURIComponent((t? t+' ':'')+u);
+  out.innerHTML='<a href="'+link+'" target="_blank" rel="noopener" dir="ltr">'+link+'</a>';
+}
+
+function waChat(){
+  const raw=$('waNum').value.replace(/[^\d]/g,''), msg=$('waMsg').value.trim(), out=$('waChatOut');
+  let n=raw;
+  if(n.startsWith('00966')) n=n.slice(5);
+  else if(n.startsWith('966')) n=n.slice(3);
+  else if(n.startsWith('0')) n=n.slice(1);
+  if(!/^5\d{8}$/.test(n)){ out.innerHTML='<span class="bad">رقم غير صحيح — أدخل 05xxxxxxxx أو 9665xxxxxxxx</span>'; return; }
+  const link='https://wa.me/966'+n+(msg? '?text='+encodeURIComponent(msg) : '');
+  out.innerHTML='<a href="'+link+'" target="_blank" rel="noopener" dir="ltr">'+link+'</a>';
+}
+
+function hpPickDo(d){
+  hpSel={y:hpY,m:hpM,d:d};
+  $('hIn').value = String(d).padStart(2,'0')+'/'+String(hpM).padStart(2,'0')+'/'+hpY+'هـ';
+  hpClose(); hpRender();
+}
+function hpRender(){
   const out=$('hOut');
   if(!hpSel){ out.innerHTML='<span class="bad">اختر تاريخاً من التقويم</span>'; return; }
   const dt=h2gDate(hpSel.y,hpSel.m,hpSel.d);
   if(!dt){ out.innerHTML='<span class="bad">تاريخ غير موجود</span>'; return; }
-  out.innerHTML=`<b>${dt.toLocaleDateString('ar-SA',{weekday:'long',year:'numeric',month:'long',day:'numeric',timeZone:'UTC'})}</b>`;
+  out.innerHTML='<b>'+dt.toLocaleDateString('ar-SA',{weekday:'long',year:'numeric',month:'long',day:'numeric',timeZone:'UTC'})+'</b>'+
+    '<br><span class="hint">الميلادي: '+dt.toISOString().slice(0,10)+'</span>';
 }
 function g2h(){
   const v=$('gIn').value, out=$('gOut');
   if(!v){ out.innerHTML='<span class="bad">اختر التاريخ</span>'; return; }
-  out.innerHTML = `<b>${fmt(new Date(v+'T12:00:00Z'))}</b>`;
+  out.innerHTML='<b>'+fmt(new Date(v+'T12:00:00Z'))+'</b>';
 }
 
-/* ---------- حسابات ---------- */
+function weekdayOf(){
+  const v=$('wdIn').value, out=$('wdOut');
+  if(!v){ out.innerHTML='<span class="bad">اختر تاريخاً</span>'; return; }
+  const d=new Date(v+'T12:00:00Z');
+  out.innerHTML='<b>'+d.toLocaleDateString('ar-SA',{weekday:'long',timeZone:'UTC'})+'</b><br>'+
+    '<span class="hint">'+d.toLocaleDateString('ar-SA',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'})+' · '+fmt(d)+'</span>';
+}
+
+function diffDates(){
+  const a=$('d1').value, b=$('d2').value, out=$('diffOut');
+  if(!a||!b){ out.innerHTML='<span class="bad">اختر التاريخين</span>'; return; }
+  const days=Math.round(Math.abs(new Date(b)-new Date(a))/864e5);
+  out.innerHTML='<b>'+days.toLocaleString('ar-EG')+'</b> يوماً<br><span class="hint">'+
+    (days/7).toFixed(1)+' أسبوعاً · '+(days/30.44).toFixed(1)+' شهراً · '+(days/365.25).toFixed(2)+' سنة</span>';
+}
+
+function addDate(){
+  const v=$('adBase').value, n=parseInt($('adNum').value,10)||0, u=$('adUnit').value, out=$('adOut');
+  if(!v){ out.innerHTML='<span class="bad">اختر تاريخاً</span>'; return; }
+  const d=new Date(v+'T12:00:00Z');
+  if(u==='d') d.setUTCDate(d.getUTCDate()+n);
+  if(u==='m') d.setUTCMonth(d.getUTCMonth()+n);
+  if(u==='y') d.setUTCFullYear(d.getUTCFullYear()+n);
+  out.innerHTML='<b>'+d.toLocaleDateString('ar-SA',{weekday:'long',year:'numeric',month:'long',day:'numeric',timeZone:'UTC'})+'</b><br>'+
+    '<span class="hint">الميلادي: '+d.toISOString().slice(0,10)+' · '+fmt(d)+'</span>';
+}
+
+let cdTimer=null;
+function startCountdown(){
+  const v=$('cdDate').value, out=$('cdOut');
+  if(!v){ out.innerHTML='<span class="bad">اختر الموعد</span>'; return; }
+  const target=new Date(v).getTime();
+  clearInterval(cdTimer);
+  const tick=()=>{
+    const diff=target-Date.now();
+    if(diff<=0){ out.innerHTML='<b>انتهى الموعد ✓</b>'; clearInterval(cdTimer); return; }
+    const d=Math.floor(diff/864e5), h=Math.floor(diff%864e5/36e5), m=Math.floor(diff%36e5/6e4), s=Math.floor(diff%6e4/1000);
+    out.innerHTML='<b>'+d+'</b> يوم · <b>'+h+'</b> ساعة · <b>'+m+'</b> دقيقة · <b>'+s+'</b> ثانية';
+  };
+  tick(); cdTimer=setInterval(tick,1000);
+}
+
 function ageCalc(){
   const v=$('bIn').value, out=$('ageOut');
   if(!v){ out.innerHTML='<span class="bad">اختر تاريخ الميلاد</span>'; return; }
@@ -540,107 +531,84 @@ function ageCalc(){
   if(d<0){ m--; d+=new Date(n.getFullYear(), n.getMonth(), 0).getDate(); }
   if(m<0){ y--; m+=12; }
   const days=Math.floor((n-b)/864e5);
-  out.innerHTML=`<b>${y}</b> سنة و<b>${m}</b> شهر و<b>${d}</b> يوم<br><span class="hint">${days.toLocaleString('ar-EG')} يوماً — ${fmt(b)}</span>`;
-}
-function diffDates(){
-  const a=$('d1').value, b=$('d2').value, out=$('diffOut');
-  if(!a||!b){ out.innerHTML='<span class="bad">اختر التاريخين</span>'; return; }
-  const d=Math.abs(new Date(b)-new Date(a))/864e5;
-  out.innerHTML=`<b>${Math.round(d)}</b> يوماً · <b>${(d/7).toFixed(1)}</b> أسبوعاً · <b>${(d/30.44).toFixed(1)}</b> شهراً`;
-}
-function pct(){
-  const p=+$('pP').value, n=+$('pN').value, out=$('pctOut');
-  if(isNaN(p)||isNaN(n)){ out.innerHTML='<span class="bad">أدخل الرقمين</span>'; return; }
-  const r=p*n/100;
-  out.innerHTML=`${p}٪ من ${n} = <b>${r.toLocaleString('ar-EG')}</b><br><span class="hint">مع الإضافة: ${(n+r).toLocaleString('ar-EG')} · بعد الخصم: ${(n-r).toLocaleString('ar-EG')}</span>`;
-}
-const UNITS={km:['كيلومتر',1],mi:['ميل',1.609344],m:['متر',0.001],ft:['قدم',0.0003048],
-kg:['كيلوجرام',1],lb:['رطل',0.45359237],g:['جرام',0.001]};
-(function(){ const f=$('uF'), t=$('uT');
-  Object.entries(UNITS).forEach(([k,v])=>{ f.add(new Option(v[0],k)); t.add(new Option(v[0],k)); });
-  t.value='mi'; })();
-function unit(){
-  const v=+$('uV').value, a=UNITS[$('uF').value], b=UNITS[$('uT').value], out=$('uOut');
-  if(isNaN(v)){ out.innerHTML='<span class="bad">أدخل قيمة</span>'; return; }
-  out.innerHTML=`<b>${(v*a[1]/b[1]).toLocaleString('ar-EG',{maximumFractionDigits:4})}</b> ${b[0]}`;
-}
-function count(){
-  const t=$('cT').value, out=$('cOut');
-  const words=t.trim()? t.trim().split(/\s+/).length:0;
-  out.innerHTML=`كلمات: <b>${words}</b> · حروف: <b>${t.replace(/\s/g,'').length}</b> · أسطر: <b>${t.split(/\n/).length}</b>`;
-}
-const AR='٠١٢٣٤٥٦٧٨٩';
-function toArabic(){ $('numOut').textContent=$('numIn').value.replace(/[0-9]/g,d=>AR[+d]); }
-function toLatin(){ $('numOut').textContent=$('numIn').value.replace(/[٠-٩]/g,d=>AR.indexOf(d)); }
-
-/* ---------- تحقق وأمان ---------- */
-function checkIBAN(){
-  const raw=$('iban').value.replace(/\s+/g,'').toUpperCase(), out=$('ibanOut');
-  if(raw.length<15){ out.innerHTML='<span class="bad">الآيبان قصير جداً</span>'; return; }
-  const rearr=raw.slice(4)+raw.slice(0,4);
-  const num=rearr.replace(/[A-Z]/g,c=>c.charCodeAt(0)-55);
-  let rem=0; for(const ch of num) rem=(rem*10+(+ch))%97;
-  out.innerHTML = rem===1
-    ? `<span class="ok">✓ آيبان صحيح</span><br><span class="hint">الدولة: ${raw.slice(0,2)} · الطول: ${raw.length}</span>`
-    : `<span class="bad">✗ آيبان غير صحيح</span><br><span class="hint">راجع الأرقام — خانة التحقق لا تطابق</span>`;
-}
-function checkMobile(){
-  const raw=$('mob').value.replace(/[\s-]/g,''), out=$('mobOut');
-  const m=raw.match(/^(?:\+?966|00966|0)?(5\d{8})$/);
-  if(!m){ out.innerHTML='<span class="bad">ليس رقماً سعودياً صحيحاً (يبدأ بـ٥ وطوله ٩)</span>'; return; }
-  out.innerHTML=`<span class="ok">✓ رقم صحيح</span><br><span class="hint">دولي: +966${m[1]} · محلي: 0${m[1]}</span>`;
-}
-function genPw(){
-  const n=Math.min(64,Math.max(6,+$('pwLen').value||16));
-  const chars='abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789!@#$%&*';
-  const buf=new Uint32Array(n); crypto.getRandomValues(buf);
-  $('pwOut').textContent=[...buf].map(x=>chars[x%chars.length]).join('');
-}
-function b64(mode){
-  const v=$('b64In').value, out=$('b64Out');
-  try{
-    if(mode==='enc') out.textContent=btoa(String.fromCharCode(...new TextEncoder().encode(v)));
-    else out.textContent=new TextDecoder().decode(Uint8Array.from(atob(v.trim()),c=>c.charCodeAt(0)));
-  }catch(e){ out.innerHTML='<span class="bad">نص غير صالح لهذه العملية</span>'; }
+  out.innerHTML='<b>'+y+'</b> سنة و<b>'+m+'</b> شهر و<b>'+d+'</b> يوم<br>'+
+    '<span class="hint">'+days.toLocaleString('ar-EG')+' يوماً — '+fmt(b)+'</span>';
 }
 
-/* ---------- شبكة ---------- */
-async function netInfo(){
-  const q=$('netIn').value.trim(), out=$('netOut');
-  if(!q){ out.innerHTML='<span class="bad">أدخل دومين أو آي بي</span>'; return; }
-  out.innerHTML='جارٍ الاستعلام…';
-  const isIP=/^\d{1,3}(\.\d{1,3}){3}$/.test(q);
-  try{
-    if(isIP){
-      const r=await fetch('https://ipwho.is/'+encodeURIComponent(q)).then(x=>x.json());
-      if(!r.success) throw 0;
-      out.innerHTML=`<b>${r.ip}</b> · ${r.country} ${r.city?'· '+r.city:''}<br>
-        <span class="hint">${(r.connection&&r.connection.isp)||''} · ${(r.connection&&r.connection.org)||''}${r.timezone&&r.timezone.id?' · '+r.timezone.id:''}</span>`;
-      return;
-    }
-    const [rdap,dns]=await Promise.all([
-      fetch('https://rdap.org/domain/'+encodeURIComponent(q)).then(x=>x.ok?x.json():null).catch(()=>null),
-      fetch('https://dns.google/resolve?name='+encodeURIComponent(q)+'&type=A').then(x=>x.json()).catch(()=>null)
-    ]);
-    let html='';
-    if(rdap){
-      const ev=Object.fromEntries((rdap.events||[]).map(e=>[e.eventAction,e.eventDate]));
-      html+=`<b>${rdap.ldhName||q}</b><br><span class="hint">المسجّل: ${(rdap.entities||[]).map(e=>e.vcardArray&&e.vcardArray[1]&&(e.vcardArray[1].find(v=>v[0]==='fn')||[])[3]).filter(Boolean).join(' · ')||'—'}<br>
-        التسجيل: ${ev.registration?new Date(ev.registration).toLocaleDateString('ar-SA'):'—'} · الانتهاء: ${ev.expiration?new Date(ev.expiration).toLocaleDateString('ar-SA'):'—'}<br>
-        الحالة: ${(rdap.status||[]).join(' · ')||'—'}</span><br>`;
-    }
-    if(dns && dns.Answer){
-      html+=`<span class="hint">IP: ${dns.Answer.filter(a=>a.type===1).map(a=>a.data).join(', ')||'—'}</span>`;
-    }
-    out.innerHTML=html||'<span class="bad">لا توجد بيانات لهذا الدومين</span>';
-  }catch(e){ out.innerHTML='<span class="bad">تعذّر الاستعلام — تحقق من الاتصال</span>'; }
+const CITIES=[['الرياض','Asia/Riyadh'],['مكة','Asia/Riyadh'],['دبي','Asia/Dubai'],['القاهرة','Africa/Cairo'],
+              ['لندن','Europe/London'],['باريس','Europe/Paris'],['نيويورك','America/New_York'],['طوكيو','Asia/Tokyo']];
+let wtTimer=null;
+function worldTime(){
+  const out=$('wtOut');
+  clearInterval(wtTimer);
+  const paint=()=>{
+    out.innerHTML=CITIES.map(c=>{
+      const t=new Date().toLocaleTimeString('ar-SA',{timeZone:c[1],hour:'2-digit',minute:'2-digit'});
+      return '<div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(201,166,107,.12);padding:4px 0"><span>'+c[0]+'</span><b dir="ltr">'+t+'</b></div>';
+    }).join('');
+  };
+  paint(); wtTimer=setInterval(paint,1000);
 }
-function socialLinks(){
-  const u=$('uname').value.trim().replace(/^@/,''), out=$('socOut');
-  if(!u){ out.innerHTML='<span class="bad">اكتب المعرّف</span>'; return; }
-  const arr=[['إنستقرام','https://instagram.com/'+u],['سناب','https://snapchat.com/add/'+u],
-             ['تيك توك','https://tiktok.com/@'+u],['إكس','https://x.com/'+u]];
-  out.innerHTML=arr.map(p=>`<a href="${p[1]}" target="_blank" rel="noopener">${p[0]}</a>`).join(' · ');
+
+(function(){ const f=$('tzFrom'), t=$('tzTo');
+  CITIES.forEach(c=>{ f.add(new Option(c[0],c[1])); t.add(new Option(c[0],c[1])); });
+  t.value='Europe/London'; })();
+function convertTz(){
+  const v=$('tzWhen').value, out=$('tzOut');
+  if(!v){ out.innerHTML='<span class="bad">اختر التاريخ والوقت</span>'; return; }
+  const from=$('tzFrom').value, to=$('tzTo').value;
+  /* الوقت المُدخل يُفسَّر كتوقيت محلي في منطقة المصدر */
+  const local=new Date(v);
+  const asUTC=new Date(local.getTime()-local.getTimezoneOffset()*60000);
+  const src=new Date(asUTC.toLocaleString('en-US',{timeZone:from}));
+  const shifted=new Date(asUTC.getTime()+(asUTC-src));
+  out.innerHTML='<b dir="ltr">'+shifted.toLocaleString('ar-SA',{timeZone:to,dateStyle:'full',timeStyle:'short'})+'</b>'+
+    '<br><span class="hint">'+$('tzTo').selectedOptions[0].text+'</span>';
+}
+
+function listHolidays(){
+  const y=parseInt($('holYear').value,10), out=$('holOut');
+  if(!y||y<2000||y>2100){ out.innerHTML='<span class="bad">أدخل سنة صحيحة</span>'; return; }
+  const items=[];
+  const push=(name,date)=>{ if(date && date.getUTCFullYear()===y) items.push([name,date]); };
+  /* أعياد هجرية داخل السنة الميلادية */
+  for(const hy of [y-580, y-579, y-578]){
+    push('عيد الفطر '+(hy)+'هـ', h2gDate(hy,10,1));
+    push('عيد الأضحى '+(hy)+'هـ', h2gDate(hy,12,10));
+    push('رأس السنة الهجرية '+(hy+1)+'هـ', h2gDate(hy+1,1,1));
+  }
+  push('يوم التأسيس', new Date(Date.UTC(y,1,22)));
+  push('اليوم الوطني', new Date(Date.UTC(y,8,23)));
+  items.sort((a,b)=>a[1]-b[1]);
+  if(!items.length){ out.innerHTML='<span class="bad">لا توجد نتائج</span>'; return; }
+  out.innerHTML=items.map(it=>{
+    const d=it[1];
+    return '<div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(201,166,107,.12);padding:4px 0">'+
+      '<span>'+it[0]+'</span><span class="hint">'+d.toLocaleDateString('ar-SA',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})+'</span></div>';
+  }).join('')+'<p class="hint" style="margin:8px 0 0">التواريخ الهجرية حسابية (أم القرى) وقد تختلف يومًا حسب الرؤية الرسمية.</p>';
+}
+
+(function(){ const m=$('cpMonth'); const names=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+ names.forEach((n,i)=>m.add(new Option(n,i))); })();
+function makeCalendar(){
+  const y=parseInt($('cpYear').value,10), m=parseInt($('cpMonth').value,10), out=$('cpOut');
+  if(!y){ out.innerHTML='<span class="bad">أدخل سنة</span>'; return; }
+  const first=new Date(Date.UTC(y,m,1)), off=first.getUTCDay();
+  const len=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+  const days=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
+  let html='<div class="calprint" style="background:#fff;color:#111;padding:12px;border-radius:10px">';
+  html+='<div style="text-align:center;font-weight:700;margin-bottom:8px">'+$('cpMonth').selectedOptions[0].text+' '+y+'</div>';
+  html+='<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:10px;font-weight:700">'+
+        days.map(d=>'<div>'+d+'</div>').join('')+'</div>';
+  html+='<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:10px">';
+  for(let i=0;i<off;i++) html+='<div></div>';
+  for(let d=1;d<=len;d++){
+    const dt=new Date(Date.UTC(y,m,d));
+    const hj=hparts(dt.getTime());
+    html+='<div style="border:1px solid #ddd;padding:2px"><div style="font-weight:700;font-size:12px">'+d+'</div><div style="color:#777">'+hj[2]+'/'+hj[1]+'</div></div>';
+  }
+  html+='</div><div style="text-align:center;margin-top:8px"><button class="btn" onclick="window.print()">طباعة</button></div></div>';
+  out.innerHTML=html;
 }
 </script>
 <section class="sh-outro"><div class="box">
