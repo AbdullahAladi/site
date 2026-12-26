@@ -1203,8 +1203,9 @@ async function checkUrl(){
     const j = await fetch('/api/check?url='+encodeURIComponent(u)).then(r=>r.json());
     if(!j.ok){ out.innerHTML='<span class="bad">✗ '+(j.error||'غير متاح')+(j.status?' ('+j.status+')':'')+'</span>'; return; }
     const good = j.status>=200 && j.status<400;
+    const meta = j.own ? ('الحالة: '+j.status+' · فحص داخلي للموقع') : ('الحالة: '+j.status+' · الزمن: '+j.ms+'ms');
     out.innerHTML='<span class="'+(good?'ok':'bad')+'">'+(good?'✓ الرابط يعمل':'✗ الرابط لا يعمل')+'</span><br>'+
-      '<span class="hint">الحالة: '+j.status+' · الزمن: '+j.ms+'ms</span><br>'+
+      '<span class="hint">'+meta+'</span><br>'+
       '<span class="hint" dir="ltr" style="display:inline-block">'+(j.final||u)+'</span>';
   }catch(e){ out.innerHTML='<span class="bad">تعذّر الفحص</span>'; }
 }
@@ -1852,7 +1853,7 @@ async function pageSpeed(){
     const kb=Math.round(j.bytes/1024);
     const grade = j.ms<800 && kb<500 ? 'سريعة' : j.ms<2000 && kb<1500 ? 'متوسطة' : 'بطيئة';
     out.innerHTML='زمن الاستجابة: <b>'+j.ms+' ms</b><br>حجم HTML: <b>'+kb+' KB</b><br>'+
-      '<span class="hint">التقييم: '+grade+' · الحالة: '+j.status+'</span>';
+      '<span class="hint">التقييم: '+grade+' · الحالة: '+j.status+(j.own?' · فحص داخلي':'')+'</span>';
   }catch(e){ out.innerHTML='<span class="bad">تعذّر القياس</span>'; }
 }
 
