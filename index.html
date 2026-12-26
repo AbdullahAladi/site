@@ -109,7 +109,7 @@ cursor:pointer;font-size:16px;line-height:1}
   <section class="hero">
     <h1>أدوات مجانية تعمل داخل متصفحك</h1>
     <p>لا رفع ملفات، لا تسجيل، ولا مفاتيح. كل عملية تُنفَّذ على جهازك — إلا ما يُذكر صراحة أنه يحتاج استعلاماً خارجياً.</p>
-    <div class="chip">٢٠ أداة تعمل الآن · والمزيد يُضاف باستمرار</div>
+    <div class="chip">١٠٠ أداة تعمل الآن · والمزيد يُضاف باستمرار</div>
   </section>
   <div class="grid">
 <section class="tool" style="position:relative">
@@ -298,6 +298,691 @@ cursor:pointer;font-size:16px;line-height:1}
       <button class="btn" onclick="makeCalendar()">أنشئ التقويم</button>
       <div class="out" id="cpOut"></div>
 </section>
+<section class="tool" style="position:relative">
+  <h3>٢١ · عدّ الكلمات والحروف</h3>
+  <p class="hint">كلمات · حروف · أسطر · جمل · زمن قراءة تقديري.</p>
+  <label>النص</label><textarea id="ctIn" placeholder="الصق النص هنا…"></textarea>
+  <button class="btn" onclick="countText()">احسب</button>
+  <div class="out" id="ctOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٢٢ · إزالة التشكيل من النص العربي</h3>
+  <p class="hint">يحذف الفتحة والضمة والكسرة والسكون والتنوين والشدة.</p>
+  <label>النص</label><textarea id="tkIn" placeholder="النَّصُ المُشَكَّل…"></textarea>
+  <button class="btn" onclick="removeTashkeel()">أزل التشكيل</button>
+  <div class="out" id="tkOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٢٣ · تصحيح المسافات الزائدة والأسطر الفارغة</h3>
+  <p class="hint">ينظّف النص من المسافات المكررة والأسطر الفارغة.</p>
+  <label>النص</label><textarea id="spIn" placeholder="نص فيه    مسافات زائدة…"></textarea>
+  <button class="btn" onclick="cleanSpaces()">نظّف النص</button>
+  <div class="out" id="spOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٢٤ · تحويل النص إلى أحرف كبيرة أو صغيرة</h3>
+  <p class="hint">UPPER · lower · عنوان.</p>
+  <label>النص</label><textarea id="csIn" placeholder="Text…"></textarea>
+  <div class="row2" style="margin-top:11px">
+    <button class="btn" onclick="doCase('upper')">كبيرة</button>
+    <button class="btn ghost" onclick="doCase('lower')">صغيرة</button>
+  </div>
+  <button class="btn ghost" onclick="doCase('title')">عنوان (أول كل كلمة)</button>
+  <div class="out" id="csOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٢٥ · تحويل النص إلى عنوان مناسب للرابط</h3>
+  <p class="hint">يحافظ على العربية ويستبدل المسافات بشرطة.</p>
+  <label>العنوان</label><input id="slIn" placeholder="حزمة التهيئة قبل المدرسة">
+  <button class="btn" onclick="makeSlug()">أنشئ الرابط</button>
+  <div class="out" id="slOut" dir="ltr"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٢٦ · مقارنة نصين وإظهار الاختلافات</h3>
+  <p class="hint">كلمة بكلمة: المحذوف بالأحمر والمضاف بالأخضر.</p>
+  <label>النص الأول</label><textarea id="cmpA" placeholder="النص الأصلي"></textarea>
+  <label>النص الثاني</label><textarea id="cmpB" placeholder="النص المعدّل"></textarea>
+  <button class="btn" onclick="compareTexts()">قارن</button>
+  <div class="out" id="cmpOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٢٧ · ترتيب قائمة أبجديًا</h3>
+  <p class="hint">تصاعدي أو تنازلي، سطر لكل عنصر.</p>
+  <label>العناصر</label><textarea id="srtIn" placeholder="ب\nأ\nج"></textarea>
+  <div class="row2" style="margin-top:11px">
+    <button class="btn" onclick="sortList(1)">أبجديًا ↑</button>
+    <button class="btn ghost" onclick="sortList(-1)">أبجديًا ↓</button>
+  </div>
+  <div class="out" id="srtOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٢٨ · إزالة الكلمات أو الأسطر المكررة</h3>
+  <p class="hint">يحافظ على الترتيب ويحذف التكرار.</p>
+  <label>الأسطر</label><textarea id="ddIn" placeholder="سطر\nسطر\nآخر"></textarea>
+  <button class="btn" onclick="dedupeLines()">احذف المكرر</button>
+  <div class="out" id="ddOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٢٩ · تحويل الأرقام العربية والهندية</h3>
+  <p class="hint">عربية-هندية (١٢٣) ↔ لاتينية (123).</p>
+  <label>النص</label><input id="nmIn" placeholder="١٢٣ أو 123">
+  <div class="row2" style="margin-top:11px">
+    <button class="btn" onclick="numToArabic()">إلى ١٢٣</button>
+    <button class="btn ghost" onclick="numToLatin()">إلى 123</button>
+  </div>
+  <div class="out" id="nmOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٣٠ · إنشاء نص تجريبي للتصميم</h3>
+  <p class="hint">فقرات عربية جاهزة للتصميم.</p>
+  <label>عدد الفقرات</label><input id="loN" type="number" value="3" min="1" max="20">
+  <button class="btn" onclick="makeLorem()">أنشئ النص</button>
+  <div class="out" id="loOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٣١ · ضغط الصور لتقليل حجمها</h3>
+  <p class="hint">جودة قابلة للاختيار، النتيجة PNG/JPEG.</p>
+  <label>الصورة</label><input id="icFile" type="file" accept="image/*">
+  <label>الجودة (١–١٠٠)</label><input id="icQ" type="number" value="70" min="10" max="100">
+  <button class="btn" onclick="compressImg()">اضغط الصورة</button>
+  <div class="out" id="icOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٣٢ · تغيير أبعاد الصورة</h3>
+  <p class="hint">أدخل العرض والارتفاع المطلوبين.</p>
+  <label>الصورة</label><input id="rsFile" type="file" accept="image/*">
+  <div class="row2">
+    <div><label>العرض</label><input id="rsW" type="number" placeholder="800"></div>
+    <div><label>الارتفاع</label><input id="rsH" type="number" placeholder="600"></div>
+  </div>
+  <button class="btn" onclick="resizeImg()">غيّر الأبعاد</button>
+  <div class="out" id="rsOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٣٣ · تحويل الصور بين PNG وJPG وWebP</h3>
+  <p class="hint">اختر الصيغة الهدف.</p>
+  <label>الصورة</label><input id="cvFile" type="file" accept="image/*">
+  <label>إلى صيغة</label>
+  <select id="cvFmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select>
+  <button class="btn" onclick="convertImg()">حوّل</button>
+  <div class="out" id="cvOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٣٤ · قص الصورة وتدويرها</h3>
+  <p class="hint">قص مربع من المركز + تدوير ٩٠°.</p>
+  <label>الصورة</label><input id="crFile" type="file" accept="image/*">
+  <div class="row2">
+    <div><label>قص (٪ من العرض)</label><input id="crPct" type="number" value="80" min="10" max="100"></div>
+    <div><label>التدوير</label><select id="crRot"><option value="0">بدون</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></div>
+  </div>
+  <button class="btn" onclick="cropImg()">نفّذ</button>
+  <div class="out" id="crOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٣٥ · إضافة كتابة على صورة</h3>
+  <p class="hint">نص عربي فوق الصورة مع تحميل النتيجة.</p>
+  <label>الصورة</label><input id="itFile" type="file" accept="image/*">
+  <label>النص</label><input id="itText" placeholder="اكتب هنا…">
+  <div class="row2">
+    <div><label>حجم الخط</label><input id="itSize" type="number" value="48"></div>
+    <div><label>اللون</label><input id="itColor" type="color" value="#ffffff"></div>
+  </div>
+  <button class="btn" onclick="textOnImage()">أضف النص</button>
+  <div class="out" id="itOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٣٦ · اختيار لون من صورة وعرض رمزه</h3>
+  <p class="hint">اضغط على أي نقطة لتحصل على HEX و RGB.</p>
+  <label>الصورة</label><input id="pcFile" type="file" accept="image/*">
+  <div class="out" id="pcOut"></div>
+  <canvas id="pcCanvas" style="max-width:100%;border-radius:8px;margin-top:8px;cursor:crosshair"></canvas>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٣٧ · إنشاء صورة مصغّرة للرابط</h3>
+  <p class="hint">بطاقة معاينة 1200×630 باسم الموقع والعنوان.</p>
+  <label>العنوان</label><input id="ogTitle" placeholder="عنوان الصفحة">
+  <label>اسم الموقع</label><input id="ogSite" placeholder="example.com" dir="ltr">
+  <label>اللون الأساسي</label><input id="ogColor" type="color" value="#0A0B0D">
+  <button class="btn" onclick="makeOgCard()">أنشئ البطاقة</button>
+  <div class="out" id="ogOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٣٨ · تحويل الصور إلى PDF</h3>
+  <p class="hint">صفحة لكل صورة (A4).</p>
+  <label>الصور (يمكن اختيار أكثر من صورة)</label><input id="ipFiles" type="file" accept="image/*" multiple>
+  <button class="btn" onclick="imagesToPdf()">أنشئ PDF</button>
+  <div class="out" id="ipOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٣٩ · دمج ملفات PDF</h3>
+  <p class="hint">اختر ملفين أو أكثر بالترتيب.</p>
+  <label>ملفات PDF</label><input id="pmFiles" type="file" accept="application/pdf" multiple>
+  <button class="btn" onclick="mergePdfs()">ادمج</button>
+  <div class="out" id="pmOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٤٠ · ضغط ملف PDF</h3>
+  <p class="hint">إعادة حفظ بتحسين الكائنات — قد يقل الحجم قليلاً.</p>
+  <label>ملف PDF</label><input id="pcfFile" type="file" accept="application/pdf">
+  <button class="btn" onclick="compressPdf()">اضغط</button>
+  <div class="out" id="pcfOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٤١ · حاسبة النسبة المئوية</h3>
+  <p class="hint">كم يساوي ٪ من رقم؟ والأرقام المتبقية.</p>
+  <label>النسبة ٪</label><input id="pc1" type="number" placeholder="15">
+  <label>من الرقم</label><input id="pc2" type="number" placeholder="200">
+  <button class="btn" onclick="pctCalc()">احسب</button>
+  <div class="out" id="pcOut2"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٤٢ · حساب الخصم والسعر بعد الخصم</h3>
+  <p class="hint">السعر النهائي والمبلغ الموفّر.</p>
+  <label>السعر</label><input id="dcP" type="number" placeholder="500">
+  <label>الخصم ٪</label><input id="dcD" type="number" placeholder="25">
+  <button class="btn" onclick="discountCalc()">احسب</button>
+  <div class="out" id="dcOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٤٣ · حساب ضريبة القيمة المضافة</h3>
+  <p class="hint">إضافة ١٥٪ أو استخراجها من مبلغ يشمل الضريبة.</p>
+  <label>المبلغ</label><input id="vtA" type="number" placeholder="1000">
+  <label>النسبة ٪</label><input id="vtR" type="number" value="15">
+  <div class="row2" style="margin-top:11px">
+    <button class="btn" onclick="vatCalc(false)">أضف الضريبة</button>
+    <button class="btn ghost" onclick="vatCalc(true)">استخرج الضريبة</button>
+  </div>
+  <div class="out" id="vtOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٤٤ · حاسبة القسط الشهري</h3>
+  <p class="hint">القسط وإجمالي الفوائد والمدفوعات.</p>
+  <label>مبلغ التمويل</label><input id="lnP" type="number" placeholder="100000">
+  <label>نسبة الفائدة السنوية ٪</label><input id="lnR" type="number" placeholder="5.5">
+  <label>عدد السنوات</label><input id="lnY" type="number" placeholder="5">
+  <button class="btn" onclick="loanCalc()">احسب القسط</button>
+  <div class="out" id="lnOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٤٥ · حساب تكلفة الوحدة أو المنتج</h3>
+  <p class="hint">التكلفة الكلية + الربح المطلوب.</p>
+  <label>تكلفة المواد</label><input id="ucM" type="number" placeholder="20">
+  <label>التكلفة الثابتة</label><input id="ucF" type="number" placeholder="100">
+  <label>عدد الوحدات</label><input id="ucN" type="number" placeholder="10">
+  <label>هامش الربح ٪</label><input id="ucP" type="number" value="30">
+  <button class="btn" onclick="unitCost()">احسب</button>
+  <div class="out" id="ucOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٤٦ · تحويل العملات</h3>
+  <p class="hint">أسعار يومية من خدمة مجانية عامة.</p>
+  <label>المبلغ</label><input id="cuA" type="number" value="100">
+  <div class="row2">
+    <div><label>من</label><select id="cuF"></select></div>
+    <div><label>إلى</label><select id="cuT"></select></div>
+  </div>
+  <button class="btn" onclick="convertCurrency()">حوّل</button>
+  <div class="out" id="cuOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٤٧ · تحويل وحدات الطول والوزن والحجم</h3>
+  <p class="hint">كم · ميل · كجم · لتر · جالون.</p>
+  <label>القيمة</label><input id="unV" type="number" placeholder="10">
+  <div class="row2">
+    <div><label>من</label><select id="unF"></select></div>
+    <div><label>إلى</label><select id="unT"></select></div>
+  </div>
+  <button class="btn" onclick="unitConvert()">حوّل</button>
+  <div class="out" id="unOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٤٨ · تحويل درجات الحرارة</h3>
+  <p class="hint">مئوية · فهرنهايت · كلفن.</p>
+  <label>القيمة</label><input id="tpV" type="number" placeholder="35">
+  <label>الوحدة</label>
+  <select id="tpU"><option value="C">مئوية</option><option value="F">فهرنهايت</option><option value="K">كلفن</option></select>
+  <button class="btn" onclick="tempConvert()">حوّل</button>
+  <div class="out" id="tpOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٤٩ · حساب استهلاك الوقود والتكلفة</h3>
+  <p class="hint">لترات الرحلة وتكلفتها.</p>
+  <label>المسافة (كم)</label><input id="flD" type="number" placeholder="450">
+  <label>استهلاك ١٠٠ كم (لتر)</label><input id="flC" type="number" placeholder="8">
+  <label>سعر اللتر</label><input id="flP" type="number" placeholder="2.33">
+  <button class="btn" onclick="fuelCalc()">احسب</button>
+  <div class="out" id="flOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٥٠ · حاسبة السعرات الحرارية اليومية التقديرية</h3>
+  <p class="hint">Mifflin-St Jeor مع مستوى النشاط.</p>
+  <div class="row2">
+    <div><label>الوزن (كجم)</label><input id="clW" type="number" placeholder="70"></div>
+    <div><label>الطول (سم)</label><input id="clH" type="number" placeholder="175"></div>
+  </div>
+  <label>العمر</label><input id="clA" type="number" placeholder="30">
+  <label>الجنس</label><select id="clS"><option value="m">ذكر</option><option value="f">أنثى</option></select>
+  <label>النشاط</label>
+  <select id="clAct"><option value="1.2">قليل الحركة</option><option value="1.375">نشاط خفيف</option>
+    <option value="1.55">متوسط</option><option value="1.725">عالي</option></select>
+  <button class="btn" onclick="calories()">احسب</button>
+  <div class="out" id="clOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٥١ · تنسيق JSON والتحقق منه</h3>
+  <p class="hint">يعرض الأخطاء ويُنسّق المخرجات.</p>
+  <label>JSON</label><textarea id="jsIn" placeholder='{"a":1}' dir="ltr"></textarea>
+  <div class="row2" style="margin-top:11px">
+    <button class="btn" onclick="formatJson()">نسّق</button>
+    <button class="btn ghost" onclick="minifyJson()">اضغط</button>
+  </div>
+  <div class="out" id="jsOut" dir="ltr"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٥٢ · تحويل JSON إلى CSV</h3>
+  <p class="hint">مصفوفة كائنات → جدول CSV جاهز لإكسل.</p>
+  <label>JSON (مصفوفة)</label><textarea id="jcIn" placeholder='[{"a":1,"b":2}]' dir="ltr"></textarea>
+  <button class="btn" onclick="jsonToCsv()">حوّل إلى CSV</button>
+  <div class="out" id="jcOut" dir="ltr"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٥٣ · ترميز النص وفك ترميزه</h3>
+  <p class="hint">URL · Base64.</p>
+  <label>النص</label><textarea id="enIn" placeholder="نص أو رابط…"></textarea>
+  <div class="row2" style="margin-top:11px">
+    <button class="btn" onclick="encDo('urlenc')">URL ترميز</button>
+    <button class="btn ghost" onclick="encDo('urldec')">URL فك</button>
+  </div>
+  <div class="row2">
+    <button class="btn" onclick="encDo('b64')">Base64</button>
+    <button class="btn ghost" onclick="encDo('unb64')">فك Base64</button>
+  </div>
+  <div class="out" id="enOut" dir="ltr"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٥٤ · إنشاء كلمة مرور عشوائية</h3>
+  <p class="hint">طول وأحرف قابلة للضبط.</p>
+  <label>الطول</label><input id="pw2Len" type="number" value="16" min="6" max="64">
+  <label class="hint" style="margin-top:8px"><input type="checkbox" id="pw2Sym" checked style="width:auto"> تضمين الرموز</label>
+  <button class="btn" onclick="genPw2()">أنشئ</button>
+  <div class="out" id="pw2Out" dir="ltr" style="font-family:Consolas,monospace;text-align:left"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٥٥ · فحص قوة كلمة المرور محليًا</h3>
+  <p class="hint">لا تُرسل كلمة المرور لأي جهة.</p>
+  <label>كلمة المرور</label><input id="psIn" placeholder="••••••••">
+  <button class="btn" onclick="pwStrength()">افحص</button>
+  <div class="out" id="psOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٥٦ · إنشاء رمز لوني وعرض درجاته</h3>
+  <p class="hint">HEX و RGB وتدرج فاتح/غامق.</p>
+  <label>اختر لوناً</label><input id="clrIn" type="color" value="#C9A66B">
+  <button class="btn" onclick="colorShades()">اعرض الدرجات</button>
+  <div class="out" id="clrOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٥٧ · معاينة الخطوط والألوان في صفحة تجريبية</h3>
+  <p class="hint">اكتب نصاً وشاهد أنماطاً متعددة.</p>
+  <label>النص</label><input id="fpText" value="حزمة التهيئة قبل المدرسة">
+  <label>اللون</label><input id="fpColor" type="color" value="#0A0B0D">
+  <button class="btn" onclick="fontPreview()">اعرض</button>
+  <div class="out" id="fpOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٥٨ · فحص حجم الصورة وأبعادها</h3>
+  <p class="hint">الأبعاد والوزن والصيغة دون رفعها.</p>
+  <label>الصورة</label><input id="iiFile" type="file" accept="image/*">
+  <div class="out" id="iiOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٥٩ · إنشاء وسوم Meta أساسية لصفحة ويب</h3>
+  <p class="hint">العنوان والوصف وOG جاهزة للنسخ.</p>
+  <label>عنوان الصفحة</label><input id="mtT" placeholder="أدوات مجانية">
+  <label>الوصف</label><textarea id="mtD" placeholder="وصف مختصر ١٥٠ حرفاً…"></textarea>
+  <label>الرابط</label><input id="mtU" placeholder="https://example.com" dir="ltr">
+  <button class="btn" onclick="makeMeta()">أنشئ الوسوم</button>
+  <div class="out" id="mtOut" dir="ltr"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٦٠ · اختبار سرعة تحميل صفحة ويب</h3>
+  <p class="hint">زمن الاستجابة وحجم الصفحة من خادمنا.</p>
+  <label>الرابط</label><input id="psUrl" placeholder="https://example.com" dir="ltr">
+  <button class="btn" onclick="pageSpeed()">اختبر</button>
+  <div class="out" id="pslOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٦١ · قائمة مهام يومية تُحفظ على الجهاز</h3>
+  <p class="hint">تُخزَّن في متصفحك وتبقى بعد الإغلاق.</p>
+  <label>مهمة جديدة</label>
+  <div class="row2">
+    <input id="tkNew" placeholder="اكتب مهمة…">
+    <button class="btn" onclick="addTask()">أضف</button>
+  </div>
+  <div class="out" id="tkList"></div>
+  <button class="btn ghost" onclick="clearTasks()">حذف المكتملة</button>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٦٢ · مؤقّت تركيز بطريقة بومودورو</h3>
+  <p class="hint">٢٥ دقيقة عمل · ٥ راحة.</p>
+  <button class="btn" onclick="pomoStart()">ابدأ ٢٥ دقيقة</button>
+  <button class="btn ghost" onclick="pomoReset()">إيقاف</button>
+  <div class="out" id="pm2Out" style="font-size:26px;text-align:center;font-weight:700"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٦٣ · مؤقّت للعدّ التنازلي</h3>
+  <p class="hint">أدخل الدقائق ويبدأ العد.</p>
+  <div class="row2">
+    <input id="tmMin" type="number" value="10" min="1" placeholder="دقائق">
+    <button class="btn" onclick="timerStart()">ابدأ</button>
+  </div>
+  <div class="out" id="tmOut" style="font-size:26px;text-align:center;font-weight:700"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٦٤ · ساعة إيقاف</h3>
+  <p class="hint">بدء · إيقاف مؤقت · تصفير.</p>
+  <div class="row2">
+    <button class="btn" onclick="swStart()">بدء</button>
+    <button class="btn ghost" onclick="swStop()">إيقاف</button>
+  </div>
+  <button class="btn ghost" onclick="swReset()">تصفير</button>
+  <div class="out" id="swOut" style="font-size:26px;text-align:center;font-weight:700">00:00.0</div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٦٥ · مولّد جدول أسبوعي</h3>
+  <p class="hint">جدول جاهز من الأحد إلى السبت للطباعة.</p>
+  <label>الفترة (صباحاً/مساءً)</label>
+  <select id="wpSlot"><option value="3">٣ فترات</option><option value="2">فترتان</option><option value="1">فترة واحدة</option></select>
+  <button class="btn" onclick="makeWeek()">أنشئ الجدول</button>
+  <div class="out" id="wpOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٦٦ · منشئ قائمة تسوّق</h3>
+  <p class="hint">أضف العناصر واحسب الإجمالي.</p>
+  <div class="row2">
+    <input id="shItem" placeholder="عنصر">
+    <input id="shPrice" type="number" placeholder="السعر">
+  </div>
+  <button class="btn" onclick="shopAdd()">أضف</button>
+  <div class="out" id="shopList"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٦٧ · تقسيم فاتورة بين مجموعة أشخاص</h3>
+  <p class="hint">مع إمكانية إضافة البقشيش.</p>
+  <label>إجمالي الفاتورة</label><input id="spTotal" type="number" placeholder="300">
+  <div class="row2">
+    <div><label>عدد الأشخاص</label><input id="spN" type="number" value="4"></div>
+    <div><label>بقشيش ٪</label><input id="spTip" type="number" value="0"></div>
+  </div>
+  <button class="btn" onclick="splitBill()">احسب</button>
+  <div class="out" id="spBOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٦٨ · اختيار اسم عشوائي من قائمة</h3>
+  <p class="hint">سطر لكل اسم.</p>
+  <label>الأسماء</label><textarea id="rnIn" placeholder="أحمد\nسارة\nخالد"></textarea>
+  <button class="btn" onclick="randName()">اختر</button>
+  <div class="out" id="rnOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٦٩ · عجلة أسماء أو خيارات عشوائية</h3>
+  <p class="hint">تدور وتختار خياراً.</p>
+  <label>الخيارات</label><textarea id="whIn" placeholder="خيار ١\nخيار ٢\nخيار ٣"></textarea>
+  <button class="btn" onclick="spinWheel()">أدر العجلة</button>
+  <div class="out" id="whOut" style="font-size:20px;text-align:center;font-weight:700"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٧٠ · تدوين ملاحظات سريعة تُحفظ محليًا</h3>
+  <p class="hint">ملاحظة واحدة طويلة تُحفظ تلقائياً.</p>
+  <label>ملاحظتك</label><textarea id="ntIn" placeholder="اكتب ما تريد…" style="min-height:130px"></textarea>
+  <button class="btn" onclick="saveNote()">حفظ</button>
+  <div class="out" id="ntOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٧١ · حاسبة ضريبة القيمة المضافة بالسعودية</h3>
+  <p class="hint">١٥٪ مع تفصيل الفاتورة.</p>
+  <label>المبلغ</label><input id="vsA" type="number" placeholder="1000">
+  <button class="btn" onclick="vatSaudi()">احسب</button>
+  <div class="out" id="vsOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٧٢ · حاسبة تحويل الراتب من شهري إلى سنوي</h3>
+  <p class="hint">شهري ↔ سنوي مع البدلات.</p>
+  <label>الراتب</label><input id="sl2A" type="number" placeholder="8000">
+  <select id="sl2M"><option value="m">شهري</option><option value="y">سنوي</option></select>
+  <button class="btn" onclick="salaryCalc()">حوّل</button>
+  <div class="out" id="sl2Out"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٧٣ · حاسبة مكافأة نهاية الخدمة التقديرية</h3>
+  <p class="hint">نظام العمل السعودي: نصف شهر لأول ٥ سنوات ثم شهر.</p>
+  <label>الراتب الأخير</label><input id="grS" type="number" placeholder="8000">
+  <label>سنوات الخدمة</label><input id="grY" type="number" step="0.1" placeholder="6">
+  <label>نوع الاستقالة</label>
+  <select id="grT"><option value="term">إنهاء من صاحب العمل</option><option value="resign">استقالة</option></select>
+  <button class="btn" onclick="gratuity()">احسب</button>
+  <div class="out" id="grOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٧٤ · حاسبة إجازة أو مدة خدمة بين تاريخين</h3>
+  <p class="hint">سنوات وأشهر وأيام خدمة.</p>
+  <label>تاريخ البداية</label><input id="svA" type="date">
+  <label>تاريخ النهاية</label><input id="svB" type="date">
+  <button class="btn" onclick="serviceCalc()">احسب</button>
+  <div class="out" id="svOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٧٥ · معرفة أوقات الصلاة حسب المدينة</h3>
+  <p class="hint">من واجهة Aladhan المجانية.</p>
+  <label>المدينة</label>
+  <select id="prCity">
+    <option value="Riyadh">الرياض</option><option value="Makkah">مكة المكرمة</option>
+    <option value="Madinah">المدينة المنورة</option><option value="Jeddah">جدة</option>
+    <option value="Dammam">الدمام</option><option value="Abha">أبها</option>
+  </select>
+  <button class="btn" onclick="prayerTimes()">اعرض الأوقات</button>
+  <div class="out" id="prOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٧٦ · أداة لمعرفة اتجاه القبلة</h3>
+  <p class="hint">الزاوية من الشمال حسب موقعك.</p>
+  <label>خط العرض</label><input id="qbLat" type="number" step="0.0001" placeholder="24.7136">
+  <label>خط الطول</label><input id="qbLon" type="number" step="0.0001" placeholder="46.6753">
+  <button class="btn" onclick="qiblaDir()">احسب الاتجاه</button>
+  <div class="out" id="qbOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٧٧ · محوّل هجري/ميلادي مع اختيار طريقة الحساب</h3>
+  <p class="hint">أم القرى أو التقويم الإسلامي المدني.</p>
+  <label>تاريخ ميلادي</label><input id="hmIn" type="date">
+  <label>طريقة الحساب</label>
+  <select id="hmCal"><option value="islamic-umalqura">أم القرى</option><option value="islamic-civil">إسلامي مدني</option></select>
+  <button class="btn" onclick="hijriMethod()">حوّل</button>
+  <div class="out" id="hmOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٧٨ · حاسبة تكلفة مشوار حسب المسافة واستهلاك السيارة</h3>
+  <p class="hint">وقود + رسوم إن وجدت.</p>
+  <label>المسافة ذهاباً (كم)</label><input id="tcD" type="number" placeholder="40">
+  <label>ذهاب وعودة؟</label><select id="tcR"><option value="2">نعم</option><option value="1">لا</option></select>
+  <label>استهلاك ١٠٠كم (لتر)</label><input id="tcC" type="number" placeholder="8">
+  <label>سعر اللتر</label><input id="tcP" type="number" placeholder="2.33">
+  <button class="btn" onclick="tripCost()">احسب</button>
+  <div class="out" id="tcOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٧٩ · قائمة تجهيزات رمضان أو العيد</h3>
+  <p class="hint">قوائم جاهزة قابلة للتأشير.</p>
+  <select id="rmList"><option value="ramadan">تجهيزات رمضان</option><option value="eid">تجهيزات العيد</option></select>
+  <button class="btn" onclick="showChecklist()">اعرض القائمة</button>
+  <div class="out" id="rmOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٨٠ · تذكير بمواعيد المناسبات</h3>
+  <p class="hint">مواعيد تُحفظ على جهازك مع العدّ المتبقي.</p>
+  <div class="row2">
+    <input id="rmName" placeholder="المناسبة">
+    <input id="rmDate" type="date">
+  </div>
+  <button class="btn" onclick="addReminder()">أضف</button>
+  <div class="out" id="rmListOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٨١ · بطاقات مراجعة تعليمية</h3>
+  <p class="hint">أضف سؤالاً وجواباً وراجعها.</p>
+  <div class="row2">
+    <input id="fcQ" placeholder="السؤال">
+    <input id="fcA" placeholder="الجواب">
+  </div>
+  <button class="btn" onclick="fcAdd()">أضف بطاقة</button>
+  <button class="btn ghost" onclick="fcReview()">راجع</button>
+  <div class="out" id="fcOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٨٢ · اختبار سريع بأسئلة اختيار من متعدد</h3>
+  <p class="hint">أضف السؤال والخيارات وحدد الصحيح.</p>
+  <label>السؤال</label><input id="qzQ" placeholder="ما عاصمة السعودية؟">
+  <div class="row2">
+    <input id="qz1" placeholder="خيار ١"><input id="qz2" placeholder="خيار ٢">
+    <input id="qz3" placeholder="خيار ٣"><input id="qz4" placeholder="خيار ٤">
+  </div>
+  <label>رقم الخيار الصحيح</label><input id="qzC" type="number" min="1" max="4" value="1">
+  <button class="btn" onclick="qzAdd()">أضف السؤال</button>
+  <button class="btn ghost" onclick="qzStart()">ابدأ الاختبار</button>
+  <div class="out" id="qzOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٨٣ · مولّد كلمات عشوائية لتعلّم لغة</h3>
+  <p class="hint">كلمة إنجليزية ومعناها العربي.</p>
+  <button class="btn" onclick="randWord()">كلمة جديدة</button>
+  <div class="out" id="rwOut" style="font-size:18px"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٨٤ · قاموس مصطلحات شخصي</h3>
+  <p class="hint">أضف مصطلحاً وتعريفه ويُحفظ.</p>
+  <div class="row2">
+    <input id="glT" placeholder="المصطلح"><input id="glD" placeholder="التعريف">
+  </div>
+  <button class="btn" onclick="glAdd()">أضف</button>
+  <div class="out" id="glOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٨٥ · أداة تدريب على جدول الضرب</h3>
+  <p class="hint">أسئلة متتالية مع نتيجة فورية.</p>
+  <button class="btn" onclick="mtStart()">ابدأ التدريب</button>
+  <div class="out" id="mtOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٨٦ · مؤقّت جلسة مذاكرة</h3>
+  <p class="hint">٤٥ دقيقة مذاكرة ثم ١٠ راحة.</p>
+  <button class="btn" onclick="stStart(45)">مذاكرة ٤٥ د</button>
+  <button class="btn ghost" onclick="stStart(10)">راحة ١٠ د</button>
+  <div class="out" id="stOut" style="font-size:26px;text-align:center;font-weight:700"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٨٧ · منشئ جدول مذاكرة قبل الاختبارات</h3>
+  <p class="hint">يوزّع المواد على الأيام المتبقية.</p>
+  <label>الأيام المتبقية</label><input id="spDays" type="number" value="10">
+  <label>المواد (سطر لكل مادة)</label><textarea id="spSubs" placeholder="رياضيات\nعلوم\nلغة عربية"></textarea>
+  <button class="btn" onclick="makeStudyPlan()">أنشئ الخطة</button>
+  <div class="out" id="spPlanOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٨٨ · تحويل الأرقام إلى كلمات عربية</h3>
+  <p class="hint">حتى الملايين، مع الكسور.</p>
+  <label>الرقم</label><input id="nwIn" type="number" placeholder="12345">
+  <button class="btn" onclick="numToWords()">حوّل</button>
+  <div class="out" id="nwOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٨٩ · تدريب على الكتابة السريعة</h3>
+  <p class="hint">٦٠ ثانية: الكلمات في الدقيقة.</p>
+  <button class="btn" onclick="startTyping()">ابدأ ٦٠ ثانية</button>
+  <div class="out" id="tp2Out"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٩٠ · قائمة مفردات يومية قابلة للحفظ</h3>
+  <p class="hint">أضف مفرداتك وراجعها لاحقاً.</p>
+  <div class="row2">
+    <input id="vbW" placeholder="كلمة" dir="ltr"><input id="vbM" placeholder="معناها">
+  </div>
+  <button class="btn" onclick="vbAdd()">أضف</button>
+  <div class="out" id="vbOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٩١ · مولّد اقتراحات وجبات من مكوناتك</h3>
+  <p class="hint">اكتب ما عندك ونقترح وجبة.</p>
+  <label>المكونات (فاصلة بينها)</label>
+  <input id="mlIn" placeholder="دجاج، أرز، بصل">
+  <button class="btn" onclick="suggestMeal()">اقترح وجبة</button>
+  <div class="out" id="mlOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٩٢ · مخطّط وجبات أسبوعي</h3>
+  <p class="hint">جدول فارغ جاهز للتعبئة والطباعة.</p>
+  <button class="btn" onclick="makeMealWeek()">أنشئ الجدول</button>
+  <div class="out" id="mpOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٩٣ · قائمة شرب ماء مع تذكيرات</h3>
+  <p class="hint">أهدافك اليومية وتقدّمك محفوظ.</p>
+  <label>عدد الأكواب المستهدف</label><input id="wcGoal" type="number" value="8">
+  <button class="btn" onclick="waterAdd()">سجّل كوباً</button>
+  <button class="btn ghost" onclick="waterReset()">تصفير اليوم</button>
+  <div class="out" id="wcOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٩٤ · أداة اختيار وجبة عشوائية</h3>
+  <p class="hint">حسم التردد بضغطة.</p>
+  <label>اختياراتك (فاصلة)</label><input id="rmIn" placeholder="كبسة، برجر، مشاوي…">
+  <button class="btn" onclick="randMeal()">اختر</button>
+  <div class="out" id="rmMealOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٩٥ · منشئ قائمة سفر حسب الوجهة والمدة</h3>
+  <p class="hint">قائمة أساسية تُبنى على الأيام.</p>
+  <label>الوجهة</label><input id="tvDest" placeholder="إسطنبول">
+  <label>عدد الأيام</label><input id="tvDays" type="number" value="5">
+  <button class="btn" onclick="travelList()">أنشئ القائمة</button>
+  <div class="out" id="trvOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٩٦ · قائمة فحص قبل السفر</h3>
+  <p class="hint">أشّر على ما أنجزته.</p>
+  <button class="btn" onclick="preCheck()">اعرض القائمة</button>
+  <div class="out" id="pcListOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٩٧ · منشئ بطاقة تهنئة قابلة للتنزيل</h3>
+  <p class="hint">صورة بمقاس ١٠٨٠×١٠٨٠.</p>
+  <label>العبارة</label><input id="cdrText" value="كل عام وأنت بخير">
+  <label>الاسم</label><input id="cdrName" placeholder="عبدالله">
+  <label>اللون</label><input id="cdrColor" type="color" value="#0A0B0D">
+  <button class="btn" onclick="makeCard()">أنشئ البطاقة</button>
+  <div class="out" id="cdrOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٩٨ · مولّد أفكار هدايا حسب المناسبة والميزانية</h3>
+  <p class="hint">اقتراحات حسب النطاق السعري.</p>
+  <label>المناسبة</label>
+  <select id="gfOcc"><option value="birthday">عيد ميلاد</option><option value="wedding">زواج</option><option value="fake">تخرج</option><option value="eid">عيد</option></select>
+  <label>الميزانية (ر.س)</label><input id="gfBudget" type="number" value="200">
+  <button class="btn" onclick="giftIdeas()">اقترح</button>
+  <div class="out" id="gfOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>٩٩ · أداة تصويت بسيطة بين خيارات</h3>
+  <p class="hint">الأصوات تُحفظ على جهازك.</p>
+  <label>الخيارات (سطر لكل خيار)</label><textarea id="plIn" placeholder="خيار ١\nخيار ٢"></textarea>
+  <button class="btn" onclick="pollSetup()">أنشئ التصويت</button>
+  <div class="out" id="plOut"></div>
+</section>
+<section class="tool" style="position:relative">
+  <h3>١٠٠ · معلومة أو سؤال اليوم مع سجل</h3>
+  <p class="hint">معلومة جديدة يومياً وسجل لما قرأته.</p>
+  <button class="btn" onclick="dailyInfo()">معلومة اليوم</button>
+  <div class="out" id="diOut"></div>
+</section>
   </div>
   <div class="note">
     الأدوات تعمل محلياً في متصفحك، ولا نُخزّن ما تكتبه. الاستثناءات المعلنة: اختصار الروابط (is.gd)، وفحص الروابط (عبر خادم الموقع)،
@@ -309,6 +994,19 @@ cursor:pointer;font-size:16px;line-height:1}
 
 const $ = id => document.getElementById(id);
 const fmt = d => d.toLocaleDateString('ar-SA-u-ca-islamic-umalqura',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+
+/* ---------- أدوات مساعدة ---------- */
+function loadScript(src){
+  return new Promise((res,rej)=>{
+    if(document.querySelector('script[src="'+src+'"]')) return res();
+    const s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=()=>rej('تعذّر تحميل المكتبة'); document.head.appendChild(s);
+  });
+}
+function readImage(input){ return new Promise((res,rej)=>{
+  const f=input.files[0]; if(!f) return rej('اختر صورة');
+  const img=new Image(); img.onload=()=>res(img); img.onerror=()=>rej('ملف غير صالح');
+  img.src=URL.createObjectURL(f);
+}); }
 
 /* ---------- QR ---------- */
 function qrImage(box, text, alt, name){
@@ -616,6 +1314,941 @@ function makeCalendar(){
   }
   html+='</div><div style="text-align:center;margin-top:8px"><button class="btn" onclick="window.print()">طباعة</button></div></div>';
   out.innerHTML=html;
+}
+
+function countText(){
+  const s=$('ctIn').value, out=$('ctOut');
+  const words=s.trim()? s.trim().split(/\s+/).length : 0;
+  const charsNoSpace=s.replace(/\s/g,'').length;
+  const lines=s? s.split(/\n/).length : 0;
+  const sentences=(s.match(/[.!؟?]+/g)||[]).length || (s.trim()?1:0);
+  const mins=Math.max(1, Math.round(words/180));
+  out.innerHTML='كلمات: <b>'+words+'</b> · حروف: <b>'+charsNoSpace+'</b> · أسطر: <b>'+lines+'</b> · جمل: <b>'+sentences+'</b><br><span class="hint">زمن قراءة تقديري: '+mins+' دقيقة</span>';
+}
+
+function removeTashkeel(){
+  const s=$('tkIn').value;
+  const clean=s.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g,'');
+  $('tkOut').textContent=clean;
+}
+
+function cleanSpaces(){
+  const s=$('spIn').value;
+  const clean=s.replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').split('\n').map(l=>l.trim()).join('\n').trim();
+  $('spOut').textContent=clean;
+}
+
+function doCase(mode){
+  const s=$('csIn').value;
+  let r=s;
+  if(mode==='upper') r=s.toUpperCase();
+  if(mode==='lower') r=s.toLowerCase();
+  if(mode==='title') r=s.replace(/\S+/g,w=>w.charAt(0).toUpperCase()+w.slice(1).toLowerCase());
+  $('csOut').textContent=r;
+}
+
+function makeSlug(){
+  const s=$('slIn').value.trim().toLowerCase();
+  const slug=s.replace(/[^\p{L}\p{N}\s-]/gu,'').replace(/\s+/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'');
+  $('slOut').textContent=slug||'—';
+}
+
+function compareTexts(){
+  const a=$('cmpA').value.split(/\s+/).filter(Boolean);
+  const b=$('cmpB').value.split(/\s+/).filter(Boolean);
+  const out=$('cmpOut');
+  const setB=new Set(b), setA=new Set(a);
+  const removed=a.filter(w=>!setB.has(w)), added=b.filter(w=>!setA.has(w));
+  if(!removed.length && !added.length){ out.innerHTML='<span class="ok">النصان متطابقان (كلمة بكلمة)</span>'; return; }
+  out.innerHTML='<span class="bad">محذوف: '+removed.join(' ')+'</span><br><span class="ok">مضاف: '+added.join(' ')+'</span>';
+}
+
+function sortList(dir){
+  const items=$('srtIn').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  items.sort((a,b)=>a.localeCompare(b,'ar')*dir);
+  $('srtOut').innerText=items.join('\n');
+}
+
+function dedupeLines(){
+  const seen=new Set(), out=[];
+  $('ddIn').value.split('\n').forEach(l=>{ const k=l.trim(); if(k && !seen.has(k)){ seen.add(k); out.push(k); } });
+  $('ddOut').innerText=out.join('\n');
+}
+
+const ARD='٠١٢٣٤٥٦٧٨٩';
+function numToArabic(){ $('nmOut').textContent=$('nmIn').value.replace(/[0-9]/g,d=>ARD[+d]); }
+function numToLatin(){ $('nmOut').textContent=$('nmIn').value.replace(/[٠-٩]/g,d=>ARD.indexOf(d)); }
+
+function makeLorem(){
+  const n=Math.min(20,Math.max(1,+$('loN').value||3));
+  const sent=['هذا نص تجريبي يُستخدم لمعاينة التصميم قبل إضافة المحتوى الحقيقي.',
+    'الغرض منه قياس طول السطور وتناسب العناوين مع الفقرات.',
+    'يمكنك استبداله لاحقاً بنصك الفعلي دون أي تغيير في التنسيق.',
+    'الوضوح في القراءة أهم من زخرفة النص.'];
+  let out=[];
+  for(let i=0;i<n;i++){ out.push(sent.slice(0,3).join(' ')); }
+  $('loOut').innerText=out.join('\n\n');
+}
+
+function readImage(input){ return new Promise((res,rej)=>{
+  const f=input.files[0]; if(!f) return rej('اختر صورة');
+  const img=new Image(); img.onload=()=>res(img); img.onerror=()=>rej('ملف غير صالح');
+  img.src=URL.createObjectURL(f);
+}); }
+async function compressImg(){
+  const out=$('icOut');
+  try{
+    const img=await readImage($('icFile'));
+    const c=document.createElement('canvas'); c.width=img.naturalWidth; c.height=img.naturalHeight;
+    c.getContext('2d').drawImage(img,0,0);
+    const q=Math.min(100,Math.max(10,+$('icQ').value||70))/100;
+    c.toBlob(b=>{
+      const url=URL.createObjectURL(b);
+      out.innerHTML='الأبعاد: '+c.width+'×'+c.height+' · الحجم الجديد: <b>'+Math.round(b.size/1024)+' KB</b><br>'+
+        '<img src="'+url+'" style="max-width:100%;border-radius:8px;margin-top:8px"><br>'+
+        '<a class="btn ghost" download="compressed.jpg" href="'+url+'">تحميل</a>';
+    },'image/jpeg',q);
+  }catch(e){ out.innerHTML='<span class="bad">'+e+'</span>'; }
+}
+
+async function resizeImg(){
+  const out=$('rsOut');
+  try{
+    const img=await readImage($('rsFile'));
+    const w=+$('rsW').value||img.naturalWidth, h=+$('rsH').value||img.naturalHeight;
+    const c=document.createElement('canvas'); c.width=w; c.height=h;
+    c.getContext('2d').drawImage(img,0,0,w,h);
+    c.toBlob(b=>{
+      const url=URL.createObjectURL(b);
+      out.innerHTML='الجديد: <b>'+w+'×'+h+'</b> · '+Math.round(b.size/1024)+' KB<br>'+
+        '<a class="btn ghost" download="resized.png" href="'+url+'">تحميل</a>';
+    },'image/png');
+  }catch(e){ out.innerHTML='<span class="bad">'+e+'</span>'; }
+}
+
+async function convertImg(){
+  const out=$('cvOut');
+  try{
+    const img=await readImage($('cvFile'));
+    const c=document.createElement('canvas'); c.width=img.naturalWidth; c.height=img.naturalHeight;
+    const ctx=c.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,c.width,c.height); ctx.drawImage(img,0,0);
+    const fmt=$('cvFmt').value;
+    c.toBlob(b=>{
+      const url=URL.createObjectURL(b);
+      const name='converted.'+(fmt==='image/jpeg'?'jpg':fmt.split('/')[1]);
+      out.innerHTML='الحجم: <b>'+Math.round(b.size/1024)+' KB</b><br><a class="btn ghost" download="'+name+'" href="'+url+'">تحميل</a>';
+    },fmt,0.92);
+  }catch(e){ out.innerHTML='<span class="bad">'+e+'</span>'; }
+}
+
+async function cropImg(){
+  const out=$('crOut');
+  try{
+    const img=await readImage($('crFile'));
+    const pct=Math.min(100,Math.max(10,+$('crPct').value||80))/100;
+    const sw=img.naturalWidth*pct, sh=img.naturalHeight*pct;
+    const sx=(img.naturalWidth-sw)/2, sy=(img.naturalHeight-sh)/2;
+    const rot=+$('crRot').value||0;
+    const rot90=(rot===90||rot===270);
+    const c=document.createElement('canvas'); c.width=rot90?sh:sw; c.height=rot90?sw:sh;
+    const ctx=c.getContext('2d');
+    ctx.translate(c.width/2,c.height/2); ctx.rotate(rot*Math.PI/180);
+    ctx.drawImage(img,sx,sy,sw,sh,-sw/2,-sh/2,sw,sh);
+    c.toBlob(b=>{
+      const url=URL.createObjectURL(b);
+      out.innerHTML='<b>'+c.width+'×'+c.height+'</b><br><a class="btn ghost" download="cropped.png" href="'+url+'">تحميل</a>';
+    },'image/png');
+  }catch(e){ out.innerHTML='<span class="bad">'+e+'</span>'; }
+}
+
+async function textOnImage(){
+  const out=$('itOut');
+  try{
+    const img=await readImage($('itFile'));
+    const c=document.createElement('canvas'); c.width=img.naturalWidth; c.height=img.naturalHeight;
+    const ctx=c.getContext('2d'); ctx.drawImage(img,0,0);
+    const size=+$('itSize').value||48;
+    ctx.font='bold '+size+'px Tajawal, Tahoma, sans-serif';
+    ctx.fillStyle=$('itColor').value;
+    ctx.textAlign='center';
+    ctx.strokeStyle='rgba(0,0,0,.55)'; ctx.lineWidth=Math.max(2,size/12);
+    const y=c.height-size;
+    ctx.strokeText($('itText').value, c.width/2, y);
+    ctx.fillText($('itText').value, c.width/2, y);
+    c.toBlob(b=>{
+      const url=URL.createObjectURL(b);
+      out.innerHTML='<a class="btn ghost" download="text-image.png" href="'+url+'">تحميل</a>';
+    },'image/png');
+  }catch(e){ out.innerHTML='<span class="bad">'+e+'</span>'; }
+}
+
+async function pickColor(){
+  try{
+    const img=await readImage($('pcFile'));
+    const c=$('pcCanvas'); c.width=img.naturalWidth; c.height=img.naturalHeight;
+    c.getContext('2d').drawImage(img,0,0);
+    c.onclick=e=>{
+      const r=c.getBoundingClientRect();
+      const x=Math.round((e.clientX-r.left)*c.width/r.width);
+      const y=Math.round((e.clientY-r.top)*c.height/r.height);
+      const d=c.getContext('2d').getImageData(x,y,1,1).data;
+      const hex='#'+[d[0],d[1],d[2]].map(v=>v.toString(16).padStart(2,'0')).join('');
+      $('pcOut').innerHTML='<b dir="ltr">'+hex+'</b> · rgb('+d[0]+','+d[1]+','+d[2]+')<br>'+
+        '<span style="display:inline-block;width:34px;height:34px;border-radius:6px;background:'+hex+';border:1px solid #444;vertical-align:middle"></span>';
+    };
+    $('pcOut').innerHTML='<span class="hint">اضغط على الصورة لاختيار لون</span>';
+  }catch(e){ $('pcOut').innerHTML='<span class="bad">'+e+'</span>'; }
+}
+$('pcFile').addEventListener('change', pickColor);
+
+function makeOgCard(){
+  const c=document.createElement('canvas'); c.width=1200; c.height=630;
+  const x=c.getContext('2d');
+  x.fillStyle=$('ogColor').value; x.fillRect(0,0,1200,630);
+  x.fillStyle='#C9A66B'; x.fillRect(80,150,8,330);
+  x.fillStyle='#F5F1E6'; x.font='bold 64px Tajawal, Tahoma, sans-serif'; x.textAlign='right';
+  x.fillText(($('ogTitle').value||'عنوان الصفحة').slice(0,60), 1120, 300);
+  x.fillStyle='#C9A66B'; x.font='32px Tajawal, Tahoma, sans-serif';
+  x.fillText($('ogSite').value||'', 1120, 380);
+  c.toBlob(b=>{
+    const url=URL.createObjectURL(b);
+    $('ogOut').innerHTML='<img src="'+url+'" style="max-width:100%;border-radius:8px"><br><a class="btn ghost" download="og-card.png" href="'+url+'">تحميل</a>';
+  },'image/png');
+}
+
+async function imagesToPdf(){
+  const out=$('ipOut'); out.textContent='جارٍ التجهيز…';
+  try{
+    await loadScript('/pdf-lib.js');
+    const {PDFDocument}=window.PDFLib;
+    const files=[...$('ipFiles').files];
+    if(!files.length) throw 'اختر صوراً';
+    const pdf=await PDFDocument.create();
+    for(const f of files){
+      const bytes=new Uint8Array(await f.arrayBuffer());
+      let img;
+      if(f.type==='image/png') img=await pdf.embedPng(bytes);
+      else img=await pdf.embedJpg(bytes);
+      const page=pdf.addPage([595,842]);
+      const scale=Math.min(555/img.width, 802/img.height);
+      page.drawImage(img,{x:(595-img.width*scale)/2, y:(842-img.height*scale)/2,
+        width:img.width*scale, height:img.height*scale});
+    }
+    const data=await pdf.save();
+    const url=URL.createObjectURL(new Blob([data],{type:'application/pdf'}));
+    out.innerHTML='<a class="btn ghost" download="images.pdf" href="'+url+'">تحميل PDF ('+Math.round(data.length/1024)+' KB)</a>';
+  }catch(e){ out.innerHTML='<span class="bad">'+(e.message||e)+'</span>'; }
+}
+
+async function mergePdfs(){
+  const out=$('pmOut'); out.textContent='جارٍ الدمج…';
+  try{
+    await loadScript('/pdf-lib.js');
+    const {PDFDocument}=window.PDFLib;
+    const files=[...$('pmFiles').files];
+    if(files.length<2) throw 'اختر ملفين على الأقل';
+    const merged=await PDFDocument.create();
+    for(const f of files){
+      const src=await PDFDocument.load(await f.arrayBuffer());
+      const pages=await merged.copyPages(src, src.getPageIndices());
+      pages.forEach(p=>merged.addPage(p));
+    }
+    const data=await merged.save();
+    const url=URL.createObjectURL(new Blob([data],{type:'application/pdf'}));
+    out.innerHTML='الصفحات: <b>'+merged.getPageCount()+'</b><br><a class="btn ghost" download="merged.pdf" href="'+url+'">تحميل ('+Math.round(data.length/1024)+' KB)</a>';
+  }catch(e){ out.innerHTML='<span class="bad">'+(e.message||e)+'</span>'; }
+}
+
+async function compressPdf(){
+  const out=$('pcfOut'); out.textContent='جارٍ المعالجة…';
+  try{
+    await loadScript('/pdf-lib.js');
+    const {PDFDocument}=window.PDFLib;
+    const f=$('pcfFile').files[0]; if(!f) throw 'اختر ملفاً';
+    const before=f.size;
+    const doc=await PDFDocument.load(await f.arrayBuffer());
+    const data=await doc.save({useObjectStreams:true});
+    const url=URL.createObjectURL(new Blob([data],{type:'application/pdf'}));
+    const saved=before-data.length;
+    out.innerHTML='قبل: '+Math.round(before/1024)+' KB → بعد: <b>'+Math.round(data.length/1024)+' KB</b>'+
+      (saved>0?' (وفّر '+Math.round(saved/1024)+' KB)':'')+
+      '<br><span class="hint">الضغط الحقيقي للصور داخل PDF يحتاج خادماً — هذه إعادة تحسين للبنية فقط.</span>'+
+      '<br><a class="btn ghost" download="compressed.pdf" href="'+url+'">تحميل</a>';
+  }catch(e){ out.innerHTML='<span class="bad">'+(e.message||e)+'</span>'; }
+}
+
+function pctCalc(){
+  const p=+$('pc1').value, n=+$('pc2').value, out=$('pcOut2');
+  if(isNaN(p)||isNaN(n)){ out.innerHTML='<span class="bad">أدخل الرقمين</span>'; return; }
+  const r=p*n/100;
+  out.innerHTML=p+'٪ من '+n+' = <b>'+fmtN(r)+'</b><br><span class="hint">مع الإضافة: '+fmtN(n+r)+' · بعد الخصم: '+fmtN(n-r)+'</span>';
+}
+function fmtN(v){ return Number(v).toLocaleString('ar-EG',{maximumFractionDigits:2}); }
+
+function discountCalc(){
+  const p=+$('dcP').value, d=+$('dcD').value, out=$('dcOut');
+  if(isNaN(p)||isNaN(d)){ out.innerHTML='<span class="bad">أدخل القيمتين</span>'; return; }
+  const off=p*d/100, final=p-off;
+  out.innerHTML='السعر بعد الخصم: <b>'+fmtN(final)+'</b> ر.س<br><span class="hint">وفّرت: '+fmtN(off)+' ر.س</span>';
+}
+
+function vatCalc(inclusive){
+  const a=+$('vtA').value, r=(+$('vtR').value||15)/100, out=$('vtOut');
+  if(isNaN(a)){ out.innerHTML='<span class="bad">أدخل المبلغ</span>'; return; }
+  if(inclusive){
+    const base=a/(1+r), tax=a-base;
+    out.innerHTML='قبل الضريبة: <b>'+fmtN(base)+'</b><br>الضريبة: <b>'+fmtN(tax)+'</b><br>الإجمالي: '+fmtN(a);
+  }else{
+    const tax=a*r;
+    out.innerHTML='الضريبة: <b>'+fmtN(tax)+'</b><br>الإجمالي مع الضريبة: <b>'+fmtN(a+tax)+'</b>';
+  }
+}
+
+function loanCalc(){
+  const P=+$('lnP').value, R=(+$('lnR').value)/1200, Y=+$('lnY').value, out=$('lnOut');
+  if(!P||!Y){ out.innerHTML='<span class="bad">أدخل المبلغ والسنوات</span>'; return; }
+  const n=Y*12;
+  const pay = R>0 ? P*R/(1-Math.pow(1+R,-n)) : P/n;
+  const total=pay*n;
+  out.innerHTML='القسط الشهري: <b>'+fmtN(pay)+'</b><br><span class="hint">الإجمالي: '+fmtN(total)+' · الفوائد: '+fmtN(total-P)+' · عدد الأقساط: '+n+'</span>';
+}
+
+function unitCost(){
+  const m=+$('ucM').value||0, f=+$('ucF').value||0, n=+$('ucN').value||0, p=+$('ucP').value||0, out=$('ucOut');
+  if(!n){ out.innerHTML='<span class="bad">أدخل عدد الوحدات</span>'; return; }
+  const base=m+f/n, sell=base*(1+p/100);
+  out.innerHTML='تكلفة الوحدة: <b>'+fmtN(base)+'</b><br>سعر البيع المقترح: <b>'+fmtN(sell)+'</b><br>'+
+    '<span class="hint">ربح الوحدة: '+fmtN(sell-base)+' · إجمالي الربح: '+fmtN((sell-base)*n)+'</span>';
+}
+
+const CUR=['SAR','USD','EUR','GBP','AED','EGP','KWD','QAR','TRY','INR','PKR','CNY','JPY'];
+(function(){ const f=$('cuF'), t=$('cuT'); CUR.forEach(c=>{ f.add(new Option(c,c)); t.add(new Option(c,c)); });
+  f.value='SAR'; t.value='USD'; })();
+async function convertCurrency(){
+  const out=$('cuOut'), a=+$('cuA').value, f=$('cuF').value, tt=$('cuT').value;
+  out.textContent='جارٍ الجلب…';
+  try{
+    const j=await fetch('https://open.er-api.com/v6/latest/'+f).then(r=>r.json());
+    if(!j.rates||!j.rates[tt]) throw 'لا يوجد سعر';
+    const v=a*j.rates[tt];
+    out.innerHTML='<b>'+fmtN(v)+' '+tt+'</b><br><span class="hint">1 '+f+' = '+j.rates[tt].toFixed(4)+' '+tt+' · تحديث: '+(j.time_last_update_utc||'')+'</span>';
+  }catch(e){ out.innerHTML='<span class="bad">تعذّر جلب الأسعار</span>'; }
+}
+
+const UNITS2={km:['كيلومتر',1000],m:['متر',1],cm:['سنتيمتر',0.01],mi:['ميل',1609.344],ft:['قدم',0.3048],
+kg:['كيلوجرام',1],g:['جرام',0.001],lb:['رطل',0.45359237],l:['لتر',1],ml:['مليلتر',0.001],gal:['جالون',3.78541]};
+(function(){ const f=$('unF'), t=$('unT');
+  Object.entries(UNITS2).forEach(([k,v])=>{ f.add(new Option(v[0],k)); t.add(new Option(v[0],k)); });
+  t.value='mi'; })();
+function unitConvert(){
+  const v=+$('unV').value, a=UNITS2[$('unF').value], b=UNITS2[$('unT').value], out=$('unOut');
+  if(isNaN(v)){ out.innerHTML='<span class="bad">أدخل قيمة</span>'; return; }
+  out.innerHTML='<b>'+fmtN(v*a[1]/b[1])+'</b> '+b[0];
+}
+
+function tempConvert(){
+  const v=+$('tpV').value, u=$('tpU').value, out=$('tpOut');
+  if(isNaN(v)){ out.innerHTML='<span class="bad">أدخل قيمة</span>'; return; }
+  let c = u==='C' ? v : u==='F' ? (v-32)*5/9 : v-273.15;
+  out.innerHTML='<b>'+fmtN(c)+'°C</b> · '+fmtN(c*9/5+32)+'°F · '+fmtN(c+273.15)+' K';
+}
+
+function fuelCalc(){
+  const d=+$('flD').value, c=+$('flC').value, p=+$('flP').value, out=$('flOut');
+  if(!d||!c){ out.innerHTML='<span class="bad">أدخل المسافة والاستهلاك</span>'; return; }
+  const liters=d*c/100;
+  out.innerHTML='الوقود: <b>'+fmtN(liters)+'</b> لتر<br>'+(p? 'التكلفة: <b>'+fmtN(liters*p)+'</b> ر.س':'');
+}
+
+function calories(){
+  const w=+$('clW').value, h=+$('clH').value, a=+$('clA').value, s=$('clS').value, act=+$('clAct').value, out=$('clOut');
+  if(!w||!h||!a){ out.innerHTML='<span class="bad">أكمل البيانات</span>'; return; }
+  const bmr = 10*w + 6.25*h - 5*a + (s==='m'?5:-161);
+  const tdee = bmr*act;
+  out.innerHTML='احتياجك اليومي: <b>'+Math.round(tdee)+'</b> سعرة<br>'+
+    '<span class="hint">للتنشيف: '+Math.round(tdee-400)+' · للتضخيم: '+Math.round(tdee+300)+' · الأساسي: '+Math.round(bmr)+'</span>';
+}
+
+function formatJson(){
+  try{ const o=JSON.parse($('jsIn').value); $('jsOut').innerHTML='<span class="ok">✓ JSON صالح</span>'; $('jsOut').textContent=JSON.stringify(o,null,2); }
+  catch(e){ $('jsOut').innerHTML='<span class="bad">✗ '+e.message+'</span>'; }
+}
+function minifyJson(){
+  try{ $('jsOut').textContent=JSON.stringify(JSON.parse($('jsIn').value)); }
+  catch(e){ $('jsOut').innerHTML='<span class="bad">✗ '+e.message+'</span>'; }
+}
+
+function jsonToCsv(){
+  try{
+    const arr=JSON.parse($('jcIn').value);
+    if(!Array.isArray(arr)||!arr.length) throw new Error('المطلوب مصفوفة كائنات');
+    const keys=[...new Set(arr.flatMap(o=>Object.keys(o)))];
+    const esc=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+    const csv=[keys.map(esc).join(',')].concat(arr.map(o=>keys.map(k=>esc(o[k])).join(','))).join('\n');
+    $('jcOut').textContent=csv;
+  }catch(e){ $('jcOut').innerHTML='<span class="bad">✗ '+e.message+'</span>'; }
+}
+
+function encDo(mode){
+  const v=$('enIn').value, out=$('enOut');
+  try{
+    if(mode==='urlenc') out.textContent=encodeURIComponent(v);
+    if(mode==='urldec') out.textContent=decodeURIComponent(v);
+    if(mode==='b64') out.textContent=btoa(String.fromCharCode(...new TextEncoder().encode(v)));
+    if(mode==='unb64') out.textContent=new TextDecoder().decode(Uint8Array.from(atob(v.trim()),c=>c.charCodeAt(0)));
+  }catch(e){ out.innerHTML='<span class="bad">نص غير صالح للعملية</span>'; }
+}
+
+function genPw2(){
+  const n=Math.min(64,Math.max(6,+$('pw2Len').value||16));
+  const sym=$('pw2Sym').checked;
+  const chars='abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'+(sym?'!@#$%&*?-_':''); 
+  const buf=new Uint32Array(n); crypto.getRandomValues(buf);
+  $('pw2Out').textContent=[...buf].map(x=>chars[x%chars.length]).join('');
+}
+
+function pwStrength(){
+  const p=$('psIn').value, out=$('psOut');
+  let score=0;
+  if(p.length>=8) score++; if(p.length>=12) score++; if(p.length>=16) score++;
+  if(/[a-z]/.test(p)&&/[A-Z]/.test(p)) score++;
+  if(/\d/.test(p)) score++;
+  if(/[^\w\s]/.test(p)) score++;
+  const levels=['ضعيفة جداً','ضعيفة','متوسطة','جيدة','قوية','قوية جداً'];
+  const idx=Math.min(5,Math.max(0,score-1));
+  out.innerHTML='القوة: <b>'+levels[idx]+'</b> ('+score+'/6)<br><span class="hint">الطول: '+p.length+' حرفاً</span>';
+}
+
+function colorShades(){
+  const hex=$('clrIn').value;
+  const r=parseInt(hex.slice(1,3),16), g=parseInt(hex.slice(3,5),16), b=parseInt(hex.slice(5,7),16);
+  const mix=(c,p)=>Math.round(c+(p>0?255-c:c)*Math.abs(p));
+  const shades=[-.6,-.4,-.2,0,.2,.4,.6].map(p=>{
+    const c='#'+[mix(r,p),mix(g,p),mix(b,p)].map(v=>v.toString(16).padStart(2,'0')).join('');
+    return '<div style="display:inline-block;width:34px;height:34px;border-radius:6px;background:'+c+';margin:3px;border:1px solid #333" title="'+c+'"></div>';
+  }).join('');
+  $('clrOut').innerHTML='<b dir="ltr">'+hex.toUpperCase()+'</b> · rgb('+r+','+g+','+b+')<br>'+shades;
+}
+
+function fontPreview(){
+  const txt=$('fpText').value, c=$('fpColor').value;
+  const fonts=[['Tajawal','عادي'],['"El Messiri"','عنوان'],['Amiri','خط أميري'],['monospace','أحادي المسافة']];
+  $('fpOut').innerHTML=fonts.map(f=>'<div style="color:'+c+';background:#fff;border-radius:8px;padding:8px;margin:5px 0;font-family:'+f[0]+'">'+txt+' — <span style="font-size:10px;opacity:.6">'+f[1]+'</span></div>').join('');
+}
+
+$('iiFile').addEventListener('change',async ()=>{
+  const f=$('iiFile').files[0], out=$('iiOut');
+  if(!f) return;
+  const img=await readImage($('iiFile'));
+  out.innerHTML='الأبعاد: <b>'+img.naturalWidth+'×'+img.naturalHeight+'</b><br>الحجم: <b>'+Math.round(f.size/1024)+' KB</b><br>'+
+    '<span class="hint">الصيغة: '+(f.type||'—')+' · النسبة: '+(img.naturalWidth/img.naturalHeight).toFixed(2)+'</span>';
+});
+
+function makeMeta(){
+  const t=$('mtT').value.trim(), d=$('mtD').value.trim(), u=$('mtU').value.trim();
+  const esc=s=>s.replace(/"/g,'&quot;');
+  const tags=[
+    '<title>'+esc(t)+'</title>',
+    '<meta name="description" content="'+esc(d)+'">',
+    '<link rel="canonical" href="'+esc(u)+'">',
+    '<meta property="og:type" content="website">',
+    '<meta property="og:title" content="'+esc(t)+'">',
+    '<meta property="og:description" content="'+esc(d)+'">',
+    '<meta property="og:url" content="'+esc(u)+'">',
+    '<meta name="twitter:card" content="summary_large_image">'
+  ];
+  $('mtOut').textContent=tags.join('\n');
+}
+
+async function pageSpeed(){
+  const u=$('psUrl').value.trim(), out=$('pslOut');
+  if(!/^https?:\/\//i.test(u)){ out.innerHTML='<span class="bad">اكتب رابطاً كاملاً</span>'; return; }
+  out.textContent='جارٍ القياس…';
+  try{
+    const j=await fetch('/api/perf?url='+encodeURIComponent(u)).then(r=>r.json());
+    if(!j.ok){ out.innerHTML='<span class="bad">'+(j.error||'تعذّر القياس')+'</span>'; return; }
+    const kb=Math.round(j.bytes/1024);
+    const grade = j.ms<800 && kb<500 ? 'سريعة' : j.ms<2000 && kb<1500 ? 'متوسطة' : 'بطيئة';
+    out.innerHTML='زمن الاستجابة: <b>'+j.ms+' ms</b><br>حجم HTML: <b>'+kb+' KB</b><br>'+
+      '<span class="hint">التقييم: '+grade+' · الحالة: '+j.status+'</span>';
+  }catch(e){ out.innerHTML='<span class="bad">تعذّر القياس</span>'; }
+}
+
+function getTasks(){ try{ return JSON.parse(localStorage.getItem('tools_tasks')||'[]'); }catch(e){ return []; } }
+function saveTasks(a){ localStorage.setItem('tools_tasks', JSON.stringify(a)); }
+function renderTasks(){
+  const a=getTasks();
+  $('tkList').innerHTML=a.length? a.map((t,i)=>
+    '<div style="display:flex;gap:8px;align-items:center;padding:4px 0"><input type="checkbox" style="width:auto" '+(t.d?'checked':'')+
+    ' onchange="toggleTask('+i+')"><span style="flex:1;'+(t.d?'text-decoration:line-through;opacity:.6':'')+'">'+t.x.replace(/</g,'&lt;')+'</span>'+
+    '<b style="cursor:pointer;color:#E88A8A" onclick="delTask('+i+')">×</b></div>').join('') : '<span class="hint">لا مهام بعد</span>';
+}
+function addTask(){ const v=$('tkNew').value.trim(); if(!v) return; const a=getTasks(); a.push({x:v,d:false}); saveTasks(a); $('tkNew').value=''; renderTasks(); }
+function toggleTask(i){ const a=getTasks(); a[i].d=!a[i].d; saveTasks(a); renderTasks(); }
+function delTask(i){ const a=getTasks(); a.splice(i,1); saveTasks(a); renderTasks(); }
+function clearTasks(){ saveTasks(getTasks().filter(t=>!t.d)); renderTasks(); }
+renderTasks();
+
+let pomoT=null, pomoLeft=1500;
+function pomoPaint(){ const m=Math.floor(pomoLeft/60), s=pomoLeft%60;
+  $('pm2Out').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'); }
+function pomoStart(){
+  clearInterval(pomoT); pomoLeft=1500; pomoPaint();
+  pomoT=setInterval(()=>{ pomoLeft--; pomoPaint();
+    if(pomoLeft<=0){ clearInterval(pomoT); $('pm2Out').textContent='انتهت الجلسة ✓'; } },1000);
+}
+function pomoReset(){ clearInterval(pomoT); pomoLeft=1500; pomoPaint(); }
+
+let tmInt=null;
+function timerStart(){
+  clearInterval(tmInt);
+  let left=Math.max(1,+$('tmMin').value||10)*60;
+  const paint=()=>{ const m=Math.floor(left/60), s=left%60;
+    $('tmOut').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'); };
+  paint();
+  tmInt=setInterval(()=>{ left--; paint(); if(left<=0){ clearInterval(tmInt); $('tmOut').textContent='انتهى الوقت ✓'; } },1000);
+}
+
+let swInt=null, swT=0;
+function swPaint(){ const m=Math.floor(swT/60000), s=Math.floor(swT%60000/1000), d=Math.floor(swT%1000/100);
+  $('swOut').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'.'+d; }
+function swStart(){ if(swInt) return; const t0=Date.now()-swT; swInt=setInterval(()=>{ swT=Date.now()-t0; swPaint(); },100); }
+function swStop(){ clearInterval(swInt); swInt=null; }
+function swReset(){ swStop(); swT=0; swPaint(); }
+
+function makeWeek(){
+  const days=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  const n=+$('wpSlot').value;
+  let h='<div style="background:#fff;color:#111;border-radius:10px;padding:10px">';
+  days.forEach(d=>{
+    h+='<div style="margin-bottom:8px"><b>'+d+'</b>';
+    for(let i=1;i<=n;i++) h+='<div style="border-bottom:1px solid #eee;height:26px;font-size:11px;color:#999">فترة '+i+'</div>';
+    h+='</div>';
+  });
+  h+='<button class="btn" onclick="window.print()">طباعة</button></div>';
+  $('wpOut').innerHTML=h;
+}
+
+function getShop(){ try{ return JSON.parse(localStorage.getItem('tools_shop')||'[]'); }catch(e){ return []; } }
+function renderShop(){
+  const a=getShop();
+  const total=a.reduce((s,i)=>s+(+i.p||0),0);
+  $('shopList').innerHTML=(a.length? a.map((i,k)=>'<div style="display:flex;justify-content:space-between;padding:3px 0">'+
+    '<span>'+i.x+'</span><span>'+fmtN(i.p||0)+' <b style="color:#E88A8A;cursor:pointer" onclick="shopDel('+k+')">×</b></span></div>').join('')
+    : '<span class="hint">القائمة فارغة</span>')+
+    '<div style="border-top:1px solid rgba(201,166,107,.3);margin-top:6px;padding-top:6px">الإجمالي: <b>'+fmtN(total)+'</b></div>';
+}
+function shopAdd(){
+  const x=$('shItem').value.trim(); if(!x) return;
+  const a=getShop(); a.push({x:x,p:+$('shPrice').value||0});
+  localStorage.setItem('tools_shop',JSON.stringify(a));
+  $('shItem').value=''; $('shPrice').value=''; renderShop();
+}
+function shopDel(k){ const a=getShop(); a.splice(k,1); localStorage.setItem('tools_shop',JSON.stringify(a)); renderShop(); }
+renderShop();
+
+function splitBill(){
+  const total=+$('spTotal').value, n=+$('spN').value, tip=+$('spTip').value||0, out=$('spBOut');
+  if(!total||!n){ out.innerHTML='<span class="bad">أدخل الإجمالي وعدد الأشخاص</span>'; return; }
+  const withTip=total*(1+tip/100);
+  out.innerHTML='نصيب كل شخص: <b>'+fmtN(withTip/n)+'</b><br><span class="hint">الإجمالي مع البقشيش: '+fmtN(withTip)+'</span>';
+}
+
+function randName(){
+  const a=$('rnIn').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  if(!a.length){ $('rnOut').innerHTML='<span class="bad">أضف أسماء</span>'; return; }
+  const pick=a[Math.floor(Math.random()*a.length)];
+  $('rnOut').innerHTML='<b>'+pick+'</b>';
+}
+
+let whInt=null;
+function spinWheel(){
+  const a=$('whIn').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  if(a.length<2){ $('whOut').innerHTML='<span class="bad">أضف خيارين على الأقل</span>'; return; }
+  clearInterval(whInt);
+  let n=0;
+  whInt=setInterval(()=>{
+    $('whOut').textContent=a[Math.floor(Math.random()*a.length)];
+    if(++n>18){ clearInterval(whInt); $('whOut').innerHTML='<b>'+a[Math.floor(Math.random()*a.length)]+'</b>'; }
+  },70);
+}
+
+function saveNote(){ localStorage.setItem('tools_note',$('ntIn').value); $('ntOut').innerHTML='<span class="ok">✓ حُفظت</span>'; }
+(function(){ const v=localStorage.getItem('tools_note'); if(v) $('ntIn').value=v; })();
+
+function vatSaudi(){
+  const a=+$('vsA').value, out=$('vsOut');
+  if(isNaN(a)){ out.innerHTML='<span class="bad">أدخل المبلغ</span>'; return; }
+  const tax=a*0.15;
+  out.innerHTML='المبلغ قبل الضريبة: '+fmtN(a)+'<br>ضريبة ١٥٪: <b>'+fmtN(tax)+'</b><br>الإجمالي: <b>'+fmtN(a+tax)+'</b> ر.س';
+}
+
+function salaryCalc(){
+  const a=+$('sl2A').value, mode=$('sl2M').value, out=$('sl2Out');
+  if(!a){ out.innerHTML='<span class="bad">أدخل الراتب</span>'; return; }
+  const y = mode==='m'? a*12 : a;
+  out.innerHTML='سنوي: <b>'+fmtN(y)+'</b> · شهري: <b>'+fmtN(y/12)+'</b> · يومي (٣٠): '+fmtN(y/360);
+}
+
+function gratuity(){
+  const s=+$('grS').value, y=+$('grY').value, out=$('grOut');
+  if(!s||!y){ out.innerHTML='<span class="bad">أدخل الراتب والسنوات</span>'; return; }
+  const first=Math.min(y,5)*s*0.5, rest=Math.max(0,y-5)*s;
+  let total=first+rest;
+  if($('grT').value==='resign'){
+    if(y<2) total=0;
+    else if(y<5) total/=3;
+    else if(y<10) total*=2/3;
+  }
+  out.innerHTML='المكافأة التقديرية: <b>'+fmtN(total)+'</b> ر.س<br><span class="hint">تقديري وفق المادة ٨٤ — يُراجع مع مستشار قانوني.</span>';
+}
+
+function serviceCalc(){
+  const a=$('svA').value, b=$('svB').value, out=$('svOut');
+  if(!a||!b){ out.innerHTML='<span class="bad">اختر التاريخين</span>'; return; }
+  let y=+b.slice(0,4)-+a.slice(0,4), m=+b.slice(5,7)-+a.slice(5,7), d=+b.slice(8,10)-+a.slice(8,10);
+  if(d<0){ m--; d+=30; } if(m<0){ y--; m+=12; }
+  const days=Math.round(Math.abs(new Date(b)-new Date(a))/864e5);
+  out.innerHTML='<b>'+y+'</b> سنة · <b>'+m+'</b> شهر · <b>'+d+'</b> يوم<br><span class="hint">'+days+' يوماً</span>';
+}
+
+async function prayerTimes(){
+  const out=$('prOut'); out.textContent='جارٍ الجلب…';
+  try{
+    const j=await fetch('https://api.aladhan.com/v1/timingsByCity?city='+$('prCity').value+'&country=SA&method=4').then(r=>r.json());
+    const t=j.data.timings;
+    const rows=[['الفجر',t.Fajr],['الشروق',t.Sunrise],['الظهر',t.Dhuhr],['العصر',t.Asr],['المغرب',t.Maghrib],['العشاء',t.Isha]];
+    out.innerHTML=rows.map(r=>'<div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(201,166,107,.12);padding:3px 0"><span>'+r[0]+'</span><b dir="ltr">'+r[1]+'</b></div>').join('')+
+      '<p class="hint" style="margin:6px 0 0">'+j.data.date.readable+'</p>';
+  }catch(e){ out.innerHTML='<span class="bad">تعذّر جلب الأوقات</span>'; }
+}
+
+function qiblaDir(){
+  const lat=+$('qbLat').value, lon=+$('qbLon').value, out=$('qbOut');
+  if(isNaN(lat)||isNaN(lon)){ out.innerHTML='<span class="bad">أدخل الإحداثيات</span>'; return; }
+  const KLAT=21.4225*Math.PI/180, KLON=39.8262*Math.PI/180;
+  const p1=lat*Math.PI/180, l1=lon*Math.PI/180;
+  const dLon=KLON-l1;
+  const brg=Math.atan2(Math.sin(dLon), Math.cos(p1)*Math.tan(KLAT)-Math.sin(p1)*Math.cos(dLon));
+  let deg=(brg*180/Math.PI+360)%360;
+  out.innerHTML='اتجاه القبلة: <b>'+Math.round(deg)+'°</b> من الشمال<br><span class="hint">أي '+Math.round(deg)+' درجة مع عقارب الساعة.</span>';
+}
+
+function hijriMethod(){
+  const v=$('hmIn').value, cal=$('hmCal').value, out=$('hmOut');
+  if(!v){ out.innerHTML='<span class="bad">اختر تاريخاً</span>'; return; }
+  const d=new Date(v+'T12:00:00Z');
+  const f=new Intl.DateTimeFormat('en-u-ca-'+cal,{day:'numeric',month:'numeric',year:'numeric',timeZone:'UTC'});
+  const p={}; f.formatToParts(d).forEach(x=>p[x.type]=x.value);
+  out.innerHTML='<b>'+p.day+'/'+p.month+'/'+p.year+'هـ</b><br><span class="hint">الطريقة: '+$('hmCal').selectedOptions[0].text+'</span>';
+}
+
+function tripCost(){
+  const d=+$('tcD').value*(+$('tcR').value), c=+$('tcC').value, p=+$('tcP').value, out=$('tcOut');
+  if(!d||!c){ out.innerHTML='<span class="bad">أدخل المسافة والاستهلاك</span>'; return; }
+  const liters=d*c/100;
+  out.innerHTML='المسافة: '+fmtN(d)+' كم<br>الوقود: '+fmtN(liters)+' لتر<br>التكلفة: <b>'+fmtN(liters*(p||0))+'</b> ر.س';
+}
+
+const CHECK={
+  ramadan:['تنظيف الثلاجة وتفريغها','شراء التمر والماء','تجهيز مستلزمات السحور','جدول وجبات أسبوعي','تنظيم وقت النوم','خزانة ملابس العيد','توزيع زكاة الفطر','جدولة قراءة القرآن'],
+  eid:['كشف ملابس العيد','حجز الحلاق','شراء الهدايا','تجهيز الضيافة','غسل السجاد وترتيب المجلس','تأكيد مواعيد الزيارات','تجهيز العيدية','تخطيط الطلعات']
+};
+function showChecklist(){
+  const list=CHECK[$('rmList').value];
+  $('rmOut').innerHTML=list.map(x=>'<div style="display:flex;gap:8px;align-items:center;padding:3px 0"><input type="checkbox" style="width:auto"><span>'+x+'</span></div>').join('');
+}
+
+function getRem(){ try{ return JSON.parse(localStorage.getItem('tools_rem')||'[]'); }catch(e){ return []; } }
+function renderRem(){
+  const a=getRem().sort((x,y)=>x.d.localeCompare(y.d));
+  $('rmListOut').innerHTML=a.length? a.map((r,i)=>{
+    const days=Math.ceil((new Date(r.d)-new Date())/864e5);
+    return '<div style="display:flex;justify-content:space-between;padding:3px 0"><span>'+r.n+'</span>'+
+      '<span class="hint">'+r.d+' · '+(days>=0? 'بعد '+days+' يوم':'انقضى')+' <b style="color:#E88A8A;cursor:pointer" onclick="delRem('+i+')">×</b></span></div>';
+  }).join('') : '<span class="hint">لا مواعيد</span>';
+}
+function addReminder(){
+  const n=$('rmName').value.trim(), d=$('rmDate').value;
+  if(!n||!d) return;
+  const a=getRem(); a.push({n:n,d:d}); localStorage.setItem('tools_rem',JSON.stringify(a));
+  $('rmName').value=''; renderRem();
+}
+function delRem(i){ const a=getRem(); a.splice(i,1); localStorage.setItem('tools_rem',JSON.stringify(a)); renderRem(); }
+renderRem();
+
+function getFC(){ try{ return JSON.parse(localStorage.getItem('tools_fc')||'[]'); }catch(e){ return []; } }
+function fcAdd(){
+  const q=$('fcQ').value.trim(), a=$('fcA').value.trim();
+  if(!q||!a) return;
+  const arr=getFC(); arr.push({q:q,a:a}); localStorage.setItem('tools_fc',JSON.stringify(arr));
+  $('fcQ').value=''; $('fcA').value=''; $('fcOut').innerHTML='<span class="ok">✓ أُضيفت ('+arr.length+')</span>';
+}
+let fcIdx=0;
+function fcReview(){
+  const arr=getFC();
+  if(!arr.length){ $('fcOut').innerHTML='<span class="bad">أضف بطاقات أولاً</span>'; return; }
+  fcIdx=Math.floor(Math.random()*arr.length);
+  const c=arr[fcIdx];
+  $('fcOut').innerHTML='<div style="padding:8px;border:1px solid rgba(201,166,107,.3);border-radius:8px">'+
+    '<b>'+c.q+'</b><br><span class="hint" id="fcAns" style="filter:blur(5px);cursor:pointer" onclick="this.style.filter=\'none\'">'+c.a+'</span>'+
+    '</div><span class="hint">اضغط الجواب لكشفه · '+arr.length+' بطاقة</span>';
+}
+
+function getQZ(){ try{ return JSON.parse(localStorage.getItem('tools_qz')||'[]'); }catch(e){ return []; } }
+function qzAdd(){
+  const q=$('qzQ').value.trim();
+  const opts=[$('qz1').value,$('qz2').value,$('qz3').value,$('qz4').value].map(s=>s.trim()).filter(Boolean);
+  const c=+$('qzC').value-1;
+  if(!q||opts.length<2||!opts[c]){ $('qzOut').innerHTML='<span class="bad">أكمل السؤال وخيارين على الأقل</span>'; return; }
+  const arr=getQZ(); arr.push({q:q,o:opts,c:c}); localStorage.setItem('tools_qz',JSON.stringify(arr));
+  $('qzOut').innerHTML='<span class="ok">✓ أُضيف ('+arr.length+' سؤال)</span>';
+}
+let qzState=null;
+function qzStart(){
+  const arr=getQZ();
+  if(!arr.length){ $('qzOut').innerHTML='<span class="bad">أضف أسئلة أولاً</span>'; return; }
+  qzState={i:0,score:0,arr:arr}; qzShow();
+}
+function qzShow(){
+  const s=qzState, cur=s.arr[s.i];
+  if(!cur){ $('qzOut').innerHTML='<b>النتيجة: '+s.score+' من '+s.arr.length+'</b>'; qzState=null; return; }
+  $('qzOut').innerHTML='<b>'+cur.q+'</b><br>'+cur.o.map((o,i)=>
+    '<button class="btn ghost" style="margin-top:6px" onclick="qzAnswer('+i+')">'+o+'</button>').join('');
+}
+function qzAnswer(i){
+  if(i===qzState.arr[qzState.i].c) qzState.score++;
+  qzState.i++; qzShow();
+}
+
+const WORDS=[['improve','يُحسّن'],['increase','يزيد'],['decrease','ينقص'],['purchase','يشتري'],['deliver','يُسلّم'],
+ ['afford','يستطيع تحمّل التكلفة'],['schedule','جدول/يحدد موعداً'],['require','يتطلب'],['avoid','يتجنب'],['explain','يشرح'],
+ ['measure','يقيس'],['compare','يقارن'],['arrange','يرتب'],['confirm','يؤكد'],['suggest','يقترح'],['achieve','يحقق']];
+function randWord(){
+  const w=WORDS[Math.floor(Math.random()*WORDS.length)];
+  $('rwOut').innerHTML='<b dir="ltr">'+w[0]+'</b><br><span class="hint">'+w[1]+'</span>';
+}
+
+function getGL(){ try{ return JSON.parse(localStorage.getItem('tools_gl')||'[]'); }catch(e){ return []; } }
+function renderGL(){
+  const a=getGL();
+  $('glOut').innerHTML=a.length? a.map((x,i)=>'<div style="display:flex;justify-content:space-between;padding:3px 0"><span><b>'+x.t+'</b> — '+x.d+'</span>'+
+    '<b style="color:#E88A8A;cursor:pointer" onclick="glDel('+i+')">×</b></div>').join('') : '<span class="hint">القاموس فارغ</span>';
+}
+function glAdd(){
+  const t1=$('glT').value.trim(), d=$('glD').value.trim();
+  if(!t1||!d) return;
+  const a=getGL(); a.push({t:t1,d:d}); localStorage.setItem('tools_gl',JSON.stringify(a));
+  $('glT').value=''; $('glD').value=''; renderGL();
+}
+function glDel(i){ const a=getGL(); a.splice(i,1); localStorage.setItem('tools_gl',JSON.stringify(a)); renderGL(); }
+renderGL();
+
+let mtA=0, mtB=0, mtScore=0, mtN=0;
+function mtStart(){ mtScore=0; mtN=0; mtNext(); }
+function mtNext(){
+  if(mtN>=10){ $('mtOut').innerHTML='<b>نتيجتك: '+mtScore+' من ١٠</b>'; return; }
+  mtA=Math.ceil(Math.random()*12); mtB=Math.ceil(Math.random()*12);
+  $('mtOut').innerHTML='<b style="font-size:20px">'+mtA+' × '+mtB+' = ?</b><br>'+
+    '<div class="row2" style="margin-top:8px"><input id="mtAns" type="number" placeholder="الجواب" dir="ltr">'+
+    '<button class="btn" onclick="mtCheck()">تحقق</button></div><span class="hint">سؤال '+(mtN+1)+' من ١٠</span>';
+}
+function mtCheck(){
+  const v=+$('mtAns').value;
+  if(v===mtA*mtB) mtScore++;
+  mtN++; mtNext();
+}
+
+let stInt=null;
+function stStart(min){
+  clearInterval(stInt);
+  let left=min*60;
+  const paint=()=>{ const m=Math.floor(left/60), s=left%60;
+    $('stOut').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'); };
+  paint();
+  stInt=setInterval(()=>{ left--; paint(); if(left<=0){ clearInterval(stInt); $('stOut').textContent='انتهت الجلسة ✓'; } },1000);
+}
+
+function makeStudyPlan(){
+  const days=Math.max(1,+$('spDays').value||10);
+  const subs=$('spSubs').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  if(!subs.length){ $('spPlanOut').innerHTML='<span class="bad">أضف المواد</span>'; return; }
+  let h='<div style="background:#fff;color:#111;border-radius:10px;padding:10px">';
+  for(let d=1; d<=days; d++){
+    const sub=subs[(d-1)%subs.length];
+    const extra = d % 3 === 0 ? ' + مراجعة سريعة' : '';
+    h+='<div style="display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:4px 0;font-size:12px"><b>يوم '+d+'</b><span>'+sub+extra+'</span></div>';
+  }
+  h+='<span style="font-size:11px;color:#777">تُراجع آخر يومين فقط دون مادة جديدة.</span></div>';
+  $('spPlanOut').innerHTML=h;
+}
+
+const ONES=['','واحد','اثنان','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة','عشرة','أحد عشر','اثنا عشر','ثلاثة عشر','أربعة عشر','خمسة عشر','ستة عشر','سبعة عشر','ثمانية عشر','تسعة عشر'];
+const TENS=['','','عشرون','ثلاثون','أربعون','خمسون','ستون','سبعون','ثمانون','تسعون'];
+const HUND=['','مئة','مئتان','ثلاثمئة','أربعمئة','خمسمئة','ستمئة','سبعمئة','ثمانمئة','تسعمئة'];
+function n2w(n){
+  if(n===0) return 'صفر';
+  let parts=[];
+  const millions=Math.floor(n/1000000); n%=1000000;
+  const thousands=Math.floor(n/1000); n%=1000;
+  const hundreds=Math.floor(n/100); n%=100;
+  if(millions) parts.push(n2w(millions)+' مليون');
+  if(thousands) parts.push(n2w(thousands)+' ألف');
+  if(hundreds) parts.push(HUND[hundreds]);
+  if(n){ if(n<20) parts.push(ONES[n]); else { const u=n%10, t=Math.floor(n/10); parts.push((u?ONES[u]+' و':'')+TENS[t]); } }
+  return parts.join(' و');
+}
+function numToWords(){
+  const v=parseFloat($('nwIn').value), out=$('nwOut');
+  if(isNaN(v)){ out.innerHTML='<span class="bad">أدخل رقماً</span>'; return; }
+  const whole=Math.floor(Math.abs(v)), frac=Math.round((Math.abs(v)-whole)*100);
+  let s=(v<0?'سالب ':'')+n2w(whole);
+  if(frac) s+=' و'+frac+' من المئة';
+  out.innerHTML='<b>'+s+'</b>';
+}
+
+let tpInt=null, tpLeft=60, tpStart=0;
+const TP_TEXT='الكتابة السريعة مهارة تُكتسب بالممارسة اليومية القصيرة المنتظمة';
+function startTyping(){
+  tpLeft=60; tpStart=Date.now(); clearInterval(tpInt);
+  $('tp2Out').innerHTML='<div style="font-size:12px;color:#8C8A85;margin-bottom:6px" id="tpTimer">٦٠</div>'+
+    '<textarea id="tpInput" style="min-height:80px" placeholder="اكتب النص هنا…"></textarea>'+
+    '<div class="hint" style="margin-top:6px">'+TP_TEXT+'</div>';
+  tpInt=setInterval(()=>{
+    tpLeft--; const el=$('tpTimer'); if(el) el.textContent=String(tpLeft);
+    if(tpLeft<=0){ clearInterval(tpInt); finishTyping(); }
+  },1000);
+}
+function finishTyping(){
+  const val=($('tpInput')||{}).value||'';
+  const words=val.trim()? val.trim().split(/\s+/).length : 0;
+  const wpm=Math.round(words/(60/60));
+  $('tp2Out').innerHTML='<b>'+wpm+'</b> كلمة/دقيقة<br><span class="hint">كتبت '+words+' كلمة في ٦٠ ثانية</span>';
+}
+
+function getVB(){ try{ return JSON.parse(localStorage.getItem('tools_vb')||'[]'); }catch(e){ return []; } }
+function renderVB(){
+  const a=getVB();
+  $('vbOut').innerHTML=a.length? a.map((x,i)=>'<div style="display:flex;justify-content:space-between;padding:3px 0"><span dir="ltr">'+x.w+'</span><span>'+x.m+' <b style="color:#E88A8A;cursor:pointer" onclick="vbDel('+i+')">×</b></span></div>').join('') : '<span class="hint">لا مفردات</span>';
+}
+function vbAdd(){
+  const w=$('vbW').value.trim(), m=$('vbM').value.trim();
+  if(!w||!m) return;
+  const a=getVB(); a.push({w:w,m:m}); localStorage.setItem('tools_vb',JSON.stringify(a));
+  $('vbW').value=''; $('vbM').value=''; renderVB();
+}
+function vbDel(i){ const a=getVB(); a.splice(i,1); localStorage.setItem('tools_vb',JSON.stringify(a)); renderVB(); }
+renderVB();
+
+function suggestMeal(){
+  const items=$('mlIn').value.split(/[،,]/).map(s=>s.trim()).filter(Boolean);
+  if(!items.length){ $('mlOut').innerHTML='<span class="bad">اكتب مكونات</span>'; return; }
+  const recipes={
+    'دجاج':['دجاج مشوي مع أرز','شوربة دجاج بالخضار','دجاج بالكريمة'],
+    'أرز':['كبسة سريعة','أرز مبخّر بالخضار','أرز بالحليب حلواً'],
+    'بصل':['بصل مقلي مقرمش جانبي','صلصة بصل للكبسة'],
+    'طماطم':['سلطة طماطم بالليمون','صلصة طماطم للطبق'],
+    'بيض':['عجة بالخضار','بيض مسلوق مع الأفوكادو']
+  };
+  let out=[];
+  items.forEach(i=>{ if(recipes[i]) out=out.concat(recipes[i]); });
+  if(!out.length) out=items.map(i=>i+' مشوي مع الأرز');
+  $('mlOut').innerHTML=out.slice(0,4).map(r=>'<div style="padding:3px 0">• '+r+'</div>').join('');
+}
+
+function makeMealWeek(){
+  const days=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  let h='<div style="background:#fff;color:#111;border-radius:10px;padding:10px">';
+  days.forEach(d=>{
+    h+='<div style="margin-bottom:6px"><b>'+d+'</b><div style="border-bottom:1px solid #eee;height:22px"></div><div style="border-bottom:1px solid #eee;height:22px"></div></div>';
+  });
+  h+='<button class="btn" onclick="window.print()">طباعة</button></div>';
+  $('mpOut').innerHTML=h;
+}
+
+function getWater(){ return +(localStorage.getItem('tools_water')||0); }
+function renderWater(){
+  const drank=getWater(), goal=Math.max(1,+$('wcGoal').value||8);
+  $('wcOut').innerHTML='<b>'+drank+' / '+goal+'</b><div style="margin-top:6px">'+
+    Array.from({length:goal},(_,i)=>'<span style="display:inline-block;width:18px;height:18px;margin:2px;border-radius:4px;background:'+(i<drank?'#7BC98A':'#24262A')+'"></span>').join('')+'</div>';
+}
+function waterAdd(){ localStorage.setItem('tools_water', getWater()+1); renderWater(); }
+function waterReset(){ localStorage.setItem('tools_water', 0); renderWater(); }
+renderWater();
+
+function randMeal(){
+  const a=$('rmIn').value.split(/[،,]/).map(s=>s.trim()).filter(Boolean);
+  if(!a.length){ $('rmMealOut').innerHTML='<span class="bad">أضف خيارات</span>'; return; }
+  $('rmMealOut').innerHTML='<b>'+a[Math.floor(Math.random()*a.length)]+'</b>';
+}
+
+function travelList(){
+  const d=$('tvDest').value.trim()||'الوجهة', n=Math.max(1,+$('tvDays').value||5);
+  const base=['جواز السفر والتأشيرة','حجوزات الطيران والفندق','شرائح اتصال أو eSIM','ملابس حسب الطقس','تأمين السفر','نقود/بطاقة دولية','أدوية شخصية'];
+  const perDay=['جدول يوم '+1+': الوصول والسكن', 'يوم حر للتنقل', 'زيارة المعالم الرئيسية', 'تجربة مطاعم محلية', 'يوم تسوق'];
+  let html='<b>أساسيات '+d+'</b><br>'+base.map(x=>'• '+x).join('<br>');
+  html+='<br><br><b>خطة '+n+' أيام</b><br>';
+  for(let i=1;i<=n;i++) html+='• يوم '+i+': '+(i===1? 'الوصول والاستقرار': i===n? 'التسوق والتحضير للعودة':'استكشاف منطقة جديدة')+'<br>';
+  $('trvOut').innerHTML=html;
+}
+
+const PRECHECK=['تأكيد الحجز','تصوير الوثائق','إبلاغ البنك بالسفر','شحن البطاريات','ماء ووجبة خفيفة','إغلاق الغاز والماء','إفراغ الثلاجة','تسليم المفاتيح لجار'];
+function preCheck(){
+  $('pcListOut').innerHTML=PRECHECK.map(x=>'<div style="display:flex;gap:8px;align-items:center;padding:3px 0"><input type="checkbox" style="width:auto"><span>'+x+'</span></div>').join('');
+}
+
+function makeCard(){
+  const c=document.createElement('canvas'); c.width=1080; c.height=1080;
+  const x=c.getContext('2d');
+  x.fillStyle=$('cdrColor').value; x.fillRect(0,0,1080,1080);
+  x.strokeStyle='#C9A66B'; x.lineWidth=6; x.strokeRect(60,60,960,960);
+  x.fillStyle='#E7D3A8'; x.textAlign='center';
+  x.font='bold 76px Tajawal, Tahoma, sans-serif';
+  x.fillText($('cdrText').value.slice(0,40), 540, 520);
+  x.font='54px Tajawal, Tahoma, sans-serif'; x.fillStyle='#F5F1E6';
+  x.fillText($('cdrName').value, 540, 640);
+  c.toBlob(b=>{
+    const url=URL.createObjectURL(b);
+    $('cdrOut').innerHTML='<img src="'+url+'" style="max-width:100%;border-radius:10px"><br><a class="btn ghost" download="card.png" href="'+url+'">تحميل</a>';
+  },'image/png');
+}
+
+function giftIdeas(){
+  const b=+$('gfBudget').value||200, occ=$('gfOcc').value, out=$('gfOut');
+  const tiers={low:['كتاب مختار','عطر صغير','كوب مخصص'],mid:['ساعة يد','حقيبة','جهاز صوتي صغير'],high:['جوال','ساعة ذكية','سفر قصير']};
+  const picks = b<150? tiers.low : b<600? tiers.mid : tiers.high;
+  const extra = occ==='wedding'? ' + طقم منزلي' : occ==='fake'? ' + إطار شهادة' : occ==='eid'? ' + عيدية أنيقة' : '';
+  out.innerHTML=picks.map(p=>'• '+p+extra).join('<br>')+'<br><span class="hint">النطاق: '+b+' ر.س</span>';
+}
+
+function getPoll(){ try{ return JSON.parse(localStorage.getItem('tools_poll')||'{"opts":[],"votes":{}}'); }catch(e){ return {opts:[],votes:{}}; } }
+function pollSetup(){
+  const opts=$('plIn').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  if(opts.length<2){ $('plOut').innerHTML='<span class="bad">أضف خيارين على الأقل</span>'; return; }
+  localStorage.setItem('tools_poll', JSON.stringify({opts:opts, votes:{}}));
+  renderPoll();
+}
+function renderPoll(){
+  const p=getPoll();
+  const total=Object.values(p.votes).reduce((a,b)=>a+b,0)||0;
+  $('plOut').innerHTML=p.opts.length? p.opts.map((o,i)=>{
+    const v=p.votes[i]||0, pct=total? Math.round(v*100/total):0;
+    return '<div style="margin:4px 0"><button class="btn ghost" style="padding:6px" onclick="pollVote('+i+')">'+o+' — '+v+' صوت ('+pct+'٪)</button></div>';
+  }).join('') : '<span class="hint">أنشئ تصويتاً أولاً</span>';
+}
+function pollVote(i){ const p=getPoll(); p.votes[i]=(p.votes[i]||0)+1; localStorage.setItem('tools_poll',JSON.stringify(p)); renderPoll(); }
+renderPoll();
+
+const FACTS=['أطول سورة في القرآن هي البقرة وعدد آياتها ٢٨٦ آية.','الرياض أعلى من جدة بأكثر من ٦٠٠ متر عن سطح البحر.',
+ 'العسل الطبيعي لا يفسد إذا حُفظ بعيداً عن الرطوبة.','أسرع حيوان بري هو الفهد بسرعة تصل ١١٠ كم/س.',
+ 'السعودية تضم أكثر من ١٣٠٠ نوع من النباتات.','الأخطبوط لديه ثلاثة قلوب.','بصمة الإصبع تختلف حتى بين التوائم المتطابقة.',
+ 'أول جامعة في العالم هي جامعة القرويين في فاس.','الماء يشكل نحو ٧١٪ من سطح الأرض.','ليلة القدر في العشر الأواخر من رمضان.'];
+function dailyInfo(){
+  const day=Math.floor(Date.now()/864e5);
+  const idx=day%FACTS.length;
+  const history=JSON.parse(localStorage.getItem('tools_facts')||'[]');
+  if(!history.includes(idx)){ history.push(idx); localStorage.setItem('tools_facts', JSON.stringify(history)); }
+  $('diOut').innerHTML='<b>'+FACTS[idx]+'</b><br><span class="hint">قرأت '+history.length+' معلومة حتى الآن</span>';
 }
 </script>
 <section class="sh-outro"><div class="box">
