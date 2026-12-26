@@ -44,8 +44,10 @@ font-size:13px;font-weight:700;color:#14100A;background:linear-gradient(180deg,#
 .out .ok{color:var(--ok)}.out .bad{color:var(--bad)}
 .qr{margin-top:12px;text-align:center}
 .qr img{width:190px;height:190px;background:#fff;padding:8px;border-radius:10px}
-.hp{position:absolute;z-index:40;background:#0E1013;border:1px solid rgba(201,166,107,.4);
-border-radius:12px;padding:10px;margin-top:6px;width:268px;box-shadow:0 20px 44px rgba(0,0,0,.55)}
+.hp-wrap{position:relative}
+.hp{position:absolute;top:calc(100% + 6px);right:0;z-index:60;background:#0E1013;
+border:1px solid rgba(201,166,107,.45);border-radius:12px;padding:10px;min-width:250px;
+max-width:290px;box-shadow:0 22px 48px rgba(0,0,0,.6)}
 .hp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;
 color:var(--gold2);margin-bottom:8px}
 .hp-head button{background:transparent;border:1px solid rgba(201,166,107,.35);color:var(--gold2);
@@ -125,6 +127,7 @@ a{color:var(--gold2)}
       <h3>٢ · من هجري إلى ميلادي</h3>
       <p class="hint">اضغط الحقل لتختار التاريخ من تقويم هجري (أم القرى).</p>
       <label>التاريخ الهجري</label>
+      <div class="hp-wrap">
       <input id="hIn" readonly placeholder="اضغط لاختيار التاريخ" style="cursor:pointer">
       <div class="hp" id="hp" hidden>
         <div class="hp-head">
@@ -133,6 +136,7 @@ a{color:var(--gold2)}
           <button type="button" onclick="hpMove(1)">‹</button>
         </div>
         <div class="hp-grid" id="hpGrid"></div>
+      </div>
       </div>
       <button class="btn" onclick="h2g()">حوّل إلى ميلادي</button>
       <div class="out" id="hOut"></div>
