@@ -54,12 +54,19 @@ font-size:13px;font-weight:700;color:#14100A;background:linear-gradient(180deg,#
 .qr .payload summary{font-size:10.5px;color:var(--dim);cursor:pointer;list-style:none}
 .qr .payload summary::-webkit-details-marker{display:none}
 .qr .payload summary::before{content:'▾ ';color:var(--gold)}
-.qr .kv{display:flex;gap:8px;justify-content:space-between;font-size:11px;padding:3px 0;border-bottom:1px solid rgba(201,166,107,.1)}
-.qr .kv b{color:var(--gold2);font-weight:600;flex:0 0 auto}
-.qr .kv span{color:#B9B6AF;unicode-bidi:plaintext;text-align:left;flex:1}
-.qr .payload pre{margin:6px 0 0;padding:8px;background:#0B0D10;border:1px solid rgba(201,166,107,.15);
-border-radius:6px;font-size:10px;line-height:1.7;color:#9A968E;white-space:pre-wrap;word-break:break-all;
-max-height:150px;overflow:auto;text-align:left;unicode-bidi:plaintext}
+.qr .payload{margin-top:10px;text-align:right;background:#0B0D10;border:1px solid rgba(201,166,107,.14);
+border-radius:9px;padding:9px 11px}
+.qr .payload summary{font-size:11.5px;color:#B9B6AF;cursor:pointer;list-style:none;display:flex;
+align-items:center;gap:6px;user-select:none}
+.qr .payload summary::-webkit-details-marker{display:none}
+.qr .payload summary::before{content:'▸';color:var(--gold);font-size:11px;transition:.2s}
+.qr .payload[open] summary::before{transform:rotate(90deg)}
+.qr .payload[open] summary{color:var(--gold2);margin-bottom:8px}
+.qr .kv{display:flex;gap:10px;justify-content:space-between;align-items:baseline;font-size:12px;
+padding:5px 0;border-bottom:1px solid rgba(201,166,107,.09)}
+.qr .kv:last-child{border-bottom:0}
+.qr .kv b{color:#8C8A85;font-weight:500;flex:0 0 auto;font-size:11px}
+.qr .kv span{color:#E4E0D8;unicode-bidi:plaintext;text-align:left;flex:1;word-break:break-word}
 .note{border:1px dashed var(--line);border-radius:12px;padding:14px;font-size:12px;color:#B9B6AF;margin:18px 0 0;line-height:1.9}
 a{color:var(--gold2)}
 .hp-wrap{position:relative}
@@ -1048,35 +1055,36 @@ function readImage(input){ return new Promise((res,rej)=>{
 }); }
 
 /* ---------- QR ---------- */
-function qrImage(box, text, alt, name){
+function qrImage(box, text, alt, name, pretty, rich){
   try{
-    /* مكتبة QR ترمّز افتراضياً بايت×حرف — نجبرها على UTF-8 وإلا تشوّهت العربية */
     if(qrcode.stringToBytesFuncs && qrcode.stringToBytesFuncs['UTF-8']){
       qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
     }
     const qr = qrcode(0, 'M'); qr.addData(text); qr.make();
     const img = qr.createDataURL(6, 8);
-    const pretty = (typeof arguments[4] === 'string' && arguments[4]) ? arguments[4] : '';
-    const rich = (typeof arguments[5] === 'string' && arguments[5]) ? arguments[5] : '';
+    const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    const row = (k,v) => '<div class="kv"><b>'+k+'</b><span>'+esc(v)+'</span></div>';
+    const body = rich ? rich : row('المحتوى', text);
     box.innerHTML = '<img src="'+img+'" alt="'+alt+'">'+
       '<a class="dl" download="'+name+'" href="'+img+'">تحميل الصورة</a>'+
       (pretty ? '<div class="qv">'+pretty+'</div>' : '')+
-      '<details class="payload"><summary>عرض المحتوى المُخزَّن في الباركود</summary>'+
-      (rich ? rich : '<pre dir="ltr">'+text.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</pre>')+'</details>';
+      '<details class="payload"><summary>عرض تفاصيل المحتوى</summary>'+body+'</details>';
   }catch(e){ box.innerHTML = '<div class="out bad">المحتوى طويل جداً للباركود</div>'; }
 }
 function makeQR(srcId, boxId, kind){
   const v = $(srcId).value.trim(), box = $(boxId);
   if(!v){ box.innerHTML = '<div class="out bad">اكتب المحتوى أولاً</div>'; return; }
-  const esc = t => t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-  let pretty = '';
+  const row=(k,val)=>'<div class="kv"><b>'+k+'</b><span>'+String(val).replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span></div>';
   if(kind === 'text'){
-    pretty = '<b>نص</b> · '+v.length+' حرفاً'+
-             '<div style="font-size:11px;color:#8C8A85;margin-top:2px">'+esc(v.slice(0,90))+(v.length>90?'…':'')+'</div>';
+    qrImage(box, v, 'QR', 'qr.png',
+      '<b>نص</b> · '+v.length+' حرفاً',
+      row('النص', v) + row('عدد الأحرف', v.length) + row('عدد الأسطر', v.split(/\n/).length));
   }else{
-    pretty = '<b>الرابط</b> <span dir="ltr">'+esc(v)+'</span>';
+    let host=''; try{ host = new URL(v).hostname; }catch(e){ host=''; }
+    qrImage(box, v, 'QR', 'qr.png',
+      '<b dir="ltr">'+v+'</b>',
+      row('الرابط', v) + (host? row('النطاق', host):'') + row('عدد الأحرف', v.length));
   }
-  qrImage(box, v, 'QR', 'qr.png', pretty);
 }
 
 /* ---------- تقويم هجري ---------- */
@@ -1138,15 +1146,19 @@ function makeWifi(){
   const esc = t => t.replace(/([\\;,":])/g, '\\$1');
   const txt = (e==='nopass') ? 'WIFI:T:nopass;S:'+esc(s)+';H:'+h+';;'
                              : 'WIFI:T:'+e+';S:'+esc(s)+';P:'+esc(p)+';H:'+h+';;';
+  const row=(k,v)=>'<div class="kv"><b>'+k+'</b><span>'+String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span></div>';
   qrImage(box, txt, 'WiFi QR', 'wifi-qr.png',
-    '<b>الشبكة</b> '+esc(s)+' · <b>التشفير</b> '+(e==='nopass'?'بدون':e)+
-    '<div style="font-size:11px;color:#8C8A85;margin-top:2px">كلمة المرور مخفيّة هنا ولا تُعرض</div>');
+    '<b>'+esc(s)+'</b>',
+    row('اسم الشبكة', s) + row('نوع الحماية', e==='nopass'?'بدون كلمة مرور':e) +
+    row('كلمة المرور', p? 'مضبوطة (مخفيّة عن العرض)' : 'لا توجد') + row('شبكة مخفية', h==='true'?'نعم':'لا'));
 }
 
 function makePhone(){
   const n=$('phNum').value.replace(/[^\d+]/g,''), box=$('phoneBox');
   if(n.length<7){ box.innerHTML='<div class="out bad">أدخل رقماً صحيحاً</div>'; return; }
-  qrImage(box, 'tel:'+n, 'Phone QR', 'phone-qr.png', '<b>الرقم</b> <span dir="ltr">'+n+'</span>');
+  qrImage(box, 'tel:'+n, 'Phone QR', 'phone-qr.png', '<b dir="ltr">'+n+'</b>',
+    '<div class="kv"><b>الرقم</b><span dir="ltr">'+n+'</span></div>'+
+    '<div class="kv"><b>نوع الرمز</b><span>مكالمة هاتفية (tel)</span></div>');
 }
 
 function makeVcard(){
