@@ -23,7 +23,47 @@ margin-top:18px;padding-top:14px;font-size:14px}
 .note{font-size:11.5px;color:var(--muted);margin-top:12px;line-height:1.8}
 .err{background:#FDECEC;color:#9B1C1C;border:1px solid #F5C2C2;border-radius:10px;padding:10px 12px;
 font-size:13px;margin-top:14px;display:none}
-</style></head><body><div class="wrap">
+</style>
+<style>
+:root{--sh-ink:#0A0B0D;--sh-gold:#C9A66B;--sh-gold2:#E7D3A8;--sh-cream:#FDFBF6;--sh-dim:#8C8A85}
+.sh-nav{position:sticky;top:0;z-index:50;background:rgba(10,11,13,.94);backdrop-filter:blur(8px);
+ border-bottom:1px solid rgba(201,166,107,.25);font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif}
+.sh-nav .in{max-width:1000px;margin:0 auto;padding:11px 16px;display:flex;align-items:center;
+ justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sh-nav a{color:#F2EFE9;text-decoration:none}
+.sh-brand{font-weight:700;font-size:12.5px;letter-spacing:.6px;color:var(--sh-gold2)}
+.sh-brand span{display:block;font-size:9.5px;letter-spacing:1.6px;color:var(--sh-dim);font-weight:400;margin-top:2px}
+.sh-links{display:flex;gap:16px;font-size:12.5px}
+.sh-links a{padding:4px 0;border-bottom:1px solid transparent;transition:.2s}
+.sh-links a:hover,.sh-links a.on{color:var(--sh-gold2);border-bottom-color:var(--sh-gold)}
+.sh-links a.buy{color:#14100A;background:linear-gradient(180deg,#DCC08C,#C9A66B);padding:6px 13px;
+ border-radius:7px;font-weight:600;border:0}
+.sh-outro{background:var(--sh-ink);color:#F2EFE9;font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+ padding:38px 16px 30px;margin-top:0;text-align:center}
+.sh-outro .box{max-width:640px;margin:0 auto}
+.sh-outro h2{font-size:21px;margin:0 0 8px;color:var(--sh-gold2);font-weight:600}
+.sh-outro p{font-size:13px;color:#C9C6BF;margin:0 0 16px;line-height:1.9}
+.sh-outro .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.sh-btn{display:inline-block;text-decoration:none;padding:11px 20px;border-radius:8px;font-size:13px;
+ font-weight:600;letter-spacing:.3px}
+.sh-btn.gold{background:linear-gradient(180deg,#DCC08C,#C9A66B);color:#14100A}
+.sh-btn.ghost{border:1px solid rgba(201,166,107,.55);color:var(--sh-gold2)}
+.sh-foot{background:#08090A;color:#6E6C67;font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+ padding:18px 16px;text-align:center;font-size:10.5px;line-height:2;border-top:1px solid rgba(201,166,107,.16)}
+.sh-foot a{color:#9A968E;text-decoration:none;margin:0 7px}
+.sh-foot .sep{color:#3A3A3A;margin:0 6px}
+@media(max-width:460px){.sh-nav .in{padding:9px 12px}.sh-links{gap:11px;font-size:11.5px}
+ .sh-brand{font-size:11.5px}.sh-outro h2{font-size:18px}}
+</style>
+</head><body><nav class="sh-nav"><div class="in">
+  <a class="sh-brand" href="/">عبدالله آل عادي<span>مواقع جاهزة · منتجات رقمية</span></a>
+  <div class="sh-links">
+    <a href="/" data-k="/" class="">البطاقة</a>
+    <a href="/offer" data-k="/offer" class="">العرض</a>
+    <a href="/demo/restaurant" data-k="/demo/restaurant" class="">نماذج</a>
+    <a class="buy" href="/order">اطلب الآن</a>
+  </div>
+</div></nav><div class="wrap">
 <h1>اطلب حزمة التهيئة</h1>
 <p class="sub">٢٩ صفحة · ٢٢ نشاطاً · خطة أربعة أسابيع · تسليم رقمي</p>
 <div class="card">
@@ -65,4 +105,23 @@ f.addEventListener('submit',async e=>{
     location.href='/thanks?ref='+encodeURIComponent(ref);
   }catch(ex){ go.disabled=false; go.textContent='تأكيد الطلب'; fail(ex.message); }
 });
-</script></body></html>
+</script><section class="sh-outro"><div class="box">
+  <h2>منتج رقمي يُسلَّم بالبريد</h2>
+  <p>الدفع حاليًا تحويل بنكي (الراجحي)، ويصلك الملف بعد تأكيد السداد. الدفع الإلكتروني الآلي قادم عبر ميسر.</p>
+  <div class="row">
+    <a class="sh-btn gold" href="/order">اطلب الآن — ٣٩ ر.س</a>
+    <a class="sh-btn ghost" href="/sample.pdf" target="_blank" rel="noopener">النموذج المجاني (٥ صفحات)</a>
+  </div>
+</div></section><footer class="sh-foot">
+  عبدالله آل عادي <span class="sep">·</span> مواقع جاهزة ومنتجات رقمية
+  <span class="sep">·</span> المنتجات تُسلَّم على البريد الإلكتروني<br>
+  <a href="https://wa.me/966556677188">واتساب ٠٥٥٦٦٧٧١٨٨</a>
+  <span class="sep">·</span>
+  <a href="https://www.instagram.com/aladi188">إنستقرام</a>
+  <span class="sep">·</span>
+  <a href="https://www.snapchat.com/add/aladi188">سناب</a>
+  <span class="sep">·</span>
+  <a href="/sample.pdf">النموذج</a>
+  <span class="sep">·</span> © 2026
+</footer>
+</body></html>
