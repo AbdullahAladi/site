@@ -48,7 +48,15 @@ font-size:13px;font-weight:700;color:#14100A;background:linear-gradient(180deg,#
 .qr{margin-top:12px;text-align:center}
 .qr img{width:180px;height:180px;background:#fff;padding:8px;border-radius:10px}
 .qr .dl{display:inline-block;margin-top:6px;font-size:11px;color:var(--gold2);text-decoration:none;border-bottom:1px dotted}
-.qr .raw{font-size:10.5px;color:var(--dim);direction:ltr;word-break:break-all;margin-top:4px}
+.qr .qv{margin-top:8px;font-size:12px;color:#DDD9D1;line-height:1.9}
+.qr .qv b{color:var(--gold2);font-weight:600}
+.qr .payload{margin-top:8px;text-align:right}
+.qr .payload summary{font-size:10.5px;color:var(--dim);cursor:pointer;list-style:none}
+.qr .payload summary::-webkit-details-marker{display:none}
+.qr .payload summary::before{content:'▾ ';color:var(--gold)}
+.qr .payload pre{margin:6px 0 0;padding:8px;background:#0B0D10;border:1px solid rgba(201,166,107,.15);
+border-radius:6px;font-size:10px;line-height:1.7;color:#9A968E;white-space:pre-wrap;word-break:break-all;
+max-height:150px;overflow:auto;text-align:left}
 .note{border:1px dashed var(--line);border-radius:12px;padding:14px;font-size:12px;color:#B9B6AF;margin:18px 0 0;line-height:1.9}
 a{color:var(--gold2)}
 .hp-wrap{position:relative}
@@ -141,7 +149,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <p class="hint">أي رابط → باركود جاهز للتحميل.</p>
   <label>الرابط</label>
       <input id="qrIn" placeholder="https://example.com" dir="ltr">
-      <button class="btn" onclick="makeQR('qrIn','qrBox')">أنشئ الباركود</button>
+      <button class="btn" onclick="makeQR('qrIn','qrBox','url')">أنشئ الباركود</button>
       <div class="qr" id="qrBox"></div>
 </section>
 <section class="tool" data-t="رمز QR لشبكة Wi‑Fi يمسحه الضيف فيدخل الشبكة بلا كتابة كلمة المرور." style="position:relative">
@@ -222,7 +230,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <h3>١٠ · رمز QR لنص أو رسالة</h3>
   <p class="hint">أي نص قصير → باركود.</p>
   <label>النص</label><textarea id="txtIn" placeholder="اكتب الرسالة…"></textarea>
-      <button class="btn" onclick="makeQR('txtIn','txtBox')">أنشئ الباركود</button>
+      <button class="btn" onclick="makeQR('txtIn','txtBox','text')">أنشئ الباركود</button>
       <div class="qr" id="txtBox"></div>
 </section>
 <section class="tool" data-t="تحويل التاريخ الهجري إلى ميلادي والعكس تقويم أم القرى — اختر هجرياً أو ميلادياً." style="position:relative">
@@ -1045,15 +1053,26 @@ function qrImage(box, text, alt, name){
     }
     const qr = qrcode(0, 'M'); qr.addData(text); qr.make();
     const img = qr.createDataURL(6, 8);
-    box.innerHTML = '<img src="'+img+'" alt="'+alt+'"><br>'+
+    const pretty = (typeof arguments[4] === 'string' && arguments[4]) ? arguments[4] : '';
+    box.innerHTML = '<img src="'+img+'" alt="'+alt+'">'+
       '<a class="dl" download="'+name+'" href="'+img+'">تحميل الصورة</a>'+
-      '<div class="raw">'+text.replace(/</g,'&lt;')+'</div>';
+      (pretty ? '<div class="qv">'+pretty+'</div>' : '')+
+      '<details class="payload"><summary>عرض المحتوى المُخزَّن في الباركود</summary>'+
+      '<pre dir="ltr">'+text.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</pre></details>';
   }catch(e){ box.innerHTML = '<div class="out bad">المحتوى طويل جداً للباركود</div>'; }
 }
-function makeQR(srcId, boxId){
+function makeQR(srcId, boxId, kind){
   const v = $(srcId).value.trim(), box = $(boxId);
   if(!v){ box.innerHTML = '<div class="out bad">اكتب المحتوى أولاً</div>'; return; }
-  qrImage(box, v, 'QR', 'qr.png');
+  const esc = t => t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  let pretty = '';
+  if(kind === 'text'){
+    pretty = '<b>نص</b> · '+v.length+' حرفاً'+
+             '<div style="font-size:11px;color:#8C8A85;margin-top:2px">'+esc(v.slice(0,90))+(v.length>90?'…':'')+'</div>';
+  }else{
+    pretty = '<b>الرابط</b> <span dir="ltr">'+esc(v)+'</span>';
+  }
+  qrImage(box, v, 'QR', 'qr.png', pretty);
 }
 
 /* ---------- تقويم هجري ---------- */
@@ -1115,13 +1134,15 @@ function makeWifi(){
   const esc = t => t.replace(/([\\;,":])/g, '\\$1');
   const txt = (e==='nopass') ? 'WIFI:T:nopass;S:'+esc(s)+';H:'+h+';;'
                              : 'WIFI:T:'+e+';S:'+esc(s)+';P:'+esc(p)+';H:'+h+';;';
-  qrImage(box, txt, 'WiFi QR', 'wifi-qr.png');
+  qrImage(box, txt, 'WiFi QR', 'wifi-qr.png',
+    '<b>الشبكة</b> '+esc(s)+' · <b>التشفير</b> '+(e==='nopass'?'بدون':e)+
+    '<div style="font-size:11px;color:#8C8A85;margin-top:2px">كلمة المرور مخفيّة هنا ولا تُعرض</div>');
 }
 
 function makePhone(){
   const n=$('phNum').value.replace(/[^\d+]/g,''), box=$('phoneBox');
   if(n.length<7){ box.innerHTML='<div class="out bad">أدخل رقماً صحيحاً</div>'; return; }
-  qrImage(box, 'tel:'+n, 'Phone QR', 'phone-qr.png');
+  qrImage(box, 'tel:'+n, 'Phone QR', 'phone-qr.png', '<b>الرقم</b> <span dir="ltr">'+n+'</span>');
 }
 
 function makeVcard(){
@@ -1136,7 +1157,12 @@ function makeVcard(){
   if(p) v.push('TEL;TYPE=CELL:'+p);
   if(m) v.push('EMAIL;TYPE=INTERNET:'+m);
   v.push('END:VCARD');
-  qrImage(box, v.join('\r\n'), 'vCard QR', 'contact-qr.png');
+  const esc = x => x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const pretty = '<b>'+esc(n)+'</b>'+
+    (o? '<div style="font-size:11.5px;color:#B9B6AF">'+esc(o)+'</div>':'')+
+    (p? '<div style="font-size:11.5px;color:#B9B6AF" dir="ltr">'+esc(p)+'</div>':'')+
+    (m? '<div style="font-size:11.5px;color:#B9B6AF" dir="ltr">'+esc(m)+'</div>':'');
+  qrImage(box, v.join('\r\n'), 'vCard QR', 'contact-qr.png', pretty);
 }
 
 async function shorten(){
