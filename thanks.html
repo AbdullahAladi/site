@@ -1,34 +1,65 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>تم تسجيل طلبك</title><meta name="robots" content="noindex">
+<title>تم تسجيل طلبك — حزمة التهيئة</title><meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0B0D'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23C9A66B' font-family='serif'%3E%D8%B9%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#FDFBF6;color:#12324F;font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;
-line-height:1.9;padding:34px 16px;display:grid;place-items:center;min-height:100vh}
-.wrap{max-width:520px;width:100%;background:#fff;border:1px solid #E4DCCB;border-radius:18px;
-padding:28px 24px;text-align:center;box-shadow:0 18px 40px rgba(18,50,79,.06)}
-.tick{width:58px;height:58px;border-radius:50%;background:#EAF7EE;color:#116329;display:grid;
-place-items:center;margin:0 auto 14px;font-size:28px}
-h1{font-size:22px;margin:0 0 6px}
-p{font-size:13.5px;color:#3C4B5A;margin:0 0 14px}
-.ref{font-family:ui-monospace,monospace;background:#F4F1E9;border:1px dashed #E4DCCB;border-radius:10px;
-padding:10px;font-size:15px;letter-spacing:1px;margin:12px 0 18px;direction:ltr}
-a.wa{display:block;text-decoration:none;background:#0E7490;color:#fff;border-radius:11px;padding:14px;
-font-weight:800;font-size:15px}
-ol{text-align:right;font-size:13px;color:#3C4B5A;padding-inline-start:18px;margin:16px 0 0}
-li{margin-bottom:6px}
-.pay{border:1px solid #E4DCCB;border-radius:12px;background:#FCFAF4;padding:14px 16px;margin:18px 0 14px;text-align:right}
-.pay h3{font-size:13px;margin:0 0 10px;color:#B4823C}
-.pay .row{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:5px 0;border-bottom:1px dashed #EDE6D8}
-.pay .row:last-of-type{border-bottom:0}
-.pay .row b{font-weight:800}
-.pay .iban{font-family:ui-monospace,monospace;direction:ltr;letter-spacing:.6px;font-size:13.5px}
-.pay button{margin-top:10px;width:100%;padding:10px;border:1.5px solid #0E7490;background:#fff;color:#0E7490;
-border-radius:9px;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
+:root{--cream:#FDFBF6;--ink:#12324F;--muted:#5C6B78;--line:#E7DFCE;--teal:#0E7490;--gold:#B4823C;--paper:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:radial-gradient(90% 60% at 50% 0%,#FFFDF8 0%,var(--cream) 60%);
+color:var(--ink);font-family:Tajawal,"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+font-size:16px;line-height:2;direction:rtl;text-align:right;
+padding:36px 16px;display:flex;align-items:center;justify-content:center;min-height:100vh;
+-webkit-text-size-adjust:100%}
+.wrap{width:100%;max-width:560px;background:var(--paper);border:1px solid var(--line);
+border-radius:22px;padding:34px 30px 30px;text-align:center;
+box-shadow:0 24px 60px rgba(18,50,79,.09),0 2px 0 rgba(255,255,255,.6) inset}
+.tick{width:64px;height:64px;border-radius:50%;background:#EAF7EE;color:#116329;
+display:grid;place-items:center;margin:0 auto 16px;font-size:30px;font-weight:800;
+border:1px solid #D5EDDD}
+h1{font-size:27px;font-weight:800;line-height:1.5;margin:0 0 8px;letter-spacing:0}
+p.sub{font-size:15px;color:var(--muted);margin:0 0 18px;line-height:1.9}
+.ref{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#F7F3E9;
+border:1px dashed #DED3BC;border-radius:12px;padding:12px 10px;font-size:17px;
+letter-spacing:1.2px;margin:0 0 20px;direction:ltr;unicode-bidi:isolate;font-weight:600;color:#12324F}
+.pay{border:1px solid var(--line);border-radius:16px;background:#FCFAF3;padding:16px 18px;
+margin:0 0 18px;text-align:right}
+.pay h3{font-size:14px;font-weight:700;margin:0 0 10px;color:var(--gold);letter-spacing:.2px}
+.pay .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+font-size:14.5px;padding:7px 0;border-bottom:1px dashed #EDE6D8;color:var(--muted)}
+.pay .row:last-of-type{border-bottom:0;padding-bottom:2px}
+.pay .row b{font-weight:800;color:var(--ink);font-size:15px}
+.pay .iban{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;direction:ltr;
+unicode-bidi:isolate;letter-spacing:.8px;font-size:15px}
+.pay button{margin-top:12px;width:100%;padding:11px;border:1.5px solid var(--teal);background:#fff;
+color:var(--teal);border-radius:11px;font-family:inherit;font-weight:800;font-size:14px;cursor:pointer;
+transition:.2s}
+.pay button:hover{background:#F1F9FB}
+a.wa{display:block;text-decoration:none;background:linear-gradient(180deg,#128AA8,#0E7490);color:#fff;
+border-radius:12px;padding:15px;font-weight:800;font-size:15.5px;margin:0 0 20px;
+box-shadow:0 10px 24px rgba(14,116,144,.18)}
+a.wa:hover{filter:brightness(1.05)}
+ol{text-align:right;font-size:14.5px;color:#3C4B5A;margin:0;padding-inline-start:22px;line-height:2.05}
+li{margin-bottom:9px}
+li::marker{color:var(--gold);font-weight:700}
+li b{color:var(--ink)}
+.tel span{display:inline-block;margin-top:3px;font-weight:800;letter-spacing:.6px;
+direction:ltr;unicode-bidi:isolate;color:var(--ink)}
+@media(max-width:420px){
+  body{padding:20px 12px}
+  .wrap{padding:26px 18px 22px;border-radius:18px}
+  h1{font-size:23px}
+  .ref{font-size:15.5px}
+  .pay .row{font-size:13.8px}
+  ol{font-size:13.8px}
+}
 </style></head><body><div class="wrap">
 <div class="tick">✓</div>
-<h1>تم تسجيل طلبك</h1>
-<p>احفظ رقم الطلب — يُستخدم في المتابعة والتحويل.</p>
+<h1>تم تسجيل طلبك بنجاح</h1>
+<p class="sub">احفظ رقم الطلب — يُستخدم في المتابعة وإثبات التحويل.</p>
 <div class="ref" id="ref">—</div>
 <div class="pay">
   <h3>بيانات التحويل</h3>
@@ -39,10 +70,10 @@ border-radius:9px;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
 </div>
 <a class="wa" id="wa" href="#">أرسل رقم الطلب بعد التحويل</a>
 <ol>
-  <li>نرسل لك بيانات التحويل ورقم الطلب في واتساب.</li>
-  <li>بعد تأكيد التحويل يصلك رابط التحميل على بريدك (وصندوق المهملات احتياطاً).</li>
-  <li>للاستفسار:<br>
-      <span dir="ltr" style="display:inline-block;margin-top:2px;font-weight:800;letter-spacing:.5px">+966 55 667 7188</span></li>
+  <li>حوّل المبلغ على الآيبان أعلاه، ثم أرسل <b>رقم الطلب</b> مع صورة الإيصال في واتساب.</li>
+  <li>بعد تأكيد التحويل يصلك رابط التحميل على بريدك — تحقق من صندوق الوارد والمهملات.</li>
+  <li class="tel">للاستفسار:<br>
+      <span>+966 55 667 7188</span></li>
 </ol>
 </div>
 <script>
@@ -50,6 +81,7 @@ const ref=new URLSearchParams(location.search).get('ref')||'—';
 document.getElementById('ref').textContent=ref;
 const msg='السلام عليكم، حوّلت ٣٩ ر.س لحزمة التهيئة. رقم الطلب: '+ref+' — أرفق صورة الإيصال هنا.';
 const iban='SA5280000649608016217348';
+document.getElementById('wa').href='https://wa.me/966556677188?text='+encodeURIComponent(msg);
 const cp=document.getElementById('copy');
 if(cp){cp.addEventListener('click',()=>{
   const el=document.querySelector('.pay .iban');
@@ -61,5 +93,4 @@ if(cp){cp.addEventListener('click',()=>{
     const sel=getSelection();sel.removeAllRanges();sel.addRange(r);
   }catch(e){}
 });}
-document.getElementById('wa').href='https://wa.me/966556677188?text='+encodeURIComponent(msg);
 </script></body></html>
