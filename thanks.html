@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تم تسجيل طلبك</title><meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0B0D'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23C9A66B' font-family='serif'%3E%D8%B9%3C/text%3E%3C/svg%3E">
+<style>
+body{margin:0;background:#FDFBF6;color:#12324F;font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;
+line-height:1.9;padding:34px 16px;display:grid;place-items:center;min-height:100vh}
+.wrap{max-width:520px;width:100%;background:#fff;border:1px solid #E4DCCB;border-radius:18px;
+padding:28px 24px;text-align:center;box-shadow:0 18px 40px rgba(18,50,79,.06)}
+.tick{width:58px;height:58px;border-radius:50%;background:#EAF7EE;color:#116329;display:grid;
+place-items:center;margin:0 auto 14px;font-size:28px}
+h1{font-size:22px;margin:0 0 6px}
+p{font-size:13.5px;color:#3C4B5A;margin:0 0 14px}
+.ref{font-family:ui-monospace,monospace;background:#F4F1E9;border:1px dashed #E4DCCB;border-radius:10px;
+padding:10px;font-size:15px;letter-spacing:1px;margin:12px 0 18px;direction:ltr}
+a.wa{display:block;text-decoration:none;background:#0E7490;color:#fff;border-radius:11px;padding:14px;
+font-weight:800;font-size:15px}
+ol{text-align:right;font-size:13px;color:#3C4B5A;padding-inline-start:18px;margin:16px 0 0}
+li{margin-bottom:6px}
+</style></head><body><div class="wrap">
+<div class="tick">✓</div>
+<h1>تم تسجيل طلبك</h1>
+<p>احفظ رقم الطلب — يُستخدم في المتابعة والتحويل.</p>
+<div class="ref" id="ref">—</div>
+<a class="wa" id="wa" href="#">أرسل رقم الطلب في واتساب</a>
+<ol>
+  <li>نرسل لك بيانات التحويل ورقم الطلب في واتساب.</li>
+  <li>بعد تأكيد التحويل يصلك رابط التحميل على بريدك (وصندوق المهملات احتياطاً).</li>
+  <li>أي استفسار: <span dir="ltr">+966 55 667 7188</span></li>
+</ol>
+</div>
+<script>
+const ref=new URLSearchParams(location.search).get('ref')||'—';
+document.getElementById('ref').textContent=ref;
+const msg='السلام عليكم، طلبت حزمة التهيئة (٢٩ صفحة — ٣٩ ر.س). رقم الطلب: '+ref;
+document.getElementById('wa').href='https://wa.me/966556677188?text='+encodeURIComponent(msg);
+</script></body></html>
