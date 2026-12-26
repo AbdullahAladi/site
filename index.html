@@ -65,6 +65,20 @@ cursor:pointer;font-size:16px;line-height:1}
 .hp-grid b{padding:7px 0;border-radius:50%;cursor:pointer;font-weight:400;color:#202124;font-size:12.5px}
 .hp-grid b:hover{background:#f1f3f4}
 .hp-grid b.sel{background:#1a73e8;color:#fff;font-weight:700}
+.searchbar{display:flex;gap:10px;align-items:center;margin-top:22px;flex-wrap:wrap}
+.searchbar input{flex:1 1 260px;background:#0E1013;border:1px solid rgba(201,166,107,.25);color:var(--txt);
+border-radius:10px;padding:11px 14px;font-family:inherit;font-size:13.5px;outline:none}
+.searchbar input:focus{border-color:rgba(201,166,107,.7);box-shadow:0 0 0 3px rgba(201,166,107,.12)}
+.searchbar .found{font-size:12px;color:var(--dim)}
+.tool[hidden]{display:none}
+.btn:focus-visible,.tool input:focus-visible,.tool select:focus-visible,.tool textarea:focus-visible,
+a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
+@media print{
+  body{background:#fff!important;color:#000!important}
+  .sh-nav,.searchbar,.hero .chip,.sh-outro,.sh-foot,.note,.btn{display:none!important}
+  .tool{border:1px solid #ccc!important;background:#fff!important;color:#000!important;break-inside:avoid}
+  .tool h3,.tool .hint,.tool label{color:#000!important}
+}
 @media(max-width:520px){.hero h1{font-size:23px}.tool .row2{grid-template-columns:1fr}
 .tool .hint{font-size:12px}.tool label{font-size:12px}
 .tool input,.tool select,.tool textarea{font-size:14px;min-height:42px}}
@@ -117,8 +131,12 @@ cursor:pointer;font-size:16px;line-height:1}
     <p>لا رفع ملفات، لا تسجيل، ولا مفاتيح. كل عملية تُنفَّذ على جهازك — إلا ما يُذكر صراحة أنه يحتاج استعلاماً خارجياً.</p>
     <div class="chip">١٠٠ أداة تعمل الآن · والمزيد يُضاف باستمرار</div>
   </section>
-  <div class="grid">
-<section class="tool" style="position:relative">
+  <div class="searchbar">
+    <input id="toolSearch" type="search" placeholder="ابحث بين الأدوات… (مثال: PDF، تاريخ، باركود)" aria-label="بحث في الأدوات">
+    <span class="found" id="toolFound"></span>
+  </div>
+  <main class="grid" id="toolsGrid">
+<section class="tool" data-t="تحويل الرابط إلى رمز QR أي رابط → باركود جاهز للتحميل." style="position:relative">
   <h3>١ · تحويل الرابط إلى رمز QR</h3>
   <p class="hint">أي رابط → باركود جاهز للتحميل.</p>
   <label>الرابط</label>
@@ -126,7 +144,7 @@ cursor:pointer;font-size:16px;line-height:1}
       <button class="btn" onclick="makeQR('qrIn','qrBox')">أنشئ الباركود</button>
       <div class="qr" id="qrBox"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="رمز QR لشبكة Wi‑Fi يمسحه الضيف فيدخل الشبكة بلا كتابة كلمة المرور." style="position:relative">
   <h3>٢ · رمز QR لشبكة Wi‑Fi</h3>
   <p class="hint">يمسحه الضيف فيدخل الشبكة بلا كتابة كلمة المرور.</p>
   <label>اسم الشبكة (SSID)</label><input id="wSsid" placeholder="MyHome">
@@ -142,14 +160,14 @@ cursor:pointer;font-size:16px;line-height:1}
       <button class="btn" onclick="makeWifi()">أنشئ الباركود</button>
       <div class="qr" id="wifiBox"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="رمز QR لرقم هاتف عند المسح يفتح الاتصال بالرقم مباشرة." style="position:relative">
   <h3>٣ · رمز QR لرقم هاتف</h3>
   <p class="hint">عند المسح يفتح الاتصال بالرقم مباشرة.</p>
   <label>رقم الهاتف (بصيغة دولية)</label><input id="phNum" placeholder="+966500000000" dir="ltr">
       <button class="btn" onclick="makePhone()">أنشئ الباركود</button>
       <div class="qr" id="phoneBox"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="رمز QR لبطاقة جهة اتصال vCard: الاسم والجوال والبريد — تُضاف لجهات الاتصال بمسحة." style="position:relative">
   <h3>٤ · رمز QR لبطاقة جهة اتصال</h3>
   <p class="hint">vCard: الاسم والجوال والبريد — تُضاف لجهات الاتصال بمسحة.</p>
   <label>الاسم</label><input id="vName" placeholder="محمد أحمد">
@@ -161,7 +179,7 @@ cursor:pointer;font-size:16px;line-height:1}
       <button class="btn" onclick="makeVcard()">أنشئ الباركود</button>
       <div class="qr" id="vcardBox"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="اختصار الروابط خدمة خارجية مجانية (is.gd) — يُرسل الرابط إليها للاختصار." style="position:relative">
   <h3>٥ · اختصار الروابط</h3>
   <p class="hint">خدمة خارجية مجانية (is.gd) — يُرسل الرابط إليها للاختصار.</p>
   <label>الرابط الطويل</label>
@@ -169,14 +187,14 @@ cursor:pointer;font-size:16px;line-height:1}
       <button class="btn" onclick="shorten()">اختصر الرابط</button>
       <div class="out" id="shOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="فحص صلاحية الرابط يُفحص من خادم الموقع لا من جهازك، لتجاوز قيود المتصفح." style="position:relative">
   <h3>٦ · فحص صلاحية الرابط</h3>
   <p class="hint">يُفحص من خادم الموقع لا من جهازك، لتجاوز قيود المتصفح.</p>
   <label>الرابط</label><input id="chkIn" placeholder="https://example.com" dir="ltr">
       <button class="btn" onclick="checkUrl()">افحص الرابط</button>
       <div class="out" id="chkOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="استخراج اسم النطاق من رابط يفصل النطاق الأساسي والفرعي والامتداد والمسار." style="position:relative">
   <h3>٧ · استخراج اسم النطاق من رابط</h3>
   <p class="hint">يفصل النطاق الأساسي والفرعي والامتداد والمسار.</p>
   <label>الرابط</label>
@@ -184,7 +202,7 @@ cursor:pointer;font-size:16px;line-height:1}
       <button class="btn" onclick="extractDomain()">استخرج النطاق</button>
       <div class="out" id="domOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="رابط جاهز للمشاركة عبر واتساب يفتح واتساب مع النص والرابط جاهزين للإرسال." style="position:relative">
   <h3>٨ · رابط جاهز للمشاركة عبر واتساب</h3>
   <p class="hint">يفتح واتساب مع النص والرابط جاهزين للإرسال.</p>
   <label>الرابط</label><input id="waLink" placeholder="https://example.com" dir="ltr">
@@ -192,7 +210,7 @@ cursor:pointer;font-size:16px;line-height:1}
       <button class="btn" onclick="waShare()">أنشئ رابط المشاركة</button>
       <div class="out" id="waShareOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="رابط مباشر لمحادثة واتساب يقبل 05… أو 9665… أو +9665…، مع رسالة جاهزة إن أردت." style="position:relative">
   <h3>٩ · رابط مباشر لمحادثة واتساب</h3>
   <p class="hint">يقبل 05… أو 9665… أو +9665…، مع رسالة جاهزة إن أردت.</p>
   <label>رقم الواتساب</label><input id="waNum" placeholder="0500000000" dir="ltr">
@@ -200,14 +218,14 @@ cursor:pointer;font-size:16px;line-height:1}
       <button class="btn" onclick="waChat()">أنشئ الرابط</button>
       <div class="out" id="waChatOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="رمز QR لنص أو رسالة أي نص قصير → باركود." style="position:relative">
   <h3>١٠ · رمز QR لنص أو رسالة</h3>
   <p class="hint">أي نص قصير → باركود.</p>
   <label>النص</label><textarea id="txtIn" placeholder="اكتب الرسالة…"></textarea>
       <button class="btn" onclick="makeQR('txtIn','txtBox')">أنشئ الباركود</button>
       <div class="qr" id="txtBox"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="تحويل التاريخ الهجري إلى ميلادي والعكس تقويم أم القرى — اختر هجرياً أو ميلادياً." style="position:relative">
   <h3>١١ · تحويل التاريخ الهجري إلى ميلادي والعكس</h3>
   <p class="hint">تقويم أم القرى — اختر هجرياً أو ميلادياً.</p>
   <label>التاريخ الهجري (اضغط للاختيار)</label>
@@ -228,14 +246,14 @@ cursor:pointer;font-size:16px;line-height:1}
       <div class="out" id="gOut"></div>
       <p class="hint" style="margin:8px 0 0">المرجع: تقويم أم القرى (السعودي الرسمي).</p>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="معرفة يوم الأسبوع لأي تاريخ ميلادي أو هجري." style="position:relative">
   <h3>١٢ · معرفة يوم الأسبوع لأي تاريخ</h3>
   <p class="hint">ميلادي أو هجري.</p>
   <label>التاريخ</label><input id="wdIn" type="date">
       <button class="btn" onclick="weekdayOf()">اعرف اليوم</button>
       <div class="out" id="wdOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="حساب الفرق بين تاريخين بالأيام والأسابيع والأشهر والسنوات." style="position:relative">
   <h3>١٣ · حساب الفرق بين تاريخين</h3>
   <p class="hint">بالأيام والأسابيع والأشهر والسنوات.</p>
   <label>من</label><input id="d1" type="date">
@@ -243,7 +261,7 @@ cursor:pointer;font-size:16px;line-height:1}
       <button class="btn" onclick="diffDates()">احسب الفرق</button>
       <div class="out" id="diffOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="إضافة أيام أو أشهر إلى تاريخ احسب تاريخاً بعد مدة أو قبلها." style="position:relative">
   <h3>١٤ · إضافة أيام أو أشهر إلى تاريخ</h3>
   <p class="hint">احسب تاريخاً بعد مدة أو قبلها.</p>
   <label>التاريخ</label><input id="adBase" type="date">
@@ -256,27 +274,27 @@ cursor:pointer;font-size:16px;line-height:1}
       <button class="btn" onclick="addDate()">احسب التاريخ</button>
       <div class="out" id="adOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="عدّ تنازلي لموعد يحدده المستخدم يحدّث نفسه كل ثانية." style="position:relative">
   <h3>١٥ · عدّ تنازلي لموعد يحدده المستخدم</h3>
   <p class="hint">يحدّث نفسه كل ثانية.</p>
   <label>الموعد</label><input id="cdDate" type="datetime-local">
       <button class="btn" onclick="startCountdown()">ابدأ العد التنازلي</button>
       <div class="out" id="cdOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="حساب العمر بالسنوات والأشهر والأيام مع التاريخ الهجري وعدد الأيام." style="position:relative">
   <h3>١٦ · حساب العمر بالسنوات والأشهر والأيام</h3>
   <p class="hint">مع التاريخ الهجري وعدد الأيام.</p>
   <label>تاريخ الميلاد</label><input id="bIn" type="date">
       <button class="btn" onclick="ageCalc()">احسب العمر</button>
       <div class="out" id="ageOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="الوقت في مدن مختلفة الآن في عدة مدن، محدّث كل ثانية." style="position:relative">
   <h3>١٧ · الوقت في مدن مختلفة</h3>
   <p class="hint">الآن في عدة مدن، محدّث كل ثانية.</p>
   <button class="btn" onclick="worldTime()">اعرض الأوقات</button>
       <div class="out" id="wtOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="تحويل الوقت بين المناطق الزمنية أدخل وقتاً في مدينة واعرف مقابله في أخرى." style="position:relative">
   <h3>١٨ · تحويل الوقت بين المناطق الزمنية</h3>
   <p class="hint">أدخل وقتاً في مدينة واعرف مقابله في أخرى.</p>
   <label>التاريخ والوقت</label><input id="tzWhen" type="datetime-local">
@@ -287,14 +305,14 @@ cursor:pointer;font-size:16px;line-height:1}
       <button class="btn" onclick="convertTz()">حوّل الوقت</button>
       <div class="out" id="tzOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="مواعيد العطل والمناسبات الرسمية الأعياد واليوم الوطني والتأسيس — محسوبة للهجري." style="position:relative">
   <h3>١٩ · مواعيد العطل والمناسبات الرسمية</h3>
   <p class="hint">الأعياد واليوم الوطني والتأسيس — محسوبة للهجري.</p>
   <label>السنة الميلادية</label><input id="holYear" type="number" value="2027">
       <button class="btn" onclick="listHolidays()">اعرض المناسبات</button>
       <div class="out" id="holOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="إنشاء تقويم شهري قابل للطباعة ميلادي وهجري معاً، جاهز للطباعة." style="position:relative">
   <h3>٢٠ · إنشاء تقويم شهري قابل للطباعة</h3>
   <p class="hint">ميلادي وهجري معاً، جاهز للطباعة.</p>
   <div class="row2">
@@ -304,28 +322,28 @@ cursor:pointer;font-size:16px;line-height:1}
       <button class="btn" onclick="makeCalendar()">أنشئ التقويم</button>
       <div class="out" id="cpOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="عدّ الكلمات والحروف كلمات · حروف · أسطر · جمل · زمن قراءة تقديري." style="position:relative">
   <h3>٢١ · عدّ الكلمات والحروف</h3>
   <p class="hint">كلمات · حروف · أسطر · جمل · زمن قراءة تقديري.</p>
   <label>النص</label><textarea id="ctIn" placeholder="الصق النص هنا…"></textarea>
   <button class="btn" onclick="countText()">احسب</button>
   <div class="out" id="ctOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="إزالة التشكيل من النص العربي يحذف الفتحة والضمة والكسرة والسكون والتنوين والشدة." style="position:relative">
   <h3>٢٢ · إزالة التشكيل من النص العربي</h3>
   <p class="hint">يحذف الفتحة والضمة والكسرة والسكون والتنوين والشدة.</p>
   <label>النص</label><textarea id="tkIn" placeholder="النَّصُ المُشَكَّل…"></textarea>
   <button class="btn" onclick="removeTashkeel()">أزل التشكيل</button>
   <div class="out" id="tkOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="تصحيح المسافات الزائدة والأسطر الفارغة ينظّف النص من المسافات المكررة والأسطر الفارغة." style="position:relative">
   <h3>٢٣ · تصحيح المسافات الزائدة والأسطر الفارغة</h3>
   <p class="hint">ينظّف النص من المسافات المكررة والأسطر الفارغة.</p>
   <label>النص</label><textarea id="spIn" placeholder="نص فيه    مسافات زائدة…"></textarea>
   <button class="btn" onclick="cleanSpaces()">نظّف النص</button>
   <div class="out" id="spOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="تحويل النص إلى أحرف كبيرة أو صغيرة UPPER · lower · عنوان." style="position:relative">
   <h3>٢٤ · تحويل النص إلى أحرف كبيرة أو صغيرة</h3>
   <p class="hint">UPPER · lower · عنوان.</p>
   <label>النص</label><textarea id="csIn" placeholder="Text…"></textarea>
@@ -336,14 +354,14 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn ghost" onclick="doCase('title')">عنوان (أول كل كلمة)</button>
   <div class="out" id="csOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="تحويل النص إلى عنوان مناسب للرابط يحافظ على العربية ويستبدل المسافات بشرطة." style="position:relative">
   <h3>٢٥ · تحويل النص إلى عنوان مناسب للرابط</h3>
   <p class="hint">يحافظ على العربية ويستبدل المسافات بشرطة.</p>
   <label>العنوان</label><input id="slIn" placeholder="حزمة التهيئة قبل المدرسة">
   <button class="btn" onclick="makeSlug()">أنشئ الرابط</button>
   <div class="out" id="slOut" dir="ltr"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="مقارنة نصين وإظهار الاختلافات كلمة بكلمة: المحذوف بالأحمر والمضاف بالأخضر." style="position:relative">
   <h3>٢٦ · مقارنة نصين وإظهار الاختلافات</h3>
   <p class="hint">كلمة بكلمة: المحذوف بالأحمر والمضاف بالأخضر.</p>
   <label>النص الأول</label><textarea id="cmpA" placeholder="النص الأصلي"></textarea>
@@ -351,7 +369,7 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn" onclick="compareTexts()">قارن</button>
   <div class="out" id="cmpOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="ترتيب قائمة أبجديًا تصاعدي أو تنازلي، سطر لكل عنصر." style="position:relative">
   <h3>٢٧ · ترتيب قائمة أبجديًا</h3>
   <p class="hint">تصاعدي أو تنازلي، سطر لكل عنصر.</p>
   <label>العناصر</label><textarea id="srtIn" placeholder="ب\nأ\nج"></textarea>
@@ -361,14 +379,14 @@ cursor:pointer;font-size:16px;line-height:1}
   </div>
   <div class="out" id="srtOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="إزالة الكلمات أو الأسطر المكررة يحافظ على الترتيب ويحذف التكرار." style="position:relative">
   <h3>٢٨ · إزالة الكلمات أو الأسطر المكررة</h3>
   <p class="hint">يحافظ على الترتيب ويحذف التكرار.</p>
   <label>الأسطر</label><textarea id="ddIn" placeholder="سطر\nسطر\nآخر"></textarea>
   <button class="btn" onclick="dedupeLines()">احذف المكرر</button>
   <div class="out" id="ddOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="تحويل الأرقام العربية والهندية عربية-هندية (١٢٣) ↔ لاتينية (123)." style="position:relative">
   <h3>٢٩ · تحويل الأرقام العربية والهندية</h3>
   <p class="hint">عربية-هندية (١٢٣) ↔ لاتينية (123).</p>
   <label>النص</label><input id="nmIn" placeholder="١٢٣ أو 123">
@@ -378,14 +396,14 @@ cursor:pointer;font-size:16px;line-height:1}
   </div>
   <div class="out" id="nmOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="إنشاء نص تجريبي للتصميم فقرات عربية جاهزة للتصميم." style="position:relative">
   <h3>٣٠ · إنشاء نص تجريبي للتصميم</h3>
   <p class="hint">فقرات عربية جاهزة للتصميم.</p>
   <label>عدد الفقرات</label><input id="loN" type="number" value="3" min="1" max="20">
   <button class="btn" onclick="makeLorem()">أنشئ النص</button>
   <div class="out" id="loOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="ضغط الصور لتقليل حجمها جودة قابلة للاختيار، النتيجة PNG/JPEG." style="position:relative">
   <h3>٣١ · ضغط الصور لتقليل حجمها</h3>
   <p class="hint">جودة قابلة للاختيار، النتيجة PNG/JPEG.</p>
   <label>الصورة</label><input id="icFile" type="file" accept="image/*">
@@ -393,7 +411,7 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn" onclick="compressImg()">اضغط الصورة</button>
   <div class="out" id="icOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="تغيير أبعاد الصورة أدخل العرض والارتفاع المطلوبين." style="position:relative">
   <h3>٣٢ · تغيير أبعاد الصورة</h3>
   <p class="hint">أدخل العرض والارتفاع المطلوبين.</p>
   <label>الصورة</label><input id="rsFile" type="file" accept="image/*">
@@ -404,7 +422,7 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn" onclick="resizeImg()">غيّر الأبعاد</button>
   <div class="out" id="rsOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="تحويل الصور بين PNG وJPG وWebP اختر الصيغة الهدف." style="position:relative">
   <h3>٣٣ · تحويل الصور بين PNG وJPG وWebP</h3>
   <p class="hint">اختر الصيغة الهدف.</p>
   <label>الصورة</label><input id="cvFile" type="file" accept="image/*">
@@ -413,7 +431,7 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn" onclick="convertImg()">حوّل</button>
   <div class="out" id="cvOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="قص الصورة وتدويرها قص مربع من المركز + تدوير ٩٠°." style="position:relative">
   <h3>٣٤ · قص الصورة وتدويرها</h3>
   <p class="hint">قص مربع من المركز + تدوير ٩٠°.</p>
   <label>الصورة</label><input id="crFile" type="file" accept="image/*">
@@ -424,7 +442,7 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn" onclick="cropImg()">نفّذ</button>
   <div class="out" id="crOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="إضافة كتابة على صورة نص عربي فوق الصورة مع تحميل النتيجة." style="position:relative">
   <h3>٣٥ · إضافة كتابة على صورة</h3>
   <p class="hint">نص عربي فوق الصورة مع تحميل النتيجة.</p>
   <label>الصورة</label><input id="itFile" type="file" accept="image/*">
@@ -436,14 +454,14 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn" onclick="textOnImage()">أضف النص</button>
   <div class="out" id="itOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="اختيار لون من صورة وعرض رمزه اضغط على أي نقطة لتحصل على HEX و RGB." style="position:relative">
   <h3>٣٦ · اختيار لون من صورة وعرض رمزه</h3>
   <p class="hint">اضغط على أي نقطة لتحصل على HEX و RGB.</p>
   <label>الصورة</label><input id="pcFile" type="file" accept="image/*">
   <div class="out" id="pcOut"></div>
   <canvas id="pcCanvas" style="max-width:100%;border-radius:8px;margin-top:8px;cursor:crosshair"></canvas>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="إنشاء صورة مصغّرة للرابط بطاقة معاينة 1200×630 باسم الموقع والعنوان." style="position:relative">
   <h3>٣٧ · إنشاء صورة مصغّرة للرابط</h3>
   <p class="hint">بطاقة معاينة 1200×630 باسم الموقع والعنوان.</p>
   <label>العنوان</label><input id="ogTitle" placeholder="عنوان الصفحة">
@@ -452,28 +470,28 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn" onclick="makeOgCard()">أنشئ البطاقة</button>
   <div class="out" id="ogOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="تحويل الصور إلى PDF صفحة لكل صورة (A4)." style="position:relative">
   <h3>٣٨ · تحويل الصور إلى PDF</h3>
   <p class="hint">صفحة لكل صورة (A4).</p>
   <label>الصور (يمكن اختيار أكثر من صورة)</label><input id="ipFiles" type="file" accept="image/*" multiple>
   <button class="btn" onclick="imagesToPdf()">أنشئ PDF</button>
   <div class="out" id="ipOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="دمج ملفات PDF اختر ملفين أو أكثر بالترتيب." style="position:relative">
   <h3>٣٩ · دمج ملفات PDF</h3>
   <p class="hint">اختر ملفين أو أكثر بالترتيب.</p>
   <label>ملفات PDF</label><input id="pmFiles" type="file" accept="application/pdf" multiple>
   <button class="btn" onclick="mergePdfs()">ادمج</button>
   <div class="out" id="pmOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="ضغط ملف PDF إعادة حفظ بتحسين الكائنات — قد يقل الحجم قليلاً." style="position:relative">
   <h3>٤٠ · ضغط ملف PDF</h3>
   <p class="hint">إعادة حفظ بتحسين الكائنات — قد يقل الحجم قليلاً.</p>
   <label>ملف PDF</label><input id="pcfFile" type="file" accept="application/pdf">
   <button class="btn" onclick="compressPdf()">اضغط</button>
   <div class="out" id="pcfOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="حاسبة النسبة المئوية كم يساوي ٪ من رقم؟ والأرقام المتبقية." style="position:relative">
   <h3>٤١ · حاسبة النسبة المئوية</h3>
   <p class="hint">كم يساوي ٪ من رقم؟ والأرقام المتبقية.</p>
   <label>النسبة ٪</label><input id="pc1" type="number" placeholder="15">
@@ -481,7 +499,7 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn" onclick="pctCalc()">احسب</button>
   <div class="out" id="pcOut2"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="حساب الخصم والسعر بعد الخصم السعر النهائي والمبلغ الموفّر." style="position:relative">
   <h3>٤٢ · حساب الخصم والسعر بعد الخصم</h3>
   <p class="hint">السعر النهائي والمبلغ الموفّر.</p>
   <label>السعر</label><input id="dcP" type="number" placeholder="500">
@@ -489,7 +507,7 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn" onclick="discountCalc()">احسب</button>
   <div class="out" id="dcOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="حساب ضريبة القيمة المضافة إضافة ١٥٪ أو استخراجها من مبلغ يشمل الضريبة." style="position:relative">
   <h3>٤٣ · حساب ضريبة القيمة المضافة</h3>
   <p class="hint">إضافة ١٥٪ أو استخراجها من مبلغ يشمل الضريبة.</p>
   <label>المبلغ</label><input id="vtA" type="number" placeholder="1000">
@@ -500,7 +518,7 @@ cursor:pointer;font-size:16px;line-height:1}
   </div>
   <div class="out" id="vtOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="حاسبة القسط الشهري القسط وإجمالي الفوائد والمدفوعات." style="position:relative">
   <h3>٤٤ · حاسبة القسط الشهري</h3>
   <p class="hint">القسط وإجمالي الفوائد والمدفوعات.</p>
   <label>مبلغ التمويل</label><input id="lnP" type="number" placeholder="100000">
@@ -509,7 +527,7 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn" onclick="loanCalc()">احسب القسط</button>
   <div class="out" id="lnOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="حساب تكلفة الوحدة أو المنتج التكلفة الكلية + الربح المطلوب." style="position:relative">
   <h3>٤٥ · حساب تكلفة الوحدة أو المنتج</h3>
   <p class="hint">التكلفة الكلية + الربح المطلوب.</p>
   <label>تكلفة المواد</label><input id="ucM" type="number" placeholder="20">
@@ -519,7 +537,7 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn" onclick="unitCost()">احسب</button>
   <div class="out" id="ucOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="تحويل العملات أسعار يومية من خدمة مجانية عامة." style="position:relative">
   <h3>٤٦ · تحويل العملات</h3>
   <p class="hint">أسعار يومية من خدمة مجانية عامة.</p>
   <label>المبلغ</label><input id="cuA" type="number" value="100">
@@ -530,7 +548,7 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn" onclick="convertCurrency()">حوّل</button>
   <div class="out" id="cuOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="تحويل وحدات الطول والوزن والحجم كم · ميل · كجم · لتر · جالون." style="position:relative">
   <h3>٤٧ · تحويل وحدات الطول والوزن والحجم</h3>
   <p class="hint">كم · ميل · كجم · لتر · جالون.</p>
   <label>القيمة</label><input id="unV" type="number" placeholder="10">
@@ -541,7 +559,7 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn" onclick="unitConvert()">حوّل</button>
   <div class="out" id="unOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="تحويل درجات الحرارة مئوية · فهرنهايت · كلفن." style="position:relative">
   <h3>٤٨ · تحويل درجات الحرارة</h3>
   <p class="hint">مئوية · فهرنهايت · كلفن.</p>
   <label>القيمة</label><input id="tpV" type="number" placeholder="35">
@@ -550,7 +568,7 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn" onclick="tempConvert()">حوّل</button>
   <div class="out" id="tpOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="حساب استهلاك الوقود والتكلفة لترات الرحلة وتكلفتها." style="position:relative">
   <h3>٤٩ · حساب استهلاك الوقود والتكلفة</h3>
   <p class="hint">لترات الرحلة وتكلفتها.</p>
   <label>المسافة (كم)</label><input id="flD" type="number" placeholder="450">
@@ -559,7 +577,7 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn" onclick="fuelCalc()">احسب</button>
   <div class="out" id="flOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="حاسبة السعرات الحرارية اليومية التقديرية Mifflin-St Jeor مع مستوى النشاط." style="position:relative">
   <h3>٥٠ · حاسبة السعرات الحرارية اليومية التقديرية</h3>
   <p class="hint">Mifflin-St Jeor مع مستوى النشاط.</p>
   <div class="row2">
@@ -574,7 +592,7 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn" onclick="calories()">احسب</button>
   <div class="out" id="clOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="تنسيق JSON والتحقق منه يعرض الأخطاء ويُنسّق المخرجات." style="position:relative">
   <h3>٥١ · تنسيق JSON والتحقق منه</h3>
   <p class="hint">يعرض الأخطاء ويُنسّق المخرجات.</p>
   <label>JSON</label><textarea id="jsIn" placeholder='{"a":1}' dir="ltr"></textarea>
@@ -584,14 +602,14 @@ cursor:pointer;font-size:16px;line-height:1}
   </div>
   <div class="out" id="jsOut" dir="ltr"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="تحويل JSON إلى CSV مصفوفة كائنات → جدول CSV جاهز لإكسل." style="position:relative">
   <h3>٥٢ · تحويل JSON إلى CSV</h3>
   <p class="hint">مصفوفة كائنات → جدول CSV جاهز لإكسل.</p>
   <label>JSON (مصفوفة)</label><textarea id="jcIn" placeholder='[{"a":1,"b":2}]' dir="ltr"></textarea>
   <button class="btn" onclick="jsonToCsv()">حوّل إلى CSV</button>
   <div class="out" id="jcOut" dir="ltr"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="ترميز النص وفك ترميزه URL · Base64." style="position:relative">
   <h3>٥٣ · ترميز النص وفك ترميزه</h3>
   <p class="hint">URL · Base64.</p>
   <label>النص</label><textarea id="enIn" placeholder="نص أو رابط…"></textarea>
@@ -605,7 +623,7 @@ cursor:pointer;font-size:16px;line-height:1}
   </div>
   <div class="out" id="enOut" dir="ltr"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="إنشاء كلمة مرور عشوائية طول وأحرف قابلة للضبط." style="position:relative">
   <h3>٥٤ · إنشاء كلمة مرور عشوائية</h3>
   <p class="hint">طول وأحرف قابلة للضبط.</p>
   <label>الطول</label><input id="pw2Len" type="number" value="16" min="6" max="64">
@@ -613,21 +631,21 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn" onclick="genPw2()">أنشئ</button>
   <div class="out" id="pw2Out" dir="ltr" style="font-family:Consolas,monospace;text-align:left"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="فحص قوة كلمة المرور محليًا لا تُرسل كلمة المرور لأي جهة." style="position:relative">
   <h3>٥٥ · فحص قوة كلمة المرور محليًا</h3>
   <p class="hint">لا تُرسل كلمة المرور لأي جهة.</p>
   <label>كلمة المرور</label><input id="psIn" placeholder="••••••••">
   <button class="btn" onclick="pwStrength()">افحص</button>
   <div class="out" id="psOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="إنشاء رمز لوني وعرض درجاته HEX و RGB وتدرج فاتح/غامق." style="position:relative">
   <h3>٥٦ · إنشاء رمز لوني وعرض درجاته</h3>
   <p class="hint">HEX و RGB وتدرج فاتح/غامق.</p>
   <label>اختر لوناً</label><input id="clrIn" type="color" value="#C9A66B">
   <button class="btn" onclick="colorShades()">اعرض الدرجات</button>
   <div class="out" id="clrOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="معاينة الخطوط والألوان في صفحة تجريبية اكتب نصاً وشاهد أنماطاً متعددة." style="position:relative">
   <h3>٥٧ · معاينة الخطوط والألوان في صفحة تجريبية</h3>
   <p class="hint">اكتب نصاً وشاهد أنماطاً متعددة.</p>
   <label>النص</label><input id="fpText" value="حزمة التهيئة قبل المدرسة">
@@ -635,13 +653,13 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn" onclick="fontPreview()">اعرض</button>
   <div class="out" id="fpOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="فحص حجم الصورة وأبعادها الأبعاد والوزن والصيغة دون رفعها." style="position:relative">
   <h3>٥٨ · فحص حجم الصورة وأبعادها</h3>
   <p class="hint">الأبعاد والوزن والصيغة دون رفعها.</p>
   <label>الصورة</label><input id="iiFile" type="file" accept="image/*">
   <div class="out" id="iiOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="إنشاء وسوم Meta أساسية لصفحة ويب العنوان والوصف وOG جاهزة للنسخ." style="position:relative">
   <h3>٥٩ · إنشاء وسوم Meta أساسية لصفحة ويب</h3>
   <p class="hint">العنوان والوصف وOG جاهزة للنسخ.</p>
   <label>عنوان الصفحة</label><input id="mtT" placeholder="أدوات مجانية">
@@ -650,14 +668,14 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn" onclick="makeMeta()">أنشئ الوسوم</button>
   <div class="out" id="mtOut" dir="ltr"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="اختبار سرعة تحميل صفحة ويب زمن الاستجابة وحجم الصفحة من خادمنا." style="position:relative">
   <h3>٦٠ · اختبار سرعة تحميل صفحة ويب</h3>
   <p class="hint">زمن الاستجابة وحجم الصفحة من خادمنا.</p>
   <label>الرابط</label><input id="psUrl" placeholder="https://example.com" dir="ltr">
   <button class="btn" onclick="pageSpeed()">اختبر</button>
   <div class="out" id="pslOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="قائمة مهام يومية تُحفظ على الجهاز تُخزَّن في متصفحك وتبقى بعد الإغلاق." style="position:relative">
   <h3>٦١ · قائمة مهام يومية تُحفظ على الجهاز</h3>
   <p class="hint">تُخزَّن في متصفحك وتبقى بعد الإغلاق.</p>
   <label>مهمة جديدة</label>
@@ -668,14 +686,14 @@ cursor:pointer;font-size:16px;line-height:1}
   <div class="out" id="tkList"></div>
   <button class="btn ghost" onclick="clearTasks()">حذف المكتملة</button>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="مؤقّت تركيز بطريقة بومودورو ٢٥ دقيقة عمل · ٥ راحة." style="position:relative">
   <h3>٦٢ · مؤقّت تركيز بطريقة بومودورو</h3>
   <p class="hint">٢٥ دقيقة عمل · ٥ راحة.</p>
   <button class="btn" onclick="pomoStart()">ابدأ ٢٥ دقيقة</button>
   <button class="btn ghost" onclick="pomoReset()">إيقاف</button>
   <div class="out" id="pm2Out" style="font-size:26px;text-align:center;font-weight:700"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="مؤقّت للعدّ التنازلي أدخل الدقائق ويبدأ العد." style="position:relative">
   <h3>٦٣ · مؤقّت للعدّ التنازلي</h3>
   <p class="hint">أدخل الدقائق ويبدأ العد.</p>
   <div class="row2">
@@ -684,7 +702,7 @@ cursor:pointer;font-size:16px;line-height:1}
   </div>
   <div class="out" id="tmOut" style="font-size:26px;text-align:center;font-weight:700"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="ساعة إيقاف بدء · إيقاف مؤقت · تصفير." style="position:relative">
   <h3>٦٤ · ساعة إيقاف</h3>
   <p class="hint">بدء · إيقاف مؤقت · تصفير.</p>
   <div class="row2">
@@ -694,7 +712,7 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn ghost" onclick="swReset()">تصفير</button>
   <div class="out" id="swOut" style="font-size:26px;text-align:center;font-weight:700">00:00.0</div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="مولّد جدول أسبوعي جدول جاهز من الأحد إلى السبت للطباعة." style="position:relative">
   <h3>٦٥ · مولّد جدول أسبوعي</h3>
   <p class="hint">جدول جاهز من الأحد إلى السبت للطباعة.</p>
   <label>الفترة (صباحاً/مساءً)</label>
@@ -702,7 +720,7 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn" onclick="makeWeek()">أنشئ الجدول</button>
   <div class="out" id="wpOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="منشئ قائمة تسوّق أضف العناصر واحسب الإجمالي." style="position:relative">
   <h3>٦٦ · منشئ قائمة تسوّق</h3>
   <p class="hint">أضف العناصر واحسب الإجمالي.</p>
   <div class="row2">
@@ -712,7 +730,7 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn" onclick="shopAdd()">أضف</button>
   <div class="out" id="shopList"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="تقسيم فاتورة بين مجموعة أشخاص مع إمكانية إضافة البقشيش." style="position:relative">
   <h3>٦٧ · تقسيم فاتورة بين مجموعة أشخاص</h3>
   <p class="hint">مع إمكانية إضافة البقشيش.</p>
   <label>إجمالي الفاتورة</label><input id="spTotal" type="number" placeholder="300">
@@ -723,35 +741,35 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn" onclick="splitBill()">احسب</button>
   <div class="out" id="spBOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="اختيار اسم عشوائي من قائمة سطر لكل اسم." style="position:relative">
   <h3>٦٨ · اختيار اسم عشوائي من قائمة</h3>
   <p class="hint">سطر لكل اسم.</p>
   <label>الأسماء</label><textarea id="rnIn" placeholder="أحمد\nسارة\nخالد"></textarea>
   <button class="btn" onclick="randName()">اختر</button>
   <div class="out" id="rnOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="عجلة أسماء أو خيارات عشوائية تدور وتختار خياراً." style="position:relative">
   <h3>٦٩ · عجلة أسماء أو خيارات عشوائية</h3>
   <p class="hint">تدور وتختار خياراً.</p>
   <label>الخيارات</label><textarea id="whIn" placeholder="خيار ١\nخيار ٢\nخيار ٣"></textarea>
   <button class="btn" onclick="spinWheel()">أدر العجلة</button>
   <div class="out" id="whOut" style="font-size:20px;text-align:center;font-weight:700"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="تدوين ملاحظات سريعة تُحفظ محليًا ملاحظة واحدة طويلة تُحفظ تلقائياً." style="position:relative">
   <h3>٧٠ · تدوين ملاحظات سريعة تُحفظ محليًا</h3>
   <p class="hint">ملاحظة واحدة طويلة تُحفظ تلقائياً.</p>
   <label>ملاحظتك</label><textarea id="ntIn" placeholder="اكتب ما تريد…" style="min-height:130px"></textarea>
   <button class="btn" onclick="saveNote()">حفظ</button>
   <div class="out" id="ntOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="حاسبة ضريبة القيمة المضافة بالسعودية ١٥٪ مع تفصيل الفاتورة." style="position:relative">
   <h3>٧١ · حاسبة ضريبة القيمة المضافة بالسعودية</h3>
   <p class="hint">١٥٪ مع تفصيل الفاتورة.</p>
   <label>المبلغ</label><input id="vsA" type="number" placeholder="1000">
   <button class="btn" onclick="vatSaudi()">احسب</button>
   <div class="out" id="vsOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="حاسبة تحويل الراتب من شهري إلى سنوي شهري ↔ سنوي مع البدلات." style="position:relative">
   <h3>٧٢ · حاسبة تحويل الراتب من شهري إلى سنوي</h3>
   <p class="hint">شهري ↔ سنوي مع البدلات.</p>
   <label>الراتب</label><input id="sl2A" type="number" placeholder="8000">
@@ -759,7 +777,7 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn" onclick="salaryCalc()">حوّل</button>
   <div class="out" id="sl2Out"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="حاسبة مكافأة نهاية الخدمة التقديرية نظام العمل السعودي: نصف شهر لأول ٥ سنوات ثم شهر." style="position:relative">
   <h3>٧٣ · حاسبة مكافأة نهاية الخدمة التقديرية</h3>
   <p class="hint">نظام العمل السعودي: نصف شهر لأول ٥ سنوات ثم شهر.</p>
   <label>الراتب الأخير</label><input id="grS" type="number" placeholder="8000">
@@ -769,7 +787,7 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn" onclick="gratuity()">احسب</button>
   <div class="out" id="grOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="حاسبة إجازة أو مدة خدمة بين تاريخين سنوات وأشهر وأيام خدمة." style="position:relative">
   <h3>٧٤ · حاسبة إجازة أو مدة خدمة بين تاريخين</h3>
   <p class="hint">سنوات وأشهر وأيام خدمة.</p>
   <label>تاريخ البداية</label><input id="svA" type="date">
@@ -777,7 +795,7 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn" onclick="serviceCalc()">احسب</button>
   <div class="out" id="svOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="معرفة أوقات الصلاة حسب المدينة من واجهة Aladhan المجانية." style="position:relative">
   <h3>٧٥ · معرفة أوقات الصلاة حسب المدينة</h3>
   <p class="hint">من واجهة Aladhan المجانية.</p>
   <label>المدينة</label>
@@ -789,7 +807,7 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn" onclick="prayerTimes()">اعرض الأوقات</button>
   <div class="out" id="prOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="أداة لمعرفة اتجاه القبلة الزاوية من الشمال حسب موقعك." style="position:relative">
   <h3>٧٦ · أداة لمعرفة اتجاه القبلة</h3>
   <p class="hint">الزاوية من الشمال حسب موقعك.</p>
   <label>خط العرض</label><input id="qbLat" type="number" step="0.0001" placeholder="24.7136">
@@ -797,7 +815,7 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn" onclick="qiblaDir()">احسب الاتجاه</button>
   <div class="out" id="qbOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="محوّل هجري/ميلادي مع اختيار طريقة الحساب أم القرى أو التقويم الإسلامي المدني." style="position:relative">
   <h3>٧٧ · محوّل هجري/ميلادي مع اختيار طريقة الحساب</h3>
   <p class="hint">أم القرى أو التقويم الإسلامي المدني.</p>
   <label>تاريخ ميلادي</label><input id="hmIn" type="date">
@@ -806,7 +824,7 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn" onclick="hijriMethod()">حوّل</button>
   <div class="out" id="hmOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="حاسبة تكلفة مشوار حسب المسافة واستهلاك السيارة وقود + رسوم إن وجدت." style="position:relative">
   <h3>٧٨ · حاسبة تكلفة مشوار حسب المسافة واستهلاك السيارة</h3>
   <p class="hint">وقود + رسوم إن وجدت.</p>
   <label>المسافة ذهاباً (كم)</label><input id="tcD" type="number" placeholder="40">
@@ -816,7 +834,7 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn" onclick="tripCost()">احسب</button>
   <div class="out" id="tcOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="قائمة تجهيزات رمضان أو العيد قوائم جاهزة قابلة للتأشير." style="position:relative">
   <h3>٧٩ · قائمة تجهيزات رمضان أو العيد</h3>
   <p class="hint">قوائم جاهزة قابلة للتأشير.</p>
   <label>القائمة</label>
@@ -824,7 +842,7 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn" onclick="showChecklist()">اعرض القائمة</button>
   <div class="out" id="rmOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="تذكير بمواعيد المناسبات مواعيد تُحفظ على جهازك مع العدّ المتبقي." style="position:relative">
   <h3>٨٠ · تذكير بمواعيد المناسبات</h3>
   <p class="hint">مواعيد تُحفظ على جهازك مع العدّ المتبقي.</p>
   <div class="row2">
@@ -834,7 +852,7 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn" onclick="addReminder()">أضف</button>
   <div class="out" id="rmListOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="بطاقات مراجعة تعليمية أضف سؤالاً وجواباً وراجعها." style="position:relative">
   <h3>٨١ · بطاقات مراجعة تعليمية</h3>
   <p class="hint">أضف سؤالاً وجواباً وراجعها.</p>
   <div class="row2">
@@ -845,7 +863,7 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn ghost" onclick="fcReview()">راجع</button>
   <div class="out" id="fcOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="اختبار سريع بأسئلة اختيار من متعدد أضف السؤال والخيارات وحدد الصحيح." style="position:relative">
   <h3>٨٢ · اختبار سريع بأسئلة اختيار من متعدد</h3>
   <p class="hint">أضف السؤال والخيارات وحدد الصحيح.</p>
   <label>السؤال</label><input id="qzQ" placeholder="ما عاصمة السعودية؟">
@@ -858,13 +876,13 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn ghost" onclick="qzStart()">ابدأ الاختبار</button>
   <div class="out" id="qzOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="مولّد كلمات عشوائية لتعلّم لغة كلمة إنجليزية ومعناها العربي." style="position:relative">
   <h3>٨٣ · مولّد كلمات عشوائية لتعلّم لغة</h3>
   <p class="hint">كلمة إنجليزية ومعناها العربي.</p>
   <button class="btn" onclick="randWord()">كلمة جديدة</button>
   <div class="out" id="rwOut" style="font-size:18px"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="قاموس مصطلحات شخصي أضف مصطلحاً وتعريفه ويُحفظ." style="position:relative">
   <h3>٨٤ · قاموس مصطلحات شخصي</h3>
   <p class="hint">أضف مصطلحاً وتعريفه ويُحفظ.</p>
   <div class="row2">
@@ -874,20 +892,20 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn" onclick="glAdd()">أضف</button>
   <div class="out" id="glOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="أداة تدريب على جدول الضرب أسئلة متتالية مع نتيجة فورية." style="position:relative">
   <h3>٨٥ · أداة تدريب على جدول الضرب</h3>
   <p class="hint">أسئلة متتالية مع نتيجة فورية.</p>
   <button class="btn" onclick="mtStart()">ابدأ التدريب</button>
   <div class="out" id="mtzOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="مؤقّت جلسة مذاكرة ٤٥ دقيقة مذاكرة ثم ١٠ راحة." style="position:relative">
   <h3>٨٦ · مؤقّت جلسة مذاكرة</h3>
   <p class="hint">٤٥ دقيقة مذاكرة ثم ١٠ راحة.</p>
   <button class="btn" onclick="stStart(45)">مذاكرة ٤٥ د</button>
   <button class="btn ghost" onclick="stStart(10)">راحة ١٠ د</button>
   <div class="out" id="stOut" style="font-size:26px;text-align:center;font-weight:700"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="منشئ جدول مذاكرة قبل الاختبارات يوزّع المواد على الأيام المتبقية." style="position:relative">
   <h3>٨٧ · منشئ جدول مذاكرة قبل الاختبارات</h3>
   <p class="hint">يوزّع المواد على الأيام المتبقية.</p>
   <label>الأيام المتبقية</label><input id="spDays" type="number" value="10">
@@ -895,20 +913,20 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn" onclick="makeStudyPlan()">أنشئ الخطة</button>
   <div class="out" id="spPlanOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="تحويل الأرقام إلى كلمات عربية حتى الملايين، مع الكسور." style="position:relative">
   <h3>٨٨ · تحويل الأرقام إلى كلمات عربية</h3>
   <p class="hint">حتى الملايين، مع الكسور.</p>
   <label>الرقم</label><input id="nwIn" type="number" placeholder="12345">
   <button class="btn" onclick="numToWords()">حوّل</button>
   <div class="out" id="nwOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="تدريب على الكتابة السريعة ٦٠ ثانية: الكلمات في الدقيقة." style="position:relative">
   <h3>٨٩ · تدريب على الكتابة السريعة</h3>
   <p class="hint">٦٠ ثانية: الكلمات في الدقيقة.</p>
   <button class="btn" onclick="startTyping()">ابدأ ٦٠ ثانية</button>
   <div class="out" id="tp2Out"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="قائمة مفردات يومية قابلة للحفظ أضف مفرداتك وراجعها لاحقاً." style="position:relative">
   <h3>٩٠ · قائمة مفردات يومية قابلة للحفظ</h3>
   <p class="hint">أضف مفرداتك وراجعها لاحقاً.</p>
   <div class="row2">
@@ -918,7 +936,7 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn" onclick="vbAdd()">أضف</button>
   <div class="out" id="vbOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="مولّد اقتراحات وجبات من مكوناتك اكتب ما عندك ونقترح وجبة." style="position:relative">
   <h3>٩١ · مولّد اقتراحات وجبات من مكوناتك</h3>
   <p class="hint">اكتب ما عندك ونقترح وجبة.</p>
   <label>المكونات (فاصلة بينها)</label>
@@ -926,13 +944,13 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn" onclick="suggestMeal()">اقترح وجبة</button>
   <div class="out" id="mlOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="مخطّط وجبات أسبوعي جدول فارغ جاهز للتعبئة والطباعة." style="position:relative">
   <h3>٩٢ · مخطّط وجبات أسبوعي</h3>
   <p class="hint">جدول فارغ جاهز للتعبئة والطباعة.</p>
   <button class="btn" onclick="makeMealWeek()">أنشئ الجدول</button>
   <div class="out" id="mpOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="قائمة شرب ماء مع تذكيرات أهدافك اليومية وتقدّمك محفوظ." style="position:relative">
   <h3>٩٣ · قائمة شرب ماء مع تذكيرات</h3>
   <p class="hint">أهدافك اليومية وتقدّمك محفوظ.</p>
   <label>عدد الأكواب المستهدف</label><input id="wcGoal" type="number" value="8">
@@ -940,14 +958,14 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn ghost" onclick="waterReset()">تصفير اليوم</button>
   <div class="out" id="wcOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="أداة اختيار وجبة عشوائية حسم التردد بضغطة." style="position:relative">
   <h3>٩٤ · أداة اختيار وجبة عشوائية</h3>
   <p class="hint">حسم التردد بضغطة.</p>
   <label>اختياراتك (فاصلة)</label><input id="rmIn" placeholder="كبسة، برجر، مشاوي…">
   <button class="btn" onclick="randMeal()">اختر</button>
   <div class="out" id="rmMealOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="منشئ قائمة سفر حسب الوجهة والمدة قائمة أساسية تُبنى على الأيام." style="position:relative">
   <h3>٩٥ · منشئ قائمة سفر حسب الوجهة والمدة</h3>
   <p class="hint">قائمة أساسية تُبنى على الأيام.</p>
   <label>الوجهة</label><input id="tvDest" placeholder="إسطنبول">
@@ -955,13 +973,13 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn" onclick="travelList()">أنشئ القائمة</button>
   <div class="out" id="trvOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="قائمة فحص قبل السفر أشّر على ما أنجزته." style="position:relative">
   <h3>٩٦ · قائمة فحص قبل السفر</h3>
   <p class="hint">أشّر على ما أنجزته.</p>
   <button class="btn" onclick="preCheck()">اعرض القائمة</button>
   <div class="out" id="pcListOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="منشئ بطاقة تهنئة قابلة للتنزيل صورة بمقاس ١٠٨٠×١٠٨٠." style="position:relative">
   <h3>٩٧ · منشئ بطاقة تهنئة قابلة للتنزيل</h3>
   <p class="hint">صورة بمقاس ١٠٨٠×١٠٨٠.</p>
   <label>العبارة</label><input id="cdrText" value="كل عام وأنت بخير">
@@ -970,7 +988,7 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn" onclick="makeCard()">أنشئ البطاقة</button>
   <div class="out" id="cdrOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="مولّد أفكار هدايا حسب المناسبة والميزانية اقتراحات حسب النطاق السعري." style="position:relative">
   <h3>٩٨ · مولّد أفكار هدايا حسب المناسبة والميزانية</h3>
   <p class="hint">اقتراحات حسب النطاق السعري.</p>
   <label>المناسبة</label>
@@ -979,20 +997,20 @@ cursor:pointer;font-size:16px;line-height:1}
   <button class="btn" onclick="giftIdeas()">اقترح</button>
   <div class="out" id="gfOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="أداة تصويت بسيطة بين خيارات الأصوات تُحفظ على جهازك." style="position:relative">
   <h3>٩٩ · أداة تصويت بسيطة بين خيارات</h3>
   <p class="hint">الأصوات تُحفظ على جهازك.</p>
   <label>الخيارات (سطر لكل خيار)</label><textarea id="plIn" placeholder="خيار ١\nخيار ٢"></textarea>
   <button class="btn" onclick="pollSetup()">أنشئ التصويت</button>
   <div class="out" id="plOut"></div>
 </section>
-<section class="tool" style="position:relative">
+<section class="tool" data-t="معلومة أو سؤال اليوم مع سجل معلومة جديدة يومياً وسجل لما قرأته." style="position:relative">
   <h3>١٠٠ · معلومة أو سؤال اليوم مع سجل</h3>
   <p class="hint">معلومة جديدة يومياً وسجل لما قرأته.</p>
   <button class="btn" onclick="dailyInfo()">معلومة اليوم</button>
   <div class="out" id="diOut"></div>
 </section>
-  </div>
+  </main>
   <div class="note">
     الأدوات تعمل محلياً في متصفحك، ولا نُخزّن ما تكتبه. الاستثناءات المعلنة: اختصار الروابط (is.gd)، وفحص الروابط (عبر خادم الموقع)،
     ومعلومات الدومين/الآي بي.
@@ -2260,6 +2278,24 @@ function dailyInfo(){
   if(!history.includes(idx)){ history.push(idx); localStorage.setItem('tools_facts', JSON.stringify(history)); }
   $('diOut').innerHTML='<b>'+FACTS[idx]+'</b><br><span class="hint">قرأت '+history.length+' معلومة حتى الآن</span>';
 }
+
+/* ---------- بحث ---------- */
+(function(){
+  const box=document.getElementById('toolSearch');
+  if(!box) return;
+  const cards=[...document.querySelectorAll('.tool')];
+  const found=document.getElementById('toolFound');
+  const norm=s=>s.replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase();
+  box.addEventListener('input',()=>{
+    const q=norm(box.value.trim());
+    let n=0;
+    cards.forEach(c=>{
+      const hit=!q || norm(c.dataset.t||'').includes(q);
+      c.hidden=!hit; if(hit) n++;
+    });
+    found.textContent = q? (n? n+' نتيجة' : 'لا نتائج') : '';
+  });
+})();
 </script>
 <section class="sh-outro"><div class="box">
   <h2>تحتاج أداة غير موجودة؟</h2>
