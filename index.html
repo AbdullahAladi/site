@@ -1039,6 +1039,10 @@ function readImage(input){ return new Promise((res,rej)=>{
 /* ---------- QR ---------- */
 function qrImage(box, text, alt, name){
   try{
+    /* مكتبة QR ترمّز افتراضياً بايت×حرف — نجبرها على UTF-8 وإلا تشوّهت العربية */
+    if(qrcode.stringToBytesFuncs && qrcode.stringToBytesFuncs['UTF-8']){
+      qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+    }
     const qr = qrcode(0, 'M'); qr.addData(text); qr.make();
     const img = qr.createDataURL(6, 8);
     box.innerHTML = '<img src="'+img+'" alt="'+alt+'"><br>'+
@@ -1124,10 +1128,15 @@ function makeVcard(){
   const n=$('vName').value.trim(), p=$('vPhone').value.trim(), m=$('vMail').value.trim(), o=$('vOrg').value.trim();
   const box=$('vcardBox');
   if(!n){ box.innerHTML='<div class="out bad">الاسم مطلوب</div>'; return; }
-  const v=['BEGIN:VCARD','VERSION:3.0','FN:'+n,'N:'+n+';;;;'];
-  if(o) v.push('ORG:'+o); if(p) v.push('TEL;TYPE=CELL:'+p); if(m) v.push('EMAIL:'+m);
+  /* vCard 3.0 مع CHARSET=UTF-8 — بدونه تظهر العربية مشوّهة في قارئ الباركود */
+  const v=['BEGIN:VCARD','VERSION:3.0',
+           'N;CHARSET=UTF-8:'+n+';;;;',
+           'FN;CHARSET=UTF-8:'+n];
+  if(o) v.push('ORG;CHARSET=UTF-8:'+o);
+  if(p) v.push('TEL;TYPE=CELL:'+p);
+  if(m) v.push('EMAIL;TYPE=INTERNET:'+m);
   v.push('END:VCARD');
-  qrImage(box, v.join('\n'), 'vCard QR', 'contact-qr.png');
+  qrImage(box, v.join('\r\n'), 'vCard QR', 'contact-qr.png');
 }
 
 async function shorten(){
