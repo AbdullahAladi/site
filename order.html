@@ -43,6 +43,7 @@ font-size:13px;margin-top:14px;display:none}
 </div>
 </div>
 <script>
+const SB_URL='https://nsiiljerlpojzgcfqier.supabase.co', SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5zaWlsamVybHBvanpnY2ZxaWVyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyODU4NTIsImV4cCI6MjExMzg2MTg1Mn0.ekoZJr_DQ7EV0WUQlsy1XaAhjqVRhScfgFqA9NZ0qFM';
 const f=document.getElementById('f'), err=document.getElementById('err'), go=document.getElementById('go');
 function fail(m){err.textContent=m;err.style.display='block';}
 f.addEventListener('submit',async e=>{
@@ -56,11 +57,12 @@ f.addEventListener('submit',async e=>{
   if(email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail('البريد غير صحيح');
   go.disabled=true; go.textContent='جارٍ التسجيل…';
   try{
-    const r=await fetch('/api/order',{method:'POST',headers:{'content-type':'application/json'},
-      body:JSON.stringify({name,phone,email})});
-    const d=await r.json();
-    if(!d.ok) throw new Error(d.error||'تعذّر إنشاء الطلب');
-    location.href='/thanks?ref='+encodeURIComponent(d.ref);
+    const ref='ORD-'+Date.now().toString(36).toUpperCase().slice(-6)+Math.random().toString(36).slice(2,5).toUpperCase();
+    const r=await fetch(SB_URL+'/rest/v1/orders',{method:'POST',
+      headers:{apikey:SB_KEY,authorization:'Bearer '+SB_KEY,'content-type':'application/json',prefer:'return=minimal'},
+      body:JSON.stringify({ref,name,phone,email:email||null,product:'preschool-pack',amount:39})});
+    if(!r.ok) throw new Error('تعذّر تسجيل الطلب ('+r.status+')');
+    location.href='/thanks?ref='+encodeURIComponent(ref);
   }catch(ex){ go.disabled=false; go.textContent='تأكيد الطلب'; fail(ex.message); }
 });
 </script></body></html>
