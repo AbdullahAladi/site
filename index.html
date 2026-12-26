@@ -44,6 +44,17 @@ font-size:13px;font-weight:700;color:#14100A;background:linear-gradient(180deg,#
 .out .ok{color:var(--ok)}.out .bad{color:var(--bad)}
 .qr{margin-top:12px;text-align:center}
 .qr img{width:190px;height:190px;background:#fff;padding:8px;border-radius:10px}
+.hp{position:absolute;z-index:40;background:#0E1013;border:1px solid rgba(201,166,107,.4);
+border-radius:12px;padding:10px;margin-top:6px;width:268px;box-shadow:0 20px 44px rgba(0,0,0,.55)}
+.hp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;
+color:var(--gold2);margin-bottom:8px}
+.hp-head button{background:transparent;border:1px solid rgba(201,166,107,.35);color:var(--gold2);
+border-radius:6px;width:26px;height:26px;cursor:pointer;font-size:14px;line-height:1}
+.hp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:12px}
+.hp-grid span{color:#7E7B75;font-size:10px}
+.hp-grid b{padding:6px 0;border-radius:6px;cursor:pointer;font-weight:400;color:#F2EFE9}
+.hp-grid b:hover{background:rgba(201,166,107,.18)}
+.hp-grid b.sel{background:#C9A66B;color:#14100A;font-weight:700}
 .soon{border-style:dashed;opacity:.92}
 .soon .tag{display:inline-block;font-size:10.5px;color:#14100A;background:var(--gold2);border-radius:5px;padding:2px 7px;margin-bottom:6px}
 .note{border:1px dashed var(--line);border-radius:12px;padding:14px;font-size:12px;color:#B9B6AF;margin-top:14px;line-height:1.9}
@@ -110,14 +121,19 @@ a{color:var(--gold2)}
       <div class="qr" id="qrBox"></div>
     </section>
 
-    <section class="tool">
+    <section class="tool" style="position:relative">
       <h3>٢ · من هجري إلى ميلادي</h3>
-      <p class="hint">تحويل دقيق بتقويم أم القرى داخل المتصفح.</p>
-      <div class="row2">
-        <div><label>السنة</label><input id="hY" type="number" placeholder="1447"></div>
-        <div><label>الشهر</label><input id="hM" type="number" min="1" max="12" placeholder="6"></div>
+      <p class="hint">اضغط الحقل لتختار التاريخ من تقويم هجري (أم القرى).</p>
+      <label>التاريخ الهجري</label>
+      <input id="hIn" readonly placeholder="اضغط لاختيار التاريخ" style="cursor:pointer">
+      <div class="hp" id="hp" hidden>
+        <div class="hp-head">
+          <button type="button" onclick="hpMove(-1)">›</button>
+          <span id="hpLabel"></span>
+          <button type="button" onclick="hpMove(1)">‹</button>
+        </div>
+        <div class="hp-grid" id="hpGrid"></div>
       </div>
-      <label>اليوم</label><input id="hD" type="number" min="1" max="30" placeholder="15">
       <button class="btn" onclick="h2g()">حوّل إلى ميلادي</button>
       <div class="out" id="hOut"></div>
     </section>
@@ -276,22 +292,59 @@ function makeQR(){
   }catch(e){ box.innerHTML = '<div class="out bad">تعذّر إنشاء الباركود</div>'; }
 }
 
-/* ٢–٣ · التحويل الهجري/الميلادي (أم القوقرى) */
+/* ٢–٣ · التحويل الهجري/الميلادي (أم القرى) + تقويم هجري منبثق */
 const hf = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric',timeZone:'UTC'});
 function hparts(ms){ const o={}; for(const p of hf.formatToParts(new Date(ms))) o[p.type]=p.value;
   return [parseInt(o.year),parseInt(o.month),parseInt(o.day)]; }
-function h2g(){
-  const y=+$('hY').value, m=+$('hM').value, d=+$('hD').value, out=$('hOut');
-  if(!y||!m||!d){ out.innerHTML='<span class="bad">أكمل السنة والشهر واليوم</span>'; return; }
-  let lo = Date.UTC(1924,0,1)/864e5 | 0, hi = Date.UTC(2200,0,1)/864e5 | 0, found = null;
+function h2gDate(y,m,d){
+  let lo = Date.UTC(1924,0,1)/864e5 | 0, hi = Date.UTC(2200,0,1)/864e5 | 0;
   while(lo <= hi){
-    const mid = (lo+hi)>>1, [hy,hm,hd] = hparts(mid*864e5);
-    const c = hy===y ? (hm===m ? (hd===d ? 0 : (hd<d?-1:1)) : (hm<m?-1:1)) : (hy<y?-1:1);
-    if(c===0){ found = mid; break; } if(c<0) lo = mid+1; else hi = mid-1;
+    const mid=(lo+hi)>>1, [hy,hm,hd]=hparts(mid*864e5);
+    const c = hy===y ? (hm===m ? (hd===d?0:(hd<d?-1:1)) : (hm<m?-1:1)) : (hy<y?-1:1);
+    if(c===0) return new Date(mid*864e5);
+    if(c<0) lo=mid+1; else hi=mid-1;
   }
-  if(found===null){ out.innerHTML='<span class="bad">تاريخ غير موجود في التقويم</span>'; return; }
-  const dt = new Date(found*864e5);
-  out.innerHTML = `<b>${dt.toLocaleDateString('ar-SA',{weekday:'long',year:'numeric',month:'long',day:'numeric',timeZone:'UTC'})}</b>`;
+  return null;
+}
+const HMONTHS=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+const HDAYS=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
+let hpY=1447, hpM=6, hpSel=null;
+const hpEl=()=>$('hp');
+function hMonthLen(y,m){
+  const a=h2gDate(y,m,1); const b=(m===12)?h2gDate(y+1,1,1):h2gDate(y,m+1,1);
+  return a&&b ? Math.round((b-a)/864e5) : 30;
+}
+function renderHP(){
+  $('hpLabel').textContent = HMONTHS[hpM-1]+' '+hpY;
+  const first=h2gDate(hpY,hpM,1); const off=first? first.getUTCDay() : 0;
+  const len=hMonthLen(hpY,hpM);
+  let html=HDAYS.map(d=>`<span>${d}</span>`).join('');
+  for(let i=0;i<off;i++) html+='<span></span>';
+  for(let d=1;d<=len;d++){
+    const sel = hpSel && hpSel.y===hpY && hpSel.m===hpM && hpSel.d===d ? ' class="sel"' : '';
+    html+=`<b${sel} onclick="hpPick(${d})">${d}</b>`;
+  }
+  $('hpGrid').innerHTML=html;
+}
+function hpOpen(){ hpEl().hidden=false; renderHP(); }
+function hpClose(){ hpEl().hidden=true; }
+function hpMove(dir){
+  hpM+=dir; if(hpM<1){hpM=12;hpY--;} if(hpM>12){hpM=1;hpY++;}
+  renderHP();
+}
+function hpPick(d){
+  hpSel={y:hpY,m:hpM,d:d};
+  $('hIn').value = `${d} ${HMONTHS[hpM-1]} ${hpY}هـ`;
+  hpClose(); $('hOut').innerHTML='';
+}
+$('hIn').addEventListener('click',e=>{ e.stopPropagation(); hpEl().hidden? hpOpen(): hpClose(); });
+document.addEventListener('click',e=>{ if(!hpEl().hidden && !hpEl().contains(e.target)) hpClose(); });
+function h2g(){
+  const out=$('hOut');
+  if(!hpSel){ out.innerHTML='<span class="bad">اختر تاريخاً من التقويم</span>'; return; }
+  const dt=h2gDate(hpSel.y,hpSel.m,hpSel.d);
+  if(!dt){ out.innerHTML='<span class="bad">تاريخ غير موجود</span>'; return; }
+  out.innerHTML=`<b>${dt.toLocaleDateString('ar-SA',{weekday:'long',year:'numeric',month:'long',day:'numeric',timeZone:'UTC'})}</b>`;
 }
 function g2h(){
   const v = $('gIn').value, out = $('gOut');
