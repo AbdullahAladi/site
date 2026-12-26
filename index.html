@@ -220,9 +220,9 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <button class="btn" onclick="extractDomain()">استخرج النطاق</button>
       <div class="out" id="domOut"></div>
 </section>
-<section class="tool" data-t="رابط جاهز للمشاركة عبر واتساب يفتح واتساب مع النص والرابط جاهزين للإرسال." style="position:relative">
+<section class="tool" data-t="رابط جاهز للمشاركة عبر واتساب يختصر الرابط أولاً ثم ينشئ رابط مشاركة واتساب مختصراً." style="position:relative">
   <h3>٨ · رابط جاهز للمشاركة عبر واتساب</h3>
-  <p class="hint">يفتح واتساب مع النص والرابط جاهزين للإرسال.</p>
+  <p class="hint">يختصر الرابط أولاً ثم ينشئ رابط مشاركة واتساب مختصراً.</p>
   <label>الرابط</label><input id="waLink" placeholder="https://example.com" dir="ltr">
       <label>النص المرافق (اختياري)</label><input id="waText" placeholder="شاهد هذا">
       <button class="btn" onclick="waShare()">أنشئ رابط المشاركة</button>
@@ -1225,11 +1225,22 @@ function extractDomain(){
   }catch(e){ out.innerHTML='<span class="bad">رابط غير صالح</span>'; }
 }
 
-function waShare(){
+async function waShare(){
   const u=$('waLink').value.trim(), t=$('waText').value.trim(), out=$('waShareOut');
   if(!u){ out.innerHTML='<span class="bad">أدخل الرابط</span>'; return; }
-  const link='https://wa.me/?text='+encodeURIComponent((t? t+' ':'')+u);
-  out.innerHTML='<a href="'+link+'" target="_blank" rel="noopener" dir="ltr">'+link+'</a>';
+  if(!/^https?:\/\//i.test(u)){ out.innerHTML='<span class="bad">الرابط يجب أن يبدأ بـ http</span>'; return; }
+  out.textContent='جارٍ اختصار الرابط…';
+  let short=u, note='';
+  try{
+    const j=await fetch('https://is.gd/create.php?format=json&url='+encodeURIComponent(u)).then(r=>r.json());
+    if(j.shorturl) short=j.shorturl;
+    else note=' <span class="bad">(تعذّر الاختصار)</span>';
+  }catch(e){ note=' <span class="bad">(تعذّر الاختصار — استُخدم الرابط الأصلي)</span>'; }
+  const link='https://wa.me/?text='+encodeURIComponent((t? t+' ':'')+short);
+  out.innerHTML='<div class="kv"><b>الرابط المختصر</b><span dir="ltr">'+short+'</span></div>'+
+    '<div style="margin-top:9px"><a class="btn ghost" href="'+link+'" target="_blank" rel="noopener">افتح واتساب للمشاركة</a></div>'+
+    '<div class="hint" dir="ltr" style="margin-top:6px;word-break:break-all">'+link+'</div>'+
+    (note? '<div class="hint">'+note+'</div>' : '');
 }
 
 function waChat(){
