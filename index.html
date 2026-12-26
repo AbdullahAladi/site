@@ -571,7 +571,7 @@ function convertTz(){
   const utc = zonedToUTC(v, from);
   out.innerHTML='<b dir="ltr">'+utc.toLocaleString('ar-SA',{timeZone:to,dateStyle:'full',timeStyle:'short'})+'</b>'+
     '<br><span class="hint">'+$('tzTo').selectedOptions[0].text+'</span>';
-
+}
 
 function listHolidays(){
   const y=parseInt($('holYear').value,10), out=$('holOut');
