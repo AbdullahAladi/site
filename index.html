@@ -553,18 +553,25 @@ function worldTime(){
 (function(){ const f=$('tzFrom'), t=$('tzTo');
   CITIES.forEach(c=>{ f.add(new Option(c[0],c[1])); t.add(new Option(c[0],c[1])); });
   t.value='Europe/London'; })();
+function zonedToUTC(wall, tz){
+  const [dp, tp] = wall.split('T');
+  const [Y,M,D] = dp.split('-').map(Number);
+  const [h,mi] = tp.split(':').map(Number);
+  const asIfUTC = Date.UTC(Y, M-1, D, h, mi);
+  const f = new Intl.DateTimeFormat('en-US',{timeZone:tz,hour12:false,year:'numeric',month:'2-digit',
+    day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  const m={}; f.formatToParts(new Date(asIfUTC)).forEach(p=>m[p.type]=p.value);
+  const tzAsUTC = Date.UTC(+m.year, +m.month-1, +m.day, (+m.hour)%24, +m.minute, +m.second);
+  return new Date(asIfUTC - (tzAsUTC - asIfUTC));
+}
 function convertTz(){
   const v=$('tzWhen').value, out=$('tzOut');
   if(!v){ out.innerHTML='<span class="bad">اختر التاريخ والوقت</span>'; return; }
   const from=$('tzFrom').value, to=$('tzTo').value;
-  /* الوقت المُدخل يُفسَّر كتوقيت محلي في منطقة المصدر */
-  const local=new Date(v);
-  const asUTC=new Date(local.getTime()-local.getTimezoneOffset()*60000);
-  const src=new Date(asUTC.toLocaleString('en-US',{timeZone:from}));
-  const shifted=new Date(asUTC.getTime()+(asUTC-src));
-  out.innerHTML='<b dir="ltr">'+shifted.toLocaleString('ar-SA',{timeZone:to,dateStyle:'full',timeStyle:'short'})+'</b>'+
+  const utc = zonedToUTC(v, from);
+  out.innerHTML='<b dir="ltr">'+utc.toLocaleString('ar-SA',{timeZone:to,dateStyle:'full',timeStyle:'short'})+'</b>'+
     '<br><span class="hint">'+$('tzTo').selectedOptions[0].text+'</span>';
-}
+
 
 function listHolidays(){
   const y=parseInt($('holYear').value,10), out=$('holOut');
