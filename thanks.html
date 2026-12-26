@@ -50,10 +50,19 @@ document.getElementById('ref').textContent=ref;
 const msg='السلام عليكم، حوّلت ٣٩ ر.س لحزمة التهيئة. رقم الطلب: '+ref+' — أرفق صورة الإيصال هنا.';
 const iban='SA5280000649608016217348';
 const cp=document.getElementById('copy');
-if(cp){cp.addEventListener('click',async()=>{
-  try{await navigator.clipboard.writeText(iban);cp.textContent='تم النسخ ✓';}
-  catch(e){cp.textContent='انسخ يدوياً: '+iban;}
-  setTimeout(()=>{cp.textContent='انسخ الآيبان';},2500);
+if(cp){cp.addEventListener('click',()=>{
+  cp.textContent='جارٍ النسخ…';
+  const done=(t)=>{cp.textContent=t;setTimeout(()=>{cp.textContent='انسخ الآيبان';},2500);};
+  const el=document.querySelector('.pay .iban');
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(iban).then(()=>done('تم النسخ ✓')).catch(()=>{
+      try{const r=document.createRange();r.selectNodeContents(el);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);done('تم التحديد — اضغط Ctrl+C');}
+      catch(e){done('انسخ يدوياً');}
+    });
+  } else {
+    try{const r=document.createRange();r.selectNodeContents(el);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);done('تم التحديد — اضغط Ctrl+C');}
+    catch(e){done('انسخ يدوياً');}
+  }
 });}
 document.getElementById('wa').href='https://wa.me/966556677188?text='+encodeURIComponent(msg);
 </script></body></html>
