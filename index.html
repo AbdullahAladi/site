@@ -329,7 +329,7 @@ function hpMove(dir){
 }
 function hpPick(d){
   hpSel={y:hpY,m:hpM,d:d};
-  $('hIn').value = `${d} ${HMONTHS[hpM-1]} ${hpY}هـ`;
+  $('hIn').value = `${String(d).padStart(2,'0')}/${String(hpM).padStart(2,'0')}/${hpY}هـ`;
   hpClose(); $('hOut').innerHTML='';
 }
 $('hIn').addEventListener('click',e=>{ e.stopPropagation(); hpEl().hidden? hpOpen(): hpClose(); });
