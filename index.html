@@ -673,7 +673,7 @@ cursor:pointer;font-size:16px;line-height:1}
   <h3>٦٣ · مؤقّت للعدّ التنازلي</h3>
   <p class="hint">أدخل الدقائق ويبدأ العد.</p>
   <div class="row2">
-    <input id="tmMin" type="number" value="10" min="1" placeholder="دقائق">
+    <div><label>الدقائق</label><input id="tmMin" type="number" value="10" min="1" placeholder="دقائق"></div>
     <button class="btn" onclick="timerStart()">ابدأ</button>
   </div>
   <div class="out" id="tmOut" style="font-size:26px;text-align:center;font-weight:700"></div>
@@ -700,8 +700,8 @@ cursor:pointer;font-size:16px;line-height:1}
   <h3>٦٦ · منشئ قائمة تسوّق</h3>
   <p class="hint">أضف العناصر واحسب الإجمالي.</p>
   <div class="row2">
-    <input id="shItem" placeholder="عنصر">
-    <input id="shPrice" type="number" placeholder="السعر">
+    <div><label>العنصر</label><input id="shItem" placeholder="عنصر"></div>
+    <div><label>السعر</label><input id="shPrice" type="number" placeholder="السعر"></div>
   </div>
   <button class="btn" onclick="shopAdd()">أضف</button>
   <div class="out" id="shopList"></div>
@@ -813,6 +813,7 @@ cursor:pointer;font-size:16px;line-height:1}
 <section class="tool" style="position:relative">
   <h3>٧٩ · قائمة تجهيزات رمضان أو العيد</h3>
   <p class="hint">قوائم جاهزة قابلة للتأشير.</p>
+  <label>القائمة</label>
   <select id="rmList"><option value="ramadan">تجهيزات رمضان</option><option value="eid">تجهيزات العيد</option></select>
   <button class="btn" onclick="showChecklist()">اعرض القائمة</button>
   <div class="out" id="rmOut"></div>
@@ -821,8 +822,8 @@ cursor:pointer;font-size:16px;line-height:1}
   <h3>٨٠ · تذكير بمواعيد المناسبات</h3>
   <p class="hint">مواعيد تُحفظ على جهازك مع العدّ المتبقي.</p>
   <div class="row2">
-    <input id="rmName" placeholder="المناسبة">
-    <input id="rmDate" type="date">
+    <div><label>المناسبة</label><input id="rmName" placeholder="المناسبة"></div>
+    <div><label>التاريخ</label><input id="rmDate" type="date"></div>
   </div>
   <button class="btn" onclick="addReminder()">أضف</button>
   <div class="out" id="rmListOut"></div>
@@ -831,8 +832,8 @@ cursor:pointer;font-size:16px;line-height:1}
   <h3>٨١ · بطاقات مراجعة تعليمية</h3>
   <p class="hint">أضف سؤالاً وجواباً وراجعها.</p>
   <div class="row2">
-    <input id="fcQ" placeholder="السؤال">
-    <input id="fcA" placeholder="الجواب">
+    <div><label>السؤال</label><input id="fcQ" placeholder="السؤال"></div>
+    <div><label>الجواب</label><input id="fcA" placeholder="الجواب"></div>
   </div>
   <button class="btn" onclick="fcAdd()">أضف بطاقة</button>
   <button class="btn ghost" onclick="fcReview()">راجع</button>
@@ -861,7 +862,8 @@ cursor:pointer;font-size:16px;line-height:1}
   <h3>٨٤ · قاموس مصطلحات شخصي</h3>
   <p class="hint">أضف مصطلحاً وتعريفه ويُحفظ.</p>
   <div class="row2">
-    <input id="glT" placeholder="المصطلح"><input id="glD" placeholder="التعريف">
+    <div><label>المصطلح</label><input id="glT" placeholder="المصطلح"></div>
+    <div><label>التعريف</label><input id="glD" placeholder="التعريف"></div>
   </div>
   <button class="btn" onclick="glAdd()">أضف</button>
   <div class="out" id="glOut"></div>
@@ -870,7 +872,7 @@ cursor:pointer;font-size:16px;line-height:1}
   <h3>٨٥ · أداة تدريب على جدول الضرب</h3>
   <p class="hint">أسئلة متتالية مع نتيجة فورية.</p>
   <button class="btn" onclick="mtStart()">ابدأ التدريب</button>
-  <div class="out" id="mtOut"></div>
+  <div class="out" id="mtzOut"></div>
 </section>
 <section class="tool" style="position:relative">
   <h3>٨٦ · مؤقّت جلسة مذاكرة</h3>
@@ -904,7 +906,8 @@ cursor:pointer;font-size:16px;line-height:1}
   <h3>٩٠ · قائمة مفردات يومية قابلة للحفظ</h3>
   <p class="hint">أضف مفرداتك وراجعها لاحقاً.</p>
   <div class="row2">
-    <input id="vbW" placeholder="كلمة" dir="ltr"><input id="vbM" placeholder="معناها">
+    <div><label>الكلمة</label><input id="vbW" placeholder="word" dir="ltr"></div>
+    <div><label>المعنى</label><input id="vbM" placeholder="المعنى"></div>
   </div>
   <button class="btn" onclick="vbAdd()">أضف</button>
   <div class="out" id="vbOut"></div>
@@ -993,6 +996,7 @@ cursor:pointer;font-size:16px;line-height:1}
 <script>
 
 const $ = id => document.getElementById(id);
+const arD = n => String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);
 const fmt = d => d.toLocaleDateString('ar-SA-u-ca-islamic-umalqura',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
 
 /* ---------- أدوات مساعدة ---------- */
@@ -1909,7 +1913,7 @@ function serviceCalc(){
   let y=+b.slice(0,4)-+a.slice(0,4), m=+b.slice(5,7)-+a.slice(5,7), d=+b.slice(8,10)-+a.slice(8,10);
   if(d<0){ m--; d+=30; } if(m<0){ y--; m+=12; }
   const days=Math.round(Math.abs(new Date(b)-new Date(a))/864e5);
-  out.innerHTML='<b>'+y+'</b> سنة · <b>'+m+'</b> شهر · <b>'+d+'</b> يوم<br><span class="hint">'+days+' يوماً</span>';
+  out.innerHTML='<b>'+arD(y)+'</b> سنة · <b>'+arD(m)+'</b> شهر · <b>'+arD(d)+'</b> يوم<br><span class="hint">'+arD(days)+' يوماً</span>';
 }
 
 async function prayerTimes(){
@@ -2047,14 +2051,14 @@ renderGL();
 let mtA=0, mtB=0, mtScore=0, mtN=0;
 function mtStart(){ mtScore=0; mtN=0; mtNext(); }
 function mtNext(){
-  if(mtN>=10){ $('mtOut').innerHTML='<b>نتيجتك: '+mtScore+' من ١٠</b>'; return; }
+  if(mtN>=10){ $('mtzOut').innerHTML='<b>نتيجتك: '+mtScore+' من ١٠</b>'; return; }
   mtA=Math.ceil(Math.random()*12); mtB=Math.ceil(Math.random()*12);
-  $('mtOut').innerHTML='<b style="font-size:20px">'+mtA+' × '+mtB+' = ?</b><br>'+
-    '<div class="row2" style="margin-top:8px"><input id="mtAns" type="number" placeholder="الجواب" dir="ltr">'+
+  $('mtzOut').innerHTML='<b style="font-size:20px">'+mtA+' × '+mtB+' = ?</b><br>'+
+    '<div class="row2" style="margin-top:8px"><input id="mtzAns" type="number" placeholder="الجواب" dir="ltr">'+
     '<button class="btn" onclick="mtCheck()">تحقق</button></div><span class="hint">سؤال '+(mtN+1)+' من ١٠</span>';
 }
 function mtCheck(){
-  const v=+$('mtAns').value;
+  const v=+$('mtzAns').value;
   if(v===mtA*mtB) mtScore++;
   mtN++; mtNext();
 }
