@@ -17,12 +17,27 @@ a.wa{display:block;text-decoration:none;background:#0E7490;color:#fff;border-rad
 font-weight:800;font-size:15px}
 ol{text-align:right;font-size:13px;color:#3C4B5A;padding-inline-start:18px;margin:16px 0 0}
 li{margin-bottom:6px}
+.pay{border:1px solid #E4DCCB;border-radius:12px;background:#FCFAF4;padding:14px 16px;margin:18px 0 14px;text-align:right}
+.pay h3{font-size:13px;margin:0 0 10px;color:#B4823C}
+.pay .row{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:5px 0;border-bottom:1px dashed #EDE6D8}
+.pay .row:last-of-type{border-bottom:0}
+.pay .row b{font-weight:800}
+.pay .iban{font-family:ui-monospace,monospace;direction:ltr;letter-spacing:.6px;font-size:13.5px}
+.pay button{margin-top:10px;width:100%;padding:10px;border:1.5px solid #0E7490;background:#fff;color:#0E7490;
+border-radius:9px;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
 </style></head><body><div class="wrap">
 <div class="tick">✓</div>
 <h1>تم تسجيل طلبك</h1>
 <p>احفظ رقم الطلب — يُستخدم في المتابعة والتحويل.</p>
 <div class="ref" id="ref">—</div>
-<a class="wa" id="wa" href="#">أرسل رقم الطلب في واتساب</a>
+<div class="pay">
+  <h3>بيانات التحويل</h3>
+  <div class="row"><span>البنك</span><b>مصرف الراجحي</b></div>
+  <div class="row"><span>الآيبان</span><b class="iban">SA52 8000 0649 6080 1621 7348</b></div>
+  <div class="row"><span>المبلغ</span><b>٣٩ ر.س</b></div>
+  <button id="copy" type="button">انسخ الآيبان</button>
+</div>
+<a class="wa" id="wa" href="#">أرسل رقم الطلب بعد التحويل</a>
 <ol>
   <li>نرسل لك بيانات التحويل ورقم الطلب في واتساب.</li>
   <li>بعد تأكيد التحويل يصلك رابط التحميل على بريدك (وصندوق المهملات احتياطاً).</li>
@@ -32,6 +47,13 @@ li{margin-bottom:6px}
 <script>
 const ref=new URLSearchParams(location.search).get('ref')||'—';
 document.getElementById('ref').textContent=ref;
-const msg='السلام عليكم، طلبت حزمة التهيئة (٢٩ صفحة — ٣٩ ر.س). رقم الطلب: '+ref;
+const msg='السلام عليكم، حوّلت ٣٩ ر.س لحزمة التهيئة. رقم الطلب: '+ref+' — أرفق صورة الإيصال هنا.';
+const iban='SA5280000649608016217348';
+const cp=document.getElementById('copy');
+if(cp){cp.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(iban);cp.textContent='تم النسخ ✓';}
+  catch(e){cp.textContent='انسخ يدوياً: '+iban;}
+  setTimeout(()=>{cp.textContent='انسخ الآيبان';},2500);
+});}
 document.getElementById('wa').href='https://wa.me/966556677188?text='+encodeURIComponent(msg);
 </script></body></html>
