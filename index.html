@@ -444,8 +444,13 @@ function extractDomain(){
     const u = new URL(/^https?:\/\//i.test(v) ? v : 'https://'+v);
     const host = u.hostname.replace(/^www\./,'');
     const p = host.split('.');
-    out.innerHTML=`النطاق: <b dir="ltr" style="display:inline-block">${host}</b><br>
-      <span class="hint">المضيف: ${u.hostname} · الامتداد: ${p.slice(-1)[0]} · النطاق الفرعي: ${p.length>2 ? p.slice(0,-2).join('.') : 'لا يوجد'}<br>
+    /* لاحقات من مستويين: co.uk · com.sa · com.au … */
+    const twoLevel = p.length >= 3 && /^(co|com|org|net|gov|edu|ac|sch)$/.test(p[p.length-2]) && p[p.length-1].length === 2;
+    const suf = twoLevel ? 2 : 1;
+    const base = p.slice(-(suf+1)).join('.');
+    const sub = p.length > suf+1 ? p.slice(0, -(suf+1)).join('.') : 'لا يوجد';
+    out.innerHTML=`النطاق الأساسي: <b dir="ltr" style="display:inline-block">${base}</b><br>
+      <span class="hint">المضيف: ${u.hostname} · الامتداد: ${p.slice(-suf).join('.')} · النطاق الفرعي: ${sub}<br>
       المسار: ${u.pathname || '/'}</span>`;
   }catch(e){ out.innerHTML='<span class="bad">رابط غير صالح</span>'; }
 }
