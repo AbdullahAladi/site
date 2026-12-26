@@ -45,18 +45,20 @@ font-size:13px;font-weight:700;color:#14100A;background:linear-gradient(180deg,#
 .qr{margin-top:12px;text-align:center}
 .qr img{width:190px;height:190px;background:#fff;padding:8px;border-radius:10px}
 .hp-wrap{position:relative}
-.hp{position:absolute;top:calc(100% + 6px);right:0;z-index:60;background:#0E1013;
-border:1px solid rgba(201,166,107,.45);border-radius:12px;padding:10px;min-width:250px;
-max-width:290px;box-shadow:0 22px 48px rgba(0,0,0,.6)}
-.hp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;
-color:var(--gold2);margin-bottom:8px}
-.hp-head button{background:transparent;border:1px solid rgba(201,166,107,.35);color:var(--gold2);
-border-radius:6px;width:26px;height:26px;cursor:pointer;font-size:14px;line-height:1}
-.hp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:12px}
-.hp-grid span{color:#7E7B75;font-size:10px}
-.hp-grid b{padding:6px 0;border-radius:6px;cursor:pointer;font-weight:400;color:#F2EFE9}
-.hp-grid b:hover{background:rgba(201,166,107,.18)}
-.hp-grid b.sel{background:#C9A66B;color:#14100A;font-weight:700}
+/* تقويم بنفس نسق منتقي المتصفح في الفقرة ٣ */
+.hp{position:absolute;top:calc(100% + 6px);right:0;z-index:60;background:#fff;color:#202124;
+border:1px solid #dadce0;border-radius:10px;padding:12px;width:272px;
+box-shadow:0 12px 32px rgba(0,0,0,.35);font-family:"Segoe UI",Roboto,Tahoma,sans-serif}
+.hp-head{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px;
+font-weight:600;color:#202124;margin-bottom:10px}
+.hp-head button{background:none;border:0;color:#5f6368;width:28px;height:28px;border-radius:50%;
+cursor:pointer;font-size:16px;line-height:1}
+.hp-head button:hover{background:#f1f3f4}
+.hp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:12px}
+.hp-grid span{color:#70757a;font-size:10.5px;padding-bottom:4px;font-weight:600}
+.hp-grid b{padding:7px 0;border-radius:50%;cursor:pointer;font-weight:400;color:#202124;font-size:12.5px}
+.hp-grid b:hover{background:#f1f3f4}
+.hp-grid b.sel{background:#1a73e8;color:#fff;font-weight:700}
 .soon{border-style:dashed;opacity:.92}
 .soon .tag{display:inline-block;font-size:10.5px;color:#14100A;background:var(--gold2);border-radius:5px;padding:2px 7px;margin-bottom:6px}
 .note{border:1px dashed var(--line);border-radius:12px;padding:14px;font-size:12px;color:#B9B6AF;margin-top:14px;line-height:1.9}
@@ -139,6 +141,7 @@ a{color:var(--gold2)}
       </div>
       <button class="btn" onclick="h2g()">حوّل إلى ميلادي</button>
       <div class="out" id="hOut"></div>
+      <p class="hint" style="margin:8px 0 0">المرجع: تقويم أم القرى (السعودي الرسمي).</p>
     </section>
 
     <section class="tool">
@@ -307,14 +310,14 @@ function hMonthLen(y,m){
   return a&&b ? Math.round((b-a)/864e5) : 30;
 }
 function renderHP(){
-  $('hpLabel').textContent = HMONTHS[hpM-1]+' '+arN(hpY);
+  $('hpLabel').textContent = HMONTHS[hpM-1]+' '+hpY;
   const first=h2gDate(hpY,hpM,1); const off=first? first.getUTCDay() : 0;
   const len=hMonthLen(hpY,hpM);
   let html=HDAYS.map(d=>`<span>${d}</span>`).join('');
   for(let i=0;i<off;i++) html+='<span></span>';
   for(let d=1;d<=len;d++){
     const sel = hpSel && hpSel.y===hpY && hpSel.m===hpM && hpSel.d===d ? ' class="sel"' : '';
-    html+=`<b${sel} onclick="hpPick(${d})">${arN(d)}</b>`;
+    html+=`<b${sel} onclick="hpPick(${d})">${d}</b>`;
   }
   $('hpGrid').innerHTML=html;
 }
@@ -326,7 +329,7 @@ function hpMove(dir){
 }
 function hpPick(d){
   hpSel={y:hpY,m:hpM,d:d};
-  $('hIn').value = `${arN(d)} ${HMONTHS[hpM-1]} ${arN(hpY)}هـ`;
+  $('hIn').value = `${d} ${HMONTHS[hpM-1]} ${hpY}هـ`;
   hpClose(); $('hOut').innerHTML='';
 }
 $('hIn').addEventListener('click',e=>{ e.stopPropagation(); hpEl().hidden? hpOpen(): hpClose(); });
