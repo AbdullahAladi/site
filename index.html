@@ -308,6 +308,7 @@ function h2gDate(y,m,d){
 }
 const HMONTHS=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
 const HDAYS=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
+const arN=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);
 let hpY=1447, hpM=6, hpSel=null;
 const hpEl=()=>$('hp');
 function hMonthLen(y,m){
@@ -315,14 +316,14 @@ function hMonthLen(y,m){
   return a&&b ? Math.round((b-a)/864e5) : 30;
 }
 function renderHP(){
-  $('hpLabel').textContent = HMONTHS[hpM-1]+' '+hpY;
+  $('hpLabel').textContent = HMONTHS[hpM-1]+' '+arN(hpY);
   const first=h2gDate(hpY,hpM,1); const off=first? first.getUTCDay() : 0;
   const len=hMonthLen(hpY,hpM);
   let html=HDAYS.map(d=>`<span>${d}</span>`).join('');
   for(let i=0;i<off;i++) html+='<span></span>';
   for(let d=1;d<=len;d++){
     const sel = hpSel && hpSel.y===hpY && hpSel.m===hpM && hpSel.d===d ? ' class="sel"' : '';
-    html+=`<b${sel} onclick="hpPick(${d})">${d}</b>`;
+    html+=`<b${sel} onclick="hpPick(${d})">${arN(d)}</b>`;
   }
   $('hpGrid').innerHTML=html;
 }
@@ -334,7 +335,7 @@ function hpMove(dir){
 }
 function hpPick(d){
   hpSel={y:hpY,m:hpM,d:d};
-  $('hIn').value = `${d} ${HMONTHS[hpM-1]} ${hpY}هـ`;
+  $('hIn').value = `${arN(d)} ${HMONTHS[hpM-1]} ${arN(hpY)}هـ`;
   hpClose(); $('hOut').innerHTML='';
 }
 $('hIn').addEventListener('click',e=>{ e.stopPropagation(); hpEl().hidden? hpOpen(): hpClose(); });
