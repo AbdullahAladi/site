@@ -33,6 +33,10 @@ color:var(--txt);border-radius:8px;padding:9px 11px;font-family:inherit;font-siz
 .tool input:focus,.tool textarea:focus,.tool select:focus{border-color:rgba(201,166,107,.55)}
 .tool textarea{min-height:70px;resize:vertical}
 .tool .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tool select{min-height:40px}
+.tool input[type=color]{height:42px;padding:3px;cursor:pointer}
+.tool input[type=checkbox]{width:auto;height:18px}
+
 .btn{margin-top:11px;width:100%;border:0;border-radius:9px;padding:10px;cursor:pointer;font-family:inherit;
 font-size:13px;font-weight:700;color:#14100A;background:linear-gradient(180deg,#DCC08C,#C9A66B)}
 .btn:hover{filter:brightness(1.06)}
@@ -61,7 +65,9 @@ cursor:pointer;font-size:16px;line-height:1}
 .hp-grid b{padding:7px 0;border-radius:50%;cursor:pointer;font-weight:400;color:#202124;font-size:12.5px}
 .hp-grid b:hover{background:#f1f3f4}
 .hp-grid b.sel{background:#1a73e8;color:#fff;font-weight:700}
-@media(max-width:520px){.hero h1{font-size:23px}.tool .row2{grid-template-columns:1fr}}
+@media(max-width:520px){.hero h1{font-size:23px}.tool .row2{grid-template-columns:1fr}
+.tool .hint{font-size:12px}.tool label{font-size:12px}
+.tool input,.tool select,.tool textarea{font-size:14px;min-height:42px}}
 </style>
 <style>
 :root{--sh-ink:#0A0B0D;--sh-gold:#C9A66B;--sh-gold2:#E7D3A8;--sh-cream:#FDFBF6;--sh-dim:#8C8A85}
