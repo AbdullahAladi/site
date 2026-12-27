@@ -5090,8 +5090,9 @@ function pvPrint(){
   function show(on){
     document.body.classList.toggle('viewstats', on);
     pg.hidden=!on;
-    document.title = on? 'إحصاءات الموقع — أدوات مجانية تعمل على متصفحك'
-                      : 'أدوات مجانية تعمل على متصفحك — ٩٦ أداة بلا تسجيل';
+    if(on) document.title = 'إحصاءات الموقع — أدوات مجانية تعمل على متصفحك';
+    else if(!/^\/a\//.test(location.pathname) && !/(?:\?|&)t=/.test(location.search))
+      document.title = 'أدوات مجانية تعمل على متصفحك — ٩٦ أداة بلا تسجيل';
     if(on) window.scrollTo(0,0);
     document.querySelectorAll('.sh-links a').forEach(function(a){ a.classList.remove('on'); });
     const act=document.getElementById(on? 'navStats':'navTools'); if(act) act.classList.add('on');
@@ -5117,8 +5118,9 @@ function pvPrint(){
   function show(on){
     document.body.classList.toggle('viewprivacy', on);
     pg.hidden=!on;
-    document.title = on? 'سياسة الخصوصية — أدوات مجانية تعمل على متصفحك'
-                      : 'أدوات مجانية تعمل على متصفحك — ٩٦ أداة بلا تسجيل';
+    if(on) document.title = 'سياسة الخصوصية — أدوات مجانية تعمل على متصفحك';
+    else if(!/^\/a\//.test(location.pathname) && !/(?:\?|&)t=/.test(location.search))
+      document.title = 'أدوات مجانية تعمل على متصفحك — ٩٦ أداة بلا تسجيل';
     if(on) window.scrollTo(0,0);
     document.querySelectorAll('.sh-links a').forEach(function(a){ a.classList.remove('on'); });
     const act=document.getElementById(on? 'navPriv' : 'navTools');
