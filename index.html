@@ -1131,6 +1131,36 @@ function makeQR(srcId, boxId, kind){
 
 
 
+/* ---------- أرقام عربية-هندية في الحقول الرقمية ---------- */
+function toLatinDigits(v){
+  return String(v==null?'':v)
+    .replace(/[٠-٩]/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); })
+    .replace(/٫/g,'.').replace(/٫/g,'.').replace(/,/g,'');
+}
+function toArabicDigits(v){
+  return String(v==null?'':v)
+    .replace(/[0-9]/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; })
+    .replace(/\./g,'٫');
+}
+function numVal(id){
+  var el=document.getElementById(id);
+  return el? toLatinDigits(el.value) : '';
+}
+function arabizeNumberInputs(){
+  document.querySelectorAll('input[type="number"]').forEach(function(el){
+    el.type='text';
+    el.setAttribute('inputmode','decimal');
+    if(el.value!=='') el.value=toArabicDigits(el.value);
+    if(el.placeholder) el.placeholder=toArabicDigits(el.placeholder);
+    el.addEventListener('input', function(){
+      var pos=el.selectionStart;
+      var fixed=toArabicDigits(toLatinDigits(el.value));
+      if(fixed!==el.value){ el.value=fixed; try{ el.setSelectionRange(pos,pos); }catch(e){} }
+    });
+  });
+}
+arabizeNumberInputs();
+
 /* ---------- نسخ موثوق (مع بديل للبيئات التي تمنع الحافظة) ---------- */
 function copyPlain(text, onDone){
   var finish=function(){ if(onDone) onDone(); };
@@ -1378,7 +1408,7 @@ function weekdayOf(){
   const out=$('wdOut');
   let dt=null;
   if($('wdType').value==='h'){
-    const y=+$('wdHY').value, m=+$('wdHM').value, d=+$('wdHD').value;
+    const y=+numVal('wdHY'), m=+numVal('wdHM'), d=+numVal('wdHD');
     if(!y||!m||!d){ out.innerHTML='<span class="bad">أدخل السنة والشهر واليوم</span>'; return; }
     dt=h2gDate(y,m,d);
     if(!dt){ out.innerHTML='<span class="bad">تاريخ هجري غير موجود</span>'; return; }
@@ -1400,7 +1430,7 @@ function diffDates(){
 }
 
 function addDate(){
-  const v=$('adBase').value, n=parseInt($('adNum').value,10)||0, u=$('adUnit').value, out=$('adOut');
+  const v=$('adBase').value, n=parseInt(numVal('adNum'),10)||0, u=$('adUnit').value, out=$('adOut');
   if(!v){ out.innerHTML='<span class="bad">اختر تاريخاً</span>'; return; }
   const d=new Date(v+'T12:00:00Z');
   if(u==='d') d.setUTCDate(d.getUTCDate()+n);
@@ -1476,7 +1506,7 @@ function convertTz(){
 }
 
 function listHolidays(){
-  const y=parseInt($('holYear').value,10), out=$('holOut');
+  const y=parseInt(numVal('holYear'),10), out=$('holOut');
   if(!y||y<2000||y>2100){ out.innerHTML='<span class="bad">أدخل سنة صحيحة</span>'; return; }
   const items=[];
   const push=(name,date)=>{ if(date && date.getUTCFullYear()===y) items.push([name,date]); };
@@ -1573,7 +1603,7 @@ function numToLatin(){
 
 
 function makeLorem(){
-  const n=Math.min(20,Math.max(1,+$('loN').value||3));
+  const n=Math.min(20,Math.max(1,+numVal('loN')||3));
   const sent=['هذا نص تجريبي يُستخدم لمعاينة التصميم قبل إضافة المحتوى الحقيقي.',
     'الغرض منه قياس طول السطور وتناسب العناوين مع الفقرات.',
     'يمكنك استبداله لاحقاً بنصك الفعلي دون أي تغيير في التنسيق.',
@@ -1598,7 +1628,7 @@ async function compressImg(){
     const ctx=c.getContext('2d');
     if($('icFmt').value==='image/jpeg'){ ctx.fillStyle='#fff'; ctx.fillRect(0,0,c.width,c.height); }
     ctx.drawImage(img,0,0);
-    const q=Math.min(100,Math.max(10,+$('icQ').value||70))/100;
+    const q=Math.min(100,Math.max(10,+numVal('icQ')||70))/100;
     const fmt=$('icFmt').value;
     c.toBlob(function(b){
       const url=URL.createObjectURL(b);
@@ -1621,7 +1651,7 @@ async function resizeImg(){
   const out=$('rsOut');
   try{
     const img=await readImage($('rsFile'));
-    const w=+$('rsW').value||img.naturalWidth, h=+$('rsH').value||img.naturalHeight;
+    const w=+numVal('rsW')||img.naturalWidth, h=+numVal('rsH')||img.naturalHeight;
     const c=document.createElement('canvas'); c.width=w; c.height=h;
     c.getContext('2d').drawImage(img,0,0,w,h);
     c.toBlob(b=>{
@@ -1661,10 +1691,10 @@ async function cropImg(){
   const out=$('crOut');
   try{
     const img=await readImage($('crFile'));
-    const pct=Math.min(100,Math.max(10,+$('crPct').value||80))/100;
+    const pct=Math.min(100,Math.max(10,+numVal('crPct')||80))/100;
     const sw=img.naturalWidth*pct, sh=img.naturalHeight*pct;
     const sx=(img.naturalWidth-sw)/2, sy=(img.naturalHeight-sh)/2;
-    const rot=+$('crRot').value||0;
+    const rot=+numVal('crRot')||0;
     const rot90=(rot===90||rot===270);
     const c=document.createElement('canvas'); c.width=rot90?sh:sw; c.height=rot90?sw:sh;
     const ctx=c.getContext('2d');
@@ -1686,7 +1716,7 @@ async function textOnImage(){
     const c=document.createElement('canvas'); c.width=img.naturalWidth; c.height=img.naturalHeight;
     const ctx=c.getContext('2d'); ctx.drawImage(img,0,0);
     const maxW=c.width*0.92;
-    let size=Math.max(10, +$('itSize').value||48);
+    let size=Math.max(10, +numVal('itSize')||48);
     ctx.font='bold '+size+'px Tajawal, Tahoma, sans-serif';
     let w=ctx.measureText(txt).width;
     if(w>maxW){ size=Math.max(10, Math.floor(size*maxW/w)); ctx.font='bold '+size+'px Tajawal, Tahoma, sans-serif'; w=ctx.measureText(txt).width; }
@@ -1849,7 +1879,7 @@ async function compressPdf(){
 }
 
 function pctCalc(){
-  const p=+$('pc1').value, n=+$('pc2').value, out=$('pcOut2');
+  const p=+numVal('pc1'), n=+numVal('pc2'), out=$('pcOut2');
   if(isNaN(p)||isNaN(n)){ out.innerHTML='<span class="bad">أدخل الرقمين</span>'; return; }
   const r=p*n/100;
   out.innerHTML=arD(p)+'٪ من '+arD(n)+' = <b>'+fmtN(r)+'</b><br><span class="hint">مع الإضافة: '+fmtN(n+r)+' · بعد الخصم: '+fmtN(n-r)+'</span>';
@@ -1857,14 +1887,14 @@ function pctCalc(){
 function fmtN(v){ return Number(v).toLocaleString('ar-EG',{maximumFractionDigits:2}); }
 
 function discountCalc(){
-  const p=+$('dcP').value, d=+$('dcD').value, out=$('dcOut');
+  const p=+numVal('dcP'), d=+numVal('dcD'), out=$('dcOut');
   if(isNaN(p)||isNaN(d)){ out.innerHTML='<span class="bad">أدخل القيمتين</span>'; return; }
   const off=p*d/100, final=p-off;
   out.innerHTML='السعر بعد الخصم: <b>'+fmtN(final)+'</b> ر.س<br><span class="hint">وفّرت: '+fmtN(off)+' ر.س</span>';
 }
 
 function vatCalc(inclusive){
-  const a=+$('vtA').value, r=(+$('vtR').value||15)/100, out=$('vtOut');
+  const a=+numVal('vtA'), r=(+numVal('vtR')||15)/100, out=$('vtOut');
   if(isNaN(a)){ out.innerHTML='<span class="bad">أدخل المبلغ</span>'; return; }
   if(inclusive){
     const base=a/(1+r), tax=a-base;
@@ -1876,7 +1906,7 @@ function vatCalc(inclusive){
 }
 
 function loanCalc(){
-  const P=+$('lnP').value, R=(+$('lnR').value)/1200, Y=+$('lnY').value, out=$('lnOut');
+  const P=+numVal('lnP'), R=(+numVal('lnR'))/1200, Y=+numVal('lnY'), out=$('lnOut');
   if(!P||!Y){ out.innerHTML='<span class="bad">أدخل المبلغ والسنوات</span>'; return; }
   const n=Y*12;
   const pay = R>0 ? P*R/(1-Math.pow(1+R,-n)) : P/n;
@@ -1885,7 +1915,7 @@ function loanCalc(){
 }
 
 function unitCost(){
-  const m=+$('ucM').value||0, f=+$('ucF').value||0, n=+$('ucN').value||0, p=+$('ucP').value||0, out=$('ucOut');
+  const m=+numVal('ucM')||0, f=+numVal('ucF')||0, n=+numVal('ucN')||0, p=+numVal('ucP')||0, out=$('ucOut');
   if(!n){ out.innerHTML='<span class="bad">أدخل عدد الوحدات</span>'; return; }
   const base=m+f/n, sell=base*(1+p/100);
   out.innerHTML='تكلفة الوحدة: <b>'+fmtN(base)+'</b><br>سعر البيع المقترح: <b>'+fmtN(sell)+'</b><br>'+
@@ -1896,7 +1926,7 @@ const CUR=['SAR','USD','EUR','GBP','AED','EGP','KWD','QAR','TRY','INR','PKR','CN
 (function(){ const f=$('cuF'), t=$('cuT'); CUR.forEach(c=>{ f.add(new Option(c,c)); t.add(new Option(c,c)); });
   f.value='SAR'; t.value='USD'; })();
 async function convertCurrency(){
-  const out=$('cuOut'), a=+$('cuA').value, f=$('cuF').value, tt=$('cuT').value;
+  const out=$('cuOut'), a=+numVal('cuA'), f=$('cuF').value, tt=$('cuT').value;
   out.textContent='جارٍ الجلب…';
   try{
     const j=await fetch('https://open.er-api.com/v6/latest/'+f).then(r=>r.json());
@@ -1921,7 +1951,7 @@ function unFill(){
   t.selectedIndex = UNITS_CAT[cat].length > 1 ? 1 : 0;
 }
 function unitConvert(){
-  const cat=$('unCat').value, v=+$('unV').value, out=$('unOut');
+  const cat=$('unCat').value, v=+numVal('unV'), out=$('unOut');
   const fk=$('unF').value, tk=$('unT').value;
   const f=UNITS_CAT[cat].filter(function(u){return u[0]===fk;})[0];
   const t=UNITS_CAT[cat].filter(function(u){return u[0]===tk;})[0];
@@ -1935,21 +1965,21 @@ function unitConvert(){
 unFill();
 
 function tempConvert(){
-  const v=+$('tpV').value, u=$('tpU').value, out=$('tpOut');
+  const v=+numVal('tpV'), u=$('tpU').value, out=$('tpOut');
   if(isNaN(v)){ out.innerHTML='<span class="bad">أدخل قيمة</span>'; return; }
   let c = u==='C' ? v : u==='F' ? (v-32)*5/9 : v-273.15;
   out.innerHTML='<b>'+fmtN(c)+'°C</b> · '+fmtN(c*9/5+32)+'°F · '+fmtN(c+273.15)+' K';
 }
 
 function fuelCalc(){
-  const d=+$('flD').value, c=+$('flC').value, p=+$('flP').value, out=$('flOut');
+  const d=+numVal('flD'), c=+numVal('flC'), p=+numVal('flP'), out=$('flOut');
   if(!d||!c){ out.innerHTML='<span class="bad">أدخل المسافة والاستهلاك</span>'; return; }
   const liters=d*c/100;
   out.innerHTML='الوقود: <b>'+fmtN(liters)+'</b> لتر<br>'+(p? 'التكلفة: <b>'+fmtN(liters*p)+'</b> ر.س':'');
 }
 
 function calories(){
-  const w=+$('clW').value, h=+$('clH').value, a=+$('clA').value, s=$('clS').value, act=+$('clAct').value, out=$('clOut');
+  const w=+numVal('clW'), h=+numVal('clH'), a=+numVal('clA'), s=$('clS').value, act=+numVal('clAct'), out=$('clOut');
   if(!w||!h||!a){ out.innerHTML='<span class="bad">أكمل البيانات</span>'; return; }
   const bmr = 10*w + 6.25*h - 5*a + (s==='m'?5:-161);
   const tdee = bmr*act;
@@ -2063,7 +2093,7 @@ function encDo(mode){
 }
 
 function genPw2(){
-  const n=Math.min(64,Math.max(6,+$('pw2Len').value||16));
+  const n=Math.min(64,Math.max(6,+numVal('pw2Len')||16));
   const sym=$('pw2Sym').checked;
   const chars='abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'+(sym?'!@#$%&*?-_':''); 
   const buf=new Uint32Array(n); crypto.getRandomValues(buf);
@@ -2236,7 +2266,7 @@ function pomoReset(){ clearInterval(pomoT); pomoLeft=1500; pomoPaint(); }
 let tmInt=null;
 function timerStart(){
   clearInterval(tmInt);
-  let left=Math.max(1,+$('tmMin').value||10)*60;
+  let left=Math.max(1,+numVal('tmMin')||10)*60;
   const paint=()=>{ const m=Math.floor(left/60), s=left%60;
     $('tmOut').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'); };
   paint();
@@ -2252,7 +2282,7 @@ function swReset(){ swStop(); swT=0; swPaint(); }
 
 function makeWeek(){
   const days=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
-  const n=+$('wpSlot').value;
+  const n=+numVal('wpSlot');
   let h='<div style="background:#fff;color:#111;border-radius:10px;padding:10px">';
   days.forEach(d=>{
     h+='<div style="margin-bottom:8px"><b>'+d+'</b>';
@@ -2323,21 +2353,21 @@ function saveNote(){ localStorage.setItem('tools_note',$('ntIn').value); $('ntOu
 (function(){ const v=localStorage.getItem('tools_note'); if(v) $('ntIn').value=v; })();
 
 function vatSaudi(){
-  const a=+$('vsA').value, out=$('vsOut');
+  const a=+numVal('vsA'), out=$('vsOut');
   if(isNaN(a)){ out.innerHTML='<span class="bad">أدخل المبلغ</span>'; return; }
   const tax=a*0.15;
   out.innerHTML='المبلغ قبل الضريبة: '+fmtN(a)+'<br>ضريبة ١٥٪: <b>'+fmtN(tax)+'</b><br>الإجمالي: <b>'+fmtN(a+tax)+'</b> ر.س';
 }
 
 function salaryCalc(){
-  const a=+$('sl2A').value, mode=$('sl2M').value, out=$('sl2Out');
+  const a=+numVal('sl2A'), mode=$('sl2M').value, out=$('sl2Out');
   if(!a){ out.innerHTML='<span class="bad">أدخل الراتب</span>'; return; }
   const y = mode==='m'? a*12 : a;
   out.innerHTML='سنوي: <b>'+fmtN(y)+'</b> · شهري: <b>'+fmtN(y/12)+'</b> · يومي (٣٠): '+fmtN(y/360);
 }
 
 function gratuity(){
-  const s=+$('grS').value, y=+$('grY').value, out=$('grOut');
+  const s=+numVal('grS'), y=+numVal('grY'), out=$('grOut');
   if(!s||!y){ out.innerHTML='<span class="bad">أدخل الراتب والسنوات</span>'; return; }
   const first=Math.min(y,5)*s*0.5, rest=Math.max(0,y-5)*s;
   let total=first+rest;
@@ -2361,7 +2391,7 @@ function serviceCalc(){
 async function prayerTimes(){
   const out=$('prOut'); out.textContent='جارٍ الجلب…';
   try{
-    const j=await fetch('https://api.aladhan.com/v1/timingsByCity?city='+$('prCity').value+'&country=SA&method=4').then(r=>r.json());
+    const j=await fetch('https://api.aladhan.com/v1/timingsByCity?city='+numVal('prCity')+'&country=SA&method=4').then(r=>r.json());
     const t=j.data.timings;
     const rows=[['الفجر',t.Fajr],['الشروق',t.Sunrise],['الظهر',t.Dhuhr],['العصر',t.Asr],['المغرب',t.Maghrib],['العشاء',t.Isha]];
     out.innerHTML=rows.map(r=>'<div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(201,166,107,.12);padding:3px 0"><span>'+r[0]+'</span><b dir="ltr">'+r[1]+'</b></div>').join('')+
@@ -2370,7 +2400,7 @@ async function prayerTimes(){
 }
 
 function qiblaDir(){
-  const lat=+$('qbLat').value, lon=+$('qbLon').value, out=$('qbOut');
+  const lat=+numVal('qbLat'), lon=+numVal('qbLon'), out=$('qbOut');
   if(isNaN(lat)||isNaN(lon)){ out.innerHTML='<span class="bad">أدخل الإحداثيات</span>'; return; }
   const KLAT=21.4225*Math.PI/180, KLON=39.8262*Math.PI/180;
   const p1=lat*Math.PI/180, l1=lon*Math.PI/180;
@@ -2390,7 +2420,7 @@ function hijriMethod(){
 }
 
 function tripCost(){
-  const d=+$('tcD').value*(+$('tcR').value), c=+$('tcC').value, p=+$('tcP').value, out=$('tcOut');
+  const d=+numVal('tcD')*(+numVal('tcR')), c=+numVal('tcC'), p=+numVal('tcP'), out=$('tcOut');
   if(!d||!c){ out.innerHTML='<span class="bad">أدخل المسافة والاستهلاك</span>'; return; }
   const liters=d*c/100;
   out.innerHTML='المسافة: '+fmtN(d)+' كم<br>الوقود: '+fmtN(liters)+' لتر<br>التكلفة: <b>'+fmtN(liters*(p||0))+'</b> ر.س';
@@ -2445,7 +2475,7 @@ function getQZ(){ try{ return JSON.parse(localStorage.getItem('tools_qz')||'[]')
 function qzAdd(){
   const q=$('qzQ').value.trim();
   const opts=[$('qz1').value,$('qz2').value,$('qz3').value,$('qz4').value].map(s=>s.trim()).filter(Boolean);
-  const c=+$('qzC').value-1;
+  const c=+numVal('qzC')-1;
   if(!q||opts.length<2||!opts[c]){ $('qzOut').innerHTML='<span class="bad">أكمل السؤال وخيارين على الأقل</span>'; return; }
   const arr=getQZ(); arr.push({q:q,o:opts,c:c}); localStorage.setItem('tools_qz',JSON.stringify(arr));
   $('qzOut').innerHTML='<span class="ok">✓ أُضيف ('+arr.length+' سؤال)</span>';
@@ -2500,7 +2530,7 @@ function mtNext(){
     '<button class="btn" onclick="mtCheck()">تحقق</button></div><span class="hint">سؤال '+(mtN+1)+' من ١٠</span>';
 }
 function mtCheck(){
-  const v=+$('mtzAns').value;
+  const v=+numVal('mtzAns');
   if(v===mtA*mtB) mtScore++;
   mtN++; mtNext();
 }
@@ -2516,7 +2546,7 @@ function stStart(min){
 }
 
 function makeStudyPlan(){
-  const days=Math.max(1,+$('spDays').value||10);
+  const days=Math.max(1,+numVal('spDays')||10);
   const subs=$('spSubs').value.split('\n').map(s=>s.trim()).filter(Boolean);
   if(!subs.length){ $('spPlanOut').innerHTML='<span class="bad">أضف المواد</span>'; return; }
   let h='<div style="background:#fff;color:#111;border-radius:10px;padding:10px">';
@@ -2545,7 +2575,7 @@ function n2w(n){
   return parts.join(' و');
 }
 function numToWords(){
-  const v=parseFloat($('nwIn').value), out=$('nwOut');
+  const v=parseFloat(numVal('nwIn')), out=$('nwOut');
   if(isNaN(v)){ out.innerHTML='<span class="bad">أدخل رقماً</span>'; return; }
   const whole=Math.floor(Math.abs(v)), frac=Math.round((Math.abs(v)-whole)*100);
   let s=(v<0?'سالب ':'')+n2w(whole);
@@ -2614,7 +2644,7 @@ function makeMealWeek(){
 
 function getWater(){ return +(localStorage.getItem('tools_water')||0); }
 function renderWater(){
-  const drank=getWater(), goal=Math.max(1,+$('wcGoal').value||8);
+  const drank=getWater(), goal=Math.max(1,+numVal('wcGoal')||8);
   $('wcOut').innerHTML='<b>'+drank+' / '+goal+'</b><div style="margin-top:6px">'+
     Array.from({length:goal},(_,i)=>'<span style="display:inline-block;width:18px;height:18px;margin:2px;border-radius:4px;background:'+(i<drank?'#7BC98A':'#24262A')+'"></span>').join('')+'</div>';
 }
@@ -2629,7 +2659,7 @@ function randMeal(){
 }
 
 function travelList(){
-  const d=$('tvDest').value.trim()||'الوجهة', n=Math.max(1,+$('tvDays').value||5);
+  const d=$('tvDest').value.trim()||'الوجهة', n=Math.max(1,+numVal('tvDays')||5);
   const base=['جواز السفر والتأشيرة','حجوزات الطيران والفندق','شرائح اتصال أو eSIM','ملابس حسب الطقس','تأمين السفر','نقود/بطاقة دولية','أدوية شخصية'];
   const perDay=['جدول يوم '+1+': الوصول والسكن', 'يوم حر للتنقل', 'زيارة المعالم الرئيسية', 'تجربة مطاعم محلية', 'يوم تسوق'];
   let html='<b>أساسيات '+d+'</b><br>'+base.map(x=>'• '+x).join('<br>');
@@ -2660,7 +2690,7 @@ function makeCard(){
 }
 
 function giftIdeas(){
-  const b=+$('gfBudget').value||200, occ=$('gfOcc').value, out=$('gfOut');
+  const b=+numVal('gfBudget')||200, occ=$('gfOcc').value, out=$('gfOut');
   const tiers={low:['كتاب مختار','عطر صغير','كوب مخصص'],mid:['ساعة يد','حقيبة','جهاز صوتي صغير'],high:['جوال','ساعة ذكية','سفر قصير']};
   const picks = b<150? tiers.low : b<600? tiers.mid : tiers.high;
   const extra = occ==='wedding'? ' + طقم منزلي' : occ==='fake'? ' + إطار شهادة' : occ==='eid'? ' + عيدية أنيقة' : '';
