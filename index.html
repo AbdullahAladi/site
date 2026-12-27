@@ -950,21 +950,37 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="btn" onclick="randWord()">كلمة جديدة</button>
   <div class="out" id="rwOut" style="font-size:18px"></div>
 </section>
+<section class="tool" data-t="قاموس مصطلحات شخصي أضف مصطلحاً وتعريفه، وابحث فيه، واطبع ما تريد." style="position:relative">
+  <h3>٧٨ · قاموس مصطلحات شخصي</h3>
+  <p class="hint">أضف مصطلحاً وتعريفه، وابحث فيه، واطبع ما تريد.</p>
+  <div class="row2">
+    <div><label>المصطلح</label><input id="gsTerm" placeholder="مثال: التضخم"></div>
+    <div><label>التعريف</label><input id="gsDef" placeholder="مثال: ارتفاع الأسعار"></div>
+  </div>
+  <button class="btn" onclick="gsAdd()">إضافة</button>
+  <label style="margin-top:10px">بحث</label>
+  <input id="gsSearch" oninput="gsRender()" placeholder="ابحث في مصطلحاتك…">
+  <div class="out" id="gsList"></div>
+  <div class="row2" style="margin-top:8px">
+    <button class="btn ghost" onclick="gsCount()">عدد المصطلحات</button>
+    <button class="btn" onclick="gsPrint()">طباعة الكل</button>
+  </div>
+</section>
 <section class="tool" data-t="أداة تدريب على جدول الضرب أسئلة متتالية مع نتيجة فورية." style="position:relative">
-  <h3>٧٨ · أداة تدريب على جدول الضرب</h3>
+  <h3>٧٩ · أداة تدريب على جدول الضرب</h3>
   <p class="hint">أسئلة متتالية مع نتيجة فورية.</p>
   <button class="btn" onclick="mtStart()">ابدأ التدريب</button>
   <div class="out" id="mtzOut"></div>
 </section>
 <section class="tool" data-t="مؤقّت جلسة مذاكرة ٤٥ دقيقة مذاكرة ثم ١٠ راحة." style="position:relative">
-  <h3>٧٩ · مؤقّت جلسة مذاكرة</h3>
+  <h3>٨٠ · مؤقّت جلسة مذاكرة</h3>
   <p class="hint">٤٥ دقيقة مذاكرة ثم ١٠ راحة.</p>
   <button class="btn" onclick="stStart(45)">مذاكرة ٤٥ د</button>
   <button class="btn ghost" onclick="stStart(10)">راحة ١٠ د</button>
   <div class="out" id="stOut" style="font-size:26px;text-align:center;font-weight:700"></div>
 </section>
 <section class="tool" data-t="منشئ جدول مذاكرة قبل الاختبارات يوزّع المواد على الأيام المتبقية." style="position:relative">
-  <h3>٨٠ · منشئ جدول مذاكرة قبل الاختبارات</h3>
+  <h3>٨١ · منشئ جدول مذاكرة قبل الاختبارات</h3>
   <p class="hint">يوزّع المواد على الأيام المتبقية.</p>
   <label>الأيام المتبقية</label><input id="spDays" type="number" value="10">
   <label>المواد (سطر لكل مادة)</label><textarea id="spSubs" placeholder="رياضيات\nعلوم\nلغة عربية"></textarea>
@@ -972,20 +988,20 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="spPlanOut"></div>
 </section>
 <section class="tool" data-t="تحويل الأرقام إلى كلمات عربية حتى الملايين، مع الكسور." style="position:relative">
-  <h3>٨١ · تحويل الأرقام إلى كلمات عربية</h3>
+  <h3>٨٢ · تحويل الأرقام إلى كلمات عربية</h3>
   <p class="hint">حتى الملايين، مع الكسور.</p>
   <label>الرقم</label><input id="nwIn" type="number" placeholder="12345">
   <button class="btn" onclick="numToWords()">حوّل</button>
   <div class="out" id="nwOut"></div>
 </section>
 <section class="tool" data-t="تدريب على الكتابة السريعة ٦٠ ثانية: الكلمات في الدقيقة." style="position:relative">
-  <h3>٨٢ · تدريب على الكتابة السريعة</h3>
+  <h3>٨٣ · تدريب على الكتابة السريعة</h3>
   <p class="hint">٦٠ ثانية: الكلمات في الدقيقة.</p>
   <button class="btn" onclick="startTyping()">ابدأ ٦٠ ثانية</button>
   <div class="out" id="tp2Out"></div>
 </section>
 <section class="tool" data-t="قائمة مفردات يومية قابلة للحفظ أضف مفرداتك وراجعها لاحقاً." style="position:relative">
-  <h3>٨٣ · قائمة مفردات يومية قابلة للحفظ</h3>
+  <h3>٨٤ · قائمة مفردات يومية قابلة للحفظ</h3>
   <p class="hint">أضف مفرداتك وراجعها لاحقاً.</p>
   <div class="row2">
     <div><label>الكلمة</label><input id="vbW" placeholder="word" dir="ltr"></div>
@@ -995,25 +1011,18 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="vbOut"></div>
 </section>
 <section class="tool" data-t="مخطّط وجبات أسبوعي جدول فارغ جاهز للتعبئة والطباعة." style="position:relative">
-  <h3>٨٤ · مخطّط وجبات أسبوعي</h3>
+  <h3>٨٥ · مخطّط وجبات أسبوعي</h3>
   <p class="hint">جدول فارغ جاهز للتعبئة والطباعة.</p>
   <button class="btn" onclick="makeMealWeek()">أنشئ الجدول</button>
   <div class="out" id="mpOut"></div>
 </section>
 <section class="tool" data-t="قائمة شرب ماء مع تذكيرات أهدافك اليومية وتقدّمك محفوظ." style="position:relative">
-  <h3>٨٥ · قائمة شرب ماء مع تذكيرات</h3>
+  <h3>٨٦ · قائمة شرب ماء مع تذكيرات</h3>
   <p class="hint">أهدافك اليومية وتقدّمك محفوظ.</p>
   <label>عدد الأكواب المستهدف</label><input id="wcGoal" type="number" value="8">
   <button class="btn" onclick="waterAdd()">سجّل كوباً</button>
   <button class="btn ghost" onclick="waterReset()">تصفير اليوم</button>
   <div class="out" id="wcOut"></div>
-</section>
-<section class="tool" data-t="أداة اختيار وجبة عشوائية حسم التردد بضغطة." style="position:relative">
-  <h3>٨٦ · أداة اختيار وجبة عشوائية</h3>
-  <p class="hint">حسم التردد بضغطة.</p>
-  <label>اختياراتك (فاصلة)</label><input id="rmIn" placeholder="كبسة، برجر، مشاوي…">
-  <button class="btn" onclick="randMeal()">اختر</button>
-  <div class="out" id="rmMealOut"></div>
 </section>
 <section class="tool" data-t="منشئ قائمة سفر حسب الوجهة والمدة قائمة أساسية تُبنى على الأيام." style="position:relative">
   <h3>٨٧ · منشئ قائمة سفر حسب الوجهة والمدة</h3>
@@ -2679,6 +2688,47 @@ function randWord(){
   $('rwOut').innerHTML='<b dir="ltr">'+w[0]+'</b><br><span class="hint">'+w[1]+'</span>';
 }
 
+function gsGet(){ try{ return JSON.parse(localStorage.getItem('tools_gloss')||'[]'); }catch(e){ return []; } }
+function gsSave(a){ localStorage.setItem('tools_gloss', JSON.stringify(a)); }
+function gsMatch(t, q){ return !q || t.x.indexOf(q)>=0 || (t.d||'').indexOf(q)>=0; }
+function gsRender(){
+  const q=($('gsSearch').value||'').trim();
+  const a=gsGet().filter(function(t){ return gsMatch(t,q); });
+  $('gsList').innerHTML = a.length ? a.map(function(t){
+    return '<div style="display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid rgba(201,166,107,.12)">'+
+      '<div><b>'+t.x.replace(/</g,'&lt;')+'</b><div class="hint" style="margin:2px 0 0">'+(t.d||'').replace(/</g,'&lt;')+'</div></div>'+
+      '<b style="color:#E88A8A;cursor:pointer;padding:0 6px" onclick="gsDel(&quot;'+encodeURIComponent(t.x)+'&quot;)">×</b></div>';
+  }).join('') : '<span class="hint">'+(q? 'لا نتائج مطابقة' : 'لا مصطلحات بعد — أضف أول مصطلح أعلاه')+'</span>';
+}
+function gsAdd(){
+  const x=$('gsTerm').value.trim(), d=$('gsDef').value.trim();
+  if(!x) return;
+  const a=gsGet();
+  if(a.some(function(t){ return t.x===x; })){ $('gsTerm').value=''; return; }
+  a.unshift({x:x, d:d});
+  gsSave(a); $('gsTerm').value=''; $('gsDef').value=''; gsRender();
+}
+function gsDel(enc){
+  const x=decodeURIComponent(enc);
+  gsSave(gsGet().filter(function(t){ return t.x!==x; }));
+  gsRender();
+}
+function gsCount(){
+  const n=gsGet().length;
+  $('gsList').insertAdjacentHTML('afterbegin','<div class="hint" id="gsCnt">لديك '+arD(n)+' مصطلحاً محفوظاً</div>');
+  setTimeout(function(){ const e=document.getElementById('gsCnt'); if(e) e.remove(); }, 2500);
+}
+function gsPrint(){
+  const a=gsGet();
+  if(!a.length) return;
+  const rows=a.map(function(t){
+    return '<div style="padding:6px 0;border-bottom:1px solid #ddd"><b>'+t.x+'</b>'+
+      (t.d? '<div style="color:#555;font-size:12px;margin-top:2px">'+t.d+'</div>' : '')+'</div>';
+  }).join('');
+  printCustom('قاموس المصطلحات', gDate(new Date())+' · '+arD(a.length)+' مصطلحاً', rows);
+}
+gsRender();
+
 let mtA=0, mtB=0, mtScore=0, mtN=0;
 function mtStart(){ mtScore=0; mtN=0; mtNext(); }
 function mtNext(){
@@ -2794,12 +2844,6 @@ function renderWater(){
 function waterAdd(){ localStorage.setItem('tools_water', getWater()+1); renderWater(); }
 function waterReset(){ localStorage.setItem('tools_water', 0); renderWater(); }
 renderWater();
-
-function randMeal(){
-  const a=$('rmIn').value.split(/[،,]/).map(s=>s.trim()).filter(Boolean);
-  if(!a.length){ $('rmMealOut').innerHTML='<span class="bad">أضف خيارات</span>'; return; }
-  $('rmMealOut').innerHTML='<b>'+a[Math.floor(Math.random()*a.length)]+'</b>';
-}
 
 function travelList(){
   const d=$('tvDest').value.trim()||'الوجهة', n=Math.max(1,+numVal('tvDays')||5);
