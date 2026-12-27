@@ -573,10 +573,16 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="btn" onclick="convertCurrency()">حوّل</button>
   <div class="out" id="cuOut"></div>
 </section>
-<section class="tool" data-t="تحويل وحدات الطول والوزن والحجم كم · ميل · كجم · لتر · جالون." style="position:relative">
+<section class="tool" data-t="تحويل وحدات الطول والوزن والحجم اختر الفئة أولاً (طول · وزن · حجم) ثم حوّل داخل نفس الفئة فقط." style="position:relative">
   <h3>٤٣ · تحويل وحدات الطول والوزن والحجم</h3>
-  <p class="hint">كم · ميل · كجم · لتر · جالون.</p>
-  <label>القيمة</label><input id="unV" type="number" placeholder="10">
+  <p class="hint">اختر الفئة أولاً (طول · وزن · حجم) ثم حوّل داخل نفس الفئة فقط.</p>
+  <label>الفئة</label>
+  <select id="unCat" onchange="unFill()">
+    <option value="len">الطول</option>
+    <option value="wt">الوزن</option>
+    <option value="vol">الحجم</option>
+  </select>
+  <label>القيمة</label><input id="unV" type="number" placeholder="مثال: ١٠">
   <div class="row2">
     <div><label>من</label><select id="unF"></select></div>
     <div><label>إلى</label><select id="unT"></select></div>
@@ -1840,16 +1846,33 @@ async function convertCurrency(){
   }catch(e){ out.innerHTML='<span class="bad">تعذّر جلب الأسعار</span>'; }
 }
 
-const UNITS2={km:['كيلومتر',1000],m:['متر',1],cm:['سنتيمتر',0.01],mi:['ميل',1609.344],ft:['قدم',0.3048],
-kg:['كيلوجرام',1],g:['جرام',0.001],lb:['رطل',0.45359237],l:['لتر',1],ml:['مليلتر',0.001],gal:['جالون',3.78541]};
-(function(){ const f=$('unF'), t=$('unT');
-  Object.entries(UNITS2).forEach(([k,v])=>{ f.add(new Option(v[0],k)); t.add(new Option(v[0],k)); });
-  t.value='mi'; })();
-function unitConvert(){
-  const v=+$('unV').value, a=UNITS2[$('unF').value], b=UNITS2[$('unT').value], out=$('unOut');
-  if(isNaN(v)){ out.innerHTML='<span class="bad">أدخل قيمة</span>'; return; }
-  out.innerHTML='<b>'+fmtN(v*a[1]/b[1])+'</b> '+b[0];
+const UNITS_CAT = {
+  len: [ ['km','كيلومتر',1000], ['m','متر',1], ['cm','سنتيمتر',0.01], ['mm','مليمتر',0.001],
+         ['mi','ميل',1609.344], ['ft','قدم',0.3048], ['in','إنش',0.0254] ],
+  wt:  [ ['t','طن',1000000], ['kg','كيلوجرام',1000], ['g','جرام',1],
+         ['lb','رطل',453.59237], ['oz','أونصة',28.349523125] ],
+  vol: [ ['l','لتر',1], ['ml','مليلتر',0.001], ['gal','جالون أمريكي',3.785411784],
+         ['galuk','جالون بريطاني',4.54609], ['cup','كوب',0.2365882365] ]
+};
+function unFill(){
+  const cat=$('unCat').value, f=$('unF'), t=$('unT');
+  f.innerHTML=''; t.innerHTML='';
+  UNITS_CAT[cat].forEach(function(u){ f.add(new Option(u[1],u[0])); t.add(new Option(u[1],u[0])); });
+  t.selectedIndex = UNITS_CAT[cat].length > 1 ? 1 : 0;
 }
+function unitConvert(){
+  const cat=$('unCat').value, v=+$('unV').value, out=$('unOut');
+  const fk=$('unF').value, tk=$('unT').value;
+  const f=UNITS_CAT[cat].filter(function(u){return u[0]===fk;})[0];
+  const t=UNITS_CAT[cat].filter(function(u){return u[0]===tk;})[0];
+  if(!f || !t){ out.innerHTML='<span class="bad">اختر وحدتين من نفس الفئة</span>'; return; }
+  if(isNaN(v)){ out.innerHTML='<span class="bad">أدخل قيمة رقمية</span>'; return; }
+  if(fk===tk){ out.innerHTML='<span class="hint">الوحدتان متطابقتان — النتيجة نفس القيمة</span>'; }
+  const res = v*f[2]/t[2];
+  out.innerHTML='<b>'+fmtN(res)+'</b> '+t[1]+
+    '<br><span class="hint">'+fmtN(v)+' '+f[1]+' = '+fmtN(res)+' '+t[1]+'</span>';
+}
+unFill();
 
 function tempConvert(){
   const v=+$('tpV').value, u=$('tpU').value, out=$('tpOut');
