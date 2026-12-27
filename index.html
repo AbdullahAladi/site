@@ -2707,7 +2707,7 @@ function fcAdd(){
   const q=$('fcQ').value.trim(), a=$('fcA').value.trim();
   if(!q||!a) return;
   const arr=getFC(); arr.push({q:q,a:a}); localStorage.setItem('tools_fc',JSON.stringify(arr));
-  $('fcQ').value=''; $('fcA').value=''; $('fcOut').innerHTML='<span class="ok">✓ أُضيفت ('+arD(arr.length)+')</span>';
+  $('fcQ').value=''; $('fcA').value=''; $('fcOut').innerHTML='<span class="ok">✓ أُضيفت · البطاقات: '+arD(arr.length)+'</span>';
 }
 let fcIdx=0;
 function fcReview(){
@@ -2727,7 +2727,7 @@ function qzAdd(){
   const c=+numVal('qzC')-1;
   if(!q||opts.length<2||!opts[c]){ $('qzOut').innerHTML='<span class="bad">أكمل السؤال وخيارين على الأقل</span>'; return; }
   const arr=getQZ(); arr.push({q:q,o:opts,c:c}); localStorage.setItem('tools_qz',JSON.stringify(arr));
-  $('qzOut').innerHTML='<span class="ok">✓ أُضيف ('+arD(arr.length)+' سؤال)</span>';
+  $('qzOut').innerHTML='<span class="ok">✓ أُضيف · الأسئلة: '+arD(arr.length)+'</span>';
 }
 let qzState=null;
 function qzStart(){
