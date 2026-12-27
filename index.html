@@ -872,7 +872,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
     <option value="civil">إسلامي مدني (تقديري)</option>
   </select>
   <label>تاريخ ميلادي ← هجري</label><input id="hmG" type="date">
-  <button class="btn" onclick="g2h()">حوّل إلى هجري</button>
+  <button class="btn" onclick="hmG2H()">حوّل إلى هجري</button>
   <div class="row2" style="margin-top:10px">
     <div><label>سنة هجرية</label><input id="hmY" type="text" inputmode="numeric" placeholder="١٤٤٧"></div>
     <div><label>شهر</label><input id="hmM" type="text" inputmode="numeric" placeholder="٦"></div>
@@ -1174,13 +1174,13 @@ function makeQR(srcId, boxId, kind){
   const row=(k,val)=>'<div class="kv"><b>'+k+'</b><span>'+String(val).replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span></div>';
   if(kind === 'text'){
     qrImage(box, v, 'QR', 'qr.png',
-      '<b>نص</b> · '+v.length+' حرفاً',
-      row('النص', v) + row('عدد الأحرف', v.length) + row('عدد الأسطر', v.split(/\n/).length));
+      '<b>نص</b> · '+arD(v.length)+' حرفاً',
+      row('النص', v) + row('عدد الأحرف', arD(v.length)) + row('عدد الأسطر', arD(v.split(/\n/).length)));
   }else{
     let host=''; try{ host = new URL(v).hostname; }catch(e){ host=''; }
     qrImage(box, v, 'QR', 'qr.png',
       '<b dir="ltr">'+v+'</b>',
-      row('الرابط', v) + (host? row('النطاق', host):'') + row('عدد الأحرف', v.length));
+      row('الرابط', v) + (host? row('النطاق', host):'') + row('عدد الأحرف', arD(v.length)));
   }
 }
 
@@ -1471,7 +1471,8 @@ function hpRender(){
 function g2h(){
   const v=$('gIn').value, out=$('gOut');
   if(!v){ out.innerHTML='<span class="bad">اختر التاريخ</span>'; return; }
-  out.innerHTML='<b>'+fmt(new Date(v+'T12:00:00Z'))+'</b>';
+  const d=new Date(v+'T12:00:00Z');
+  out.innerHTML='<b>'+hDate(d)+'</b><br><span class="hint">'+gDay(d)+' · '+gDate(d)+'م — تقويم أم القرى</span>';
 }
 
 function wdToggle(){
@@ -1659,7 +1660,7 @@ function dedupeLines(){
   const joiner = (mode==='line') ? NL : (mode==='word' ? ' ' : '، ');
   const summary = removed
     ? '<span class="ok">تم حذف '+arD(removed)+' مكرراً · بقي '+arD(kept.length)+'</span>'
-    : '<span class="hint">لا يوجد تكرار · العدد '+kept.length+'</span>';
+    : '<span class="hint">لا يوجد تكرار · العدد '+arD(kept.length)+'</span>';
   out.innerHTML = summary + '<div style="margin-top:8px;white-space:pre-wrap">'+kept.join(joiner).replace(/</g,'&lt;')+'</div>';
 }
 
@@ -1882,7 +1883,7 @@ async function imagesToPdf(){
   const out=$('ipOut');
   const files=[].slice.call($('ipFiles').files||[]);
   if(!files.length){ out.innerHTML='<span class="bad">اختر صوراً أولاً</span>'; return; }
-  out.innerHTML='جارٍ التجهيز… (0/'+files.length+')';
+  out.innerHTML='جارٍ التجهيز… (٠/'+arD(files.length)+')';
   try{
     await loadScript('/pdf-lib.js');
     const PDFLib=window.PDFLib;
@@ -1905,7 +1906,7 @@ async function imagesToPdf(){
       page.drawImage(emb,{x:(dims[0]-emb.width*scale)/2, y:(dims[1]-emb.height*scale)/2,
         width:emb.width*scale, height:emb.height*scale});
       done++;
-      out.innerHTML='جارٍ التجهيز… ('+done+'/'+files.length+')';
+      out.innerHTML='جارٍ التجهيز… ('+arD(done)+'/'+arD(files.length)+')';
     }
     const data=await pdf.save();
     const url=URL.createObjectURL(new Blob([data],{type:'application/pdf'}));
@@ -2526,13 +2527,13 @@ function hijriParts(ms, cal){
   const get=function(k){ const p=parts.filter(function(x){return x.type===k;})[0]; return p? p.value : ''; };
   return {y:parseInt(get('year'),10), m:parseInt(get('month'),10), d:parseInt(get('day'),10)};
 }
-function g2h(){
+function hmG2H(){
   const v=$('hmG').value, out=$('hmOut');
   if(!v){ out.innerHTML='<span class="bad">اختر تاريخاً ميلادياً</span>'; return; }
   const d=new Date(v+'T00:00:00Z'), h=hijriParts(d.getTime(), hmCal());
   $('hmY').value=toArabicDigits(h.y); $('hmM').value=toArabicDigits(h.m); $('hmD').value=toArabicDigits(h.d);
   out.innerHTML='<b>'+arD(h.d)+' '+(HM_AR[h.m-1]||'')+' '+arD(h.y)+'هـ</b><br>'+
-    '<span class="hint">الموافق '+v+'م · '+(hmCal()==='islamic-civil'?'طريقة الإسلامي المدني':'تقويم أم القرى')+'</span>';
+    '<span class="hint">الموافق '+toArabicDigits(v)+'م · '+(hmCal()==='islamic-civil'?'طريقة الإسلامي المدني':'تقويم أم القرى')+'</span>';
 }
 function h2g(){
   const out=$('hmOut');
@@ -2716,7 +2717,7 @@ function fcReview(){
   const c=arr[fcIdx];
   $('fcOut').innerHTML='<div style="padding:8px;border:1px solid rgba(201,166,107,.3);border-radius:8px">'+
     '<b>'+c.q+'</b><br><span class="hint" id="fcAns" style="filter:blur(5px);cursor:pointer" onclick="this.style.filter=\'none\'">'+c.a+'</span>'+
-    '</div><span class="hint">اضغط الجواب لكشفه · '+arr.length+' بطاقة</span>';
+    '</div><span class="hint">اضغط الجواب لكشفه · '+arD(arr.length)+' بطاقة</span>';
 }
 
 function getQZ(){ try{ return JSON.parse(localStorage.getItem('tools_qz')||'[]'); }catch(e){ return []; } }
@@ -2726,7 +2727,7 @@ function qzAdd(){
   const c=+numVal('qzC')-1;
   if(!q||opts.length<2||!opts[c]){ $('qzOut').innerHTML='<span class="bad">أكمل السؤال وخيارين على الأقل</span>'; return; }
   const arr=getQZ(); arr.push({q:q,o:opts,c:c}); localStorage.setItem('tools_qz',JSON.stringify(arr));
-  $('qzOut').innerHTML='<span class="ok">✓ أُضيف ('+arr.length+' سؤال)</span>';
+  $('qzOut').innerHTML='<span class="ok">✓ أُضيف ('+arD(arr.length)+' سؤال)</span>';
 }
 let qzState=null;
 function qzStart(){
@@ -2736,7 +2737,7 @@ function qzStart(){
 }
 function qzShow(){
   const s=qzState, cur=s.arr[s.i];
-  if(!cur){ $('qzOut').innerHTML='<b>النتيجة: '+s.score+' من '+s.arr.length+'</b>'; qzState=null; return; }
+  if(!cur){ $('qzOut').innerHTML='<b>النتيجة: '+arD(s.score)+' من '+arD(s.arr.length)+'</b>'; qzState=null; return; }
   $('qzOut').innerHTML='<b>'+cur.q+'</b><br>'+cur.o.map((o,i)=>
     '<button class="btn ghost" style="margin-top:6px" onclick="qzAnswer('+i+')">'+o+'</button>').join('');
 }
