@@ -728,9 +728,9 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="btn ghost" onclick="copyNode('mtOut', this)">انسخ الوسوم</button>
   <div class="hint" id="mtWarn" style="margin-top:6px"></div>
 </section>
-<section class="tool" data-t="اختبار سرعة تحميل صفحة ويب زمن الاستجابة وحجم الصفحة من خادمنا." style="position:relative">
+<section class="tool" data-t="اختبار سرعة تحميل صفحة ويب زمن الاستجابة وحجم صفحة HTML، مع تقييم في سطر واحد." style="position:relative">
   <h3>٥٦ · اختبار سرعة تحميل صفحة ويب</h3>
-  <p class="hint">زمن الاستجابة وحجم الصفحة من خادمنا.</p>
+  <p class="hint">زمن الاستجابة وحجم صفحة HTML، مع تقييم في سطر واحد.</p>
   <label>الرابط</label><input id="psUrl" placeholder="https://example.com" dir="ltr">
   <button class="btn" onclick="pageSpeed()">اختبر</button>
   <div class="out" id="pslOut"></div>
@@ -2186,16 +2186,26 @@ mtCount();
 
 async function pageSpeed(){
   const u=$('psUrl').value.trim(), out=$('pslOut');
-  if(!/^https?:\/\//i.test(u)){ out.innerHTML='<span class="bad">اكتب رابطاً كاملاً</span>'; return; }
+  if(!(u.indexOf('http://')===0 || u.indexOf('https://')===0)){ out.innerHTML='<span class="bad">اكتب رابطاً كاملاً يبدأ بـ https://</span>'; return; }
   out.textContent='جارٍ القياس…';
   try{
-    const j=await fetch('/api/perf?url='+encodeURIComponent(u)).then(r=>r.json());
+    const j=await fetch('/api/perf?url='+encodeURIComponent(u)).then(function(r){ return r.json(); });
     if(!j.ok){ out.innerHTML='<span class="bad">'+(j.error||'تعذّر القياس')+'</span>'; return; }
-    const kb=Math.round(j.bytes/1024);
-    const grade = j.ms<800 && kb<500 ? 'سريعة' : j.ms<2000 && kb<1500 ? 'متوسطة' : 'بطيئة';
-    out.innerHTML='زمن الاستجابة: <b>'+j.ms+' ms</b><br>حجم HTML: <b>'+kb+' KB</b><br>'+
-      '<span class="hint">التقييم: '+grade+' · الحالة: '+j.status+(j.own?' · فحص داخلي':'')+'</span>';
-  }catch(e){ out.innerHTML='<span class="bad">تعذّر القياس</span>'; }
+    const kb=Math.round(j.bytes/1024), ms=j.ms;
+    if(j.status>=400){
+      out.innerHTML='<span class="bad">الموقع رفض القياس (رمز '+arD(j.status)+')</span>'+
+        '<br><span class="hint">بعض المواقع تحجب الفحص الآلي — جرّب رابطاً آخر.</span>';
+      return;
+    }
+    let grade, line;
+    if(ms<800 && kb<500){ grade='سريعة'; line='تفتح في أقل من ثانية وحجمها صغير.'; }
+    else if(ms<2000 && kb<1500){ grade='متوسطة'; line='تفتح في نحو ثانية أو ثانيتين.'; }
+    else { grade='بطيئة'; line='تحتاج أكثر من ثانيتين أو حجمها كبير.'; }
+    out.innerHTML='زمن الاستجابة: <b>'+arD(ms)+' مللي ثانية</b><br>'+
+      'حجم صفحة HTML: <b>'+arD(kb)+' كيلوبايت</b><br>'+
+      '<span class="hint">الحالة: '+arD(j.status)+'</span>'+
+      '<div style="margin-top:8px"><b>التقييم: '+grade+'</b> — '+line+'</div>';
+  }catch(e){ out.innerHTML='<span class="bad">تعذّر القياس — تحقق من الرابط أو اتصالك</span>'; }
 }
 
 function getTasks(){ try{ return JSON.parse(localStorage.getItem('tools_tasks')||'[]'); }catch(e){ return []; } }
