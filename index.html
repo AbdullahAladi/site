@@ -2472,6 +2472,7 @@ function encDo(mode){
   }catch(e){
     out.textContent='';
     if(e.message==='url') st.innerHTML='<span class="bad">✗ ترميز URL غير مكتمل — كل ‎%‎ يجب أن يتبعه رمزان (مثل %D9)</span>';
+    else if(e instanceof URIError) st.innerHTML='<span class="bad">✗ تسلسل URL ناقص أو بايت غير مكتمل — تأكد أن النص منسوخ كاملاً (مثل %D8 وحده لا يكفي)</span>';
     else st.innerHTML='<span class="bad">✗ هذا النص ليس Base64 صالحاً — تأكد أنك نسخته كاملاً (حروف إنجليزية وأرقام و= فقط)</span>';
   }
 }
@@ -2578,7 +2579,7 @@ function makeMeta(){
   const t=$('mtT').value.trim(), d=$('mtD').value.trim(), u=$('mtU').value.trim();
   const out=$('mtOut'), warn=$('mtWarn');
   if(!t){ out.textContent=''; warn.innerHTML='<span class="bad">اكتب عنوان الصفحة أولاً</span>'; return; }
-  const esc=function(s){ return s.split('"').join('&quot;'); };
+  const esc=function(s){ return s.split('&').join('&amp;').split('"').join('&quot;').split('<').join('&lt;').split('>').join('&gt;'); };
   const tags=[
     '<title>'+esc(t)+'</title>',
     '<meta name="description" content="'+esc(d)+'">',
@@ -2592,6 +2593,7 @@ function makeMeta(){
   out.textContent=tags.join(String.fromCharCode(10));
   const msgs=[];
   if(t.length>60) msgs.push('العنوان '+arD(t.length)+' حرفاً — جوجل يقطع ما بعد ٦٠');
+  if(!d) msgs.push('أضف وصفاً — وسم الوصف فارغ ويضعف ظهورك في جوجل');
   if(d.length>160) msgs.push('الوصف '+arD(d.length)+' حرفاً — الأفضل أقل من ١٦٠');
   if(d.length && d.length<50) msgs.push('الوصف قصير — أضف تفصيلاً يجذب النقر');
   if(!u) msgs.push('أضف رابط الصفحة لتعمل وسوم canonical و og:url');
@@ -2634,7 +2636,15 @@ function renderTasks(){
     ' onchange="toggleTask('+i+')"><span style="flex:1;'+(t.d?'text-decoration:line-through;opacity:.6':'')+'">'+t.x.replace(/</g,'&lt;')+'</span>'+
     '<b style="cursor:pointer;color:#E88A8A" onclick="delTask('+i+')">×</b></div>').join('') : '<span class="hint">لا مهام بعد</span>';
 }
-function addTask(){ const v=$('tkNew').value.trim(); if(!v) return; const a=getTasks(); a.push({x:v,d:false}); saveTasks(a); $('tkNew').value=''; renderTasks(); }
+function addTask(){ const v=$('tkNew').value.trim();
+  if(!v){
+    if(!document.getElementById('tkWarn')){
+      $('tkList').insertAdjacentHTML('beforeend','<div class="bad" id="tkWarn">اكتب نص المهمة أولاً</div>');
+      setTimeout(function(){ const w=document.getElementById('tkWarn'); if(w) w.remove(); },2500);
+    }
+    return;
+  }
+  const a=getTasks(); a.push({x:v,d:false}); saveTasks(a); $('tkNew').value=''; renderTasks(); }
 function toggleTask(i){ const a=getTasks(); a[i].d=!a[i].d; saveTasks(a); renderTasks(); }
 function delTask(i){ const a=getTasks(); a.splice(i,1); saveTasks(a); renderTasks(); }
 function clearTasks(){ saveTasks(getTasks().filter(t=>!t.d)); renderTasks(); }
