@@ -1097,6 +1097,26 @@ function makeQR(srcId, boxId, kind){
 }
 
 
+
+/* ---------- طباعة عنصر واحد فقط (تعمل على الجوال أيضاً) ---------- */
+function printHtml(title, inner){
+  const css = 'body{font-family:Tahoma,Arial,sans-serif;color:#111;padding:10px}'+
+    'h2{text-align:center;font-size:16px;margin:0 0 10px}'+
+    'table{width:100%;border-collapse:collapse}td,th{border:1px solid #999;padding:5px;text-align:center;font-size:11px}'+
+    '.calprint div{font-size:10px!important}@page{size:A4;margin:10mm}';
+  const html='<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'+
+    '<title>'+(title||'طباعة')+'</title><style>'+css+'</style></head><body>'+
+    (title? '<h2>'+title+'</h2>':'')+inner+'<'+'/body><'+'/html>';
+  const f=document.createElement('iframe');
+  f.setAttribute('aria-hidden','true');
+  f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
+  document.body.appendChild(f);
+  const d=f.contentWindow.document; d.open(); d.write(html); d.close();
+  const go=()=>{ try{ f.contentWindow.focus(); f.contentWindow.print(); }catch(e){} };
+  if(f.contentWindow.document.readyState==='complete') setTimeout(go,150); else f.onload=()=>setTimeout(go,150);
+  setTimeout(()=>{ try{ f.remove(); }catch(e){} }, 60000);
+}
+
 /* ---------- تنسيق تواريخ مستقل عن تقويم المتصفح ---------- */
 const GMONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const GDAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
@@ -1419,6 +1439,14 @@ function listHolidays(){
 
 (function(){ const m=$('cpMonth'); const names=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
  names.forEach((n,i)=>m.add(new Option(n,i))); })();
+function printCalendar(){
+  const title=$('cpMonth').selectedOptions[0].text+' '+$('cpYear').value;
+  const node=document.querySelector('#cpOut .calprint');
+  if(!node){ $('cpOut').innerHTML='<span class="bad">أنشئ التقويم أولاً</span>'; return; }
+  const clone=node.cloneNode(true);
+  const btn=clone.querySelector('button'); if(btn) btn.remove();
+  printHtml('', clone.outerHTML);
+}
 function makeCalendar(){
   const y=parseInt($('cpYear').value,10), m=parseInt($('cpMonth').value,10), out=$('cpOut');
   if(!y){ out.innerHTML='<span class="bad">أدخل سنة</span>'; return; }
@@ -1436,7 +1464,7 @@ function makeCalendar(){
     const hj=hparts(dt.getTime());
     html+='<div style="border:1px solid #ddd;padding:2px"><div style="font-weight:700;font-size:12px">'+d+'</div><div style="color:#777">'+hj[2]+'/'+hj[1]+'</div></div>';
   }
-  html+='</div><div style="text-align:center;margin-top:8px"><button class="btn" onclick="window.print()">طباعة</button></div></div>';
+  html+='</div><div style="text-align:center;margin-top:8px"><button class="btn" onclick="printCalendar()">طباعة التقويم</button></div></div>';
   out.innerHTML=html;
 }
 
@@ -1940,6 +1968,10 @@ function swStart(){ if(swInt) return; const t0=Date.now()-swT; swInt=setInterval
 function swStop(){ clearInterval(swInt); swInt=null; }
 function swReset(){ swStop(); swT=0; swPaint(); }
 
+function printBlock(btn){
+  const box=btn.closest('.out') || btn.parentElement.parentElement;
+  printHtml('', box.innerHTML.replace(/<button[\s\S]*?<\/button>/g,''));
+}
 function makeWeek(){
   const days=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
   const n=+$('wpSlot').value;
@@ -1949,7 +1981,7 @@ function makeWeek(){
     for(let i=1;i<=n;i++) h+='<div style="border-bottom:1px solid #eee;height:26px;font-size:11px;color:#999">فترة '+i+'</div>';
     h+='</div>';
   });
-  h+='<button class="btn" onclick="window.print()">طباعة</button></div>';
+  h+='<div style="text-align:center;margin-top:8px"><button class="btn" onclick="printBlock(this)">طباعة</button></div></div>';
   $('wpOut').innerHTML=h;
 }
 
@@ -2286,7 +2318,7 @@ function makeMealWeek(){
   days.forEach(d=>{
     h+='<div style="margin-bottom:6px"><b>'+d+'</b><div style="border-bottom:1px solid #eee;height:22px"></div><div style="border-bottom:1px solid #eee;height:22px"></div></div>';
   });
-  h+='<button class="btn" onclick="window.print()">طباعة</button></div>';
+  h+='<div style="text-align:center;margin-top:8px"><button class="btn" onclick="printBlock(this)">طباعة</button></div></div>';
   $('mpOut').innerHTML=h;
 }
 
