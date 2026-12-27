@@ -2263,8 +2263,8 @@ $('iiFile').addEventListener('change',async ()=>{
   const f=$('iiFile').files[0], out=$('iiOut');
   if(!f) return;
   const img=await readImage($('iiFile'));
-  out.innerHTML='الأبعاد: <b>'+img.naturalWidth+'×'+img.naturalHeight+'</b><br>الحجم: <b>'+Math.round(f.size/1024)+' KB</b><br>'+
-    '<span class="hint">الصيغة: '+(f.type||'—')+' · النسبة: '+(img.naturalWidth/img.naturalHeight).toFixed(2)+'</span>';
+  out.innerHTML='الأبعاد: <b>'+arD(img.naturalWidth)+'×'+arD(img.naturalHeight)+'</b><br>الحجم: <b>'+arD(Math.round(f.size/1024))+' كيلوبايت</b><br>'+
+    '<span class="hint">الصيغة: '+(f.type||'—')+' · النسبة: '+arD((img.naturalWidth/img.naturalHeight).toFixed(2)).replace('.','٫')+'</span>';
 });
 
 function mtCount(){
