@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://tools.abdullah-aladi.workers.dev/</loc><lastmod>2026-12-27</lastmod><priority>1.0</priority></url>
+  <url><loc>https://tools.abdullah-aladi.workers.dev/en</loc><lastmod>2026-12-27</lastmod><priority>0.7</priority></url>
   <url><loc>https://tools.abdullah-aladi.workers.dev/a/qr</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://tools.abdullah-aladi.workers.dev/a/wifi</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://tools.abdullah-aladi.workers.dev/a/telqr</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
