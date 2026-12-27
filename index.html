@@ -681,9 +681,22 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="btn" onclick="colorShades()">اعرض الدرجات</button>
   <div class="out" id="clrOut"></div>
 </section>
-<section class="tool" data-t="معاينة الخطوط والألوان في صفحة تجريبية أربعة أنماط خطوط بِلونك — اضغط أي بطاقة لنسخ كود اللون." style="position:relative">
+<section class="tool" data-t="معاينة الخطوط والألوان في صفحة تجريبية اختر الخط والنص واللون، ثم انسخ كود التنسيق جاهزاً." style="position:relative">
   <h3>٥٣ · معاينة الخطوط والألوان في صفحة تجريبية</h3>
-  <p class="hint">أربعة أنماط خطوط بِلونك — اضغط أي بطاقة لنسخ كود اللون.</p>
+  <p class="hint">اختر الخط والنص واللون، ثم انسخ كود التنسيق جاهزاً.</p>
+  <label>الخط</label>
+  <select id="fpFont" onchange="fontPreview()">
+    <option value="Tajawal" selected>تجوال (Tajawal)</option>
+    <option value="&#39;El Messiri&#39;, serif">المسيري (El Messiri) — عناوين</option>
+    <option value="&#39;IBM Plex Sans Arabic&#39;, sans-serif">IBM Plex Sans Arabic</option>
+    <option value="Tahoma, sans-serif">Tahoma — عام</option>
+    <option value="&#39;Segoe UI&#39;, sans-serif">Segoe UI</option>
+    <option value="Arial, sans-serif">Arial</option>
+    <option value="Georgia, serif">Georgia</option>
+    <option value="&#39;Times New Roman&#39;, serif">Times New Roman</option>
+    <option value="&#39;Courier New&#39;, monospace">Courier New — أحادي</option>
+    <option value="monospace">monospace</option>
+  </select>
   <label>النص</label><input id="fpText" value="حزمة التهيئة قبل المدرسة">
   <label>اللون</label><input id="fpColor" type="color" value="#0A0B0D">
   <button class="btn" onclick="fontPreview()">اعرض</button>
@@ -2081,19 +2094,26 @@ function copyColorHex(h){
 }
 
 function fontPreview(){
-  const txt=$('fpText').value||'نص تجريبي', c=$('fpColor').value;
-  const fonts=[['Tajawal','عادي'],['"El Messiri"','عنوان'],['Amiri','أميري'],['monospace','أحادي المسافة']];
-  const cards=fonts.map(function(f){
-    return '<div onclick="copyHexNow(&quot;'+c+'&quot;)" title="انسخ '+c+'" style="cursor:pointer;color:'+c+
-      ';background:#fff;border-radius:8px;padding:10px;margin:6px 0;font-family:'+f[0]+'">'+
-      '<div style="font-size:17px">'+txt+'</div>'+
-      '<div style="font-size:10px;color:#777;font-family:Tahoma,sans-serif;margin-top:3px">'+f[1]+' · '+c.toUpperCase()+' (اضغط للنسخ)</div></div>';
-  }).join('');
-  $('fpOut').innerHTML=cards+'<div class="hint" id="fpCopied">اضغط أي بطاقة لنسخ كود اللون</div>';
+  const txt=$('fpText').value||'نص تجريبي', c=$('fpColor').value, fam=$('fpFont').value;
+  const size=18;
+  const css='font-family: '+fam+';' +
+            '<br>font-size: '+size+'px;' +
+            '<br>color: '+c.toUpperCase()+';' +
+            '<br>line-height: 1.6;';
+  $('fpOut').innerHTML=
+    '<div id="fpBox" style="font-family:'+fam+';color:'+c+';background:#fff;border-radius:10px;'+
+      'padding:14px;font-size:'+size+'px;line-height:1.6;text-align:right">'+txt+'</div>'+
+    '<div class="hint" style="margin-top:6px">هكذا يظهر النص بالخط واللون المختارين</div>'+
+    '<div style="margin-top:10px;background:#0B0D10;border:1px solid rgba(201,166,107,.15);'+
+      'border-radius:8px;padding:10px;direction:ltr;text-align:left;font-family:Consolas,monospace;'+
+      'font-size:11px;color:#B9B6AF;white-space:pre-wrap" id="fpCss">'+css+'</div>'+
+    '<button class="btn ghost" onclick="copyFpCss()">انسخ التنسيق</button>'+
+    '<div class="hint" id="fpCopied" style="margin-top:4px"></div>';
 }
-function copyHexNow(h){
-  const note=$('fpCopied');
-  copyPlain(h, function(){ if(note) note.textContent='✓ نُسخ '+h.toUpperCase(); });
+function copyFpCss(){
+  const el=$('fpCss');
+  const txt=(el?el.innerText:'').replace(/<br>/g,'');
+  copyPlain(txt, function(){ const n=$('fpCopied'); if(n) n.textContent='✓ نُسخ التنسيق — الصقه في CSS'; });
 }
 
 $('iiFile').addEventListener('change',async ()=>{
