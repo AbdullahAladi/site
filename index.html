@@ -913,7 +913,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <h3>٧٤ · تذكير بمواعيد المناسبات</h3>
   <p class="hint">مواعيد تُحفظ على جهازك مع العدّ المتبقي.</p>
   <div class="row2">
-    <div><label>المناسبة</label><input id="rmName" placeholder="المناسبة"></div>
+    <div><label>المناسبة</label><input id="rmName" placeholder="مثال: عيد الفطر"></div>
     <div><label>التاريخ</label><input id="rmDate" type="date"></div>
   </div>
   <button class="btn" onclick="addReminder()">أضف</button>
@@ -2588,29 +2588,58 @@ function rmPrint(){
 }
 showChecklist();
 
-function getRem(){ try{ return JSON.parse(localStorage.getItem('tools_rem')||'[]'); }catch(e){ return []; } }
+function getRem(){
+  try{
+    const a=JSON.parse(localStorage.getItem('tools_rem')||'[]');
+    return a.map(function(r){ return {id: String(r.id || (r.n+'_'+r.d)), n:r.n, d:r.d}; });
+  }catch(e){ return []; }
+}
+function saveRem(a){ localStorage.setItem('tools_rem', JSON.stringify(a)); }
+function remSorted(){ return getRem().slice().sort(function(x,y){ return x.d.localeCompare(y.d); }); }
+function remDays(iso){
+  const t=new Date(iso+'T00:00:00');
+  const today=new Date(); today.setHours(0,0,0,0);
+  return Math.round((t-today)/864e5);
+}
+function remLabel(iso){
+  try{ return gDate(new Date(iso+'T00:00:00Z')); }catch(e){ return iso; }
+}
 function renderRem(){
-  const a=getRem().sort((x,y)=>x.d.localeCompare(y.d));
-  $('rmListOut').innerHTML=a.length? a.map((r,i)=>{
-    const days=Math.ceil((new Date(r.d)-new Date())/864e5);
-    return '<div style="display:flex;justify-content:space-between;padding:3px 0"><span>'+r.n+'</span>'+
-      '<span class="hint">'+r.d+' · '+(days>=0? 'بعد '+days+' يوم':'انقضى')+' <b style="color:#E88A8A;cursor:pointer" onclick="delRem('+i+')">×</b></span></div>';
-  }).join('') : '<span class="hint">لا مواعيد</span>';
+  const a=remSorted();
+  $('rmListOut').innerHTML=a.length? a.map(function(r){
+    const days=remDays(r.d);
+    const when = days>0 ? 'بعد '+arD(days)+' يوم' : (days===0 ? 'اليوم' : 'انقضى');
+    return '<div style="display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid rgba(201,166,107,.12)">'+
+      '<span>'+r.n.replace(/</g,'&lt;')+'</span>'+
+      '<span class="hint" style="white-space:nowrap">'+remLabel(r.d)+' · '+when+
+      ' <b style="color:#E88A8A;cursor:pointer;padding:0 5px" onclick="delRem(&quot;'+r.id+'&quot;)">×</b></span></div>';
+  }).join('') : '<span class="hint">لا مواعيد بعد — أضف أول موعد أعلاه</span>';
 }
 function addReminder(){
-  const n=$('rmName').value.trim(), d=$('rmDate').value;
-  if(!n||!d) return;
-  const a=getRem(); a.push({n:n,d:d}); localStorage.setItem('tools_rem',JSON.stringify(a));
-  $('rmName').value=''; renderRem();
+  const n=$('rmName').value.trim(), d=$('rmDate').value, out=$('rmListOut');
+  if(!n || !d){
+    out.insertAdjacentHTML('afterbegin','<div class="bad" id="rmErr">اكتب اسم المناسبة واختر تاريخها</div>');
+    setTimeout(function(){ const e=document.getElementById('rmErr'); if(e) e.remove(); }, 2500);
+    return;
+  }
+  const a=getRem();
+  a.push({id: Date.now()+'_'+Math.random().toString(36).slice(2,7), n:n, d:d});
+  saveRem(a.sort(function(x,y){ return x.d.localeCompare(y.d); }));
+  $('rmName').value=''; $('rmDate').value='';
+  renderRem();
 }
-function delRem(i){ const a=getRem(); a.splice(i,1); localStorage.setItem('tools_rem',JSON.stringify(a)); renderRem(); }
+function delRem(id){
+  saveRem(getRem().filter(function(r){ return String(r.id)!==String(id); }));
+  renderRem();
+}
 function printRem(){
-  const a=getRem().sort(function(x,y){ return x.d.localeCompare(y.d); });
-  if(!a.length) return;
+  const a=remSorted();
+  if(!a.length){ return; }
   const rows=a.map(function(r){
-    const days=Math.ceil((new Date(r.d)-new Date())/864e5);
+    const days=remDays(r.d);
+    const when = days>0 ? 'بعد '+arD(days)+' يوم' : (days===0 ? 'اليوم' : 'انقضى');
     return '<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #ddd">'+
-      '<span>'+r.n+'</span><span style="color:#555">'+r.d+' · '+(days>=0? 'بعد '+arD(days)+' يوم':'انقضى')+'</span></div>';
+      '<span>'+r.n+'</span><span style="color:#555">'+remLabel(r.d)+' · '+when+'</span></div>';
   }).join('');
   printCustom('مواعيد المناسبات', gDate(new Date())+' · '+arD(a.length)+' موعداً', rows);
 }
