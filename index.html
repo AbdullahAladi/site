@@ -363,9 +363,9 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="btn" onclick="cleanSpaces()">نظّف النص</button>
   <div class="out" id="spOut"></div>
 </section>
-<section class="tool" data-t="تحويل الأحرف اللاتينية إلى كبيرة أو صغيرة UPPER · lower · عنوان." style="position:relative">
+<section class="tool" data-t="تحويل الأحرف اللاتينية إلى كبيرة أو صغيرة يحوّل الأحرف اللاتينية: كبيرة · صغيرة · عنوان." style="position:relative">
   <h3>٢٢ · تحويل الأحرف اللاتينية إلى كبيرة أو صغيرة</h3>
-  <p class="hint">UPPER · lower · عنوان.</p>
+  <p class="hint">يحوّل الأحرف اللاتينية: كبيرة · صغيرة · عنوان.</p>
   <label>النص</label><textarea id="csIn" placeholder="Text…"></textarea>
   <div class="row2" style="margin-top:11px">
     <button class="btn" onclick="doCase('upper')">كبيرة</button>
@@ -1432,12 +1432,13 @@ function cleanSpaces(){
 }
 
 function doCase(mode){
-  const s=$('csIn').value;
-  let r=s;
-  if(mode==='upper') r=s.toUpperCase();
-  if(mode==='lower') r=s.toLowerCase();
-  if(mode==='title') r=s.replace(/\S+/g,w=>w.charAt(0).toUpperCase()+w.slice(1).toLowerCase());
-  $('csOut').textContent=r;
+  const src=$('csIn').value, out=$('csOut');
+  if(!src.trim()){ out.innerHTML='<span class="bad">اكتب نصاً أولاً</span>'; return; }
+  let r=src;
+  if(mode==='upper') r=src.toUpperCase();
+  if(mode==='lower') r=src.toLowerCase();
+  if(mode==='title') r=src.toLowerCase().replace(/(^|[\s\-'])([a-zà-ÿ])/g,function(m,p1,p2){return p1+p2.toUpperCase();});
+  out.textContent=r;
 }
 
 function compareTexts(){
