@@ -158,7 +158,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <section class="hero">
     <h1>أدوات مجانية تعمل داخل متصفحك</h1>
     <p>لا رفع ملفات، لا تسجيل، ولا مفاتيح. كل عملية تُنفَّذ على جهازك — إلا ما يُذكر صراحة أنه يحتاج استعلاماً خارجياً.</p>
-    <div class="chip">٩٤ أداة تعمل الآن · والمزيد يُضاف باستمرار</div>
+    <div class="chip">٩٣ أداة تعمل الآن · والمزيد يُضاف باستمرار</div>
   </section>
   <div class="searchbar">
     <input id="toolSearch" type="search" placeholder="ابحث بين الأدوات… (مثال: PDF، تاريخ، باركود)" aria-label="بحث في الأدوات">
@@ -1004,22 +1004,14 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="btn" onclick="vbAdd()">أضف</button>
   <div class="out" id="vbOut"></div>
 </section>
-<section class="tool" data-t="مولّد اقتراحات وجبات من مكوناتك اكتب ما عندك ونقترح وجبة." style="position:relative">
-  <h3>٨٥ · مولّد اقتراحات وجبات من مكوناتك</h3>
-  <p class="hint">اكتب ما عندك ونقترح وجبة.</p>
-  <label>المكونات (فاصلة بينها)</label>
-  <input id="mlIn" placeholder="دجاج، أرز، بصل">
-  <button class="btn" onclick="suggestMeal()">اقترح وجبة</button>
-  <div class="out" id="mlOut"></div>
-</section>
 <section class="tool" data-t="مخطّط وجبات أسبوعي جدول فارغ جاهز للتعبئة والطباعة." style="position:relative">
-  <h3>٨٦ · مخطّط وجبات أسبوعي</h3>
+  <h3>٨٥ · مخطّط وجبات أسبوعي</h3>
   <p class="hint">جدول فارغ جاهز للتعبئة والطباعة.</p>
   <button class="btn" onclick="makeMealWeek()">أنشئ الجدول</button>
   <div class="out" id="mpOut"></div>
 </section>
 <section class="tool" data-t="قائمة شرب ماء مع تذكيرات أهدافك اليومية وتقدّمك محفوظ." style="position:relative">
-  <h3>٨٧ · قائمة شرب ماء مع تذكيرات</h3>
+  <h3>٨٦ · قائمة شرب ماء مع تذكيرات</h3>
   <p class="hint">أهدافك اليومية وتقدّمك محفوظ.</p>
   <label>عدد الأكواب المستهدف</label><input id="wcGoal" type="number" value="8">
   <button class="btn" onclick="waterAdd()">سجّل كوباً</button>
@@ -1027,14 +1019,14 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="wcOut"></div>
 </section>
 <section class="tool" data-t="أداة اختيار وجبة عشوائية حسم التردد بضغطة." style="position:relative">
-  <h3>٨٨ · أداة اختيار وجبة عشوائية</h3>
+  <h3>٨٧ · أداة اختيار وجبة عشوائية</h3>
   <p class="hint">حسم التردد بضغطة.</p>
   <label>اختياراتك (فاصلة)</label><input id="rmIn" placeholder="كبسة، برجر، مشاوي…">
   <button class="btn" onclick="randMeal()">اختر</button>
   <div class="out" id="rmMealOut"></div>
 </section>
 <section class="tool" data-t="منشئ قائمة سفر حسب الوجهة والمدة قائمة أساسية تُبنى على الأيام." style="position:relative">
-  <h3>٨٩ · منشئ قائمة سفر حسب الوجهة والمدة</h3>
+  <h3>٨٨ · منشئ قائمة سفر حسب الوجهة والمدة</h3>
   <p class="hint">قائمة أساسية تُبنى على الأيام.</p>
   <label>الوجهة</label><input id="tvDest" placeholder="إسطنبول">
   <label>عدد الأيام</label><input id="tvDays" type="number" value="5">
@@ -1042,13 +1034,13 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="trvOut"></div>
 </section>
 <section class="tool" data-t="قائمة فحص قبل السفر أشّر على ما أنجزته." style="position:relative">
-  <h3>٩٠ · قائمة فحص قبل السفر</h3>
+  <h3>٨٩ · قائمة فحص قبل السفر</h3>
   <p class="hint">أشّر على ما أنجزته.</p>
   <button class="btn" onclick="preCheck()">اعرض القائمة</button>
   <div class="out" id="pcListOut"></div>
 </section>
 <section class="tool" data-t="منشئ بطاقة تهنئة قابلة للتنزيل صورة بمقاس ١٠٨٠×١٠٨٠." style="position:relative">
-  <h3>٩١ · منشئ بطاقة تهنئة قابلة للتنزيل</h3>
+  <h3>٩٠ · منشئ بطاقة تهنئة قابلة للتنزيل</h3>
   <p class="hint">صورة بمقاس ١٠٨٠×١٠٨٠.</p>
   <label>العبارة</label><input id="cdrText" value="كل عام وأنت بخير">
   <label>الاسم</label><input id="cdrName" placeholder="محمد">
@@ -1057,7 +1049,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="cdrOut"></div>
 </section>
 <section class="tool" data-t="مولّد أفكار هدايا حسب المناسبة والميزانية اقتراحات حسب النطاق السعري." style="position:relative">
-  <h3>٩٢ · مولّد أفكار هدايا حسب المناسبة والميزانية</h3>
+  <h3>٩١ · مولّد أفكار هدايا حسب المناسبة والميزانية</h3>
   <p class="hint">اقتراحات حسب النطاق السعري.</p>
   <label>المناسبة</label>
   <select id="gfOcc"><option value="birthday">عيد ميلاد</option><option value="wedding">زواج</option><option value="fake">تخرج</option><option value="eid">عيد</option></select>
@@ -1066,14 +1058,14 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="gfOut"></div>
 </section>
 <section class="tool" data-t="أداة تصويت بسيطة بين خيارات الأصوات تُحفظ على جهازك." style="position:relative">
-  <h3>٩٣ · أداة تصويت بسيطة بين خيارات</h3>
+  <h3>٩٢ · أداة تصويت بسيطة بين خيارات</h3>
   <p class="hint">الأصوات تُحفظ على جهازك.</p>
   <label>الخيارات (سطر لكل خيار)</label><textarea id="plIn" placeholder="خيار ١\nخيار ٢"></textarea>
   <button class="btn" onclick="pollSetup()">أنشئ التصويت</button>
   <div class="out" id="plOut"></div>
 </section>
 <section class="tool" data-t="معلومة أو سؤال اليوم مع سجل معلومة جديدة يومياً وسجل لما قرأته." style="position:relative">
-  <h3>٩٤ · معلومة أو سؤال اليوم مع سجل</h3>
+  <h3>٩٣ · معلومة أو سؤال اليوم مع سجل</h3>
   <p class="hint">معلومة جديدة يومياً وسجل لما قرأته.</p>
   <button class="btn" onclick="dailyInfo()">معلومة اليوم</button>
   <div class="out" id="diOut"></div>
@@ -2807,22 +2799,6 @@ function vbAdd(){
 }
 function vbDel(i){ const a=getVB(); a.splice(i,1); localStorage.setItem('tools_vb',JSON.stringify(a)); renderVB(); }
 renderVB();
-
-function suggestMeal(){
-  const items=$('mlIn').value.split(/[،,]/).map(s=>s.trim()).filter(Boolean);
-  if(!items.length){ $('mlOut').innerHTML='<span class="bad">اكتب مكونات</span>'; return; }
-  const recipes={
-    'دجاج':['دجاج مشوي مع أرز','شوربة دجاج بالخضار','دجاج بالكريمة'],
-    'أرز':['كبسة سريعة','أرز مبخّر بالخضار','أرز بالحليب حلواً'],
-    'بصل':['بصل مقلي مقرمش جانبي','صلصة بصل للكبسة'],
-    'طماطم':['سلطة طماطم بالليمون','صلصة طماطم للطبق'],
-    'بيض':['عجة بالخضار','بيض مسلوق مع الأفوكادو']
-  };
-  let out=[];
-  items.forEach(i=>{ if(recipes[i]) out=out.concat(recipes[i]); });
-  if(!out.length) out=items.map(i=>i+' مشوي مع الأرز');
-  $('mlOut').innerHTML=out.slice(0,4).map(r=>'<div style="padding:3px 0">• '+r+'</div>').join('');
-}
 
 function makeMealWeek(){
   const days=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
