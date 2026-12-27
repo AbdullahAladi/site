@@ -530,7 +530,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <label>الصورة</label><input id="crFile" type="file" accept="image/*">
   <div class="row2">
     <div><label>قص (٪ من العرض)</label><input id="crPct" type="number" value="80" min="10" max="100"></div>
-    <div><label>التدوير</label><select id="crRot"><option value="0">بدون</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></div>
+    <div><label>التدوير</label><select id="crRot"><option value="0">بدون</option><option value="90">٩٠°</option><option value="180">١٨٠°</option><option value="270">٢٧٠°</option></select></div>
   </div>
   <button class="btn" onclick="cropImg()">نفّذ</button>
   <div class="out" id="crOut"></div>
@@ -1838,15 +1838,23 @@ function dedupeLines(){
 }
 
 const ARDIG='٠١٢٣٤٥٦٧٨٩';
+const nmEsc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function nmShow(v,n,msg){
+  const out=$('nmOut');
+  if(!n){ out.innerHTML='<span class="bad">'+msg+'</span>'; return; }
+  out.innerHTML='<b dir="auto">'+nmEsc(v)+'</b><div class="hint" style="margin-top:6px">الأرقام المحوَّلة: '+arD(n)+'</div>';
+}
 function numToArabic(){
-  const v=$('nmIn').value, out=$('nmOut');
-  if(!v.trim()){ out.innerHTML='<span class="bad">اكتب نصاً فيه أرقام</span>'; return; }
-  out.innerHTML='<b>'+v.replace(/[0-9]/g,function(d){return ARDIG[+d];})+'</b>';
+  const v=$('nmIn').value;
+  if(!v.trim()){ $('nmOut').innerHTML='<span class="bad">اكتب نصاً فيه أرقام أولاً</span>'; return; }
+  const n=(v.match(/[0-9]/g)||[]).length;
+  nmShow(v.replace(/[0-9]/g,function(d){return ARDIG[+d];}), n, 'لا توجد أرقام لاتينية (0–9) في النص');
 }
 function numToLatin(){
-  const v=$('nmIn').value, out=$('nmOut');
-  if(!v.trim()){ out.innerHTML='<span class="bad">اكتب نصاً فيه أرقام</span>'; return; }
-  out.innerHTML='<b>'+v.replace(/[٠-٩]/g,function(d){return ARDIG.indexOf(d);})+'</b>';
+  const v=$('nmIn').value;
+  if(!v.trim()){ $('nmOut').innerHTML='<span class="bad">اكتب نصاً فيه أرقام أولاً</span>'; return; }
+  const n=(v.match(/[٠-٩]/g)||[]).length;
+  nmShow(v.replace(/[٠-٩]/g,function(d){return ARDIG.indexOf(d);}), n, 'لا توجد أرقام عربية-هندية (٠–٩) في النص');
 }
 
 
@@ -1857,8 +1865,8 @@ function makeLorem(){
     'يمكنك استبداله لاحقاً بنصك الفعلي دون أي تغيير في التنسيق.',
     'الوضوح في القراءة أهم من زخرفة النص.'];
   let out=[];
-  for(let i=0;i<n;i++){ out.push(sent.slice(0,3).join(' ')); }
-  $('loOut').innerText=out.join('\n\n');
+  for(let i=0;i<n;i++){ out.push(sent[i%4]+' '+sent[(i+1)%4]+' '+sent[(i+2)%4]); }
+  $('loOut').innerText=out.join(String.fromCharCode(10,10));
 }
 
 function readImage(input){ return new Promise((res,rej)=>{
@@ -1899,12 +1907,15 @@ async function resizeImg(){
   const out=$('rsOut');
   try{
     const img=await readImage($('rsFile'));
-    const w=+numVal('rsW')||img.naturalWidth, h=+numVal('rsH')||img.naturalHeight;
+    const wv=numVal('rsW').trim(), hv=numVal('rsH').trim();
+    const w=wv?Math.round(+wv):img.naturalWidth, h=hv?Math.round(+hv):img.naturalHeight;
+    if(!isFinite(w)||!isFinite(h)||w<1||h<1){ out.innerHTML='<span class="bad">العرض والارتفاع يجب أن يكونا رقمين أكبر من صفر</span>'; return; }
+    if(w>8000||h>8000){ out.innerHTML='<span class="bad">الحد الأقصى ٨٠٠٠ بكسل لكل بُعد</span>'; return; }
     const c=document.createElement('canvas'); c.width=w; c.height=h;
     c.getContext('2d').drawImage(img,0,0,w,h);
     c.toBlob(b=>{
       const url=URL.createObjectURL(b);
-      out.innerHTML='الجديد: <b>'+arD(w)+'×'+arD(h)+'</b> · '+arD(Math.round(b.size/1024))+' كيلوبايت<br>'+
+      out.innerHTML='الأصلي: '+arD(img.naturalWidth)+'×'+arD(img.naturalHeight)+' · الجديد: <b>'+arD(w)+'×'+arD(h)+'</b> · '+arD(Math.round(b.size/1024))+' كيلوبايت<br>'+
         '<a class="btn ghost" download="resized.png" href="'+url+'">تحميل</a>';
     },'image/png');
   }catch(e){ out.innerHTML='<span class="bad">'+e+'</span>'; }
@@ -2035,13 +2046,22 @@ function makeOgCard(){
   const x=c.getContext('2d');
   x.fillStyle=$('ogColor').value; x.fillRect(0,0,1200,630);
   x.fillStyle='#C9A66B'; x.fillRect(80,150,8,330);
-  x.fillStyle='#F5F1E6'; x.font='bold 64px Tajawal, Tahoma, sans-serif'; x.textAlign='right';
-  x.fillText(($('ogTitle').value||'عنوان الصفحة').slice(0,60), 1120, 300);
+  const title=($('ogTitle').value||'عنوان الصفحة').trim().slice(0,60) || 'عنوان الصفحة';
+  const maxW=1000;
+  let size=64;
+  x.font='bold '+size+'px Tajawal, Tahoma, sans-serif';
+  let tw=x.measureText(title).width;
+  if(tw>maxW){ size=Math.max(24,Math.floor(size*maxW/tw)); x.font='bold '+size+'px Tajawal, Tahoma, sans-serif'; tw=x.measureText(title).width; }
+  x.fillStyle='#F5F1E6'; x.textAlign='right'; x.textBaseline='middle';
+  x.fillText(title, 1120, 300);
   x.fillStyle='#C9A66B'; x.font='32px Tajawal, Tahoma, sans-serif';
-  x.fillText($('ogSite').value||'', 1120, 380);
+  x.fillText(($('ogSite').value||'').trim().slice(0,40), 1120, 380);
   c.toBlob(b=>{
+    if(!b){ $('ogOut').innerHTML='<span class="bad">تعذّر إنشاء الصورة</span>'; return; }
     const url=URL.createObjectURL(b);
-    $('ogOut').innerHTML='<img src="'+url+'" style="max-width:100%;border-radius:8px"><br><a class="btn ghost" download="og-card.png" href="'+url+'">تحميل</a>';
+    $('ogOut').innerHTML='<img src="'+url+'" style="max-width:100%;border-radius:8px"><br>'+
+      '<span class="hint">العنوان بحجم '+arD(size)+' بكسل · ١٢٠٠×٦٣٠</span><br>'+
+      '<a class="btn ghost" download="og-card.png" href="'+url+'">تحميل</a>';
   },'image/png');
 }
 
@@ -2099,7 +2119,9 @@ async function mergePdfs(){
     if(files.length<2) throw 'اختر ملفين على الأقل';
     const merged=await PDFDocument.create();
     for(const f of files){
-      const src=await PDFDocument.load(await f.arrayBuffer());
+      let src;
+      try{ src=await PDFDocument.load(await f.arrayBuffer()); }
+      catch(err){ throw 'تعذّر قراءة «'+(f.name||'ملف')+'» — تأكد أنه PDF صالح وغير محمي بكلمة مرور'; }
       const pages=await merged.copyPages(src, src.getPageIndices());
       pages.forEach(p=>merged.addPage(p));
     }
@@ -2116,7 +2138,9 @@ async function compressPdf(){
     const {PDFDocument}=window.PDFLib;
     const f=$('pcfFile').files[0]; if(!f) throw 'اختر ملفاً';
     const before=f.size;
-    const doc=await PDFDocument.load(await f.arrayBuffer());
+    let doc;
+    try{ doc=await PDFDocument.load(await f.arrayBuffer()); }
+    catch(err){ throw 'تعذّر قراءة الملف — تأكد أنه PDF صالح وغير محمي بكلمة مرور'; }
     const data=await doc.save({useObjectStreams:true});
     const url=URL.createObjectURL(new Blob([data],{type:'application/pdf'}));
     const saved=before-data.length;
