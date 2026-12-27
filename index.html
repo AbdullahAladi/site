@@ -773,7 +773,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
     <button class="btn ghost" onclick="swStop()">إيقاف</button>
   </div>
   <button class="btn ghost" onclick="swReset()">تصفير</button>
-  <div class="out" id="swOut" style="font-size:26px;text-align:center;font-weight:700">00:00.0</div>
+  <div class="out" id="swOut" style="font-size:26px;text-align:center;font-weight:700">٠٠:٠٠٫٠</div>
 </section>
 <section class="tool" data-t="مولّد جدول أسبوعي جدول جاهز من الأحد إلى السبت للطباعة." style="position:relative">
   <h3>٦١ · مولّد جدول أسبوعي</h3>
@@ -1959,19 +1959,22 @@ function pctCalc(){
   const p=+numVal('pc1'), n=+numVal('pc2'), out=$('pcOut2');
   if(isNaN(p)||isNaN(n)){ out.innerHTML='<span class="bad">أدخل الرقمين</span>'; return; }
   const r=p*n/100;
-  out.innerHTML=arD(p)+'٪ من '+arD(n)+' = <b>'+fmtN(r)+'</b><br><span class="hint">مع الإضافة: '+fmtN(n+r)+' · بعد الخصم: '+fmtN(n-r)+'</span>';
+  const after=(n-r)>=0 ? ' · بعد الخصم: '+fmtN(n-r) : '';
+  out.innerHTML=arD(p)+'٪ من '+arD(n)+' = <b>'+fmtN(r)+'</b><br><span class="hint">مع الإضافة: '+fmtN(n+r)+after+'</span>';
 }
 function fmtN(v){
   const n=Number(v);
   if(!isFinite(n)) return '—';
   const s=Math.abs(n).toLocaleString('en-US',{maximumFractionDigits:2});
   const t=s.replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}).replace(/,/g,'٬').replace(/\./g,'٫');
-  return (n<0?'-':'')+t;
+  return (n<0?'−':'')+t;
 }
 
 function discountCalc(){
   const p=+numVal('dcP'), d=+numVal('dcD'), out=$('dcOut');
   if(isNaN(p)||isNaN(d)){ out.innerHTML='<span class="bad">أدخل القيمتين</span>'; return; }
+  if(p<0){ out.innerHTML='<span class="bad">أدخل سعراً صحيحاً أكبر من صفر</span>'; return; }
+  if(d<0||d>100){ out.innerHTML='<span class="bad">نسبة الخصم بين ٠ و١٠٠٪</span>'; return; }
   const off=p*d/100, final=p-off;
   out.innerHTML='السعر بعد الخصم: <b>'+fmtN(final)+'</b> ر.س<br><span class="hint">وفّرت: '+fmtN(off)+' ر.س</span>';
 }
@@ -2042,7 +2045,7 @@ function unitConvert(){
   const t=UNITS_CAT[cat].filter(function(u){return u[0]===tk;})[0];
   if(!f || !t){ out.innerHTML='<span class="bad">اختر وحدتين من نفس الفئة</span>'; return; }
   if(isNaN(v)){ out.innerHTML='<span class="bad">أدخل قيمة رقمية</span>'; return; }
-  if(fk===tk){ out.innerHTML='<span class="hint">الوحدتان متطابقتان — النتيجة نفس القيمة</span>'; }
+  if(fk===tk){ out.innerHTML='<b>'+fmtN(v)+'</b> '+t[1]+'<br><span class="hint">الوحدتان متطابقتان — النتيجة نفس القيمة</span>'; return; }
   const res = v*f[2]/t[2];
   out.innerHTML='<b>'+fmtN(res)+'</b> '+t[1]+
     '<br><span class="hint">'+fmtN(v)+' '+f[1]+' = '+fmtN(res)+' '+t[1]+'</span>';
@@ -2053,7 +2056,10 @@ function tempConvert(){
   const v=+numVal('tpV'), u=$('tpU').value, out=$('tpOut');
   if(isNaN(v)){ out.innerHTML='<span class="bad">أدخل قيمة</span>'; return; }
   let c = u==='C' ? v : u==='F' ? (v-32)*5/9 : v-273.15;
-  out.innerHTML='<b>'+fmtN(c)+'°C</b> · '+fmtN(c*9/5+32)+'°F · '+fmtN(c+273.15)+' K';
+  if(c < -273.15){ out.innerHTML='<span class="bad">أقل من الصفر المطلق (−٢٧٣٫١٥ مئوية) — تحقق من القيمة</span>'; return; }
+  const iso=x=>'<span dir="ltr" style="unicode-bidi:isolate">'+fmtN(x)+'</span>';
+  out.innerHTML='<b>'+iso(c)+' مئوية</b><br>'+
+    '<span class="hint">فهرنهايت: '+iso(c*9/5+32)+' · كلفن: '+iso(c+273.15)+'</span>';
 }
 
 function fuelCalc(){
@@ -2127,15 +2133,32 @@ function checkJson(){
   $('jsStatus').innerHTML='<span class="ok">✓ JSON صالح</span> <span class="hint">· النوع: '+(Array.isArray(o)?'مصفوفة':'كائن')+'</span>';
 }
 
+function jcErr(m){
+  var s=String(m||'');
+  if(s.indexOf('أدخل')>=0 || s.indexOf('المطلوب')>=0 || s.indexOf('المصفوفة')>=0 || s.indexOf('كل عنصر')>=0) return s;
+  var low=s.toLowerCase();
+  if(low.indexOf('unexpected end')>=0 || low.indexOf('unterminated')>=0 || low.indexOf('end of json')>=0) return 'النص غير مكتمل — تأكد من إغلاق ] و }';
+  if(low.indexOf('unexpected token')>=0 || low.indexOf('is not valid json')>=0) return 'رمز غير متوقع — تحقق من الأقواس والفواصل وعلامات التنصيص';
+  if(low.indexOf('expected')>=0) return 'صياغة غير صحيحة — اسم الخاصية بين علامتي تنصيص';
+  return 'تعذّر تحليل JSON — تحقق من الصياغة';
+}
 function jsonToCsv(){
+  const out=$('jcOut');
   try{
-    const arr=JSON.parse($('jcIn').value);
-    if(!Array.isArray(arr)||!arr.length) throw new Error('المطلوب مصفوفة كائنات');
-    const keys=[...new Set(arr.flatMap(o=>Object.keys(o)))];
+    const raw=$('jcIn').value.trim();
+    if(!raw){ out.innerHTML='<span class="bad">الصق نص JSON أولاً</span>'; return; }
+    const arr=JSON.parse(raw);
+    if(!Array.isArray(arr)) throw new Error('المطلوب مصفوفة كائنات بين [ ]');
+    if(!arr.length) throw new Error('المصفوفة فارغة — أضف كائناً واحداً على الأقل');
+    if(!arr.every(function(o){ return o && typeof o==='object' && !Array.isArray(o); }))
+      throw new Error('كل عنصر يجب أن يكون كائناً { } لا رقماً ولا نصاً');
+    const keys=[];
+    arr.forEach(function(o){ Object.keys(o).forEach(function(k){ if(keys.indexOf(k)<0) keys.push(k); }); });
     const esc=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
-    const csv=[keys.map(esc).join(',')].concat(arr.map(o=>keys.map(k=>esc(o[k])).join(','))).join('\n');
-    $('jcOut').textContent=csv;
-  }catch(e){ $('jcOut').innerHTML='<span class="bad">✗ '+e.message+'</span>'; }
+    const lines=[keys.map(esc).join(',')];
+    arr.forEach(function(o){ lines.push(keys.map(function(k){ return esc(o[k]); }).join(',')); });
+    out.textContent=lines.join(String.fromCharCode(10));
+  }catch(e){ out.innerHTML='<span class="bad">✗ '+jcErr(e.message)+'</span>'; }
 }
 
 function b64encode(str){
@@ -2372,7 +2395,7 @@ function timerStart(){
 
 let swInt=null, swT=0;
 function swPaint(){ const m=Math.floor(swT/60000), s=Math.floor(swT%60000/1000), d=Math.floor(swT%1000/100);
-  $('swOut').textContent=arD(String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'))+'.'+d; }
+  $('swOut').textContent=arD(String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'))+'٫'+arD(String(d)); }
 function swStart(){ if(swInt) return; const t0=Date.now()-swT; swInt=setInterval(()=>{ swT=Date.now()-t0; swPaint(); },100); }
 function swStop(){ clearInterval(swInt); swInt=null; }
 function swReset(){ swStop(); swT=0; swPaint(); }
@@ -2800,11 +2823,11 @@ gsRender();
 let mtA=0, mtB=0, mtScore=0, mtN=0;
 function mtStart(){ mtScore=0; mtN=0; mtNext(); }
 function mtNext(){
-  if(mtN>=10){ $('mtzOut').innerHTML='<b>نتيجتك: '+mtScore+' من ١٠</b>'; return; }
+  if(mtN>=10){ $('mtzOut').innerHTML='<b>نتيجتك: '+arD(mtScore)+' من ١٠</b>'; return; }
   mtA=Math.ceil(Math.random()*12); mtB=Math.ceil(Math.random()*12);
   $('mtzOut').innerHTML='<b style="font-size:20px">'+arD(mtA)+' × '+arD(mtB)+' = ?</b><br>'+
     '<div class="row2" style="margin-top:8px"><input id="mtzAns" type="number" placeholder="الجواب" dir="ltr">'+
-    '<button class="btn" onclick="mtCheck()">تحقق</button></div><span class="hint">سؤال '+(mtN+1)+' من ١٠</span>';
+    '<button class="btn" onclick="mtCheck()">تحقق</button></div><span class="hint">سؤال '+arD(mtN+1)+' من ١٠</span>';
 }
 function mtCheck(){
   const v=+numVal('mtzAns');
