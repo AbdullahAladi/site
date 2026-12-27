@@ -761,7 +761,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="fav" data-k="encode" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٤٩ · ترميز النص وفك ترميزه</h3>
   <p class="hint">URL وBase64 — رسائل واضحة عند النص غير الصالح.</p>
-  <label>النص</label><textarea id="enIn" placeholder="نص أو رابط أو ترميز لفكّه…"></textarea>
+  <label>النص</label><textarea id="enIn" dir="auto" placeholder="نص أو رابط أو ترميز لفكّه…"></textarea>
   <div class="row2" style="margin-top:11px">
     <button class="btn" onclick="encDo('urlenc')">URL ترميز</button>
     <button class="btn ghost" onclick="encDo('urldec')">URL فك</button>
@@ -2471,8 +2471,8 @@ function encDo(mode){
     }
   }catch(e){
     out.textContent='';
-    if(e.message==='url') st.innerHTML='<span class="bad">✗ ترميز URL غير مكتمل — كل ‎%‎ يجب أن يتبعه رمزان (مثل %D9)</span>';
-    else if(e instanceof URIError) st.innerHTML='<span class="bad">✗ تسلسل URL ناقص أو بايت غير مكتمل — تأكد أن النص منسوخ كاملاً (مثل %D8 وحده لا يكفي)</span>';
+    if(e.message==='url') st.innerHTML='<span class="bad">✗ ترميز URL غير مكتمل — كل ‎%‎ يجب أن يتبعه رمزان (مثل <bdi dir="ltr">%D9</bdi>)</span>';
+    else if(e instanceof URIError) st.innerHTML='<span class="bad">✗ تسلسل URL ناقص أو بايت غير مكتمل — تأكد أن النص منسوخ كاملاً (مثل <bdi dir="ltr">%D8</bdi> وحده لا يكفي)</span>';
     else st.innerHTML='<span class="bad">✗ هذا النص ليس Base64 صالحاً — تأكد أنك نسخته كاملاً (حروف إنجليزية وأرقام و= فقط)</span>';
   }
 }
