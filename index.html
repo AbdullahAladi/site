@@ -489,10 +489,16 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="btn" onclick="makeOgCard()">أنشئ البطاقة</button>
   <div class="out" id="ogOut"></div>
 </section>
-<section class="tool" data-t="تحويل الصور إلى PDF صفحة لكل صورة (A4)." style="position:relative">
+<section class="tool" data-t="تحويل الصور إلى PDF صفحة لكل صورة (A4 أو Letter) — يقبل PNG وJPG وWebP." style="position:relative">
   <h3>٣٤ · تحويل الصور إلى PDF</h3>
-  <p class="hint">صفحة لكل صورة (A4).</p>
-  <label>الصور (يمكن اختيار أكثر من صورة)</label><input id="ipFiles" type="file" accept="image/*" multiple>
+  <p class="hint">صفحة لكل صورة (A4 أو Letter) — يقبل PNG وJPG وWebP.</p>
+  <label>الصور (يمكن اختيار أكثر من صورة)</label>
+  <input id="ipFiles" type="file" accept="image/*" multiple>
+  <label>مقاس الصفحة</label>
+  <select id="ipSize">
+    <option value="a4">A4 (٢١٠×٢٩٧ مم)</option>
+    <option value="letter">Letter (٢١٦×٢٧٩ مم)</option>
+  </select>
   <button class="btn" onclick="imagesToPdf()">أنشئ PDF</button>
   <div class="out" id="ipOut"></div>
 </section>
@@ -1694,27 +1700,48 @@ function makeOgCard(){
   },'image/png');
 }
 
+function fileToImage(file){
+  return new Promise(function(res,rej){
+    const img=new Image();
+    img.onload=function(){ res(img); };
+    img.onerror=function(){ rej('ملف غير صالح: '+(file.name||'')); };
+    img.src=URL.createObjectURL(file);
+  });
+}
 async function imagesToPdf(){
-  const out=$('ipOut'); out.textContent='جارٍ التجهيز…';
+  const out=$('ipOut');
+  const files=[].slice.call($('ipFiles').files||[]);
+  if(!files.length){ out.innerHTML='<span class="bad">اختر صوراً أولاً</span>'; return; }
+  out.innerHTML='جارٍ التجهيز… (0/'+files.length+')';
   try{
     await loadScript('/pdf-lib.js');
-    const {PDFDocument}=window.PDFLib;
-    const files=[...$('ipFiles').files];
-    if(!files.length) throw 'اختر صوراً';
-    const pdf=await PDFDocument.create();
+    const PDFLib=window.PDFLib;
+    const pdf=await PDFLib.PDFDocument.create();
+    const dims = $('ipSize').value==='letter' ? [612,792] : [595,842];
+    let done=0;
     for(const f of files){
-      const bytes=new Uint8Array(await f.arrayBuffer());
-      let img;
-      if(f.type==='image/png') img=await pdf.embedPng(bytes);
-      else img=await pdf.embedJpg(bytes);
-      const page=pdf.addPage([595,842]);
-      const scale=Math.min(555/img.width, 802/img.height);
-      page.drawImage(img,{x:(595-img.width*scale)/2, y:(842-img.height*scale)/2,
-        width:img.width*scale, height:img.height*scale});
+      const img=await fileToImage(f);
+      const c=document.createElement('canvas');
+      c.width=img.naturalWidth; c.height=img.naturalHeight;
+      const ctx=c.getContext('2d');
+      if(f.type==='image/jpeg'){ ctx.drawImage(img,0,0); }
+      else { ctx.fillStyle='#fff'; ctx.fillRect(0,0,c.width,c.height); ctx.drawImage(img,0,0); }
+      const jpgBlob=await new Promise(function(r){ c.toBlob(r,'image/jpeg',0.9); });
+      const bytes=new Uint8Array(await jpgBlob.arrayBuffer());
+      const emb=await pdf.embedJpg(bytes);
+      const page=pdf.addPage(dims);
+      const pad=28;
+      const scale=Math.min((dims[0]-pad*2)/emb.width, (dims[1]-pad*2)/emb.height);
+      page.drawImage(emb,{x:(dims[0]-emb.width*scale)/2, y:(dims[1]-emb.height*scale)/2,
+        width:emb.width*scale, height:emb.height*scale});
+      done++;
+      out.innerHTML='جارٍ التجهيز… ('+done+'/'+files.length+')';
     }
     const data=await pdf.save();
     const url=URL.createObjectURL(new Blob([data],{type:'application/pdf'}));
-    out.innerHTML='<a class="btn ghost" download="images.pdf" href="'+url+'">تحميل PDF ('+Math.round(data.length/1024)+' KB)</a>';
+    out.innerHTML='<span class="ok">تم إنشاء PDF · '+pdf.getPageCount()+' صفحة · '+Math.round(data.length/1024)+' KB</span><br>'+
+      '<span class="hint">'+files.map(function(f){return f.name;}).join(' · ')+'</span><br>'+
+      '<a class="btn ghost" download="images.pdf" href="'+url+'">تحميل PDF</a>';
   }catch(e){ out.innerHTML='<span class="bad">'+(e.message||e)+'</span>'; }
 }
 
