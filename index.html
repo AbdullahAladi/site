@@ -382,10 +382,17 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="btn" onclick="compareTexts()">قارن</button>
   <div class="out" id="cmpOut"></div>
 </section>
-<section class="tool" data-t="إزالة الكلمات أو الأسطر المكررة يحافظ على الترتيب ويحذف التكرار." style="position:relative">
+<section class="tool" data-t="إزالة الكلمات أو الأسطر المكررة يختار أسطراً أو كلمات ويحذف المكرر مع حفظ الترتيب." style="position:relative">
   <h3>٢٤ · إزالة الكلمات أو الأسطر المكررة</h3>
-  <p class="hint">يحافظ على الترتيب ويحذف التكرار.</p>
-  <label>الأسطر</label><textarea id="ddIn" placeholder="سطر\nسطر\nآخر"></textarea>
+  <p class="hint">يختار أسطراً أو كلمات ويحذف المكرر مع حفظ الترتيب.</p>
+  <label>طريقة الإدخال</label>
+  <select id="ddMode" onchange="ddHint()">
+    <option value="line">أسطر (سطر لكل عنصر)</option>
+    <option value="word">كلمات (مسافة بينها)</option>
+    <option value="comma">عناصر مفصولة بفاصلة</option>
+  </select>
+  <label id="ddLabel">العناصر</label>
+  <textarea id="ddIn" placeholder="عنصر ثم سطر جديد…"></textarea>
   <button class="btn" onclick="dedupeLines()">احذف المكرر</button>
   <div class="out" id="ddOut"></div>
 </section>
@@ -1432,8 +1439,8 @@ function doCase(mode){
 }
 
 function compareTexts(){
-  const a=$('cmpA').value.split(/\s+/).filter(Boolean);
-  const b=$('cmpB').value.split(/\s+/).filter(Boolean);
+  const a=$('cmpA').value.split(/\\s+/).filter(Boolean);
+  const b=$('cmpB').value.split(/\\s+/).filter(Boolean);
   const out=$('cmpOut');
   const setB=new Set(b), setA=new Set(a);
   const removed=a.filter(w=>!setB.has(w)), added=b.filter(w=>!setA.has(w));
@@ -1441,15 +1448,48 @@ function compareTexts(){
   out.innerHTML='<span class="bad">محذوف: '+removed.join(' ')+'</span><br><span class="ok">مضاف: '+added.join(' ')+'</span>';
 }
 
+const NL=String.fromCharCode(10);
+function ddHint(){
+  const m=$('ddMode').value;
+  $('ddLabel').textContent = m==='line'? 'العناصر (سطر لكل عنصر)' : m==='word'? 'النص (كلمات)' : 'العناصر (فاصلة بينها)';
+  $('ddIn').placeholder = m==='line'? ('عنصر'+NL+'عنصر'+NL+'آخر') : m==='word'? 'أحمد سارة أحمد خالد' : 'أحمد، سارة، أحمد، خالد';
+}
 function dedupeLines(){
-  const seen=new Set(), out=[];
-  $('ddIn').value.split('\n').forEach(l=>{ const k=l.trim(); if(k && !seen.has(k)){ seen.add(k); out.push(k); } });
-  $('ddOut').innerText=out.join('\n');
+  const mode=$('ddMode').value, raw=$('ddIn').value, out=$('ddOut');
+  if(!raw.trim()){ out.innerHTML='<span class="bad">أدخل عناصر أولاً</span>'; return; }
+  let parts;
+  if(mode==='line') parts = raw.split(/\r?\n/);
+  else if(mode==='word') parts = raw.split(/\s+/);
+  else parts = raw.split(/[،,;؛]+/);
+  const seen=new Set(), kept=[];
+  let removed=0;
+  parts.forEach(function(x){
+    const v=x.trim();
+    if(!v) return;
+    const key=v.split(' ').join(' ').toLowerCase();
+    if(seen.has(key)){ removed++; return; }
+    seen.add(key); kept.push(v);
+  });
+  if(!kept.length){ out.innerHTML='<span class="bad">لا عناصر صالحة</span>'; return; }
+  const joiner = (mode==='line') ? NL : (mode==='word' ? ' ' : '، ');
+  const summary = removed
+    ? '<span class="ok">تم حذف '+removed+' مكرراً · بقي '+kept.length+'</span>'
+    : '<span class="hint">لا يوجد تكرار · العدد '+kept.length+'</span>';
+  out.innerHTML = summary + '<div style="margin-top:8px;white-space:pre-wrap">'+kept.join(joiner).replace(/</g,'&lt;')+'</div>';
 }
 
-const ARD='٠١٢٣٤٥٦٧٨٩';
-function numToArabic(){ $('nmOut').textContent=$('nmIn').value.replace(/[0-9]/g,d=>ARD[+d]); }
-function numToLatin(){ $('nmOut').textContent=$('nmIn').value.replace(/[٠-٩]/g,d=>ARD.indexOf(d)); }
+const ARDIG='٠١٢٣٤٥٦٧٨٩';
+function numToArabic(){
+  const v=$('nmIn').value, out=$('nmOut');
+  if(!v.trim()){ out.innerHTML='<span class="bad">اكتب نصاً فيه أرقام</span>'; return; }
+  out.innerHTML='<b>'+v.replace(/[0-9]/g,function(d){return ARDIG[+d];})+'</b>';
+}
+function numToLatin(){
+  const v=$('nmIn').value, out=$('nmOut');
+  if(!v.trim()){ out.innerHTML='<span class="bad">اكتب نصاً فيه أرقام</span>'; return; }
+  out.innerHTML='<b>'+v.replace(/[٠-٩]/g,function(d){return ARDIG.indexOf(d);})+'</b>';
+}
+
 
 function makeLorem(){
   const n=Math.min(20,Math.max(1,+$('loN').value||3));
