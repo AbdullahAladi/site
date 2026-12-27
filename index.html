@@ -880,10 +880,10 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
 <section class="tool" data-t="حاسبة تكلفة مشوار حسب المسافة واستهلاك السيارة وقود + رسوم إن وجدت." style="position:relative">
   <h3>٧٢ · حاسبة تكلفة مشوار حسب المسافة واستهلاك السيارة</h3>
   <p class="hint">وقود + رسوم إن وجدت.</p>
-  <label>المسافة ذهاباً (كم)</label><input id="tcD" type="number" placeholder="40">
+  <label>المسافة ذهاباً (كم)</label><input id="tcD" type="number" placeholder="مثال: ٤٠">
   <label>ذهاب وعودة؟</label><select id="tcR"><option value="2">نعم</option><option value="1">لا</option></select>
-  <label>استهلاك ١٠٠كم (لتر)</label><input id="tcC" type="number" placeholder="8">
-  <label>سعر اللتر</label><input id="tcP" type="number" placeholder="2.33">
+  <label>استهلاك ١٠٠كم (لتر)</label><input id="tcC" type="number" placeholder="مثال: ٨">
+  <label>سعر اللتر</label><input id="tcP" type="number" value="2.33" placeholder="مثال: ٢٫٣٣">
   <button class="btn" onclick="tripCost()">احسب</button>
   <div class="out" id="tcOut"></div>
 </section>
@@ -2430,7 +2430,8 @@ function tripCost(){
   const d=+numVal('tcD')*(+numVal('tcR')), c=+numVal('tcC'), p=+numVal('tcP'), out=$('tcOut');
   if(!d||!c){ out.innerHTML='<span class="bad">أدخل المسافة والاستهلاك</span>'; return; }
   const liters=d*c/100;
-  out.innerHTML='المسافة: '+fmtN(d)+' كم<br>الوقود: '+fmtN(liters)+' لتر<br>التكلفة: <b>'+fmtN(liters*(p||0))+'</b> ر.س';
+  out.innerHTML='المسافة: '+fmtN(d)+' كم<br>الوقود: '+fmtN(liters)+' لتر<br>'+
+    (p>0 ? 'التكلفة: <b>'+fmtN(liters*p)+'</b> ر.س' : '<span class="bad">أدخل سعر اللتر لتظهر التكلفة</span>');
 }
 
 const CHECK={
