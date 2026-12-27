@@ -778,7 +778,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
 <section class="tool" data-t="مولّد جدول أسبوعي جدول جاهز من الأحد إلى السبت للطباعة." style="position:relative">
   <h3>٦١ · مولّد جدول أسبوعي</h3>
   <p class="hint">جدول جاهز من الأحد إلى السبت للطباعة.</p>
-  <label>الفترة (صباحاً/مساءً)</label>
+  <label>عدد الفترات في اليوم</label>
   <select id="wpSlot"><option value="3">٣ فترات</option><option value="2">فترتان</option><option value="1">فترة واحدة</option></select>
   <button class="btn" onclick="makeWeek()">أنشئ الجدول</button>
   <div class="out" id="wpOut"></div>
@@ -2453,7 +2453,14 @@ function renderShop(){
   '<div style="border-top:1px solid rgba(201,166,107,.3);margin-top:6px;padding-top:6px">الإجمالي: <b>'+fmtN(total)+'</b></div>';
 }
 function shopAdd(){
-  const x=$('shItem').value.trim(); if(!x) return;
+  const x=$('shItem').value.trim();
+  if(!x){
+    if(!document.getElementById('shNameWarn')){
+      $('shopList').insertAdjacentHTML('beforeend','<div class="bad" id="shNameWarn">اكتب اسم العنصر أولاً</div>');
+      setTimeout(function(){ const w=document.getElementById('shNameWarn'); if(w) w.remove(); },2500);
+    }
+    return;
+  }
   const a=getShop(); a.push({x:x,p:+shToLatin($('shPrice').value)||0});
   localStorage.setItem('tools_shop',JSON.stringify(a));
   $('shItem').value=''; $('shPrice').value=''; renderShop();
@@ -2491,7 +2498,7 @@ renderShop();
 
 function splitBill(){
   const total=+shToLatin($('spTotal').value), n=Math.round(+shToLatin($('spN').value)), disc=+shToLatin($('spTip').value)||0, out=$('spBOut');
-  if(!total){ out.innerHTML='<span class="bad">أدخل إجمالي الفاتورة</span>'; return; }
+  if(!(total>0)){ out.innerHTML='<span class="bad">أدخل إجمالي الفاتورة (أكبر من صفر)</span>'; return; }
   if(!n || n<1){ out.innerHTML='<span class="bad">أدخل عدد الأشخاص (١ أو أكثر)</span>'; return; }
   if(disc<0||disc>100){ out.innerHTML='<span class="bad">نسبة الخصم بين ٠ و١٠٠</span>'; return; }
   const after=total*(1-disc/100);
@@ -2511,12 +2518,17 @@ function spinWheel(){
   },70);
 }
 
-function saveNote(){ localStorage.setItem('tools_note',$('ntIn').value); $('ntOut').innerHTML='<span class="ok">✓ حُفظت</span>'; }
+function saveNote(){
+  const v=$('ntIn').value, out=$('ntOut');
+  if(!v.trim()){ out.innerHTML='<span class="bad">اكتب ملاحظة أولاً</span>'; return; }
+  localStorage.setItem('tools_note',v); out.innerHTML='<span class="ok">✓ حُفظت</span>';
+}
 (function(){ const v=localStorage.getItem('tools_note'); if(v) $('ntIn').value=v; })();
 
 function vatSaudi(){
   const a=+numVal('vsA'), out=$('vsOut');
   if(isNaN(a)){ out.innerHTML='<span class="bad">أدخل المبلغ</span>'; return; }
+  if(!(a>0)){ out.innerHTML='<span class="bad">أدخل مبلغاً أكبر من صفر</span>'; return; }
   const tax=a*0.15;
   out.innerHTML='المبلغ قبل الضريبة: '+fmtN(a)+'<br>ضريبة ١٥٪: <b>'+fmtN(tax)+'</b><br>الإجمالي: <b>'+fmtN(a+tax)+'</b> ر.س';
 }
@@ -2524,17 +2536,23 @@ function vatSaudi(){
 function salaryCalc(){
   const a=+numVal('sl2A'), mode=$('sl2M').value, out=$('sl2Out');
   if(!a){ out.innerHTML='<span class="bad">أدخل الراتب</span>'; return; }
+  if(a<0){ out.innerHTML='<span class="bad">الراتب لا يكون سالباً</span>'; return; }
   const y = mode==='m'? a*12 : a;
-  out.innerHTML='سنوي: <b>'+fmtN(y)+'</b> · شهري: <b>'+fmtN(y/12)+'</b> · يومي (٣٠): '+fmtN(y/360);
+  out.innerHTML='سنوي: <b>'+fmtN(y)+'</b> · شهري: <b>'+fmtN(y/12)+'</b><br>'+
+    '<span class="hint">اليومي: '+fmtN(y/360)+' (باعتبار الشهر ٣٠ يوماً)</span>';
 }
 
 function gratuity(){
   const s=+numVal('grS'), y=+numVal('grY'), out=$('grOut');
   if(!s||!y){ out.innerHTML='<span class="bad">أدخل الراتب والسنوات</span>'; return; }
+  if(s<0||y<0){ out.innerHTML='<span class="bad">الراتب والسنوات لا تكون سالبة</span>'; return; }
   const first=Math.min(y,5)*s*0.5, rest=Math.max(0,y-5)*s;
   let total=first+rest;
   if($('grT').value==='resign'){
-    if(y<2) total=0;
+    if(y<2){
+      out.innerHTML='<span class="bad">لا مكافأة عند الاستقالة قبل إكمال سنتين</span><br>'+
+        '<span class="hint">اختر «إنهاء من صاحب العمل» أو أدخل سنتين أو أكثر.</span>'; return;
+    }
     else if(y<5) total/=3;
     else if(y<10) total*=2/3;
   }
@@ -2544,10 +2562,18 @@ function gratuity(){
 function serviceCalc(){
   const a=$('svA').value, b=$('svB').value, out=$('svOut');
   if(!a||!b){ out.innerHTML='<span class="bad">اختر التاريخين</span>'; return; }
-  let y=+b.slice(0,4)-+a.slice(0,4), m=+b.slice(5,7)-+a.slice(5,7), d=+b.slice(8,10)-+a.slice(8,10);
-  if(d<0){ m--; d+=30; } if(m<0){ y--; m+=12; }
-  const days=Math.round(Math.abs(new Date(b)-new Date(a))/864e5);
-  out.innerHTML='<b>'+arD(y)+'</b> سنة · <b>'+arD(m)+'</b> شهر · <b>'+arD(d)+'</b> يوم<br><span class="hint">'+arD(days)+' يوماً</span>';
+  const A=new Date(a+'T00:00:00Z'), B=new Date(b+'T00:00:00Z');
+  if(B<A){ out.innerHTML='<span class="bad">تاريخ النهاية قبل تاريخ البداية — بدّل التاريخين</span>'; return; }
+  const addM=function(dt,k){
+    const n=dt.getUTCMonth()+k, dim=new Date(Date.UTC(dt.getUTCFullYear(),n+1,0)).getUTCDate();
+    return new Date(Date.UTC(dt.getUTCFullYear(),n,Math.min(dt.getUTCDate(),dim)));
+  };
+  let months=0, cur=A;
+  while(addM(A,months+1)<=B){ months++; cur=addM(A,months); }
+  const y=Math.floor(months/12), m=months%12, d=Math.round((B-cur)/864e5);
+  const days=Math.round((B-A)/864e5);
+  out.innerHTML='<b>'+arD(y)+'</b> سنة · <b>'+arD(m)+'</b> شهر · <b>'+arD(d)+'</b> يوم<br>'+
+    '<span class="hint">'+(days?arCount(days,'يوم','يومان','أيام','يوماً'):'نفس اليوم — لا فرق')+'</span>';
 }
 
 async function prayerTimes(){
@@ -2602,11 +2628,12 @@ function h2g(){
 g2h();
 
 function tripCost(){
-  const d=+numVal('tcD')*(+numVal('tcR')), c=+numVal('tcC'), p=+numVal('tcP'), out=$('tcOut');
-  if(!d||!c){ out.innerHTML='<span class="bad">أدخل المسافة والاستهلاك</span>'; return; }
-  const liters=d*c/100;
+  const dist=+numVal('tcD'), rt=+numVal('tcR'), c=+numVal('tcC'), p=+numVal('tcP'), out=$('tcOut');
+  if(!(dist>0)||!(c>0)){ out.innerHTML='<span class="bad">أدخل المسافة والاستهلاك (أكبر من صفر)</span>'; return; }
+  if(!(p>0)){ out.innerHTML='<span class="bad">أدخل سعر اللتر (أكبر من صفر)</span>'; return; }
+  const d=dist*rt, liters=d*c/100;
   out.innerHTML='المسافة: '+fmtN(d)+' كم<br>الوقود: '+fmtN(liters)+' لتر<br>'+
-    (p>0 ? 'التكلفة: <b>'+fmtN(liters*p)+'</b> ر.س' : '<span class="bad">أدخل سعر اللتر لتظهر التكلفة</span>');
+    'التكلفة: <b>'+fmtN(liters*p)+'</b> ر.س';
 }
 
 const CHECK={
