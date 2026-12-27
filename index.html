@@ -1096,6 +1096,14 @@ function makeQR(srcId, boxId, kind){
   }
 }
 
+
+/* ---------- تنسيق تواريخ مستقل عن تقويم المتصفح ---------- */
+const GMONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const GDAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+function gDate(dt){ return arD(dt.getUTCDate())+' '+GMONTHS[dt.getUTCMonth()]+' '+arD(dt.getUTCFullYear()); }
+function gDay(dt){ return GDAYS[dt.getUTCDay()]; }
+function hDate(dt){ const p=hparts(dt.getTime()); return arD(p[2])+' '+HMONTHS[p[1]-1]+' '+arD(p[0])+'هـ'; }
+
 /* ---------- تقويم هجري ---------- */
 const hf = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric',timeZone:'UTC'});
 function hparts(ms){ const o={}; for(const p of hf.formatToParts(new Date(ms))) o[p.type]=p.value;
@@ -1273,8 +1281,8 @@ function hpRender(){
   if(!hpSel){ out.innerHTML='<span class="bad">اختر تاريخاً من التقويم</span>'; return; }
   const dt=h2gDate(hpSel.y,hpSel.m,hpSel.d);
   if(!dt){ out.innerHTML='<span class="bad">تاريخ غير موجود</span>'; return; }
-  out.innerHTML='<b>'+dt.toLocaleDateString('ar-SA-u-ca-gregory',{weekday:'long',year:'numeric',month:'long',day:'numeric',timeZone:'UTC'})+'</b>'+
-    '<br><span class="hint">الميلادي: '+arD(dt.toISOString().slice(0,10))+'</span>';
+  out.innerHTML='<b>'+gDay(dt)+'، '+gDate(dt)+'</b>'+
+    '<br><span class="hint">التاريخ الميلادي المقابل للهجري المختار</span>';
 }
 function g2h(){
   const v=$('gIn').value, out=$('gOut');
@@ -1299,9 +1307,8 @@ function weekdayOf(){
     if(!v){ out.innerHTML='<span class="bad">اختر تاريخاً</span>'; return; }
     dt=new Date(v+'T12:00:00Z');
   }
-  out.innerHTML='<b>'+dt.toLocaleDateString('ar-SA-u-ca-gregory',{weekday:'long',timeZone:'UTC'})+'</b><br>'+
-    '<span class="hint">ميلادي: '+dt.toLocaleDateString('ar-SA-u-ca-gregory',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'})+
-    ' · هجري: '+dt.toLocaleDateString('ar-SA-u-ca-islamic-umalqura',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'})+'</span>';
+  out.innerHTML='<b>'+gDay(dt)+'</b><br>'+
+    '<span class="hint">الميلادي: '+gDate(dt)+' · الهجري: '+hDate(dt)+'</span>';
 }
 
 function diffDates(){
@@ -1319,8 +1326,8 @@ function addDate(){
   if(u==='d') d.setUTCDate(d.getUTCDate()+n);
   if(u==='m') d.setUTCMonth(d.getUTCMonth()+n);
   if(u==='y') d.setUTCFullYear(d.getUTCFullYear()+n);
-  out.innerHTML='<b>'+d.toLocaleDateString('ar-SA-u-ca-gregory',{weekday:'long',year:'numeric',month:'long',day:'numeric',timeZone:'UTC'})+'</b><br>'+
-    '<span class="hint">الميلادي: '+arD(d.toISOString().slice(0,10))+' · '+fmt(d)+'</span>';
+  out.innerHTML='<b>'+gDay(d)+'، '+gDate(d)+'</b><br>'+
+    '<span class="hint">المقابل الهجري: '+hDate(d)+'</span>';
 }
 
 let cdTimer=null;
@@ -1406,7 +1413,7 @@ function listHolidays(){
   out.innerHTML=items.map(it=>{
     const d=it[1];
     return '<div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(201,166,107,.12);padding:4px 0">'+
-      '<span>'+it[0]+'</span><span class="hint">'+d.toLocaleDateString('ar-SA-u-ca-gregory',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})+'</span></div>';
+      '<span>'+it[0]+'</span><span class="hint">'+gDate(d)+'</span></div>';
   }).join('')+'<p class="hint" style="margin:8px 0 0">التواريخ الهجرية حسابية (أم القرى) وقد تختلف يومًا حسب الرؤية الرسمية.</p>';
 }
 
