@@ -715,14 +715,18 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <label>الصورة</label><input id="iiFile" type="file" accept="image/*">
   <div class="out" id="iiOut"></div>
 </section>
-<section class="tool" data-t="إنشاء وسوم Meta أساسية لصفحة ويب العنوان والوصف وOG جاهزة للنسخ." style="position:relative">
+<section class="tool" data-t="إنشاء وسوم Meta أساسية لصفحة ويب عدّاد حروف لكل حقل (٦٠/١٦٠) وزر نسخ للوسوم." style="position:relative">
   <h3>٥٥ · إنشاء وسوم Meta أساسية لصفحة ويب</h3>
-  <p class="hint">العنوان والوصف وOG جاهزة للنسخ.</p>
-  <label>عنوان الصفحة</label><input id="mtT" placeholder="أدوات مجانية">
-  <label>الوصف</label><textarea id="mtD" placeholder="وصف مختصر ١٥٠ حرفاً…"></textarea>
+  <p class="hint">عدّاد حروف لكل حقل (٦٠/١٦٠) وزر نسخ للوسوم.</p>
+  <label>عنوان الصفحة <span id="mtTC" class="hint">٠ / ٦٠</span></label>
+  <input id="mtT" oninput="mtCount()" placeholder="أدوات مجانية">
+  <label>الوصف <span id="mtDC" class="hint">٠ / ١٦٠</span></label>
+  <textarea id="mtD" oninput="mtCount()" placeholder="وصف مختصر ١٥٠ حرفاً…"></textarea>
   <label>الرابط</label><input id="mtU" placeholder="https://example.com" dir="ltr">
   <button class="btn" onclick="makeMeta()">أنشئ الوسوم</button>
-  <div class="out" id="mtOut" dir="ltr"></div>
+  <div class="out" id="mtOut" dir="ltr" style="white-space:pre-wrap;font-family:Consolas,monospace;font-size:11px;line-height:1.7"></div>
+  <button class="btn ghost" onclick="copyNode('mtOut', this)">انسخ الوسوم</button>
+  <div class="hint" id="mtWarn" style="margin-top:6px"></div>
 </section>
 <section class="tool" data-t="اختبار سرعة تحميل صفحة ويب زمن الاستجابة وحجم الصفحة من خادمنا." style="position:relative">
   <h3>٥٦ · اختبار سرعة تحميل صفحة ويب</h3>
@@ -2147,9 +2151,17 @@ $('iiFile').addEventListener('change',async ()=>{
     '<span class="hint">الصيغة: '+(f.type||'—')+' · النسبة: '+(img.naturalWidth/img.naturalHeight).toFixed(2)+'</span>';
 });
 
+function mtCount(){
+  const t=$('mtT').value.length, d=$('mtD').value.length;
+  const tc=$('mtTC'), dc=$('mtDC');
+  if(tc){ tc.innerHTML='<span class="'+(t>60?'bad':'ok')+'">'+arD(t)+'</span> / ٦٠'; }
+  if(dc){ dc.innerHTML='<span class="'+(d>160?'bad':'ok')+'">'+arD(d)+'</span> / ١٦٠'; }
+}
 function makeMeta(){
   const t=$('mtT').value.trim(), d=$('mtD').value.trim(), u=$('mtU').value.trim();
-  const esc=s=>s.replace(/"/g,'&quot;');
+  const out=$('mtOut'), warn=$('mtWarn');
+  if(!t){ out.textContent=''; warn.innerHTML='<span class="bad">اكتب عنوان الصفحة أولاً</span>'; return; }
+  const esc=function(s){ return s.split('"').join('&quot;'); };
   const tags=[
     '<title>'+esc(t)+'</title>',
     '<meta name="description" content="'+esc(d)+'">',
@@ -2160,8 +2172,17 @@ function makeMeta(){
     '<meta property="og:url" content="'+esc(u)+'">',
     '<meta name="twitter:card" content="summary_large_image">'
   ];
-  $('mtOut').textContent=tags.join('\n');
+  out.textContent=tags.join(String.fromCharCode(10));
+  const msgs=[];
+  if(t.length>60) msgs.push('العنوان '+arD(t.length)+' حرفاً — جوجل يقطع ما بعد ٦٠');
+  if(d.length>160) msgs.push('الوصف '+arD(d.length)+' حرفاً — الأفضل أقل من ١٦٠');
+  if(d.length && d.length<50) msgs.push('الوصف قصير — أضف تفصيلاً يجذب النقر');
+  if(!u) msgs.push('أضف رابط الصفحة لتعمل وسوم canonical و og:url');
+  warn.innerHTML = msgs.length
+    ? '<span class="bad">ملاحظات: '+msgs.join(' · ')+'</span>'
+    : '<span class="ok">✓ الطول مطابق لتوصيات جوجل والوسوم كاملة</span>';
 }
+mtCount();
 
 async function pageSpeed(){
   const u=$('psUrl').value.trim(), out=$('pslOut');
