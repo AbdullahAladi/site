@@ -4687,7 +4687,7 @@ function pvPrint(){
   function listHTML(keys){
     const uniq=[...new Set(keys)].filter(function(k){ return byKey[k]; });
     return uniq.map(function(k){
-      return '<a href="?t='+encodeURIComponent(k)+'"><span>'+title(k)+'</span><span>→</span></a>';
+      return '<a href="/a/'+encodeURIComponent(k)+'"><span>'+title(k)+'</span><span>→</span></a>';
     }).join('');
   }
 
@@ -4835,7 +4835,7 @@ function pvPrint(){
   const rec=document.getElementById('recipes');
   if(rec) rec.innerHTML=RECIPES.map(function(r){
     return '<div class="rc"><b>'+r.t+'</b><ol>'+r.s.map(function(st){
-      return '<li><a href="?t='+encodeURIComponent(st[0])+'">'+st[1]+'</a></li>';
+      return '<li><a href="/a/'+encodeURIComponent(st[0])+'">'+st[1]+'</a></li>';
     }).join('')+'</ol></div>';
   }).join('');
 
@@ -4975,7 +4975,7 @@ function pvPrint(){
     const goEmb=document.getElementById('embGo');
     goEmb.addEventListener('click',function(){
       const k=embSel.value;
-      const code='<iframe src="'+location.origin+'/?t='+k+'&embed=1" width="100%" height="520" style="border:0;border-radius:14px" loading="lazy" title="'+title(k)+'"></iframe>';
+      const code='<iframe src="'+location.origin+'/a/'+k+'?embed=1" width="100%" height="520" style="border:0;border-radius:14px" loading="lazy" title="'+title(k)+'"></iframe>';
       const box=document.getElementById('embRes');
       box.innerHTML='<textarea class="embcode" readonly style="width:100%;min-height:90px;background:#0E1013;color:#C9C6BF;'+
         'border:1px solid rgba(201,166,107,.2);border-radius:10px;padding:10px;font-size:11.5px;'+
