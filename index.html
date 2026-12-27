@@ -104,6 +104,18 @@ padding:5px 0;border-bottom:1px solid rgba(201,166,107,.09)}
 .pp .pp-back:hover{color:var(--gold2);border-color:rgba(201,166,107,.6)}
 body.viewprivacy .hero,body.viewprivacy .tabs,body.viewprivacy .searchbar,
 body.viewprivacy #toolsGrid,body.viewprivacy #favEmpty{display:none!important}
+.pp{text-align:right;text-wrap:pretty}
+@media(max-width:640px){
+  .pp{margin:20px auto 6px;padding:0;line-height:1.95}
+  .pp h1{font-size:22px;line-height:1.5;margin:0 0 6px}
+  .pp .pp-lead{font-size:13px;line-height:1.9;margin-bottom:2px}
+  .pp h2{font-size:13.5px;margin:18px 0 6px;padding-top:12px;letter-spacing:.1px}
+  .pp p{font-size:12.8px;line-height:1.95;margin:0 0 8px}
+  .pp ul{padding-inline-start:15px;margin:4px 0 6px}
+  .pp li{font-size:12.8px;line-height:1.9;margin-bottom:7px;padding-inline-start:2px}
+  .pp li::marker{color:#C9A66B}
+  body.viewprivacy .wrap{padding:0 14px}
+}
 a{color:var(--gold2)}
 .hp-wrap{position:relative}
 .hp{position:absolute;top:calc(100% + 6px);right:0;z-index:60;background:#fff;color:#202124;
