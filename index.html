@@ -623,15 +623,17 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="btn" onclick="calories()">احسب</button>
   <div class="out" id="clOut"></div>
 </section>
-<section class="tool" data-t="تنسيق JSON والتحقق منه يعرض الأخطاء ويُنسّق المخرجات." style="position:relative">
+<section class="tool" data-t="تنسيق JSON والتحقق منه يعرض الأخطاء بالعربية ويُنسّق أو يضغط المخرجات." style="position:relative">
   <h3>٤٧ · تنسيق JSON والتحقق منه</h3>
-  <p class="hint">يعرض الأخطاء ويُنسّق المخرجات.</p>
-  <label>JSON</label><textarea id="jsIn" placeholder='{"a":1}' dir="ltr"></textarea>
+  <p class="hint">يعرض الأخطاء بالعربية ويُنسّق أو يضغط المخرجات.</p>
+  <label>JSON</label><textarea id="jsIn" placeholder='{"name":"محمد","age":30}' dir="ltr" style="min-height:110px"></textarea>
   <div class="row2" style="margin-top:11px">
     <button class="btn" onclick="formatJson()">نسّق</button>
     <button class="btn ghost" onclick="minifyJson()">اضغط</button>
   </div>
-  <div class="out" id="jsOut" dir="ltr"></div>
+  <button class="btn ghost" onclick="checkJson()">تحقق فقط</button>
+  <div class="out" id="jsStatus"></div>
+  <div id="jsOut" dir="ltr" style="margin-top:8px"></div>
 </section>
 <section class="tool" data-t="تحويل JSON إلى CSV مصفوفة كائنات → جدول CSV جاهز لإكسل." style="position:relative">
   <h3>٤٨ · تحويل JSON إلى CSV</h3>
@@ -1897,13 +1899,58 @@ function calories(){
     '<span class="hint">للتنشيف: '+fmtN(Math.round(tdee-400))+' · للتضخيم: '+fmtN(Math.round(tdee+300))+' · الأساسي: '+fmtN(Math.round(bmr))+'</span>';
 }
 
+function jsonErr(msg){
+  var m = msg||'';
+  if(m.indexOf('Unexpected token')>=0) m = 'رمز غير متوقع: '+m.split('Unexpected token')[1].trim();
+  else if(m.indexOf('Expected property name')>=0) m = 'متوقع اسم خاصية (ضعه بين " ") أو إغلاق }';
+  else if(m.indexOf('Unexpected end')>=0) m = 'النص غير مكتمل — ينقصه إغلاق';
+  else if(m.indexOf('after property value')>=0) m = 'خطأ بعد قيمة الخاصية — تحقق من الفاصلة';
+  var pos = (msg||'').match(/position ([0-9]+)/);
+  if(pos) m += ' · الموضع ' + pos[1];
+  return m;
+}
+function jsonShow(obj, text){
+  var keys=0, items=0;
+  (function count(o){
+    if(Array.isArray(o)){ items+=o.length; o.forEach(count); }
+    else if(o && typeof o==='object'){ Object.keys(o).forEach(function(k){ keys++; count(o[k]); }); }
+  })(obj);
+  var pre=document.createElement('pre');
+  pre.style.cssText='background:#0B0D10;border:1px solid rgba(201,166,107,.15);border-radius:8px;'+
+    'padding:10px;max-height:220px;overflow:auto;font-size:11px;text-align:left;direction:ltr;white-space:pre-wrap';
+  pre.textContent=text;
+  var out=$('jsOut'); out.innerHTML='';
+  out.appendChild(pre);
+  var btn=document.createElement('button');
+  btn.className='btn ghost'; btn.textContent='انسخ الناتج';
+  btn.onclick=function(){ copyText(text, btn); };
+  out.appendChild(btn);
+  return {keys:keys, items:items, size:text.length};
+}
+function copyText(t, btn){
+  var done=function(){ var old=btn.textContent; btn.textContent='✓ نُسخ'; setTimeout(function(){ btn.textContent=old; },1500); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done).catch(done);
+  else done();
+}
+function parseInput(){
+  var raw=$('jsIn').value.trim();
+  if(!raw){ $('jsStatus').innerHTML='<span class="bad">الصق نص JSON أولاً</span>'; $('jsOut').innerHTML=''; return null; }
+  try{ return JSON.parse(raw); }
+  catch(e){ $('jsStatus').innerHTML='<span class="bad">✗ JSON غير صالح — '+jsonErr(e.message)+'</span>'; $('jsOut').innerHTML=''; return null; }
+}
 function formatJson(){
-  try{ const o=JSON.parse($('jsIn').value); $('jsOut').innerHTML='<span class="ok">✓ JSON صالح</span>'; $('jsOut').textContent=JSON.stringify(o,null,2); }
-  catch(e){ $('jsOut').innerHTML='<span class="bad">✗ '+e.message+'</span>'; }
+  var o=parseInput(); if(o===null) return;
+  var text=JSON.stringify(o,null,2), st=jsonShow(o,text);
+  $('jsStatus').innerHTML='<span class="ok">✓ JSON صالح</span> <span class="hint">· مفاتيح: '+arD(st.keys)+' · عناصر: '+arD(st.items)+' · الأحرف: '+arD(st.size)+'</span>';
 }
 function minifyJson(){
-  try{ $('jsOut').textContent=JSON.stringify(JSON.parse($('jsIn').value)); }
-  catch(e){ $('jsOut').innerHTML='<span class="bad">✗ '+e.message+'</span>'; }
+  var o=parseInput(); if(o===null) return;
+  var text=JSON.stringify(o), st=jsonShow(o,text);
+  $('jsStatus').innerHTML='<span class="ok">✓ JSON صالح</span> <span class="hint">· مضغوط · '+arD(st.size)+' حرف</span>';
+}
+function checkJson(){
+  var o=parseInput(); if(o===null) return;
+  $('jsStatus').innerHTML='<span class="ok">✓ JSON صالح</span> <span class="hint">· النوع: '+(Array.isArray(o)?'مصفوفة':'كائن')+'</span>';
 }
 
 function jsonToCsv(){
