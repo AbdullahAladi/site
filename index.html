@@ -48,10 +48,14 @@ color:var(--txt);border-radius:8px;padding:9px 11px;font-family:inherit;font-siz
 .tool input[type=color]{height:42px;padding:3px;cursor:pointer}
 .tool input[type=checkbox]{width:auto;height:18px}
 
-.btn{margin-top:11px;width:100%;border:0;border-radius:9px;padding:10px;cursor:pointer;font-family:inherit;
-font-size:13px;font-weight:700;color:#14100A;background:linear-gradient(180deg,#DCC08C,#C9A66B)}
-.btn:hover{filter:brightness(1.06)}
-.btn.ghost{background:transparent;border:1px solid rgba(201,166,107,.45);color:var(--gold2)}
+.btn{margin-top:11px;width:100%;border:1px solid rgba(201,166,107,.26);border-radius:900px;padding:0 16px;
+height:38px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:500;letter-spacing:.2px;
+color:#C9A66B;background:rgba(255,255,255,.015);transition:.22s;
+display:inline-flex;align-items:center;justify-content:center;gap:6px;line-height:1}
+.btn:hover{border-color:#C9A66B;background:rgba(201,166,107,.11);color:#E7D3A8;box-shadow:0 7px 16px rgba(0,0,0,.42)}
+.btn:active{top:1px;position:relative}
+.btn.ghost{border-color:rgba(201,166,107,.26);background:rgba(255,255,255,.015);color:#C9A66B}
+.btn.ghost:hover{border-color:#C9A66B;background:rgba(201,166,107,.11);color:#E7D3A8}
 .out{margin-top:11px;font-size:13px;color:#DDD9D1;word-break:break-word;min-height:4px}
 .out b{color:var(--gold2)}
 .out .ok{color:var(--ok)}.out .bad{color:var(--bad)}
