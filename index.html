@@ -1967,7 +1967,8 @@ function fmtN(v){
   if(!isFinite(n)) return '—';
   const s=Math.abs(n).toLocaleString('en-US',{maximumFractionDigits:2});
   const t=s.replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}).replace(/,/g,'٬').replace(/\./g,'٫');
-  return (n<0?'−':'')+t;
+  const LRI=String.fromCharCode(0x2066), PDI=String.fromCharCode(0x2069);
+  return LRI+(n<0?'−':'')+t+PDI;
 }
 
 function discountCalc(){
