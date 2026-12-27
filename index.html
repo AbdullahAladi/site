@@ -1786,7 +1786,7 @@ function pctCalc(){
   const p=+$('pc1').value, n=+$('pc2').value, out=$('pcOut2');
   if(isNaN(p)||isNaN(n)){ out.innerHTML='<span class="bad">أدخل الرقمين</span>'; return; }
   const r=p*n/100;
-  out.innerHTML=p+'٪ من '+n+' = <b>'+fmtN(r)+'</b><br><span class="hint">مع الإضافة: '+fmtN(n+r)+' · بعد الخصم: '+fmtN(n-r)+'</span>';
+  out.innerHTML=arD(p)+'٪ من '+arD(n)+' = <b>'+fmtN(r)+'</b><br><span class="hint">مع الإضافة: '+fmtN(n+r)+' · بعد الخصم: '+fmtN(n-r)+'</span>';
 }
 function fmtN(v){ return Number(v).toLocaleString('ar-EG',{maximumFractionDigits:2}); }
 
@@ -1815,7 +1815,7 @@ function loanCalc(){
   const n=Y*12;
   const pay = R>0 ? P*R/(1-Math.pow(1+R,-n)) : P/n;
   const total=pay*n;
-  out.innerHTML='القسط الشهري: <b>'+fmtN(pay)+'</b><br><span class="hint">الإجمالي: '+fmtN(total)+' · الفوائد: '+fmtN(total-P)+' · عدد الأقساط: '+n+'</span>';
+  out.innerHTML='القسط الشهري: <b>'+fmtN(pay)+'</b><br><span class="hint">الإجمالي: '+fmtN(total)+' · الفوائد: '+fmtN(total-P)+' · عدد الأقساط: '+arD(n)+'</span>';
 }
 
 function unitCost(){
@@ -1870,8 +1870,8 @@ function calories(){
   if(!w||!h||!a){ out.innerHTML='<span class="bad">أكمل البيانات</span>'; return; }
   const bmr = 10*w + 6.25*h - 5*a + (s==='m'?5:-161);
   const tdee = bmr*act;
-  out.innerHTML='احتياجك اليومي: <b>'+Math.round(tdee)+'</b> سعرة<br>'+
-    '<span class="hint">للتنشيف: '+Math.round(tdee-400)+' · للتضخيم: '+Math.round(tdee+300)+' · الأساسي: '+Math.round(bmr)+'</span>';
+  out.innerHTML='احتياجك اليومي: <b>'+fmtN(Math.round(tdee))+'</b> سعرة<br>'+
+    '<span class="hint">للتنشيف: '+fmtN(Math.round(tdee-400))+' · للتضخيم: '+fmtN(Math.round(tdee+300))+' · الأساسي: '+fmtN(Math.round(bmr))+'</span>';
 }
 
 function formatJson(){
