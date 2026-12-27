@@ -2990,7 +2990,7 @@ async function fileCrypt(enc){
       outBuf[p]=nameBytes.length>>8; outBuf[p+1]=nameBytes.length&255; p+=2;
       outBuf.set(nameBytes,p); p+=nameBytes.length;
       outBuf.set(new Uint8Array(ct),p);
-      out.innerHTML='<span class="ok">✓ تم التشفير</span><br><span class="hint">الحجم: '+fcSize(total) · احتفظ بكلمة المرور — لا يمكن استرجاع الملف بدونها</span>';
+      out.innerHTML='<span class="ok">✓ تم التشفير</span><br><span class="hint">الحجم: '+fcSize(total)+' · احتفظ بكلمة المرور — لا يمكن استرجاع الملف بدونها</span>';
       out.appendChild(fcSave(new Blob([outBuf],{type:'application/octet-stream'}), file.name+'.enc'));
     } else {
       const head=new TextDecoder().decode(buf.slice(0,9));
@@ -3001,7 +3001,7 @@ async function fileCrypt(enc){
       const ct=buf.slice(39+nameLen);
       const key=await fcDerive(pw, salt, ['decrypt']);
       const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:iv}, key, ct);
-      out.innerHTML='<span class="ok">✓ تم فك التشفير</span><br><span class="hint">'+name+' · '+fcSize(plain.byteLength)</span>';
+      out.innerHTML='<span class="ok">✓ تم فك التشفير</span><br><span class="hint">'+name+' · '+fcSize(plain.byteLength)+'</span>';
       out.appendChild(fcSave(new Blob([plain]), name));
     }
   }catch(e){
