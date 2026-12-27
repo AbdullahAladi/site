@@ -1291,7 +1291,6 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
 </section>
   </main>
   <main class="pp" id="privacyPage" hidden>
-    <a class="pp-back" href="#" id="ppBack">← رجوع إلى الأدوات</a>
     <h1>سياسة الخصوصية</h1>
     <p class="pp-lead">أدوات مجانية تعمل داخل متصفحك: بلا حساب، بلا رفع ملفات، وبلا تتبّع إعلاني.</p>
 
@@ -3843,7 +3842,6 @@ function pvPrint(){
 (function(){
   const pg=document.getElementById('privacyPage');
   if(!pg) return;
-  const back=document.getElementById('ppBack');
   function show(on){
     document.body.classList.toggle('viewprivacy', on);
     pg.hidden=!on;
@@ -3855,7 +3853,6 @@ function pvPrint(){
   const nav=document.getElementById('navPriv');
   if(nav) nav.style.display='inline-flex';
   if(nav) nav.addEventListener('click',function(e){ e.preventDefault(); location.hash='privacy'; });
-  if(back) back.addEventListener('click',function(e){ e.preventDefault(); history.pushState('', '', location.pathname); show(false); });
   window.addEventListener('hashchange',function(){ show(fromUrl()); });
   show(fromUrl());
 })();
