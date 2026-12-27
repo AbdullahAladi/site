@@ -414,11 +414,16 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="btn" onclick="makeLorem()">أنشئ النص</button>
   <div class="out" id="loOut"></div>
 </section>
-<section class="tool" data-t="ضغط الصور لتقليل حجمها جودة قابلة للاختيار، النتيجة PNG/JPEG." style="position:relative">
+<section class="tool" data-t="ضغط الصور لتقليل حجمها جودة وصيغة تختارهما، مع مقارنة بالحجم الأصلي." style="position:relative">
   <h3>٢٧ · ضغط الصور لتقليل حجمها</h3>
-  <p class="hint">جودة قابلة للاختيار، النتيجة PNG/JPEG.</p>
+  <p class="hint">جودة وصيغة تختارهما، مع مقارنة بالحجم الأصلي.</p>
   <label>الصورة</label><input id="icFile" type="file" accept="image/*">
-  <label>الجودة (١–١٠٠)</label><input id="icQ" type="number" value="70" min="10" max="100">
+  <div class="row2">
+    <div><label>الجودة (١–١٠٠)</label><input id="icQ" type="number" value="70" min="10" max="100"></div>
+    <div><label>الصيغة</label>
+      <select id="icFmt"><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select>
+    </div>
+  </div>
   <button class="btn" onclick="compressImg()">اضغط الصورة</button>
   <div class="out" id="icOut"></div>
 </section>
@@ -1508,20 +1513,33 @@ function readImage(input){ return new Promise((res,rej)=>{
   const img=new Image(); img.onload=()=>res(img); img.onerror=()=>rej('ملف غير صالح');
   img.src=URL.createObjectURL(f);
 }); }
+const kb = n => Math.round(n/1024);
 async function compressImg(){
   const out=$('icOut');
   try{
+    const file=$('icFile').files[0];
     const img=await readImage($('icFile'));
     const c=document.createElement('canvas'); c.width=img.naturalWidth; c.height=img.naturalHeight;
-    c.getContext('2d').drawImage(img,0,0);
+    const ctx=c.getContext('2d');
+    if($('icFmt').value==='image/jpeg'){ ctx.fillStyle='#fff'; ctx.fillRect(0,0,c.width,c.height); }
+    ctx.drawImage(img,0,0);
     const q=Math.min(100,Math.max(10,+$('icQ').value||70))/100;
-    c.toBlob(b=>{
+    const fmt=$('icFmt').value;
+    c.toBlob(function(b){
       const url=URL.createObjectURL(b);
-      out.innerHTML='الأبعاد: '+c.width+'×'+c.height+' · الحجم الجديد: <b>'+Math.round(b.size/1024)+' KB</b><br>'+
-        '<img src="'+url+'" style="max-width:100%;border-radius:8px;margin-top:8px"><br>'+
-        '<a class="btn ghost" download="compressed.jpg" href="'+url+'">تحميل</a>';
-    },'image/jpeg',q);
-  }catch(e){ out.innerHTML='<span class="bad">'+e+'</span>'; }
+      const before=file.size, after=b.size;
+      const saved=before-after;
+      const pct=Math.round(saved*100/before);
+      const verdict = saved>0
+        ? '<span class="ok">وفّرت '+kb(saved)+' KB ('+pct+'٪)</span>'
+        : '<span class="bad">الملف أكبر من الأصلي بـ '+kb(-saved)+' KB — جرّب جودة أقل أو WebP</span>';
+      const ext = fmt==='image/webp'? 'webp' : 'jpg';
+      out.innerHTML='الأبعاد: '+c.width+'×'+c.height+'<br>'+
+        'الأصلي: <b>'+kb(before)+' KB</b> → الجديد: <b>'+kb(after)+' KB</b><br>'+verdict+
+        '<br><img src="'+url+'" style="max-width:100%;border-radius:8px;margin-top:8px">'+
+        '<a class="btn ghost" download="compressed.'+ext+'" href="'+url+'">تحميل</a>';
+    }, fmt, q);
+  }catch(e){ out.innerHTML='<span class="bad">'+(e.message||e)+'</span>'; }
 }
 
 async function resizeImg(){
