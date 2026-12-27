@@ -158,7 +158,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <section class="hero">
     <h1>أدوات مجانية تعمل داخل متصفحك</h1>
     <p>لا رفع ملفات، لا تسجيل، ولا مفاتيح. كل عملية تُنفَّذ على جهازك — إلا ما يُذكر صراحة أنه يحتاج استعلاماً خارجياً.</p>
-    <div class="chip">٩٣ أداة تعمل الآن · والمزيد يُضاف باستمرار</div>
+    <div class="chip">٩٢ أداة تعمل الآن · والمزيد يُضاف باستمرار</div>
   </section>
   <div class="searchbar">
     <input id="toolSearch" type="search" placeholder="ابحث بين الأدوات… (مثال: PDF، تاريخ، باركود)" aria-label="بحث في الأدوات">
@@ -950,31 +950,21 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="btn" onclick="randWord()">كلمة جديدة</button>
   <div class="out" id="rwOut" style="font-size:18px"></div>
 </section>
-<section class="tool" data-t="قاموس مصطلحات شخصي أضف مصطلحاً وتعريفه ويُحفظ." style="position:relative">
-  <h3>٧٨ · قاموس مصطلحات شخصي</h3>
-  <p class="hint">أضف مصطلحاً وتعريفه ويُحفظ.</p>
-  <div class="row2">
-    <div><label>المصطلح</label><input id="glT" placeholder="المصطلح"></div>
-    <div><label>التعريف</label><input id="glD" placeholder="التعريف"></div>
-  </div>
-  <button class="btn" onclick="glAdd()">أضف</button>
-  <div class="out" id="glOut"></div>
-</section>
 <section class="tool" data-t="أداة تدريب على جدول الضرب أسئلة متتالية مع نتيجة فورية." style="position:relative">
-  <h3>٧٩ · أداة تدريب على جدول الضرب</h3>
+  <h3>٧٨ · أداة تدريب على جدول الضرب</h3>
   <p class="hint">أسئلة متتالية مع نتيجة فورية.</p>
   <button class="btn" onclick="mtStart()">ابدأ التدريب</button>
   <div class="out" id="mtzOut"></div>
 </section>
 <section class="tool" data-t="مؤقّت جلسة مذاكرة ٤٥ دقيقة مذاكرة ثم ١٠ راحة." style="position:relative">
-  <h3>٨٠ · مؤقّت جلسة مذاكرة</h3>
+  <h3>٧٩ · مؤقّت جلسة مذاكرة</h3>
   <p class="hint">٤٥ دقيقة مذاكرة ثم ١٠ راحة.</p>
   <button class="btn" onclick="stStart(45)">مذاكرة ٤٥ د</button>
   <button class="btn ghost" onclick="stStart(10)">راحة ١٠ د</button>
   <div class="out" id="stOut" style="font-size:26px;text-align:center;font-weight:700"></div>
 </section>
 <section class="tool" data-t="منشئ جدول مذاكرة قبل الاختبارات يوزّع المواد على الأيام المتبقية." style="position:relative">
-  <h3>٨١ · منشئ جدول مذاكرة قبل الاختبارات</h3>
+  <h3>٨٠ · منشئ جدول مذاكرة قبل الاختبارات</h3>
   <p class="hint">يوزّع المواد على الأيام المتبقية.</p>
   <label>الأيام المتبقية</label><input id="spDays" type="number" value="10">
   <label>المواد (سطر لكل مادة)</label><textarea id="spSubs" placeholder="رياضيات\nعلوم\nلغة عربية"></textarea>
@@ -982,20 +972,20 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="spPlanOut"></div>
 </section>
 <section class="tool" data-t="تحويل الأرقام إلى كلمات عربية حتى الملايين، مع الكسور." style="position:relative">
-  <h3>٨٢ · تحويل الأرقام إلى كلمات عربية</h3>
+  <h3>٨١ · تحويل الأرقام إلى كلمات عربية</h3>
   <p class="hint">حتى الملايين، مع الكسور.</p>
   <label>الرقم</label><input id="nwIn" type="number" placeholder="12345">
   <button class="btn" onclick="numToWords()">حوّل</button>
   <div class="out" id="nwOut"></div>
 </section>
 <section class="tool" data-t="تدريب على الكتابة السريعة ٦٠ ثانية: الكلمات في الدقيقة." style="position:relative">
-  <h3>٨٣ · تدريب على الكتابة السريعة</h3>
+  <h3>٨٢ · تدريب على الكتابة السريعة</h3>
   <p class="hint">٦٠ ثانية: الكلمات في الدقيقة.</p>
   <button class="btn" onclick="startTyping()">ابدأ ٦٠ ثانية</button>
   <div class="out" id="tp2Out"></div>
 </section>
 <section class="tool" data-t="قائمة مفردات يومية قابلة للحفظ أضف مفرداتك وراجعها لاحقاً." style="position:relative">
-  <h3>٨٤ · قائمة مفردات يومية قابلة للحفظ</h3>
+  <h3>٨٣ · قائمة مفردات يومية قابلة للحفظ</h3>
   <p class="hint">أضف مفرداتك وراجعها لاحقاً.</p>
   <div class="row2">
     <div><label>الكلمة</label><input id="vbW" placeholder="word" dir="ltr"></div>
@@ -1005,13 +995,13 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="vbOut"></div>
 </section>
 <section class="tool" data-t="مخطّط وجبات أسبوعي جدول فارغ جاهز للتعبئة والطباعة." style="position:relative">
-  <h3>٨٥ · مخطّط وجبات أسبوعي</h3>
+  <h3>٨٤ · مخطّط وجبات أسبوعي</h3>
   <p class="hint">جدول فارغ جاهز للتعبئة والطباعة.</p>
   <button class="btn" onclick="makeMealWeek()">أنشئ الجدول</button>
   <div class="out" id="mpOut"></div>
 </section>
 <section class="tool" data-t="قائمة شرب ماء مع تذكيرات أهدافك اليومية وتقدّمك محفوظ." style="position:relative">
-  <h3>٨٦ · قائمة شرب ماء مع تذكيرات</h3>
+  <h3>٨٥ · قائمة شرب ماء مع تذكيرات</h3>
   <p class="hint">أهدافك اليومية وتقدّمك محفوظ.</p>
   <label>عدد الأكواب المستهدف</label><input id="wcGoal" type="number" value="8">
   <button class="btn" onclick="waterAdd()">سجّل كوباً</button>
@@ -1019,14 +1009,14 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="wcOut"></div>
 </section>
 <section class="tool" data-t="أداة اختيار وجبة عشوائية حسم التردد بضغطة." style="position:relative">
-  <h3>٨٧ · أداة اختيار وجبة عشوائية</h3>
+  <h3>٨٦ · أداة اختيار وجبة عشوائية</h3>
   <p class="hint">حسم التردد بضغطة.</p>
   <label>اختياراتك (فاصلة)</label><input id="rmIn" placeholder="كبسة، برجر، مشاوي…">
   <button class="btn" onclick="randMeal()">اختر</button>
   <div class="out" id="rmMealOut"></div>
 </section>
 <section class="tool" data-t="منشئ قائمة سفر حسب الوجهة والمدة قائمة أساسية تُبنى على الأيام." style="position:relative">
-  <h3>٨٨ · منشئ قائمة سفر حسب الوجهة والمدة</h3>
+  <h3>٨٧ · منشئ قائمة سفر حسب الوجهة والمدة</h3>
   <p class="hint">قائمة أساسية تُبنى على الأيام.</p>
   <label>الوجهة</label><input id="tvDest" placeholder="إسطنبول">
   <label>عدد الأيام</label><input id="tvDays" type="number" value="5">
@@ -1034,13 +1024,13 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="trvOut"></div>
 </section>
 <section class="tool" data-t="قائمة فحص قبل السفر أشّر على ما أنجزته." style="position:relative">
-  <h3>٨٩ · قائمة فحص قبل السفر</h3>
+  <h3>٨٨ · قائمة فحص قبل السفر</h3>
   <p class="hint">أشّر على ما أنجزته.</p>
   <button class="btn" onclick="preCheck()">اعرض القائمة</button>
   <div class="out" id="pcListOut"></div>
 </section>
 <section class="tool" data-t="منشئ بطاقة تهنئة قابلة للتنزيل صورة بمقاس ١٠٨٠×١٠٨٠." style="position:relative">
-  <h3>٩٠ · منشئ بطاقة تهنئة قابلة للتنزيل</h3>
+  <h3>٨٩ · منشئ بطاقة تهنئة قابلة للتنزيل</h3>
   <p class="hint">صورة بمقاس ١٠٨٠×١٠٨٠.</p>
   <label>العبارة</label><input id="cdrText" value="كل عام وأنت بخير">
   <label>الاسم</label><input id="cdrName" placeholder="محمد">
@@ -1049,7 +1039,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="cdrOut"></div>
 </section>
 <section class="tool" data-t="مولّد أفكار هدايا حسب المناسبة والميزانية اقتراحات حسب النطاق السعري." style="position:relative">
-  <h3>٩١ · مولّد أفكار هدايا حسب المناسبة والميزانية</h3>
+  <h3>٩٠ · مولّد أفكار هدايا حسب المناسبة والميزانية</h3>
   <p class="hint">اقتراحات حسب النطاق السعري.</p>
   <label>المناسبة</label>
   <select id="gfOcc"><option value="birthday">عيد ميلاد</option><option value="wedding">زواج</option><option value="fake">تخرج</option><option value="eid">عيد</option></select>
@@ -1058,14 +1048,14 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="gfOut"></div>
 </section>
 <section class="tool" data-t="أداة تصويت بسيطة بين خيارات الأصوات تُحفظ على جهازك." style="position:relative">
-  <h3>٩٢ · أداة تصويت بسيطة بين خيارات</h3>
+  <h3>٩١ · أداة تصويت بسيطة بين خيارات</h3>
   <p class="hint">الأصوات تُحفظ على جهازك.</p>
   <label>الخيارات (سطر لكل خيار)</label><textarea id="plIn" placeholder="خيار ١\nخيار ٢"></textarea>
   <button class="btn" onclick="pollSetup()">أنشئ التصويت</button>
   <div class="out" id="plOut"></div>
 </section>
 <section class="tool" data-t="معلومة أو سؤال اليوم مع سجل معلومة جديدة يومياً وسجل لما قرأته." style="position:relative">
-  <h3>٩٣ · معلومة أو سؤال اليوم مع سجل</h3>
+  <h3>٩٢ · معلومة أو سؤال اليوم مع سجل</h3>
   <p class="hint">معلومة جديدة يومياً وسجل لما قرأته.</p>
   <button class="btn" onclick="dailyInfo()">معلومة اليوم</button>
   <div class="out" id="diOut"></div>
@@ -2688,21 +2678,6 @@ function randWord(){
   const w=WORDS[Math.floor(Math.random()*WORDS.length)];
   $('rwOut').innerHTML='<b dir="ltr">'+w[0]+'</b><br><span class="hint">'+w[1]+'</span>';
 }
-
-function getGL(){ try{ return JSON.parse(localStorage.getItem('tools_gl')||'[]'); }catch(e){ return []; } }
-function renderGL(){
-  const a=getGL();
-  $('glOut').innerHTML=a.length? a.map((x,i)=>'<div style="display:flex;justify-content:space-between;padding:3px 0"><span><b>'+x.t+'</b> — '+x.d+'</span>'+
-    '<b style="color:#E88A8A;cursor:pointer" onclick="glDel('+i+')">×</b></div>').join('') : '<span class="hint">القاموس فارغ</span>';
-}
-function glAdd(){
-  const t1=$('glT').value.trim(), d=$('glD').value.trim();
-  if(!t1||!d) return;
-  const a=getGL(); a.push({t:t1,d:d}); localStorage.setItem('tools_gl',JSON.stringify(a));
-  $('glT').value=''; $('glD').value=''; renderGL();
-}
-function glDel(i){ const a=getGL(); a.splice(i,1); localStorage.setItem('tools_gl',JSON.stringify(a)); renderGL(); }
-renderGL();
 
 let mtA=0, mtB=0, mtScore=0, mtN=0;
 function mtStart(){ mtScore=0; mtN=0; mtNext(); }
