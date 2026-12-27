@@ -472,12 +472,13 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="btn" onclick="textOnImage()">أضف النص</button>
   <div class="out" id="itOut"></div>
 </section>
-<section class="tool" data-t="اختيار لون من صورة وعرض رمزه اضغط على أي نقطة لتحصل على HEX و RGB." style="position:relative">
+<section class="tool" data-t="اختيار لون من صورة وعرض رمزه اضغط أي نقطة لتحصل على HEX و RGB، مع نسخ وسجل آخر الألوان." style="position:relative">
   <h3>٣٢ · اختيار لون من صورة وعرض رمزه</h3>
-  <p class="hint">اضغط على أي نقطة لتحصل على HEX و RGB.</p>
+  <p class="hint">اضغط أي نقطة لتحصل على HEX و RGB، مع نسخ وسجل آخر الألوان.</p>
   <label>الصورة</label><input id="pcFile" type="file" accept="image/*">
   <div class="out" id="pcOut"></div>
   <canvas id="pcCanvas" style="max-width:100%;border-radius:8px;margin-top:8px;cursor:crosshair"></canvas>
+  <div id="pcHist" class="out" style="display:flex;gap:6px;flex-wrap:wrap"></div>
 </section>
 <section class="tool" data-t="إنشاء صورة مصغّرة للرابط بطاقة معاينة 1200×630 باسم الموقع والعنوان." style="position:relative">
   <h3>٣٣ · إنشاء صورة مصغّرة للرابط</h3>
@@ -1634,22 +1635,47 @@ async function textOnImage(){
   }catch(e){ out.innerHTML='<span class="bad">'+(e.message||e)+'</span>'; }
 }
 
+let pcHist=[];
 async function pickColor(){
   try{
     const img=await readImage($('pcFile'));
     const c=$('pcCanvas'); c.width=img.naturalWidth; c.height=img.naturalHeight;
-    c.getContext('2d').drawImage(img,0,0);
-    c.onclick=e=>{
+    const ctx=c.getContext('2d'); ctx.clearRect(0,0,c.width,c.height); ctx.drawImage(img,0,0);
+    $('pcOut').innerHTML='<span class="hint">اضغط على الصورة لاختيار لون</span>';
+    c.onclick=function(e){
       const r=c.getBoundingClientRect();
       const x=Math.round((e.clientX-r.left)*c.width/r.width);
       const y=Math.round((e.clientY-r.top)*c.height/r.height);
-      const d=c.getContext('2d').getImageData(x,y,1,1).data;
+      const d=ctx.getImageData(x,y,1,1).data;
       const hex='#'+[d[0],d[1],d[2]].map(v=>v.toString(16).padStart(2,'0')).join('');
-      $('pcOut').innerHTML='<b dir="ltr">'+hex+'</b> · rgb('+d[0]+','+d[1]+','+d[2]+')<br>'+
-        '<span style="display:inline-block;width:34px;height:34px;border-radius:6px;background:'+hex+';border:1px solid #444;vertical-align:middle"></span>';
+      const rgb='rgb('+d[0]+','+d[1]+','+d[2]+')';
+      /* علامة على النقطة المختارة */
+      ctx.save(); ctx.strokeStyle='#fff'; ctx.lineWidth=Math.max(2,c.width/400);
+      ctx.beginPath(); ctx.arc(x,y,Math.max(8,c.width/120),0,Math.PI*2); ctx.stroke();
+      ctx.strokeStyle='#000'; ctx.lineWidth=1; ctx.stroke(); ctx.restore();
+      $('pcOut').innerHTML='<div style="display:flex;gap:10px;align-items:center">'+
+        '<span style="display:inline-block;width:44px;height:44px;border-radius:8px;background:'+hex+';border:1px solid #444"></span>'+
+        '<div><b dir="ltr">'+hex.toUpperCase()+'</b><br><span class="hint" dir="ltr">'+rgb+'</span></div>'+
+        '</div><div class="row2" style="margin-top:8px">'+
+        '<button class="btn ghost" onclick="copyColor(&quot;'+hex+'&quot;)">انسخ الكود</button>'+
+        '<span class="hint" style="align-self:center">النقطة: '+x+'×'+y+'</span></div>';
+      if(!pcHist.includes(hex)){ pcHist.unshift(hex); pcHist=pcHist.slice(0,8); }
+      renderPcHist();
     };
-    $('pcOut').innerHTML='<span class="hint">اضغط على الصورة لاختيار لون</span>';
-  }catch(e){ $('pcOut').innerHTML='<span class="bad">'+e+'</span>'; }
+  }catch(e){ $('pcOut').innerHTML='<span class="bad">'+(e.message||e)+'</span>'; }
+}
+function renderPcHist(){
+  $('pcHist').innerHTML = pcHist.length
+    ? '<span class="hint" style="width:100%">آخر الألوان:</span>' + pcHist.map(h=>
+        '<span title="'+h+'" onclick="copyColor(&quot;'+h+'&quot;)" style="cursor:pointer;display:inline-block;'+
+        'width:28px;height:28px;border-radius:6px;background:'+h+';border:1px solid #333"></span>').join('')
+    : '';
+}
+function copyColor(hex){
+  const done=()=>{ $('pcOut').insertAdjacentHTML('beforeend','<div class="hint" style="margin-top:6px" id="pcCopied">✓ نُسخ '+hex+'</div>');
+    setTimeout(()=>{ const n=$('pcCopied'); if(n) n.remove(); },1500); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(hex).then(done).catch(done);
+  else done();
 }
 $('pcFile').addEventListener('change', pickColor);
 
