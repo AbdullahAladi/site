@@ -111,9 +111,12 @@ border-radius:10px;padding:11px 14px;font-family:inherit;font-size:13.5px;outlin
 .tab.on{background:linear-gradient(180deg,#DCC08C,#C9A66B);color:#14100A;border-color:transparent;font-weight:700}
 .tab b{font-weight:700}
 .tool h3{padding-left:38px}
-.fav{position:absolute;top:10px;left:10px;width:30px;height:30px;padding:0;border-radius:50%;
- border:1px solid rgba(201,166,107,.28);background:rgba(255,255,255,.03);color:#8C8A85;font-size:15px;
- line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.18s;z-index:2}
+.fav{position:absolute;top:9px;left:9px;min-width:30px;height:28px;padding:0 9px;border-radius:900px;
+ border:1px solid rgba(201,166,107,.28);background:rgba(255,255,255,.03);color:#8C8A85;font-size:14px;
+ line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;transition:.18s;z-index:2}
+.fav .fs{font-size:14px;line-height:1}
+.fav .fc{font-size:10.5px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--gold2);display:none}
+.fav .fc.on{display:inline}
 .fav:hover{border-color:var(--gold);color:var(--gold2);background:rgba(201,166,107,.12)}
 .fav.on{color:#14100A;background:linear-gradient(180deg,#DCC08C,#C9A66B);border-color:transparent;
  box-shadow:0 2px 10px rgba(201,166,107,.35)}
@@ -203,6 +206,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="tabs" id="toolTabs" role="tablist" aria-label="عرض الأدوات">
     <button class="tab on" role="tab" aria-selected="true" data-view="all">كل الأدوات</button>
     <button class="tab" role="tab" aria-selected="false" data-view="fav">★ المفضلة <b id="favCount">٠</b></button>
+    <button class="tab" role="tab" aria-selected="false" data-view="top">▲ الأكثر تفضيل</button>
   </div>
   <div class="searchbar">
     <input id="toolSearch" type="search" placeholder="ابحث بين الأدوات… (مثال: PDF، تاريخ، باركود)" aria-label="بحث في الأدوات">
@@ -211,7 +215,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="fav-empty" id="favEmpty" hidden>لا أدوات في المفضلة بعد — اضغط النجمة <b>☆</b> أعلى أي أداة لتظهر هنا، وتُحفظ في متصفحك.</div>
   <main class="grid" id="toolsGrid">
 <section class="tool" data-k="qr" data-t="تحويل الرابط إلى رمز QR أي رابط → باركود جاهز للتحميل." style="position:relative">
-  <button class="fav" data-k="qr" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="qr" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>١ · تحويل الرابط إلى رمز QR</h3>
   <p class="hint">أي رابط → باركود جاهز للتحميل.</p>
   <label>الرابط</label>
@@ -220,7 +224,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <div class="qr" id="qrBox"></div>
 </section>
 <section class="tool" data-k="wifi" data-t="رمز QR لشبكة Wi‑Fi مثال: يمسحه الضيف فيدخل الشبكة بلا كتابة كلمة المرور." style="position:relative">
-  <button class="fav" data-k="wifi" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="wifi" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٢ · رمز QR لشبكة Wi‑Fi</h3>
   <p class="hint">مثال: يمسحه الضيف فيدخل الشبكة بلا كتابة كلمة المرور.</p>
   <label>اسم الشبكة (SSID)</label><input id="wSsid" placeholder="MyHome">
@@ -237,7 +241,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <div class="qr" id="wifiBox"></div>
 </section>
 <section class="tool" data-k="telqr" data-t="رمز QR لرقم هاتف عند المسح يفتح الاتصال بالرقم مباشرة." style="position:relative">
-  <button class="fav" data-k="telqr" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="telqr" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٣ · رمز QR لرقم هاتف</h3>
   <p class="hint">عند المسح يفتح الاتصال بالرقم مباشرة.</p>
   <label>رقم الهاتف (بصيغة دولية)</label><input id="phNum" placeholder="+966500000000" dir="ltr">
@@ -245,7 +249,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <div class="qr" id="phoneBox"></div>
 </section>
 <section class="tool" data-k="vcard" data-t="رمز QR لبطاقة جهة اتصال vCard: الاسم والجوال والبريد — تُضاف لجهات الاتصال بمسحة." style="position:relative">
-  <button class="fav" data-k="vcard" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="vcard" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٤ · رمز QR لبطاقة جهة اتصال</h3>
   <p class="hint">vCard: الاسم والجوال والبريد — تُضاف لجهات الاتصال بمسحة.</p>
   <label>الاسم</label><input id="vName" placeholder="محمد أحمد">
@@ -258,7 +262,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <div class="qr" id="vcardBox"></div>
 </section>
 <section class="tool" data-k="short" data-t="اختصار الروابط تحويل الرابط الطويل الى رابط قصير مختصر" style="position:relative">
-  <button class="fav" data-k="short" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="short" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٥ · اختصار الروابط</h3>
   <p class="hint">تحويل الرابط الطويل الى رابط قصير مختصر</p>
   <label>الرابط الطويل</label>
@@ -267,7 +271,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <div class="out" id="shOut"></div>
 </section>
 <section class="tool" data-k="check" data-t="فحص صلاحية الرابط يُفحص من خادم الموقع لا من جهازك، لتجاوز قيود المتصفح." style="position:relative">
-  <button class="fav" data-k="check" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="check" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٦ · فحص صلاحية الرابط</h3>
   <p class="hint">يُفحص من خادم الموقع لا من جهازك، لتجاوز قيود المتصفح.</p>
   <label>الرابط</label><input id="chkIn" placeholder="https://example.com" dir="ltr">
@@ -275,7 +279,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <div class="out" id="chkOut"></div>
 </section>
 <section class="tool" data-k="domain" data-t="استخراج اسم النطاق من رابط يفصل النطاق الأساسي والفرعي والامتداد والمسار." style="position:relative">
-  <button class="fav" data-k="domain" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="domain" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٧ · استخراج اسم النطاق من رابط</h3>
   <p class="hint">يفصل النطاق الأساسي والفرعي والامتداد والمسار.</p>
   <label>الرابط</label>
@@ -284,7 +288,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <div class="out" id="domOut"></div>
 </section>
 <section class="tool" data-k="washare" data-t="رابط جاهز للمشاركة عبر واتساب يختصر الرابط أولاً ثم ينشئ رابط مشاركة واتساب مختصراً." style="position:relative">
-  <button class="fav" data-k="washare" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="washare" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٨ · رابط جاهز للمشاركة عبر واتساب</h3>
   <p class="hint">يختصر الرابط أولاً ثم ينشئ رابط مشاركة واتساب مختصراً.</p>
   <label>الرابط</label><input id="waLink" placeholder="https://example.com" dir="ltr">
@@ -293,7 +297,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <div class="out" id="waShareOut"></div>
 </section>
 <section class="tool" data-k="wachat" data-t="رابط مباشر لمحادثة واتساب يقبل 05… أو 9665… أو +9665…، مع رسالة جاهزة إن أردت." style="position:relative">
-  <button class="fav" data-k="wachat" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="wachat" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٩ · رابط مباشر لمحادثة واتساب</h3>
   <p class="hint">يقبل 05… أو 9665… أو +9665…، مع رسالة جاهزة إن أردت.</p>
   <label>رقم الواتساب</label><input id="waNum" placeholder="0500000000" dir="ltr">
@@ -302,7 +306,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <div class="out" id="waChatOut"></div>
 </section>
 <section class="tool" data-k="textqr" data-t="رمز QR لنص أو رسالة أي نص قصير → باركود." style="position:relative">
-  <button class="fav" data-k="textqr" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="textqr" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>١٠ · رمز QR لنص أو رسالة</h3>
   <p class="hint">أي نص قصير → باركود.</p>
   <label>النص</label><textarea id="txtIn" placeholder="اكتب الرسالة…"></textarea>
@@ -310,7 +314,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <div class="qr" id="txtBox"></div>
 </section>
 <section class="tool" data-k="hijri" data-t="تحويل التاريخ الهجري إلى ميلادي والعكس تقويم أم القرى — اختر هجرياً أو ميلادياً." style="position:relative">
-  <button class="fav" data-k="hijri" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="hijri" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>١١ · تحويل التاريخ الهجري إلى ميلادي والعكس</h3>
   <p class="hint">تقويم أم القرى — اختر هجرياً أو ميلادياً.</p>
   <label>التاريخ الهجري (اضغط للاختيار)</label>
@@ -332,7 +336,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <p class="hint" style="margin:8px 0 0">المرجع: تقويم أم القرى (السعودي الرسمي).</p>
 </section>
 <section class="tool" data-k="weekday" data-t="معرفة يوم الأسبوع لأي تاريخ ميلادي أو هجري." style="position:relative">
-  <button class="fav" data-k="weekday" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="weekday" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>١٢ · معرفة يوم الأسبوع لأي تاريخ</h3>
   <p class="hint">ميلادي أو هجري.</p>
   <label>نوع التاريخ</label>
@@ -349,7 +353,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <div class="out" id="wdOut"></div>
 </section>
 <section class="tool" data-k="diffdates" data-t="حساب الفرق بين تاريخين بالأيام والأسابيع والأشهر والسنوات." style="position:relative">
-  <button class="fav" data-k="diffdates" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="diffdates" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>١٣ · حساب الفرق بين تاريخين</h3>
   <p class="hint">بالأيام والأسابيع والأشهر والسنوات.</p>
   <label>من</label><input id="d1" type="date">
@@ -358,7 +362,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <div class="out" id="diffOut"></div>
 </section>
 <section class="tool" data-k="adddate" data-t="إضافة أيام أو أشهر إلى تاريخ احسب تاريخاً بعد مدة أو قبلها." style="position:relative">
-  <button class="fav" data-k="adddate" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="adddate" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>١٤ · إضافة أيام أو أشهر إلى تاريخ</h3>
   <p class="hint">احسب تاريخاً بعد مدة أو قبلها.</p>
   <label>التاريخ</label><input id="adBase" type="date">
@@ -372,7 +376,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <div class="out" id="adOut"></div>
 </section>
 <section class="tool" data-k="countdown" data-t="عدّ تنازلي لموعد يحدده المستخدم يحدّث نفسه كل ثانية." style="position:relative">
-  <button class="fav" data-k="countdown" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="countdown" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>١٥ · عدّ تنازلي لموعد يحدده المستخدم</h3>
   <p class="hint">يحدّث نفسه كل ثانية.</p>
   <label>الموعد</label><input id="cdDate" type="datetime-local">
@@ -380,7 +384,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <div class="out" id="cdOut"></div>
 </section>
 <section class="tool" data-k="age" data-t="حساب العمر بالسنوات والأشهر والأيام مع التاريخ الهجري وعدد الأيام." style="position:relative">
-  <button class="fav" data-k="age" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="age" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>١٦ · حساب العمر بالسنوات والأشهر والأيام</h3>
   <p class="hint">مع التاريخ الهجري وعدد الأيام.</p>
   <label>تاريخ الميلاد</label><input id="bIn" type="date">
@@ -388,14 +392,14 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <div class="out" id="ageOut"></div>
 </section>
 <section class="tool" data-k="worldtime" data-t="الوقت في مدن مختلفة الآن في عدة مدن، محدّث كل ثانية." style="position:relative">
-  <button class="fav" data-k="worldtime" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="worldtime" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>١٧ · الوقت في مدن مختلفة</h3>
   <p class="hint">الآن في عدة مدن، محدّث كل ثانية.</p>
   <button class="btn" onclick="worldTime()">اعرض الأوقات</button>
       <div class="out" id="wtOut"></div>
 </section>
 <section class="tool" data-k="tzconvert" data-t="تحويل الوقت بين المناطق الزمنية أدخل وقتاً في مدينة واعرف مقابله في أخرى." style="position:relative">
-  <button class="fav" data-k="tzconvert" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="tzconvert" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>١٨ · تحويل الوقت بين المناطق الزمنية</h3>
   <p class="hint">أدخل وقتاً في مدينة واعرف مقابله في أخرى.</p>
   <label>التاريخ والوقت</label><input id="tzWhen" type="datetime-local">
@@ -407,7 +411,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <div class="out" id="tzOut"></div>
 </section>
 <section class="tool" data-k="holidays" data-t="مواعيد العطل والمناسبات الرسمية الأعياد واليوم الوطني والتأسيس — محسوبة للهجري." style="position:relative">
-  <button class="fav" data-k="holidays" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="holidays" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>١٩ · مواعيد العطل والمناسبات الرسمية</h3>
   <p class="hint">الأعياد واليوم الوطني والتأسيس — محسوبة للهجري.</p>
   <label>السنة الميلادية</label><input id="holYear" type="number" value="2027">
@@ -415,7 +419,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <div class="out" id="holOut"></div>
 </section>
 <section class="tool" data-k="tashkeel" data-t="إزالة التشكيل من النص العربي يحذف الفتحة والضمة والكسرة والسكون والتنوين والشدة." style="position:relative">
-  <button class="fav" data-k="tashkeel" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="tashkeel" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٢٠ · إزالة التشكيل من النص العربي</h3>
   <p class="hint">يحذف الفتحة والضمة والكسرة والسكون والتنوين والشدة.</p>
   <label>النص</label><textarea id="tkIn" placeholder="النَّصُ المُشَكَّل…"></textarea>
@@ -423,7 +427,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="tkOut"></div>
 </section>
 <section class="tool" data-k="spaces" data-t="تصحيح المسافات الزائدة والأسطر الفارغة ينظّف النص من المسافات المكررة والأسطر الفارغة." style="position:relative">
-  <button class="fav" data-k="spaces" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="spaces" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٢١ · تصحيح المسافات الزائدة والأسطر الفارغة</h3>
   <p class="hint">ينظّف النص من المسافات المكررة والأسطر الفارغة.</p>
   <label>النص</label><textarea id="spIn" placeholder="نص فيه    مسافات زائدة…"></textarea>
@@ -431,7 +435,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="spOut"></div>
 </section>
 <section class="tool" data-k="case" data-t="تحويل الأحرف اللاتينية إلى كبيرة أو صغيرة يحوّل الأحرف اللاتينية: كبيرة · صغيرة · عنوان." style="position:relative">
-  <button class="fav" data-k="case" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="case" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٢٢ · تحويل الأحرف اللاتينية إلى كبيرة أو صغيرة</h3>
   <p class="hint">يحوّل الأحرف اللاتينية: كبيرة · صغيرة · عنوان.</p>
   <label>النص</label><textarea id="csIn" placeholder="Text…"></textarea>
@@ -443,7 +447,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="csOut"></div>
 </section>
 <section class="tool" data-k="compare" data-t="مقارنة نصين وإظهار الاختلافات كلمة بكلمة: المحذوف بالأحمر والمضاف بالأخضر." style="position:relative">
-  <button class="fav" data-k="compare" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="compare" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٢٣ · مقارنة نصين وإظهار الاختلافات</h3>
   <p class="hint">كلمة بكلمة: المحذوف بالأحمر والمضاف بالأخضر.</p>
   <label>النص الأول</label><textarea id="cmpA" placeholder="النص الأصلي"></textarea>
@@ -452,7 +456,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="cmpOut"></div>
 </section>
 <section class="tool" data-k="dedupe" data-t="إزالة الكلمات أو الأسطر المكررة يختار أسطراً أو كلمات ويحذف المكرر مع حفظ الترتيب." style="position:relative">
-  <button class="fav" data-k="dedupe" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="dedupe" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٢٤ · إزالة الكلمات أو الأسطر المكررة</h3>
   <p class="hint">يختار أسطراً أو كلمات ويحذف المكرر مع حفظ الترتيب.</p>
   <label>طريقة الإدخال</label>
@@ -467,7 +471,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="ddOut"></div>
 </section>
 <section class="tool" data-k="numerals" data-t="تحويل الأرقام العربية والهندية عربية-هندية (١٢٣) ↔ لاتينية (123)." style="position:relative">
-  <button class="fav" data-k="numerals" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="numerals" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٢٥ · تحويل الأرقام العربية والهندية</h3>
   <p class="hint">عربية-هندية (١٢٣) ↔ لاتينية (123).</p>
   <label>النص</label><input id="nmIn" placeholder="١٢٣ أو 123">
@@ -478,7 +482,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="nmOut"></div>
 </section>
 <section class="tool" data-k="lorem" data-t="إنشاء نص تجريبي للتصميم فقرات عربية جاهزة للتصميم." style="position:relative">
-  <button class="fav" data-k="lorem" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="lorem" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٢٦ · إنشاء نص تجريبي للتصميم</h3>
   <p class="hint">فقرات عربية جاهزة للتصميم.</p>
   <label>عدد الفقرات</label><input id="loN" type="number" value="3" min="1" max="20">
@@ -486,7 +490,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="loOut"></div>
 </section>
 <section class="tool" data-k="imgcompress" data-t="ضغط الصور لتقليل حجمها جودة وصيغة تختارهما، مع مقارنة بالحجم الأصلي." style="position:relative">
-  <button class="fav" data-k="imgcompress" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="imgcompress" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٢٧ · ضغط الصور لتقليل حجمها</h3>
   <p class="hint">جودة وصيغة تختارهما، مع مقارنة بالحجم الأصلي.</p>
   <label>الصورة</label><input id="icFile" type="file" accept="image/*">
@@ -500,7 +504,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="icOut"></div>
 </section>
 <section class="tool" data-k="imgresize" data-t="تغيير أبعاد الصورة أدخل العرض والارتفاع المطلوبين." style="position:relative">
-  <button class="fav" data-k="imgresize" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="imgresize" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٢٨ · تغيير أبعاد الصورة</h3>
   <p class="hint">أدخل العرض والارتفاع المطلوبين.</p>
   <label>الصورة</label><input id="rsFile" type="file" accept="image/*">
@@ -512,7 +516,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="rsOut"></div>
 </section>
 <section class="tool" data-k="imgconvert" data-t="تحويل الصور بين PNG وJPG وWebP يحفظ الشفافية في PNG، ويعطيك الحجم والصيغة الفعلية." style="position:relative">
-  <button class="fav" data-k="imgconvert" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="imgconvert" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٢٩ · تحويل الصور بين PNG وJPG وWebP</h3>
   <p class="hint">يحفظ الشفافية في PNG، ويعطيك الحجم والصيغة الفعلية.</p>
   <label>الصورة</label><input id="cvFile" type="file" accept="image/*">
@@ -522,7 +526,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="cvOut"></div>
 </section>
 <section class="tool" data-k="imgcrop" data-t="قص الصورة وتدويرها قص مربع من المركز + تدوير ٩٠°." style="position:relative">
-  <button class="fav" data-k="imgcrop" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="imgcrop" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٣٠ · قص الصورة وتدويرها</h3>
   <p class="hint">قص مربع من المركز + تدوير ٩٠°.</p>
   <label>الصورة</label><input id="crFile" type="file" accept="image/*">
@@ -534,7 +538,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="crOut"></div>
 </section>
 <section class="tool" data-k="imgtext" data-t="إضافة كتابة على صورة نص عربي يُصغَّر تلقائياً ليناسب عرض الصورة، مع حدّ أسود للوضوح." style="position:relative">
-  <button class="fav" data-k="imgtext" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="imgtext" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٣١ · إضافة كتابة على صورة</h3>
   <p class="hint">نص عربي يُصغَّر تلقائياً ليناسب عرض الصورة، مع حدّ أسود للوضوح.</p>
   <label>الصورة</label><input id="itFile" type="file" accept="image/*">
@@ -549,7 +553,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="itOut"></div>
 </section>
 <section class="tool" data-k="imgcolor" data-t="اختيار لون من صورة وعرض رمزه اضغط أي نقطة لتحصل على HEX و RGB، مع نسخ وسجل آخر الألوان." style="position:relative">
-  <button class="fav" data-k="imgcolor" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="imgcolor" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٣٢ · اختيار لون من صورة وعرض رمزه</h3>
   <p class="hint">اضغط أي نقطة لتحصل على HEX و RGB، مع نسخ وسجل آخر الألوان.</p>
   <label>الصورة</label><input id="pcFile" type="file" accept="image/*">
@@ -558,7 +562,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div id="pcHist" class="out" style="display:flex;gap:6px;flex-wrap:wrap"></div>
 </section>
 <section class="tool" data-k="ogcard" data-t="إنشاء صورة مصغّرة للرابط بطاقة معاينة ١٢٠٠×٦٣٠ باسم الموقع والعنوان." style="position:relative">
-  <button class="fav" data-k="ogcard" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="ogcard" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٣٣ · إنشاء صورة مصغّرة للرابط</h3>
   <p class="hint">بطاقة معاينة ١٢٠٠×٦٣٠ باسم الموقع والعنوان.</p>
   <label>العنوان</label><input id="ogTitle" placeholder="عنوان الصفحة">
@@ -568,7 +572,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="ogOut"></div>
 </section>
 <section class="tool" data-k="img2pdf" data-t="تحويل الصور إلى PDF صفحة لكل صورة (A4 أو Letter) — يقبل PNG وJPG وWebP." style="position:relative">
-  <button class="fav" data-k="img2pdf" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="img2pdf" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٣٤ · تحويل الصور إلى PDF</h3>
   <p class="hint">صفحة لكل صورة (A4 أو Letter) — يقبل PNG وJPG وWebP.</p>
   <label>الصور (يمكن اختيار أكثر من صورة)</label>
@@ -582,7 +586,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="ipOut"></div>
 </section>
 <section class="tool" data-k="pdfmerge" data-t="دمج ملفات PDF اختر ملفين أو أكثر بالترتيب." style="position:relative">
-  <button class="fav" data-k="pdfmerge" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="pdfmerge" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٣٥ · دمج ملفات PDF</h3>
   <p class="hint">اختر ملفين أو أكثر بالترتيب.</p>
   <label>ملفات PDF</label><input id="pmFiles" type="file" accept="application/pdf" multiple>
@@ -590,7 +594,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="pmOut"></div>
 </section>
 <section class="tool" data-k="pdfcompress" data-t="ضغط ملف PDF إعادة حفظ بتحسين الكائنات — قد يقل الحجم قليلاً." style="position:relative">
-  <button class="fav" data-k="pdfcompress" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="pdfcompress" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٣٦ · ضغط ملف PDF</h3>
   <p class="hint">إعادة حفظ بتحسين الكائنات — قد يقل الحجم قليلاً.</p>
   <label>ملف PDF</label><input id="pcfFile" type="file" accept="application/pdf">
@@ -598,7 +602,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="pcfOut"></div>
 </section>
 <section class="tool" data-k="pctcalc" data-t="حاسبة النسبة المئوية كم يساوي ٪ من رقم؟ والأرقام المتبقية." style="position:relative">
-  <button class="fav" data-k="pctcalc" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="pctcalc" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٣٧ · حاسبة النسبة المئوية</h3>
   <p class="hint">كم يساوي ٪ من رقم؟ والأرقام المتبقية.</p>
   <label>النسبة ٪</label><input id="pc1" type="number" placeholder="15">
@@ -607,7 +611,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="pcOut2"></div>
 </section>
 <section class="tool" data-k="discount" data-t="حساب الخصم والسعر بعد الخصم السعر النهائي والمبلغ الموفّر." style="position:relative">
-  <button class="fav" data-k="discount" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="discount" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٣٨ · حساب الخصم والسعر بعد الخصم</h3>
   <p class="hint">السعر النهائي والمبلغ الموفّر.</p>
   <label>السعر</label><input id="dcP" type="number" placeholder="500">
@@ -616,7 +620,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="dcOut"></div>
 </section>
 <section class="tool" data-k="vat" data-t="حساب ضريبة القيمة المضافة إضافة ١٥٪ أو استخراجها من مبلغ يشمل الضريبة." style="position:relative">
-  <button class="fav" data-k="vat" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="vat" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٣٩ · حساب ضريبة القيمة المضافة</h3>
   <p class="hint">إضافة ١٥٪ أو استخراجها من مبلغ يشمل الضريبة.</p>
   <label>المبلغ</label><input id="vtA" type="number" placeholder="1000">
@@ -628,7 +632,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="vtOut"></div>
 </section>
 <section class="tool" data-k="loan" data-t="حاسبة القسط الشهري القسط وإجمالي الفوائد والمدفوعات." style="position:relative">
-  <button class="fav" data-k="loan" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="loan" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٤٠ · حاسبة القسط الشهري</h3>
   <p class="hint">القسط وإجمالي الفوائد والمدفوعات.</p>
   <label>مبلغ التمويل</label><input id="lnP" type="number" placeholder="100000">
@@ -638,7 +642,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="lnOut"></div>
 </section>
 <section class="tool" data-k="unitcost" data-t="حساب تكلفة الوحدة أو المنتج أدخل التكاليف فتحصل على تكلفة القطعة وسعر البيع المقترح. الأرقام أمثلة توضيحية." style="position:relative">
-  <button class="fav" data-k="unitcost" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="unitcost" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٤١ · حساب تكلفة الوحدة أو المنتج</h3>
   <p class="hint">أدخل التكاليف فتحصل على تكلفة القطعة وسعر البيع المقترح. الأرقام أمثلة توضيحية.</p>
   <label>تكلفة المواد لكل قطعة</label><input id="ucM" type="number" placeholder="مثال: ٢٠ ر.س (خامات + تغليف)">
@@ -649,7 +653,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="ucOut"></div>
 </section>
 <section class="tool" data-k="currency" data-t="تحويل العملات أسعار يومية من خدمة مجانية عامة." style="position:relative">
-  <button class="fav" data-k="currency" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="currency" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٤٢ · تحويل العملات</h3>
   <p class="hint">أسعار يومية من خدمة مجانية عامة.</p>
   <label>المبلغ</label><input id="cuA" type="number" value="100">
@@ -661,7 +665,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="cuOut"></div>
 </section>
 <section class="tool" data-k="units" data-t="تحويل وحدات الطول والوزن والحجم اختر الفئة أولاً (طول · وزن · حجم) ثم حوّل داخل نفس الفئة فقط." style="position:relative">
-  <button class="fav" data-k="units" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="units" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٤٣ · تحويل وحدات الطول والوزن والحجم</h3>
   <p class="hint">اختر الفئة أولاً (طول · وزن · حجم) ثم حوّل داخل نفس الفئة فقط.</p>
   <label>الفئة</label>
@@ -679,7 +683,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="unOut"></div>
 </section>
 <section class="tool" data-k="temp" data-t="تحويل درجات الحرارة مئوية · فهرنهايت · كلفن." style="position:relative">
-  <button class="fav" data-k="temp" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="temp" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٤٤ · تحويل درجات الحرارة</h3>
   <p class="hint">مئوية · فهرنهايت · كلفن.</p>
   <label>القيمة</label><input id="tpV" type="number" placeholder="35">
@@ -689,7 +693,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="tpOut"></div>
 </section>
 <section class="tool" data-k="fuel" data-t="حساب استهلاك الوقود والتكلفة لترات الرحلة وتكلفتها." style="position:relative">
-  <button class="fav" data-k="fuel" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="fuel" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٤٥ · حساب استهلاك الوقود والتكلفة</h3>
   <p class="hint">لترات الرحلة وتكلفتها.</p>
   <label>المسافة (كم)</label><input id="flD" type="number" placeholder="450">
@@ -699,7 +703,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="flOut"></div>
 </section>
 <section class="tool" data-k="calories" data-t="حاسبة السعرات الحرارية اليومية التقديرية تقدير احتياجك اليومي من السعرات حسب الوزن والطول والعمر والجنس ومستوى النشاط." style="position:relative">
-  <button class="fav" data-k="calories" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="calories" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٤٦ · حاسبة السعرات الحرارية اليومية التقديرية</h3>
   <p class="hint">تقدير احتياجك اليومي من السعرات حسب الوزن والطول والعمر والجنس ومستوى النشاط.</p>
   <div class="row2">
@@ -715,7 +719,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="clOut"></div>
 </section>
 <section class="tool" data-k="json" data-t="تنسيق JSON والتحقق منه يعرض الأخطاء بالعربية ويُنسّق أو يضغط المخرجات." style="position:relative">
-  <button class="fav" data-k="json" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="json" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٤٧ · تنسيق JSON والتحقق منه</h3>
   <p class="hint">يعرض الأخطاء بالعربية ويُنسّق أو يضغط المخرجات.</p>
   <label>JSON</label><textarea id="jsIn" placeholder='{"name":"محمد","age":30}' dir="ltr" style="min-height:110px"></textarea>
@@ -728,7 +732,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div id="jsOut" dir="ltr" style="margin-top:8px"></div>
 </section>
 <section class="tool" data-k="jsoncsv" data-t="تحويل JSON إلى CSV مصفوفة كائنات → جدول CSV جاهز لإكسل." style="position:relative">
-  <button class="fav" data-k="jsoncsv" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="jsoncsv" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٤٨ · تحويل JSON إلى CSV</h3>
   <p class="hint">مصفوفة كائنات → جدول CSV جاهز لإكسل.</p>
   <label>JSON (مصفوفة)</label><textarea id="jcIn" placeholder='[{"a":1,"b":2}]' dir="ltr"></textarea>
@@ -736,7 +740,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="jcOut" dir="ltr"></div>
 </section>
 <section class="tool" data-k="encode" data-t="ترميز النص وفك ترميزه URL وBase64 — رسائل واضحة عند النص غير الصالح." style="position:relative">
-  <button class="fav" data-k="encode" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="encode" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٤٩ · ترميز النص وفك ترميزه</h3>
   <p class="hint">URL وBase64 — رسائل واضحة عند النص غير الصالح.</p>
   <label>النص</label><textarea id="enIn" placeholder="نص أو رابط أو ترميز لفكّه…"></textarea>
@@ -753,7 +757,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="btn ghost" onclick="copyNode('enOut', this)">انسخ الناتج</button>
 </section>
 <section class="tool" data-k="password" data-t="إنشاء كلمة مرور عشوائية طول وأحرف قابلة للضبط." style="position:relative">
-  <button class="fav" data-k="password" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="password" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٥٠ · إنشاء كلمة مرور عشوائية</h3>
   <p class="hint">طول وأحرف قابلة للضبط.</p>
   <label>الطول</label><input id="pw2Len" type="number" value="16" min="6" max="64">
@@ -763,7 +767,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="btn ghost" onclick="copyNode('pw2Out', this)">انسخ كلمة المرور</button>
 </section>
 <section class="tool" data-k="pwstrength" data-t="فحص قوة كلمة المرور محليًا لا تُرسل كلمة المرور لأي جهة." style="position:relative">
-  <button class="fav" data-k="pwstrength" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="pwstrength" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٥١ · فحص قوة كلمة المرور محليًا</h3>
   <p class="hint">لا تُرسل كلمة المرور لأي جهة.</p>
   <label>كلمة المرور</label><input id="psIn" placeholder="••••••••">
@@ -771,7 +775,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="psOut"></div>
 </section>
 <section class="tool" data-k="colors" data-t="إنشاء رمز لوني وعرض درجاته أفتح وأغمق بسبع درجات، واضغط أي درجة لنسخ كودها." style="position:relative">
-  <button class="fav" data-k="colors" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="colors" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٥٢ · إنشاء رمز لوني وعرض درجاته</h3>
   <p class="hint">أفتح وأغمق بسبع درجات، واضغط أي درجة لنسخ كودها.</p>
   <label>اختر لوناً</label><input id="clrIn" type="color" value="#C9A66B">
@@ -779,7 +783,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="clrOut"></div>
 </section>
 <section class="tool" data-k="fontprev" data-t="معاينة الخطوط والألوان في صفحة تجريبية اختر الخط والنص واللون، ثم انسخ كود التنسيق جاهزاً." style="position:relative">
-  <button class="fav" data-k="fontprev" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="fontprev" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٥٣ · معاينة الخطوط والألوان في صفحة تجريبية</h3>
   <p class="hint">اختر الخط والنص واللون، ثم انسخ كود التنسيق جاهزاً.</p>
   <label>الخط</label>
@@ -808,14 +812,14 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="fpOut"></div>
 </section>
 <section class="tool" data-k="imginfo" data-t="فحص حجم الصورة وأبعادها الأبعاد والوزن والصيغة دون رفعها." style="position:relative">
-  <button class="fav" data-k="imginfo" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="imginfo" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٥٤ · فحص حجم الصورة وأبعادها</h3>
   <p class="hint">الأبعاد والوزن والصيغة دون رفعها.</p>
   <label>الصورة</label><input id="iiFile" type="file" accept="image/*">
   <div class="out" id="iiOut"></div>
 </section>
 <section class="tool" data-k="metatags" data-t="إنشاء وسوم Meta أساسية لصفحة ويب عدّاد حروف لكل حقل (٦٠/١٦٠) وزر نسخ للوسوم." style="position:relative">
-  <button class="fav" data-k="metatags" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="metatags" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٥٥ · إنشاء وسوم Meta أساسية لصفحة ويب</h3>
   <p class="hint">عدّاد حروف لكل حقل (٦٠/١٦٠) وزر نسخ للوسوم.</p>
   <label>عنوان الصفحة <span id="mtTC" class="hint">٠ / ٦٠</span></label>
@@ -829,7 +833,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="hint" id="mtWarn" style="margin-top:6px"></div>
 </section>
 <section class="tool" data-k="pagespeed" data-t="اختبار سرعة تحميل صفحة ويب زمن الاستجابة وحجم صفحة HTML، مع تقييم في سطر واحد." style="position:relative">
-  <button class="fav" data-k="pagespeed" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="pagespeed" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٥٦ · اختبار سرعة تحميل صفحة ويب</h3>
   <p class="hint">زمن الاستجابة وحجم صفحة HTML، مع تقييم في سطر واحد.</p>
   <label>الرابط</label><input id="psUrl" placeholder="https://example.com" dir="ltr">
@@ -837,7 +841,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="pslOut"></div>
 </section>
 <section class="tool" data-k="tasks" data-t="قائمة مهام يومية تُحفظ على الجهاز تُخزَّن في متصفحك وتبقى بعد الإغلاق." style="position:relative">
-  <button class="fav" data-k="tasks" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="tasks" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٥٧ · قائمة مهام يومية تُحفظ على الجهاز</h3>
   <p class="hint">تُخزَّن في متصفحك وتبقى بعد الإغلاق.</p>
   <label>مهمة جديدة</label>
@@ -852,7 +856,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   </div>
 </section>
 <section class="tool" data-k="pomodoro" data-t="مؤقّت تركيز بطريقة بومودورو ٢٥ دقيقة عمل · ٥ راحة." style="position:relative">
-  <button class="fav" data-k="pomodoro" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="pomodoro" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٥٨ · مؤقّت تركيز بطريقة بومودورو</h3>
   <p class="hint">٢٥ دقيقة عمل · ٥ راحة.</p>
   <button class="btn" onclick="pomoStart()">ابدأ ٢٥ دقيقة</button>
@@ -860,7 +864,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="pm2Out" style="font-size:26px;text-align:center;font-weight:700"></div>
 </section>
 <section class="tool" data-k="timer" data-t="مؤقّت للعدّ التنازلي أدخل الدقائق ويبدأ العد." style="position:relative">
-  <button class="fav" data-k="timer" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="timer" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٥٩ · مؤقّت للعدّ التنازلي</h3>
   <p class="hint">أدخل الدقائق ويبدأ العد.</p>
   <div class="row2">
@@ -870,7 +874,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="tmOut" style="font-size:26px;text-align:center;font-weight:700"></div>
 </section>
 <section class="tool" data-k="stopwatch" data-t="ساعة إيقاف بدء · إيقاف مؤقت · تصفير." style="position:relative">
-  <button class="fav" data-k="stopwatch" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="stopwatch" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٦٠ · ساعة إيقاف</h3>
   <p class="hint">بدء · إيقاف مؤقت · تصفير.</p>
   <div class="row2">
@@ -881,7 +885,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="swOut" style="font-size:26px;text-align:center;font-weight:700">٠٠:٠٠٫٠</div>
 </section>
 <section class="tool" data-k="weekplan" data-t="مولّد جدول أسبوعي جدول جاهز من الأحد إلى السبت للطباعة." style="position:relative">
-  <button class="fav" data-k="weekplan" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="weekplan" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٦١ · مولّد جدول أسبوعي</h3>
   <p class="hint">جدول جاهز من الأحد إلى السبت للطباعة.</p>
   <label>عدد الفترات في اليوم</label>
@@ -890,7 +894,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="wpOut"></div>
 </section>
 <section class="tool" data-k="shopping" data-t="منشئ قائمة تسوّق أضف العناصر وأسعارها، ثم اطبع المحدد فقط." style="position:relative">
-  <button class="fav" data-k="shopping" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="shopping" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٦٢ · منشئ قائمة تسوّق</h3>
   <p class="hint">أضف العناصر وأسعارها، ثم اطبع المحدد فقط.</p>
   <div class="row2">
@@ -902,7 +906,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="btn ghost" style="margin-top:8px" onclick="shopPrint()">طباعة المحدد</button>
 </section>
 <section class="tool" data-k="split" data-t="تقسيم فاتورة بين مجموعة أشخاص مع إمكانية تطبيق نسبة خصم على الإجمالي." style="position:relative">
-  <button class="fav" data-k="split" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="split" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٦٣ · تقسيم فاتورة بين مجموعة أشخاص</h3>
   <p class="hint">مع إمكانية تطبيق نسبة خصم على الإجمالي.</p>
   <label>إجمالي الفاتورة</label><input id="spTotal" type="text" inputmode="decimal" placeholder="مثال: ٣٠٠" oninput="shPriceInput(this)">
@@ -914,7 +918,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="spBOut"></div>
 </section>
 <section class="tool" data-k="wheel" data-t="عجلة أسماء أو خيارات عشوائية اكتب كل خيار في سطر مستقل — مثال: محمد خالد احمد" style="position:relative">
-  <button class="fav" data-k="wheel" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="wheel" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٦٤ · عجلة أسماء أو خيارات عشوائية</h3>
   <p class="hint">اكتب كل خيار في سطر مستقل — مثال:<br>محمد<br>خالد<br>احمد</p>
   <label>الخيارات</label><textarea id="whIn" dir="rtl" placeholder="اكتب هنا…"></textarea>
@@ -922,7 +926,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="whOut" style="font-size:20px;text-align:center;font-weight:700"></div>
 </section>
 <section class="tool" data-k="notes" data-t="تدوين ملاحظات سريعة تُحفظ محليًا ملاحظة واحدة طويلة تُحفظ تلقائياً." style="position:relative">
-  <button class="fav" data-k="notes" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="notes" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٦٥ · تدوين ملاحظات سريعة تُحفظ محليًا</h3>
   <p class="hint">ملاحظة واحدة طويلة تُحفظ تلقائياً.</p>
   <label>ملاحظتك</label><textarea id="ntIn" placeholder="اكتب ما تريد…" style="min-height:130px"></textarea>
@@ -930,7 +934,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="ntOut"></div>
 </section>
 <section class="tool" data-k="vatsa" data-t="حاسبة ضريبة القيمة المضافة بالسعودية ١٥٪ مع تفصيل الفاتورة." style="position:relative">
-  <button class="fav" data-k="vatsa" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="vatsa" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٦٦ · حاسبة ضريبة القيمة المضافة بالسعودية</h3>
   <p class="hint">١٥٪ مع تفصيل الفاتورة.</p>
   <label>المبلغ</label><input id="vsA" type="number" placeholder="1000">
@@ -938,7 +942,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="vsOut"></div>
 </section>
 <section class="tool" data-k="salary" data-t="حاسبة تحويل الراتب من شهري إلى سنوي شهري ↔ سنوي مع البدلات." style="position:relative">
-  <button class="fav" data-k="salary" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="salary" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٦٧ · حاسبة تحويل الراتب من شهري إلى سنوي</h3>
   <p class="hint">شهري ↔ سنوي مع البدلات.</p>
   <label>الراتب</label><input id="sl2A" type="number" placeholder="8000">
@@ -947,7 +951,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="sl2Out"></div>
 </section>
 <section class="tool" data-k="gratuity" data-t="حاسبة مكافأة نهاية الخدمة التقديرية نظام العمل السعودي: نصف شهر لأول ٥ سنوات ثم شهر." style="position:relative">
-  <button class="fav" data-k="gratuity" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="gratuity" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٦٨ · حاسبة مكافأة نهاية الخدمة التقديرية</h3>
   <p class="hint">نظام العمل السعودي: نصف شهر لأول ٥ سنوات ثم شهر.</p>
   <label>الراتب الأخير</label><input id="grS" type="number" placeholder="8000">
@@ -958,7 +962,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="grOut"></div>
 </section>
 <section class="tool" data-k="service" data-t="حاسبة إجازة أو مدة خدمة بين تاريخين سنوات وأشهر وأيام خدمة." style="position:relative">
-  <button class="fav" data-k="service" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="service" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٦٩ · حاسبة إجازة أو مدة خدمة بين تاريخين</h3>
   <p class="hint">سنوات وأشهر وأيام خدمة.</p>
   <label>تاريخ البداية</label><input id="svA" type="date">
@@ -967,7 +971,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="svOut"></div>
 </section>
 <section class="tool" data-k="prayer" data-t="معرفة أوقات الصلاة حسب المدينة " style="position:relative">
-  <button class="fav" data-k="prayer" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="prayer" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٧٠ · معرفة أوقات الصلاة حسب المدينة</h3>
   <label>المدينة</label>
   <select id="prCity">
@@ -979,7 +983,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="prOut"></div>
 </section>
 <section class="tool" data-k="hijrimethod" data-t="محوّل هجري/ميلادي مع اختيار طريقة الحساب أم القرى أو التقويم الإسلامي المدني." style="position:relative">
-  <button class="fav" data-k="hijrimethod" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="hijrimethod" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٧١ · محوّل هجري/ميلادي مع اختيار طريقة الحساب</h3>
   <p class="hint">أم القرى أو التقويم الإسلامي المدني.</p>
   <label>طريقة الحساب</label>
@@ -998,7 +1002,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="hmOut"></div>
 </section>
 <section class="tool" data-k="tripcost" data-t="حاسبة تكلفة مشوار حسب المسافة واستهلاك السيارة وقود + رسوم إن وجدت." style="position:relative">
-  <button class="fav" data-k="tripcost" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="tripcost" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٧٢ · حاسبة تكلفة مشوار حسب المسافة واستهلاك السيارة</h3>
   <p class="hint">وقود + رسوم إن وجدت.</p>
   <label>المسافة ذهاباً (كم)</label><input id="tcD" type="number" placeholder="مثال: ٤٠">
@@ -1009,7 +1013,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="tcOut"></div>
 </section>
 <section class="tool" data-k="ramadan" data-t="قائمة تجهيزات رمضان أو العيد أضف بنودك، أشّر ما تريد طباعته، ثم اطبع المحدد فقط." style="position:relative">
-  <button class="fav" data-k="ramadan" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="ramadan" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٧٣ · قائمة تجهيزات رمضان أو العيد</h3>
   <p class="hint">أضف بنودك، أشّر ما تريد طباعته، ثم اطبع المحدد فقط.</p>
   <label>القائمة</label>
@@ -1028,7 +1032,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="rmCount" style="margin-top:6px"></div>
 </section>
 <section class="tool" data-k="reminders" data-t="تذكير بمواعيد المناسبات مواعيد تُحفظ على جهازك مع العدّ المتبقي." style="position:relative">
-  <button class="fav" data-k="reminders" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="reminders" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٧٤ · تذكير بمواعيد المناسبات</h3>
   <p class="hint">مواعيد تُحفظ على جهازك مع العدّ المتبقي.</p>
   <div class="row2">
@@ -1040,7 +1044,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="btn ghost" style="margin-top:8px" onclick="printRem()">طباعة المواعيد</button>
 </section>
 <section class="tool" data-k="flashcards" data-t="بطاقات مراجعة تعليمية أضف سؤالاً وجواباً وراجعها." style="position:relative">
-  <button class="fav" data-k="flashcards" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="flashcards" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٧٥ · بطاقات مراجعة تعليمية</h3>
   <p class="hint">أضف سؤالاً وجواباً وراجعها.</p>
   <div class="row2">
@@ -1052,7 +1056,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="fcOut"></div>
 </section>
 <section class="tool" data-k="quizmaker" data-t="اختبار سريع بأسئلة اختيار من متعدد أضف السؤال والخيارات وحدد الصحيح." style="position:relative">
-  <button class="fav" data-k="quizmaker" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="quizmaker" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٧٦ · اختبار سريع بأسئلة اختيار من متعدد</h3>
   <p class="hint">أضف السؤال والخيارات وحدد الصحيح.</p>
   <label>السؤال</label><input id="qzQ" placeholder="ما عاصمة السعودية؟">
@@ -1066,14 +1070,14 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="qzOut"></div>
 </section>
 <section class="tool" data-k="randword" data-t="مولّد كلمات عشوائية لتعلّم لغة كلمة إنجليزية ومعناها العربي." style="position:relative">
-  <button class="fav" data-k="randword" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="randword" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٧٧ · مولّد كلمات عشوائية لتعلّم لغة</h3>
   <p class="hint">كلمة إنجليزية ومعناها العربي.</p>
   <button class="btn" onclick="randWord()">كلمة جديدة</button>
   <div class="out" id="rwOut" style="font-size:18px"></div>
 </section>
 <section class="tool" data-k="glossary" data-t="قاموس مصطلحات شخصي أضف مصطلحاً وتعريفه، وابحث فيه، واطبع ما تريد." style="position:relative">
-  <button class="fav" data-k="glossary" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="glossary" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٧٨ · قاموس مصطلحات شخصي</h3>
   <p class="hint">أضف مصطلحاً وتعريفه، وابحث فيه، واطبع ما تريد.</p>
   <div class="row2">
@@ -1090,14 +1094,14 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   </div>
 </section>
 <section class="tool" data-k="mathtrain" data-t="أداة تدريب على جدول الضرب أسئلة متتالية مع نتيجة فورية." style="position:relative">
-  <button class="fav" data-k="mathtrain" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="mathtrain" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٧٩ · أداة تدريب على جدول الضرب</h3>
   <p class="hint">أسئلة متتالية مع نتيجة فورية.</p>
   <button class="btn" onclick="mtStart()">ابدأ التدريب</button>
   <div class="out" id="mtzOut"></div>
 </section>
 <section class="tool" data-k="studytimer" data-t="مؤقّت جلسة مذاكرة ٤٥ دقيقة مذاكرة ثم ١٠ راحة." style="position:relative">
-  <button class="fav" data-k="studytimer" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="studytimer" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٨٠ · مؤقّت جلسة مذاكرة</h3>
   <p class="hint">٤٥ دقيقة مذاكرة ثم ١٠ راحة.</p>
   <button class="btn" onclick="stStart(45)">مذاكرة ٤٥ د</button>
@@ -1105,7 +1109,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="stOut" style="font-size:26px;text-align:center;font-weight:700"></div>
 </section>
 <section class="tool" data-k="studyplan" data-t="منشئ جدول مذاكرة قبل الاختبارات يوزّع المواد على الأيام المتبقية." style="position:relative">
-  <button class="fav" data-k="studyplan" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="studyplan" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٨١ · منشئ جدول مذاكرة قبل الاختبارات</h3>
   <p class="hint">يوزّع المواد على الأيام المتبقية.</p>
   <label>الأيام المتبقية</label><input id="spDays" type="number" value="10">
@@ -1114,7 +1118,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="spPlanOut"></div>
 </section>
 <section class="tool" data-k="numwords" data-t="تحويل الأرقام إلى كلمات عربية حتى الملايين، مع الكسور." style="position:relative">
-  <button class="fav" data-k="numwords" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="numwords" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٨٢ · تحويل الأرقام إلى كلمات عربية</h3>
   <p class="hint">حتى الملايين، مع الكسور.</p>
   <label>الرقم</label><input id="nwIn" type="number" placeholder="12345">
@@ -1122,14 +1126,14 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="nwOut"></div>
 </section>
 <section class="tool" data-k="typing" data-t="تدريب على الكتابة السريعة ٦٠ ثانية: الكلمات في الدقيقة." style="position:relative">
-  <button class="fav" data-k="typing" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="typing" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٨٣ · تدريب على الكتابة السريعة</h3>
   <p class="hint">٦٠ ثانية: الكلمات في الدقيقة.</p>
   <button class="btn" onclick="startTyping()">ابدأ ٦٠ ثانية</button>
   <div class="out" id="tp2Out"></div>
 </section>
 <section class="tool" data-k="vocab" data-t="قائمة مفردات يومية قابلة للحفظ أضف مفرداتك وراجعها لاحقاً." style="position:relative">
-  <button class="fav" data-k="vocab" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="vocab" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٨٤ · قائمة مفردات يومية قابلة للحفظ</h3>
   <p class="hint">أضف مفرداتك وراجعها لاحقاً.</p>
   <div class="row2">
@@ -1140,14 +1144,14 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="vbOut"></div>
 </section>
 <section class="tool" data-k="mealplan" data-t="مخطّط وجبات أسبوعي جدول فارغ جاهز للتعبئة والطباعة." style="position:relative">
-  <button class="fav" data-k="mealplan" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="mealplan" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٨٥ · مخطّط وجبات أسبوعي</h3>
   <p class="hint">جدول فارغ جاهز للتعبئة والطباعة.</p>
   <button class="btn" onclick="makeMealWeek()">أنشئ الجدول</button>
   <div class="out" id="mpOut"></div>
 </section>
 <section class="tool" data-k="water" data-t="قائمة شرب ماء مع تذكيرات أهدافك اليومية وتقدّمك محفوظ." style="position:relative">
-  <button class="fav" data-k="water" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="water" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٨٦ · قائمة شرب ماء مع تذكيرات</h3>
   <p class="hint">أهدافك اليومية وتقدّمك محفوظ.</p>
   <label>عدد الأكواب المستهدف</label><input id="wcGoal" type="number" value="8">
@@ -1156,14 +1160,14 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="wcOut"></div>
 </section>
 <section class="tool" data-k="precheck" data-t="قائمة فحص قبل السفر أشّر على ما أنجزته." style="position:relative">
-  <button class="fav" data-k="precheck" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="precheck" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٨٧ · قائمة فحص قبل السفر</h3>
   <p class="hint">أشّر على ما أنجزته.</p>
   <button class="btn" onclick="preCheck()">اعرض القائمة</button>
   <div class="out" id="pcListOut"></div>
 </section>
 <section class="tool" data-k="gifts" data-t="مولّد أفكار هدايا حسب المناسبة والميزانية اقتراحات حسب النطاق السعري." style="position:relative">
-  <button class="fav" data-k="gifts" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="gifts" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٨٨ · مولّد أفكار هدايا حسب المناسبة والميزانية</h3>
   <p class="hint">اقتراحات حسب النطاق السعري.</p>
   <label>المناسبة</label>
@@ -1173,7 +1177,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="gfOut"></div>
 </section>
 <section class="tool" data-k="poll" data-t="أداة تصويت بسيطة بين خيارات الأصوات تُحفظ على جهازك." style="position:relative">
-  <button class="fav" data-k="poll" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="poll" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٨٩ · أداة تصويت بسيطة بين خيارات</h3>
   <p class="hint">الأصوات تُحفظ على جهازك.</p>
   <label>الخيارات (سطر لكل خيار)</label><textarea id="plIn" placeholder="اكتب كل خيار في سطر منفصل"></textarea>
@@ -1181,14 +1185,14 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="plOut"></div>
 </section>
 <section class="tool" data-k="dailyinfo" data-t="معلومة أو سؤال اليوم مع سجل معلومة جديدة يومياً وسجل لما قرأته." style="position:relative">
-  <button class="fav" data-k="dailyinfo" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="dailyinfo" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٩٠ · معلومة أو سؤال اليوم مع سجل</h3>
   <p class="hint">معلومة جديدة يومياً وسجل لما قرأته.</p>
   <button class="btn" onclick="dailyInfo()">معلومة اليوم</button>
   <div class="out" id="diOut"></div>
 </section>
 <section class="tool" data-k="filecrypt" data-t="تشفير ملف بكلمة مرور وفكّه AES-256-GCM في المتصفح — الملف لا يغادر جهازك." style="position:relative">
-  <button class="fav" data-k="filecrypt" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="filecrypt" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٩١ · تشفير ملف بكلمة مرور وفكّه</h3>
   <p class="hint">AES-256-GCM في المتصفح — الملف لا يغادر جهازك.</p>
   <label>الملف</label><input id="fcvFile" type="file">
@@ -1200,7 +1204,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="fcvOut"></div>
 </section>
 <section class="tool" data-k="keysign" data-t="توليد مفاتيح وتوقيع نص والتحقق منه RSA-2048 أو ECDSA P-256 داخل المتصفح." style="position:relative">
-  <button class="fav" data-k="keysign" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="keysign" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٩٢ · توليد مفاتيح وتوقيع نص والتحقق منه</h3>
   <p class="hint">RSA-2048 أو ECDSA P-256 داخل المتصفح.</p>
   <label>نوع المفتاح</label>
@@ -1218,7 +1222,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="ksVerOut"></div>
 </section>
 <section class="tool" data-k="dnsmail" data-t="فحص حماية بريد النطاق SPF و DMARC هل يمكن انتحال بريدك باسم نطاقك؟" style="position:relative">
-  <button class="fav" data-k="dnsmail" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="dnsmail" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٩٣ · فحص حماية بريد النطاق SPF و DMARC</h3>
   <p class="hint">هل يمكن انتحال بريدك باسم نطاقك؟</p>
   <label>النطاق</label><input id="dmDomain" dir="ltr" placeholder="example.com">
@@ -1226,7 +1230,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="dmOut"></div>
 </section>
 <section class="tool" data-k="typosquat" data-t="كاشف النطاقات المشابهة لعلامتك يولّد النطاقات التي قد يستخدمها المحتالون." style="position:relative">
-  <button class="fav" data-k="typosquat" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="typosquat" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٩٤ · كاشف النطاقات المشابهة لعلامتك</h3>
   <p class="hint">يولّد النطاقات التي قد يستخدمها المحتالون.</p>
   <label>نطاقك</label><input id="tsDomain" dir="ltr" placeholder="aladi.sa">
@@ -1234,14 +1238,14 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="tsOut"></div>
 </section>
 <section class="tool" data-k="fingerprint" data-t="بصمة متصفحك: ماذا تعرف المواقع عنك توعية خصوصية — كل الحساب داخل جهازك." style="position:relative">
-  <button class="fav" data-k="fingerprint" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="fingerprint" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٩٥ · بصمة متصفحك: ماذا تعرف المواقع عنك</h3>
   <p class="hint">توعية خصوصية — كل الحساب داخل جهازك.</p>
   <button class="btn" onclick="fpRun()">اعرض بصمتي</button>
   <div class="out" id="fpOut2"></div>
 </section>
 <section class="tool" data-k="privacygen" data-t="منشئ سياسة خصوصية جاهزة لموقعك تعبّئ بياناتك وتحصل على نص قابل للصق والطباعة." style="position:relative">
-  <button class="fav" data-k="privacygen" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة">☆</button>
+  <button class="fav" data-k="privacygen" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button>
   <h3>٩٦ · منشئ سياسة خصوصية جاهزة لموقعك</h3>
   <p class="hint">تعبّئ بياناتك وتحصل على نص قابل للصق والطباعة.</p>
   <div class="row2">
@@ -3606,79 +3610,142 @@ function pvPrint(){
   printCustom('سياسة الخصوصية', ($('pvName').value||''), rows);
 }
 
-/* ---------- بحث + مفضلة ---------- */
+/* ---------- بحث + مفضلة + أكثر تفضيلاً ---------- */
 (function(){
-  const KEY='aladi_favs_v1';
-  const A=function(v){ return String(v).replace(/[0-9]/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); };
+  const KEY='aladi_favs_v1', CNT='aladi_favcnt_v1', NS='abdullah-aladi-tools';
   const box=document.getElementById('toolSearch');
   const grid=document.getElementById('toolsGrid');
   if(!box || !grid) return;
+  const A=function(v){ return String(v).replace(/[0-9]/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }).replace(/,/g,'٬'); };
   const cards=[...document.querySelectorAll('.tool')];
   const stars=[...document.querySelectorAll('.fav')];
   const found=document.getElementById('toolFound');
   const empty=document.getElementById('favEmpty');
   const tabs=[...document.querySelectorAll('.tab')];
   const nav=document.getElementById('navFav');
+  const order=new Map(); cards.forEach(function(c,i){ order.set(c,i); });
   let mode='all';
   if(nav) nav.style.display='inline-flex';
-  const norm=s=>String(s||'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase();
-  function list(){
-    try{ const a=JSON.parse(localStorage.getItem(KEY)||'[]'); return Array.isArray(a)?a.map(String):[]; }
-    catch(e){ return []; }
-  }
+  const norm=function(s){ return String(s||'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase(); };
+
+  /* ----- التخزين المحلي ----- */
+  function list(){ try{ const a=JSON.parse(localStorage.getItem(KEY)||'[]'); return Array.isArray(a)?a.map(String):[]; }catch(e){ return []; } }
   function save(a){ try{ localStorage.setItem(KEY, JSON.stringify(a)); }catch(e){} }
+  function counted(){ try{ const a=JSON.parse(localStorage.getItem(KEY+'c')||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
+  function markCounted(k){ const a=counted(); if(a.indexOf(k)<0){ a.push(k); try{ localStorage.setItem(KEY+'c', JSON.stringify(a)); }catch(e){} } }
+
+  /* ----- عدّادات عامة (خدمة عدّ مجانية) ----- */
+  function cache(){ try{ const o=JSON.parse(localStorage.getItem(CNT)||'null'); return (o&&o.c)?o:{ts:0,c:{}}; }catch(e){ return {ts:0,c:{}}; } }
+  function saveCache(o){ try{ localStorage.setItem(CNT, JSON.stringify(o)); }catch(e){} }
+  function count(k){ const c=cache().c; return c[k]||0; }
+  function setCount(k,v){ const o=cache(); o.c[k]=v; saveCache(o); paintCount(k); }
+  function paintCount(k){
+    const b=stars.filter(function(x){ return x.dataset.k===k; })[0]; if(!b) return;
+    const el=b.querySelector('.fc'); if(!el) return;
+    const v=count(k);
+    el.textContent = v>0 ? A(v) : '';
+    el.classList.toggle('on', v>0);
+    b.title = 'أضافها ' + A(v) + ' إلى المفضلة';
+  }
+  const U=function(k){ return 'https://abacus.jasoncameron.dev/'; };
+  const pending={};
+  function loadCount(k){
+    if(pending[k]) return pending[k];
+    pending[k]=fetch(U()+'get/'+NS+'/fv-'+k,{cache:'no-store'})
+      .then(function(r){ return r.ok? r.json(): null; })
+      .then(function(j){ const v=(j && isFinite(+j.value))? +j.value : 0; setCount(k,v); return v; })
+      .catch(function(){ return 0; });
+    return pending[k];
+  }
+  let allLoaded=0;
+  async function loadAll(force){
+    const o=cache();
+    if(!force && o.ts && (Date.now()-o.ts < 15*60*1000)) return;
+    const keys=cards.map(function(c){ return c.dataset.k; });
+    const fresh={}; let i=0;
+    async function worker(){
+      while(i<keys.length){
+        const k=keys[i++];
+        try{
+          const r=await fetch(U()+'get/'+NS+'/fv-'+k,{cache:'no-store'});
+          const j=r.ok? await r.json(): null;
+          fresh[k]=(j && isFinite(+j.value))? +j.value : 0;
+        }catch(e){ fresh[k]=0; }
+      }
+    }
+    await Promise.all([worker(),worker(),worker(),worker(),worker(),worker()]);
+    saveCache({ts:Date.now(), c:fresh});
+    allLoaded=Date.now();
+    cards.forEach(function(c){ paintCount(c.dataset.k); });
+  }
+
+  /* ----- الرسم ----- */
   function paint(){
     const a=list();
     stars.forEach(function(b){
       const on=a.indexOf(b.dataset.k)>-1;
-      b.textContent=on?'★':'☆';
+      const fs=b.querySelector('.fs'); if(fs) fs.textContent = on? '★':'☆';
       b.classList.toggle('on',on);
       b.setAttribute('aria-pressed',on?'true':'false');
-      b.title=on?'إزالة من المفضلة':'أضف إلى المفضلة';
+      paintCount(b.dataset.k);
     });
-    const n=A(a.length);
-    document.querySelectorAll('#favCount, .favn').forEach(function(e){ e.textContent=n; });
+    document.querySelectorAll('#favCount, .favn').forEach(function(e){ e.textContent = A(a.length); });
   }
   function apply(){
-    const q=norm(box.value.trim());
-    const a=list();
-    let n=0;
-    cards.forEach(function(c){
-      const inMode = (mode==='all') || (a.indexOf(c.dataset.k)>-1);
-      const hit = !q || norm(c.dataset.t).indexOf(q)>-1;
-      const show = inMode && hit;
-      c.hidden=!show;
-      if(show) n++;
-    });
-    empty.hidden = !(mode==='fav' && n===0);
-    found.textContent = q ? (n? A(n)+' نتيجة' : 'لا نتائج') : (mode==='fav' ? (n? A(n)+' في المفضلة' : '') : '');
+    const q=norm(box.value.trim()); const a=list();
+    const inMode=function(c){ return mode==='all' || (mode==='fav'? a.indexOf(c.dataset.k)>-1 : true); };
+    const hit=function(c){ return !q || norm(c.dataset.t).indexOf(q)>-1; };
+    let vis=cards.filter(function(c){ return inMode(c) && hit(c); });
+    if(mode==='top'){
+      vis=vis.slice().sort(function(x,y){
+        const d=count(y.dataset.k)-count(x.dataset.k);
+        return d!==0? d : order.get(x)-order.get(y);
+      });
+    } else {
+      vis=vis.slice().sort(function(x,y){ return order.get(x)-order.get(y); });
+    }
+    cards.forEach(function(c){ c.hidden=true; });
+    vis.forEach(function(c){ c.hidden=false; grid.appendChild(c); });
+    empty.hidden = !(mode==='fav' && vis.length===0);
+    found.textContent = q ? (vis.length? A(vis.length)+' نتيجة':'لا نتائج')
+                          : (mode==='fav' ? (vis.length? A(vis.length)+' في المفضلة':'')
+                          : (mode==='top' ? 'مرتّبة حسب عدد الإضافات إلى المفضلة' : ''));
   }
   function setMode(m){
     mode=m;
-    tabs.forEach(function(t){
-      const on=t.dataset.view===m;
-      t.classList.toggle('on',on);
-      t.setAttribute('aria-selected',on?'true':'false');
-    });
+    tabs.forEach(function(t){ const on=t.dataset.view===m; t.classList.toggle('on',on); t.setAttribute('aria-selected',on?'true':'false'); });
     apply();
+    if(m==='top'){ found.textContent='جارٍ ترتيب الأدوات…'; loadAll(false).then(function(){ paint(); apply(); }); }
   }
   tabs.forEach(function(t){ t.addEventListener('click',function(){ setMode(t.dataset.view); }); });
   if(nav) nav.addEventListener('click',function(e){
     e.preventDefault(); setMode('fav');
-    const t=document.getElementById('toolTabs');
-    if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+    const t=document.getElementById('toolTabs'); if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
   });
   box.addEventListener('input',apply);
   stars.forEach(function(b){
     b.addEventListener('click',function(e){
       e.preventDefault(); e.stopPropagation();
       const k=b.dataset.k;
-      let a=list();
-      const i=a.indexOf(k);
-      if(i>-1){ a.splice(i,1); } else { a.push(k); }
-      save(a); paint(); apply();
+      let a=list(); const i=a.indexOf(k);
+      if(i>-1){ a.splice(i,1); save(a); paint(); apply(); return; }
+      a.push(k); save(a); paint(); apply();
+      if(counted().indexOf(k)<0){
+        markCounted(k);
+        fetch(U()+'hit/'+NS+'/fv-'+k,{cache:'no-store'})
+          .then(function(r){ return r.ok? r.json(): null; })
+          .then(function(j){ if(j && isFinite(+j.value)) setCount(k, +j.value); })
+          .catch(function(){});
+      }
     });
   });
+  /* تحميل كسول للأعداد الظاهرة */
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ io.unobserve(e.target); loadCount(e.target.dataset.k); } });
+    },{rootMargin:'250px'});
+    stars.forEach(function(b){ io.observe(b); });
+  }
   window.addEventListener('storage',function(e){ if(e.key===KEY){ paint(); apply(); } });
   paint(); apply();
 })();
