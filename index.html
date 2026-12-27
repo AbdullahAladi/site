@@ -24,6 +24,16 @@ color:var(--txt);font-family:Tajawal,"IBM Plex Sans Arabic","Segoe UI",Tahoma,sa
 .hero p:last-of-type{margin-bottom:0}
 .hero .chip{display:inline-block;margin-top:18px;font-size:11.5px;font-weight:500;color:var(--gold2);
 border:1px solid var(--line);border-radius:900px;padding:5px 14px;background:rgba(201,166,107,.07)}
+.vcount{display:inline-flex;align-items:center;gap:7px;margin-top:16px;padding:5px 14px;
+ border:1px solid var(--line);border-radius:900px;background:rgba(201,166,107,.05);
+ font-size:11.5px;font-weight:500;color:#C9C6BF;transition:.25s}
+.vcount[hidden]{display:none}
+.vcount:hover{border-color:rgba(201,166,107,.55);background:rgba(201,166,107,.09)}
+.vcount svg{width:13px;height:13px;flex:0 0 13px;fill:none;stroke:var(--gold);stroke-width:1.6;
+ stroke-linecap:round;stroke-linejoin:round;opacity:.95}
+.vcount b{font-weight:700;color:var(--gold2);font-variant-numeric:tabular-nums;letter-spacing:.3px}
+.vcount span{color:#8C8A85;font-size:11px}
+.vcount .dot{width:5px;height:5px;border-radius:50%;background:#7BC98A;box-shadow:0 0 0 3px rgba(123,201,138,.15)}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:26px}
 .tool{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#101215,#0C0E10);padding:16px}
 .tool h3{margin:0 0 4px;font-size:15px;font-weight:600}
@@ -183,6 +193,11 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
 <div class="wrap">
   <section class="hero">
     <h1>أدوات مجانية تعمل على متصفحك</h1>
+    <div class="vcount" id="vCount" hidden title="عدد زيارات الموقع">
+      <span class="dot" aria-hidden="true"></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>
+      <b id="vCountN">—</b><span>زيارة</span>
+    </div>
     <div class="chip">٩٦ أداة تعمل الآن والمزيد يُضاف باستمرار..</div>
   </section>
   <div class="tabs" id="toolTabs" role="tablist" aria-label="عرض الأدوات">
@@ -1254,7 +1269,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   </main>
   <div class="note">
     الأدوات تعمل محلياً في متصفحك، ولا نُخزّن ما تكتبه. الاستثناءات المعلنة: اختصار الروابط (is.gd)، وفحص الروابط (عبر خادم الموقع)،
-    ومعلومات الدومين/الآي بي.
+    ومعلومات الدومين/الآي بي، وعدّاد الزيارات (عدّ مجهول بلا أي بيانات شخصية).
   </div>
 </div>
 <script src="/qr.js"></script>
@@ -3619,6 +3634,25 @@ function pvPrint(){
   });
   window.addEventListener('storage',function(e){ if(e.key===KEY){ paint(); apply(); } });
   paint(); apply();
+})();
+/* ---------- عدّاد الزيارات ---------- */
+(function(){
+  const el=document.getElementById('vCount'), num=document.getElementById('vCountN');
+  if(!el || !num) return;
+  const NS='abdullah-aladi-tools', KEY='visits';
+  const ar=function(n){ return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}).replace(/,/g,'٬'); };
+  const fmt=function(n){ return ar(Number(n).toLocaleString('en-US')); };
+  let seen=false;
+  try{ seen = sessionStorage.getItem('v_seen')==='1'; }catch(e){}
+  const url='https://abacus.jasoncameron.dev/'+(seen?'get':'hit')+'/'+NS+'/'+KEY;
+  fetch(url,{cache:'no-store'}).then(function(r){ return r.ok? r.json(): Promise.reject(); })
+   .then(function(j){
+     const v=Number(j && (j.value!=null? j.value : j.count));
+     if(!isFinite(v)) return;
+     num.textContent=fmt(v);
+     el.hidden=false;
+     try{ sessionStorage.setItem('v_seen','1'); }catch(e){}
+   }).catch(function(){ el.hidden=true; });
 })();
 </script>
 <section class="sh-outro"><div class="box">
