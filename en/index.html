@@ -1,0 +1,720 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free browser tools — QR, percentages, discount, VAT, passwords</title>
+<meta name="description" content="A small set of free tools that run entirely in your browser: QR codes, percentage and discount calculators, VAT, password generator. No signup, no uploads.">
+<link rel="canonical" href="https://tools.abdullah-aladi.workers.dev/en">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Free browser tools — no signup, no uploads">
+<meta property="og:description" content="QR codes, percentage and discount calculators, VAT, password generator. Everything runs on your device.">
+<meta property="og:url" content="https://tools.abdullah-aladi.workers.dev/en">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0A0B0D">
+<style>
+:root{--ink:#0A0B0D;--panel:#101215;--line:rgba(201,166,107,.2);--gold:#C9A66B;--gold2:#E7D3A8;
+--txt:#F2EFE9;--dim:#8C8A85;--ok:#7BC98A;--bad:#E88A8A}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(70% 40% at 50% 0%,#171a1f 0%,rgba(10,11,13,0) 65%),var(--ink);
+color:var(--txt);font-family:Tajawal,"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;line-height:1.8}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px}
+.hero{text-align:center;padding:44px 0 4px}
+.hero h1{font-family:"El Messiri",Tajawal,serif;font-size:28px;margin:0 0 14px;font-weight:600;line-height:1.45}
+.hero p{color:#C4C0B9;font-size:13.5px;line-height:1.95;margin:0 auto 6px;max-width:640px;text-wrap:balance}
+.hero p:last-of-type{margin-bottom:0}
+.hero .chip{display:inline-block;margin-top:18px;font-size:11.5px;font-weight:500;color:var(--gold2);
+border:1px solid var(--line);border-radius:900px;padding:5px 14px;background:rgba(201,166,107,.07)}
+.vcount{display:inline-flex;align-items:center;gap:7px;margin-top:16px;padding:5px 14px;
+ border:1px solid var(--line);border-radius:900px;background:rgba(201,166,107,.05);
+ font-size:11.5px;font-weight:500;color:#C9C6BF;transition:.25s}
+.vcount[hidden]{display:none}
+.vcount:hover{border-color:rgba(201,166,107,.55);background:rgba(201,166,107,.09)}
+.vcount svg{width:13px;height:13px;flex:0 0 13px;fill:none;stroke:var(--gold);stroke-width:1.6;
+ stroke-linecap:round;stroke-linejoin:round;opacity:.95}
+.vcount b{font-weight:700;color:var(--gold2);font-variant-numeric:tabular-nums;letter-spacing:.3px}
+.vcount span{color:#8C8A85;font-size:11px}
+.vcount .dot{width:5px;height:5px;border-radius:50%;background:#7BC98A;box-shadow:0 0 0 3px rgba(123,201,138,.15)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:26px}
+.tool{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#101215,#0C0E10);padding:16px}
+.tool h3{margin:0 0 4px;font-size:15px;font-weight:600}
+.tool .hint{font-size:11.5px;color:var(--dim);margin:0 0 10px}
+.tryex{background:none;border:0;border-bottom:1px dotted rgba(201,166,107,.45);color:var(--gold2);
+ font-family:inherit;font-size:10.5px;padding:0 0 1px;margin:-4px 0 9px;cursor:pointer;transition:.18s}
+.tryex:hover{color:#fff;border-bottom-color:var(--gold)}
+.tool label{display:block;font-size:11.5px;color:#B9B6AF;margin:8px 0 4px}
+.tool input,.tool select,.tool textarea{width:100%;background:#0E1013;border:1px solid rgba(201,166,107,.18);
+color:var(--txt);border-radius:8px;padding:9px 11px;font-family:inherit;font-size:13px;outline:none}
+.tool input:focus,.tool textarea:focus,.tool select:focus{border-color:rgba(201,166,107,.55)}
+.tool textarea{min-height:70px;resize:vertical}
+.tool .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tool select{min-height:40px}
+.tool input[type=color]{height:42px;padding:3px;cursor:pointer}
+.tool input[type=checkbox]{width:auto;height:18px}
+
+.btn{margin-top:11px;width:100%;border:1px solid rgba(201,166,107,.26);border-radius:900px;padding:0 16px;
+height:38px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:500;letter-spacing:.2px;
+color:#C9A66B;background:rgba(255,255,255,.015);transition:.22s;
+display:inline-flex;align-items:center;justify-content:center;gap:6px;line-height:1}
+.btn:hover{border-color:#C9A66B;background:rgba(201,166,107,.11);color:#E7D3A8;box-shadow:0 7px 16px rgba(0,0,0,.42)}
+.btn:active{top:1px;position:relative}
+.btn.ghost{border-color:rgba(201,166,107,.26);background:rgba(255,255,255,.015);color:#C9A66B}
+.btn.ghost:hover{border-color:#C9A66B;background:rgba(201,166,107,.11);color:#E7D3A8}
+.out{margin-top:11px;font-size:13px;color:#DDD9D1;word-break:break-word;min-height:4px}
+.out b{color:var(--gold2)}
+.out .ok{color:var(--ok)}.out .bad{color:var(--bad)}
+.out a{color:var(--gold2)}
+.qr{margin-top:12px;text-align:center}
+.qr img{width:180px;height:180px;background:#fff;padding:8px;border-radius:10px}
+.qr .dl{display:inline-block;margin-top:6px;font-size:11px;color:var(--gold2);text-decoration:none;border-bottom:1px dotted}
+.qr .qv{margin-top:8px;font-size:12px;color:#DDD9D1;line-height:1.9}
+.qr .qv b{color:var(--gold2);font-weight:600}
+.qr .payload{margin-top:8px;text-align:right}
+.qr .payload summary{font-size:10.5px;color:var(--dim);cursor:pointer;list-style:none}
+.qr .payload summary::-webkit-details-marker{display:none}
+.qr .payload summary::before{content:'▾ ';color:var(--gold)}
+.qr .payload{margin-top:10px;text-align:right;background:#0B0D10;border:1px solid rgba(201,166,107,.14);
+border-radius:9px;padding:9px 11px}
+.qr .payload summary{font-size:11.5px;color:#B9B6AF;cursor:pointer;list-style:none;display:flex;
+align-items:center;gap:6px;user-select:none}
+.qr .payload summary::-webkit-details-marker{display:none}
+.qr .payload summary::before{content:'▸';color:var(--gold);font-size:11px;transition:.2s}
+.qr .payload[open] summary::before{transform:rotate(90deg)}
+.qr .payload[open] summary{color:var(--gold2);margin-bottom:8px}
+.qr .kv{display:flex;gap:10px;justify-content:space-between;align-items:baseline;font-size:12px;
+padding:5px 0;border-bottom:1px solid rgba(201,166,107,.09)}
+.qr .kv:last-child{border-bottom:0}
+.qr .kv b{color:#8C8A85;font-weight:500;flex:0 0 auto;font-size:11px}
+.qr .kv span{color:#E4E0D8;unicode-bidi:plaintext;text-align:left;flex:1;word-break:break-word}
+.out .kv{display:flex;gap:10px;justify-content:space-between;align-items:baseline;font-size:12.5px;
+padding:5px 0;border-bottom:1px solid rgba(201,166,107,.09)}
+.out .kv:last-child{border-bottom:0}
+.out .kv b{color:#8C8A85;font-weight:500;flex:0 0 auto;font-size:11.5px}
+.out .kv span{color:#E4E0D8;unicode-bidi:plaintext;text-align:start;flex:1;word-break:break-word}
+.note{border:1px dashed var(--line);border-radius:12px;padding:14px;font-size:12px;color:#B9B6AF;margin:18px 0 0;line-height:1.9}
+.pp{max-width:720px;margin:34px auto 10px;line-height:2}
+.pp[hidden]{display:none}
+.pp h1{font-family:"El Messiri",Tajawal,serif;font-size:26px;font-weight:600;margin:0 0 6px;color:var(--txt)}
+.pp .pp-lead{font-size:13.5px;color:#BEBAB3;margin:0 0 6px}
+.pp h2{font-size:15px;font-weight:600;color:var(--gold2);margin:26px 0 6px;
+ border-top:1px solid rgba(201,166,107,.14);padding-top:16px}
+.pp p{font-size:13px;color:#C4C0B9;margin:0 0 8px}
+.pp ul{margin:6px 0 8px;padding-inline-start:20px}
+.pp li{font-size:13px;color:#C4C0B9;margin-bottom:6px}
+.pp li b{color:#E4E0D8;font-weight:600}
+.pp a{color:var(--gold2)}
+.pp .pp-back{display:inline-block;font-size:12px;color:#8C8A85;text-decoration:none;margin:0 0 18px;
+ border:1px solid rgba(201,166,107,.25);border-radius:900px;padding:5px 13px}
+.pp .pp-back:hover{color:var(--gold2);border-color:rgba(201,166,107,.6)}
+body.viewprivacy .hero,body.viewprivacy .tabs,body.viewprivacy .searchbar,
+body.viewprivacy #toolsGrid,body.viewprivacy #favEmpty{display:none!important}
+.pp{text-align:right;text-wrap:pretty}
+.disc{font-size:10.5px;color:#7A776F;margin:6px 0 0;line-height:1.7;padding-inline-start:1px}
+.disc b{color:#9A968E;font-weight:600}
+body.viewabout .hero,body.viewabout .tabs,body.viewabout .searchbar,body.viewabout #toolsGrid,
+body.viewabout #favEmpty,body.viewabout #recentBar,body.viewabout .cats,
+body.viewterms .hero,body.viewterms .tabs,body.viewterms .searchbar,body.viewterms #toolsGrid,
+body.viewterms #favEmpty,body.viewterms #recentBar,body.viewterms .cats{display:none!important}
+/* مساعد الاختيار والبطاقة */
+.wiz{border:1px solid rgba(201,166,107,.18);border-radius:14px;padding:14px;background:rgba(255,255,255,.012);margin-top:10px}
+.wrow{margin-bottom:9px}
+.wrow label{display:block;font-size:11.5px;color:#B9B6AF;margin-bottom:4px}
+.wrow select,.wrow input{width:100%;background:#0E1013;border:1px solid rgba(201,166,107,.2);color:var(--txt);
+ border-radius:9px;padding:9px 11px;font-family:inherit;font-size:13px;outline:none}
+.wres{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.wres a{display:flex;justify-content:space-between;gap:8px;text-decoration:none;border:1px solid rgba(201,166,107,.16);
+ border-radius:10px;padding:9px 12px;font-size:12.5px;color:#C4C0B9;background:rgba(255,255,255,.012)}
+.wres a:hover{border-color:#C9A66B;color:#E7D3A8;background:rgba(201,166,107,.08)}
+.recipes{display:grid;gap:10px;margin-top:8px}
+.rc{border:1px solid rgba(201,166,107,.18);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.012)}
+.rc b{color:#E7D3A8;font-size:13px;display:block;margin-bottom:4px}
+.rc ol{margin:6px 0 2px;padding-inline-start:18px}
+.rc li{font-size:12.5px;color:#BEBAB3;margin-bottom:4px}
+.rc a{color:var(--gold2);text-decoration:none;border-bottom:1px dotted rgba(201,166,107,.5)}
+.pcard{margin-top:14px;display:grid;gap:12px;justify-items:center;border:1px solid rgba(201,166,107,.22);
+ border-radius:16px;padding:16px;background:rgba(255,255,255,.015)}
+.pcard-in{text-align:center;line-height:1.9}
+.pcard-in b{display:block;font-size:19px;color:#E7D3A8;font-family:"El Messiri",Tajawal,serif}
+.pcard-in span{font-size:12.5px;color:#BEBAB3;display:block}
+.pcard-in em{font-style:normal;font-size:12px;color:#8C8A85;display:block;unicode-bidi:plaintext}
+.pcard-qr img{width:150px;height:150px;background:#fff;padding:7px;border-radius:10px}
+.pcard-act{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%}
+.pcard-act .btn{width:auto;padding:0 18px}
+/* وضع العرض والتضمين */
+body.present .sh-nav,body.present .tabs,body.present .searchbar,body.present .hero,
+body.present .sh-foot,body.present #recentBar,body.present .favbar,
+body.present .tryex,body.present .rate,body.present .cpres{display:none!important}
+body.present .wrap{max-width:1100px}
+body.present .tool{font-size:1.12em}
+body.embed .sh-nav,body.embed .tabs,body.embed .searchbar,body.embed .hero,
+body.embed .sh-foot,body.embed #recentBar,body.embed .note,body.embed .sh-outro{display:none!important}
+body.embed .grid{grid-template-columns:1fr;margin-top:12px}
+body.embed .tool{display:none}
+body.embed .tool.embtool{display:block}
+body.embed .favbar,body.embed .tryex,body.embed .rate{display:none!important}
+.hbtn{border:1px solid rgba(201,166,107,.26);background:rgba(255,255,255,.015);color:#C9A66B;
+ border-radius:900px;height:34px;padding:0 12px;font-family:inherit;font-size:12px;cursor:pointer;
+ display:inline-flex;align-items:center;gap:5px;transition:.22s}
+.hbtn:hover{border-color:#C9A66B;background:rgba(201,166,107,.11);color:#E7D3A8}
+.hbtn.on{border-color:rgba(201,166,107,.6);background:rgba(201,166,107,.14);color:#E7D3A8}
+.rq{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid rgba(201,166,107,.16);
+ border-radius:10px;padding:9px 12px;font-size:12.5px;color:#C4C0B9;background:rgba(255,255,255,.012)}
+.rq button{border:1px solid rgba(201,166,107,.26);background:rgba(255,255,255,.015);color:#C9A66B;
+ border-radius:900px;padding:3px 11px;font-family:inherit;font-size:11.5px;cursor:pointer}
+.rq button:hover{border-color:#C9A66B;background:rgba(201,166,107,.12)}
+.rq button.voted{border-color:#7BC98A;color:#7BC98A}
+.rq b{color:#E7D3A8;font-variant-numeric:tabular-nums}
+body.viewguide .hero,body.viewguide .tabs,body.viewguide .searchbar,body.viewguide #toolsGrid,
+body.viewguide #favEmpty,body.viewguide #recentBar,
+body.viewcard .hero,body.viewcard .tabs,body.viewcard .searchbar,body.viewcard #toolsGrid,
+body.viewcard #favEmpty,body.viewcard #recentBar{display:none!important}
+@media(max-width:640px){.wiz{padding:12px}.pcard{padding:13px}}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 6px}
+.scard{border:1px solid rgba(201,166,107,.22);border-radius:14px;background:rgba(255,255,255,.015);
+ padding:14px 10px;text-align:center}
+.scard b{display:block;font-size:24px;color:#E7D3A8;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.3}
+.scard span{font-size:10.5px;color:#8C8A85;line-height:1.6;display:block;margin-top:2px}
+.sttop{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+.strow{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid rgba(201,166,107,.16);
+ border-radius:10px;padding:9px 12px;font-size:12.5px;color:#C4C0B9;background:rgba(255,255,255,.012)}
+.strow b{color:#E7D3A8;font-variant-numeric:tabular-nums;font-weight:700}
+.strow .n{color:#6E6C67;font-size:11px;margin-inline-end:6px}
+body.viewstats .hero,body.viewstats .tabs,body.viewstats .searchbar,
+body.viewstats #toolsGrid,body.viewstats #favEmpty,body.viewstats #recentBar{display:none!important}
+@media(max-width:640px){.sgrid{grid-template-columns:1fr 1fr;gap:8px}.scard b{font-size:20px}}
+@media(max-width:640px){
+  .pp{margin:20px auto 6px;padding:0;line-height:1.95}
+  .pp h1{font-size:22px;line-height:1.5;margin:0 0 6px}
+  .pp .pp-lead{font-size:13px;line-height:1.9;margin-bottom:2px}
+  .pp h2{font-size:13.5px;margin:18px 0 6px;padding-top:12px;letter-spacing:.1px}
+  .pp p{font-size:12.8px;line-height:1.95;margin:0 0 8px}
+  .pp ul{padding-inline-start:15px;margin:4px 0 6px}
+  .pp li{font-size:12.8px;line-height:1.9;margin-bottom:7px;padding-inline-start:2px}
+  .pp li::marker{color:#C9A66B}
+  body.viewprivacy .wrap{padding:0 14px}
+}
+a{color:var(--gold2)}
+.hp-wrap{position:relative}
+.hp{position:absolute;top:calc(100% + 6px);right:0;z-index:60;background:#fff;color:#202124;
+border:1px solid #dadce0;border-radius:10px;padding:12px;width:272px;
+box-shadow:0 12px 32px rgba(0,0,0,.35);font-family:"Segoe UI",Roboto,Tahoma,sans-serif}
+.hp-head{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px;
+font-weight:600;color:#202124;margin-bottom:10px}
+.hp-head button{background:none;border:0;color:#5f6368;width:28px;height:28px;border-radius:50%;
+cursor:pointer;font-size:16px;line-height:1}
+.hp-head button:hover{background:#f1f3f4}
+.hp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:12px;direction:ltr}
+.hp-grid span{color:#70757a;font-size:10.5px;padding-bottom:4px;font-weight:600}
+.hp-grid b{padding:7px 0;border-radius:50%;cursor:pointer;font-weight:400;color:#202124;font-size:12.5px}
+.hp-grid b:hover{background:#f1f3f4}
+.hp-grid b.sel{background:#1a73e8;color:#fff;font-weight:700}
+.cats{display:flex;gap:7px;margin-top:16px;overflow-x:auto;padding-bottom:4px;
+ scrollbar-width:none;-ms-overflow-style:none;scroll-snap-type:x proximity}
+.cats::-webkit-scrollbar{display:none}
+.cat{border:1px solid rgba(201,166,107,.2);background:rgba(255,255,255,.012);color:#A9A69F;
+ border-radius:900px;height:30px;padding:0 13px;font-family:inherit;font-size:11.5px;cursor:pointer;
+ white-space:nowrap;transition:.2s;flex:0 0 auto;scroll-snap-align:center}
+.cat:hover{border-color:#C9A66B;color:#E7D3A8;background:rgba(201,166,107,.09)}
+.cat.on{border-color:rgba(201,166,107,.7);background:rgba(201,166,107,.16);color:#E7D3A8;font-weight:600}
+.searchbar{display:flex;gap:10px;align-items:center;margin-top:22px;flex-wrap:wrap}
+.searchbar input{flex:1 1 260px;background:#0E1013;border:1px solid rgba(201,166,107,.25);color:var(--txt);
+border-radius:10px;padding:11px 14px;font-family:inherit;font-size:13.5px;outline:none}
+.searchbar input:focus{border-color:rgba(201,166,107,.7);box-shadow:0 0 0 3px rgba(201,166,107,.12)}
+.searchbar .found{font-size:12px;color:var(--dim)}
+.tabs{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap;align-items:center;scroll-margin-top:74px}
+.tab{border:1px solid rgba(201,166,107,.26);background:rgba(255,255,255,.015);color:#C9A66B;
+ border-radius:900px;height:34px;padding:0 15px;font-family:inherit;font-size:12.5px;font-weight:500;
+ cursor:pointer;transition:.22s;display:inline-flex;align-items:center;gap:6px;line-height:1;letter-spacing:.2px}
+.tab:hover{border-color:#C9A66B;background:rgba(201,166,107,.11);color:#E7D3A8;
+ position:relative;top:-1px;box-shadow:0 7px 16px rgba(0,0,0,.42)}
+.tab.on{color:#E7D3A8;border-color:rgba(201,166,107,.55);background:rgba(201,166,107,.07)}
+.tab.on:hover{color:#E7D3A8}
+.tab b{font-weight:700}
+.tool h3{padding-left:80px}
+.favbar{position:absolute;top:9px;left:9px;display:flex;gap:6px;z-index:3}
+.shr,.lnk{width:30px;height:30px;padding:0;border-radius:900px;border:1px solid rgba(201,166,107,.26);
+ background:rgba(255,255,255,.015);color:#C9A66B;cursor:pointer;display:grid;place-items:center;
+ transition:.22s;line-height:1}
+.shr svg,.lnk svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.shr:hover,.lnk:hover{border-color:#C9A66B;background:rgba(201,166,107,.11);color:#E7D3A8}
+.shr.done{border-color:#7BC98A;color:#7BC98A}
+.tgt{outline:2px solid rgba(201,166,107,.55);outline-offset:2px}
+.tst{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);background:#E7D3A8;color:#14100A;
+ font-size:12px;font-weight:600;padding:10px 16px;border-radius:14px;opacity:0;transition:.24s;
+ pointer-events:none;z-index:99;max-width:86vw;text-align:center;line-height:1.7;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.tst.on{opacity:1;transform:translate(-50%,0)}
+.fav{position:static;min-width:32px;height:30px;padding:0 10px;border-radius:900px;
+ border:1px solid rgba(201,166,107,.26);background:rgba(255,255,255,.015);color:#C9A66B;font-size:14px;
+ line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+ transition:.22s;z-index:2}
+.fav:hover{border-color:#C9A66B;background:rgba(201,166,107,.11);color:#E7D3A8;top:7px}
+.fav .fs{font-size:14px;line-height:1;color:inherit}
+.fav .fc{font-size:10.5px;font-weight:700;font-variant-numeric:tabular-nums;color:#E7D3A8;display:none;letter-spacing:.2px}
+.fav .fc.on{display:inline}
+.fav:hover{border-color:var(--gold);color:var(--gold2);background:rgba(201,166,107,.12)}
+.fav.on{color:#E7D3A8;border-color:rgba(201,166,107,.55);background:rgba(201,166,107,.07)}
+.fav-empty{border:1px dashed var(--line);border-radius:12px;padding:24px;text-align:center;
+ color:#B9B6AF;font-size:13px;margin-top:20px}
+/* لوحة الأوامر */
+.cp{position:fixed;inset:0;z-index:120;background:rgba(6,7,9,.72);backdrop-filter:blur(6px);
+ display:flex;align-items:flex-start;justify-content:center;padding:14vh 16px 16px}
+.cp[hidden]{display:none}
+.cp-box{width:100%;max-width:560px;background:#0E1013;border:1px solid rgba(201,166,107,.3);
+ border-radius:16px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.cp-box input{width:100%;border:0;border-bottom:1px solid rgba(201,166,107,.18);background:#0B0D10;
+ color:var(--txt);font-family:inherit;font-size:14px;padding:15px 18px;outline:none}
+.cp-box input::placeholder{color:#6E6C67}
+.cp-list{max-height:48vh;overflow-y:auto}
+.cp-item{display:flex;justify-content:space-between;gap:10px;padding:11px 18px;cursor:pointer;
+ font-size:13px;color:#C9C6BF;border-bottom:1px solid rgba(201,166,107,.07)}
+.cp-item:last-child{border-bottom:0}
+.cp-item b{color:#E7D3A8;font-weight:600}
+.cp-item .k{font-size:10.5px;color:#6E6C67}
+.cp-item.on{background:rgba(201,166,107,.12);color:#E7D3A8}
+.cp-item .tag{font-size:9.5px;color:#14100A;background:#C9A66B;border-radius:6px;padding:1px 6px;font-weight:700}
+.cp-empty{padding:18px;text-align:center;font-size:12.5px;color:#8C8A85}
+.cp-hint{font-size:10.5px;color:#6E6C67;padding:9px 18px;border-top:1px solid rgba(201,166,107,.1);text-align:center}
+/* سطر توضيحي */
+.skip{position:absolute;right:-9999px;top:8px;z-index:200;background:#E7D3A8;color:#14100A;
+ padding:9px 16px;border-radius:10px;font-size:13px;font-weight:600;text-decoration:none}
+.skip:focus{right:12px}
+.legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px;padding:8px 12px;
+ border:1px dashed rgba(201,166,107,.24);border-radius:10px;font-size:11.5px;color:#B8B5AD;line-height:1.7}
+.legend .rep{color:#C9A66B;text-decoration:none;border-bottom:1px dotted rgba(201,166,107,.5);margin-inline-start:auto}
+.pwabtn{border:1px solid rgba(201,166,107,.4);background:rgba(201,166,107,.1);color:#E7D3A8;
+ border-radius:900px;padding:3px 11px;font-family:inherit;font-size:10.5px;cursor:pointer}
+.pwabtn:hover{background:rgba(201,166,107,.18);border-color:#C9A66B}
+.legend[hidden]{display:none}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend b{color:#E7D3A8;font-size:13px}
+.legend .lgic{width:13px;height:13px;fill:none;stroke:#C9A66B;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.legend button{margin-inline-start:auto;background:none;border:0;color:#6E6C67;font-size:16px;
+ cursor:pointer;line-height:1;padding:0 4px}
+.legend button:hover{color:#E7D3A8}
+.recent{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.recent[hidden]{display:none}
+.recent .rlbl{font-size:11px;color:#8C8A85;letter-spacing:.3px}
+.rchips{display:flex;gap:7px;flex-wrap:wrap}
+.rchip{border:1px solid rgba(201,166,107,.22);background:rgba(255,255,255,.015);color:#C9C6BF;
+ border-radius:900px;padding:5px 12px;font-family:inherit;font-size:11.5px;cursor:pointer;transition:.18s;
+ max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rchip:hover{border-color:#C9A66B;background:rgba(201,166,107,.11);color:#E7D3A8}
+.rate{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:9px;
+ border-top:1px dashed rgba(201,166,107,.16);font-size:11px;color:#8C8A85}
+.rate button{background:rgba(255,255,255,.015);border:1px solid rgba(201,166,107,.26);border-radius:900px;
+ padding:2px 10px;cursor:pointer;font-family:inherit;font-size:12px;color:#C9A66B;transition:.18s}
+.rate button:hover{border-color:#C9A66B;background:rgba(201,166,107,.11)}
+.rate button.on{border-color:#C9A66B;background:rgba(201,166,107,.16);color:#E7D3A8}
+.rate .thx{color:#7BC98A;font-size:11px}
+.cpres{margin-top:8px;background:none;border:1px solid rgba(201,166,107,.22);border-radius:900px;
+ color:#C9A66B;font-family:inherit;font-size:10.5px;padding:3px 11px;cursor:pointer}
+.cpres:hover{border-color:#C9A66B;background:rgba(201,166,107,.1);color:#E7D3A8}
+.tool{opacity:0;transform:translateY(10px);transition:opacity .45s ease,transform .45s ease}
+.tool.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.tool{opacity:1;transform:none;transition:none}}
+@media print{.tool{opacity:1!important;transform:none!important}}
+.rnd{border:1px solid rgba(201,166,107,.26);background:rgba(255,255,255,.015);color:#C9A66B;
+ border-radius:900px;height:34px;padding:0 14px;font-family:inherit;font-size:12.5px;cursor:pointer;
+ display:inline-flex;align-items:center;gap:6px;transition:.22s}
+.rnd:hover{border-color:#C9A66B;background:rgba(201,166,107,.11);color:#E7D3A8;position:relative;top:-1px}
+.fav-empty b{color:var(--gold2)}
+.sh-links a.favlink{display:none;align-items:center;gap:5px}
+.sh-links a.favlink b{font-size:10.5px;background:rgba(201,166,107,.2);color:var(--gold2);
+ border-radius:900px;padding:1px 6px;font-weight:700}
+.tool[hidden]{display:none}
+.btn:focus-visible,.tool input:focus-visible,.tool select:focus-visible,.tool textarea:focus-visible,
+a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
+@media(max-width:520px){.hero{padding:30px 0 2px}.hero h1{font-size:23px;margin-bottom:11px}
+ .hero p{font-size:12.5px;line-height:1.9}}
+@media print{
+  body{background:#fff!important;color:#000!important}
+  body.printone .sh-nav,body.printone .searchbar,body.printone .hero,
+  body.printone .note,body.printone .sh-outro,body.printone .sh-foot{display:none!important}
+  body.printone .tool{display:none!important}
+  body.printone .tool.printtarget{display:block!important;border:0!important;background:#fff!important;padding:0!important}
+  body.printone .tool.printtarget h3,body.printone .tool.printtarget .hint,
+  body.printone .tool.printtarget label{color:#000!important}
+  body.printone .tool.printtarget .btn,body.printone .tool.printtarget .searchbar{display:none!important}
+  body.printone .tool.printtarget label,body.printone .tool.printtarget input,
+  body.printone .tool.printtarget select,body.printone .tool.printtarget textarea,
+  body.printone .tool.printtarget .hint{display:none!important}
+  .sh-nav,.searchbar,.hero .chip,.sh-outro,.sh-foot,.note,.btn,.tabs,.fav{display:none!important}
+  .tool{border:1px solid #ccc!important;background:#fff!important;color:#000!important;break-inside:avoid}
+  .tool h3,.tool .hint,.tool label{color:#000!important}
+}
+@media(max-width:520px){.hero h1{font-size:23px}.tool .row2{grid-template-columns:1fr}
+.tool .hint{font-size:12px}.tool label{font-size:12px}
+.tool input,.tool select,.tool textarea{font-size:14px;min-height:42px}}
+
+.en-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+ padding:12px 0;border-bottom:1px solid rgba(201,166,107,.18);margin-bottom:6px}
+.en-bar .lg{font-size:12.5px;color:#E7D3A8;font-weight:600;letter-spacing:.3px}
+.en-bar a{color:#C9A66B;text-decoration:none;font-size:12px;border:1px solid rgba(201,166,107,.28);
+ border-radius:900px;padding:5px 13px}
+.en-bar a:hover{border-color:#C9A66B;background:rgba(201,166,107,.1);color:#E7D3A8}
+.en-hero{text-align:center;padding:30px 0 6px}
+.en-hero h1{font-family:"El Messiri",Tajawal,serif;font-size:27px;margin:0 0 8px;font-weight:600}
+.en-hero p{color:#BEBAB3;font-size:13.5px;margin:0 auto;max-width:620px}
+.en-note{font-size:11px;color:#8C8A85;margin:14px 0 0;text-align:center}
+</style></head><body>
+<div class="wrap">
+  <div class="en-bar">
+    <span class="lg">Abdullah Al Adi · Free tools</span>
+    <a href="/">العربية</a>
+  </div>
+  <section class="en-hero">
+    <h1>Free tools that run on your device</h1>
+    <p>QR codes, percentages, discounts, VAT and passwords — no account, no uploads, nothing stored on a server.</p>
+  </section>
+  <main class="grid" id="toolsGrid">
+<section class="tool" data-k="qr" data-t="Link to QR code Turn any link into a scannable QR image you can download.">
+  <h3>Link to QR code</h3>
+  <p class="hint">Turn any link into a scannable QR image you can download.</p>
+  <label>Link</label>
+    <input id="enQrIn" placeholder="https://example.com" dir="ltr">
+    <button class="btn" onclick="enQR()">Create QR</button>
+    <div class="qr" id="enQrBox"></div>
+</section>
+<section class="tool" data-k="textqr" data-t="Text to QR code Any text or message becomes a QR code — nothing leaves your device.">
+  <h3>Text to QR code</h3>
+  <p class="hint">Any text or message becomes a QR code — nothing leaves your device.</p>
+  <label>Text</label>
+    <textarea id="enTxtIn" placeholder="Type a message…"></textarea>
+    <button class="btn" onclick="enTextQR()">Create QR</button>
+    <div class="qr" id="enTxtBox"></div>
+</section>
+<section class="tool" data-k="pctcalc" data-t="Percentage calculator What is X% of Y — plus the remainder and the total.">
+  <h3>Percentage calculator</h3>
+  <p class="hint">What is X% of Y — plus the remainder and the total.</p>
+  <label>Percent %</label><input id="enPc1" type="number" placeholder="15">
+    <label>Of number</label><input id="enPc2" type="number" placeholder="200">
+    <button class="btn" onclick="enPct()">Calculate</button>
+    <div class="out" id="enPcOut"></div>
+</section>
+<section class="tool" data-k="discount" data-t="Discount & final price See how much you save and what you actually pay.">
+  <h3>Discount & final price</h3>
+  <p class="hint">See how much you save and what you actually pay.</p>
+  <label>Price</label><input id="enDcP" type="number" placeholder="500">
+    <label>Discount %</label><input id="enDcD" type="number" placeholder="25">
+    <button class="btn" onclick="enDisc()">Calculate</button>
+    <div class="out" id="enDcOut"></div>
+</section>
+<section class="tool" data-k="vat" data-t="VAT calculator (15%) Add or remove 15% VAT — the standard Saudi rate.">
+  <h3>VAT calculator (15%)</h3>
+  <p class="hint">Add or remove 15% VAT — the standard Saudi rate.</p>
+  <label>Amount</label><input id="enVatA" type="number" placeholder="1000">
+    <label>Mode</label>
+    <select id="enVatM">
+      <option value="add">Add VAT (price without VAT)</option>
+      <option value="rem">Remove VAT (price includes VAT)</option>
+    </select>
+    <button class="btn" onclick="enVat()">Calculate</button>
+    <div class="out" id="enVatOut"></div>
+</section>
+<section class="tool" data-k="password" data-t="Password generator Strong random passwords created locally in your browser.">
+  <h3>Password generator</h3>
+  <p class="hint">Strong random passwords created locally in your browser.</p>
+  <label>Length</label><input id="enPwLen" type="number" placeholder="16" min="6" max="64">
+    <label>Include</label>
+    <select id="enPwSet">
+      <option value="all">Letters, numbers &amp; symbols</option>
+      <option value="alnum">Letters &amp; numbers</option>
+      <option value="alpha">Letters only</option>
+    </select>
+    <button class="btn" onclick="enPass()">Generate</button>
+    <div class="out" id="enPwOut"></div>
+</section>
+  </main>
+  <p class="en-note">More tools are being translated gradually — the full Arabic set (96 tools) is at <a href="/" style="color:#C9A66B">the Arabic version</a>.</p>
+</div>
+<script src="/qr.js"></script>
+<script>
+
+const $ = id => document.getElementById(id);
+const arD = n => String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);
+function arCount(n, one, two, few, many){
+  n = Math.abs(parseInt(n,10)||0);
+  if(n===2) return two;
+  const w = n===1?one : (n>=3 && n<=10?few:many);
+  return arD(n)+' '+w;
+}
+const fmt = d => d.toLocaleDateString('ar-SA-u-ca-islamic-umalqura',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+
+/* ---------- أدوات مساعدة ---------- */
+function loadScript(src){
+  return new Promise((res,rej)=>{
+    if(document.querySelector('script[src="'+src+'"]')) return res();
+    const s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=()=>rej('تعذّر تحميل المكتبة'); document.head.appendChild(s);
+  });
+}
+function readImage(input){ return new Promise((res,rej)=>{
+  const f=input.files[0]; if(!f) return rej('اختر صورة');
+  const img=new Image(); img.onload=()=>res(img); img.onerror=()=>rej('ملف غير صالح');
+  img.src=URL.createObjectURL(f);
+}); }
+
+/* ---------- QR ---------- */
+function qrImage(box, text, alt, name, pretty, rich){
+  try{
+    if(qrcode.stringToBytesFuncs && qrcode.stringToBytesFuncs['UTF-8']){
+      qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+    }
+    const qr = qrcode(0, 'M'); qr.addData(text); qr.make();
+    const img = qr.createDataURL(6, 8);
+    const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    const row = (k,v) => '<div class="kv"><b>'+k+'</b><span>'+esc(v)+'</span></div>';
+    const body = rich ? rich : row('المحتوى', text);
+    box.innerHTML = '<img src="'+img+'" alt="'+alt+'">'+
+      '<a class="dl" download="'+name+'" href="'+img+'">تحميل الصورة</a>'+
+      (pretty ? '<div class="qv">'+pretty+'</div>' : '')+
+      '<details class="payload"><summary>عرض تفاصيل المحتوى</summary>'+body+'</details>';
+  }catch(e){ box.innerHTML = '<div class="out bad">المحتوى طويل جداً للباركود</div>'; }
+}
+function makeQR(srcId, boxId, kind){
+  const v = $(srcId).value.trim(), box = $(boxId);
+  if(!v){ box.innerHTML = '<div class="out bad">اكتب المحتوى أولاً</div>'; return; }
+  const row=(k,val)=>'<div class="kv"><b>'+k+'</b><span>'+String(val).replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span></div>';
+  if(kind === 'text'){
+    qrImage(box, v, 'QR', 'qr.png',
+      '<b>نص</b> · '+arD(v.length)+' حرفاً',
+      row('النص', v) + row('عدد الأحرف', arD(v.length)) + row('عدد الأسطر', arD(v.split(/\n/).length)));
+  }else{
+    let host=''; try{ host = new URL(v).hostname; }catch(e){ host=''; }
+    qrImage(box, v, 'QR', 'qr.png',
+      '<b dir="ltr">'+v+'</b>',
+      row('الرابط', v) + (host? row('النطاق', host):'') + row('عدد الأحرف', arD(v.length)));
+  }
+}
+
+
+
+/* ---------- أرقام عربية-هندية في الحقول الرقمية ---------- */
+function toLatinDigits(v){
+  return String(v==null?'':v)
+    .replace(/[٠-٩]/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); })
+    .replace(/٫/g,'.').replace(/٫/g,'.').replace(/,/g,'');
+}
+function toArabicDigits(v){
+  return String(v==null?'':v)
+    .replace(/[0-9]/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; })
+    .replace(/\./g,'٫');
+}
+function numVal(id){
+  var el=document.getElementById(id);
+  return el? toLatinDigits(el.value) : '';
+}
+function blankNum(id){
+  return String(numVal(id)).trim()==='';
+}
+function arabizeNumberInputs(){
+  document.querySelectorAll('input[type="number"]').forEach(function(el){
+    el.type='text';
+    el.setAttribute('inputmode','decimal');
+    if(el.value!=='') el.value=toArabicDigits(el.value);
+    if(el.placeholder) el.placeholder=toArabicDigits(el.placeholder);
+    el.addEventListener('input', function(){
+      var pos=el.selectionStart;
+      var fixed=toArabicDigits(toLatinDigits(el.value));
+      if(fixed!==el.value){ el.value=fixed; try{ el.setSelectionRange(pos,pos); }catch(e){} }
+    });
+  });
+}
+arabizeNumberInputs();
+
+/* ---------- نسخ موثوق (مع بديل للبيئات التي تمنع الحافظة) ---------- */
+function copyPlain(text, onDone){
+  var finish=function(){ if(onDone) onDone(); };
+  try {
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(finish).catch(function(){ legacyCopy(text); finish(); });
+      return;
+    }
+  } catch(e){}
+  legacyCopy(text); finish();
+}
+function legacyCopy(text){
+  try {
+    var ta=document.createElement('textarea');
+    ta.value=text; ta.style.position='fixed'; ta.style.top='-1000px';
+    document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); ta.remove();
+  } catch(e){}
+}
+
+/* ---------- نسخ ناتج أي أداة ---------- */
+function copyNode(id, btn){
+  const el=document.getElementById(id);
+  const t=(el? el.innerText : '').trim();
+  if(!t) return;
+  const done=function(){ if(!btn) return; const old=btn.textContent; btn.textContent='✓ نُسخ';
+    setTimeout(function(){ btn.textContent=old; }, 1500); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done).catch(done);
+  else done();
+}
+
+/* ---------- طباعة بطاقة واحدة (تعمل مع سَفاري والجوال) ---------- */
+function printCustom(title, subtitle, rowsHtml){
+  const old=document.getElementById('printCustomBox'); if(old) old.remove();
+  const box=document.createElement('div');
+  box.className='tool printtarget'; box.id='printCustomBox';
+  box.innerHTML='<h3 style="text-align:center">'+title+'</h3>'+
+    '<div style="text-align:center;font-size:12px;color:#555;margin-bottom:10px">'+(subtitle||'')+'</div>'+
+    (rowsHtml||'');
+  document.body.appendChild(box);
+  document.body.classList.add('printone');
+  const done=function(){
+    document.body.classList.remove('printone');
+    const b=document.getElementById('printCustomBox'); if(b) b.remove();
+    window.removeEventListener('afterprint', done);
+  };
+  window.addEventListener('afterprint', done);
+  try{ window.print(); }catch(e){}
+  setTimeout(done, 8000);
+}
+
+function printNode(btn){
+  const card = btn.closest('.tool');
+  if(!card) return;
+  card.classList.add('printtarget');
+  document.body.classList.add('printone');
+  const done = () => {
+    document.body.classList.remove('printone');
+    card.classList.remove('printtarget');
+    window.removeEventListener('afterprint', done);
+  };
+  window.addEventListener('afterprint', done);
+  try { window.print(); } catch(e){}
+  setTimeout(done, 8000);
+}
+/* ---------- تنسيق تواريخ مستقل عن تقويم المتصفح ---------- */
+const GMONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const GDAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+function gDate(dt){ return arD(dt.getUTCDate())+' '+GMONTHS[dt.getUTCMonth()]+' '+arD(dt.getUTCFullYear()); }
+function gDay(dt){ return GDAYS[dt.getUTCDay()]; }
+function hDate(dt){ const p=hparts(dt.getTime()); return arD(p[2])+' '+HMONTHS[p[1]-1]+' '+arD(p[0])+'هـ'; }
+
+/* ---------- تقويم هجري ---------- */
+const hf = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric',timeZone:'UTC'});
+function hparts(ms){ const o={}; for(const p of hf.formatToParts(new Date(ms))) o[p.type]=p.value;
+  return [parseInt(o.year),parseInt(o.month),parseInt(o.day)]; }
+function h2gDate(y,m,d){
+  let lo = Date.UTC(1924,0,1)/864e5 | 0, hi = Date.UTC(2200,0,1)/864e5 | 0;
+  while(lo <= hi){
+    const mid=(lo+hi)>>1, r=hparts(mid*864e5), hy=r[0], hm=r[1], hd=r[2];
+    const c = hy===y ? (hm===m ? (hd===d?0:(hd<d?-1:1)) : (hm<m?-1:1)) : (hy<y?-1:1);
+    if(c===0) return new Date(mid*864e5);
+    if(c<0) lo=mid+1; else hi=mid-1;
+  }
+  return null;
+}
+const HMONTHS=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+const HDAYS=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
+let hpY=1447, hpM=6, hpSel=null;
+const hpEl=()=>$('hp');
+function hMonthLen(y,m){
+  const a=h2gDate(y,m,1); const b=(m===12)?h2gDate(y+1,1,1):h2gDate(y,m+1,1);
+  return a&&b ? Math.round((b-a)/864e5) : 30;
+}
+function renderHP(){
+  $('hpLabel').textContent = HMONTHS[hpM-1]+' '+hpY;
+  const first=h2gDate(hpY,hpM,1); const off=first? first.getUTCDay() : 0;
+  const len=hMonthLen(hpY,hpM);
+  let html=HDAYS.map(d=>'<span>'+d+'</span>').join('');
+  for(let i=0;i<off;i++) html+='<span></span>';
+  for(let d=1;d<=len;d++){
+    const sel = hpSel && hpSel.y===hpY && hpSel.m===hpM && hpSel.d===d ? ' class="sel"' : '';
+    html+='<b'+sel+' onclick="hpPick('+d+')">'+d+'</b>';
+  }
+  $('hpGrid').innerHTML=html;
+}
+function hpOpen(){ hpEl().hidden=false; renderHP(); }
+function hpClose(){ hpEl().hidden=true; }
+function hpMove(dir){
+  hpM+=dir; if(hpM<1){hpM=12;hpY--;} if(hpM>12){hpM=1;hpY++;}
+  renderHP();
+}
+function hpPick(d){
+  hpSel={y:hpY,m:hpM,d:d};
+  if($('hIn')) $('hIn').value = String(d).padStart(2,'0')+'/'+String(hpM).padStart(2,'0')+'/'+hpY+'هـ';
+  hpClose();
+  if(typeof hpRender==='function') hpRender();
+}
+if($('hIn')){
+  $('hIn').addEventListener('click',e=>{ e.stopPropagation(); hpEl().hidden? hpOpen(): hpClose(); });
+  document.addEventListener('click',e=>{ if(hpEl() && !hpEl().hidden && !hpEl().contains(e.target)) hpClose(); });
+}
+
+
+function enFmt(v){
+  const n=Number(v);
+  if(!isFinite(n)) return '—';
+  return Math.abs(n).toLocaleString('en-US',{maximumFractionDigits:2}).replace(/^-/, '−');
+}
+
+
+function enQR(){
+  const v=$('enQrIn').value.trim(), box=$('enQrBox');
+  if(!v){ box.innerHTML='<div class="out bad">Enter a link first</div>'; return; }
+  let host=''; try{ host=new URL(v).hostname; }catch(e){ host=''; }
+  qrImage(box, v, 'QR', 'qr.png', '<b dir="ltr">'+v+'</b>',
+    (host? '<div class="kv"><b>Domain</b><span>'+host+'</span></div>' : '')+
+    '<div class="kv"><b>Length</b><span>'+v.length+' chars</span></div>');
+}
+
+
+function enTextQR(){
+  const v=$('enTxtIn').value.trim(), box=$('enTxtBox');
+  if(!v){ box.innerHTML='<div class="out bad">Enter some text first</div>'; return; }
+  qrImage(box, v, 'QR', 'text-qr.png', '<b>Text</b> · '+v.length+' chars',
+    '<div class="kv"><b>Length</b><span>'+v.length+' characters</span></div>');
+}
+
+
+function enPct(){
+  const p=+$('enPc1').value, n=+$('enPc2').value, out=$('enPcOut');
+  if(isNaN(p)||isNaN(n)||$('enPc1').value===''||$('enPc2').value===''){ out.innerHTML='<span class="bad">Enter both numbers</span>'; return; }
+  const r=p*n/100;
+  out.innerHTML='<b>'+enFmt(r)+'</b> is '+enFmt(p)+'% of '+enFmt(n)+
+    '<br><span class="hint">Total with it: '+enFmt(n+r)+' · After removing it: '+enFmt(n-r)+'</span>';
+}
+
+
+function enDisc(){
+  const p=+$('enDcP').value, d=+$('enDcD').value, out=$('enDcOut');
+  if(isNaN(p)||isNaN(d)||$('enDcP').value===''||$('enDcD').value===''){ out.innerHTML='<span class="bad">Enter both values</span>'; return; }
+  if(p<=0){ out.innerHTML='<span class="bad">Price must be greater than zero</span>'; return; }
+  if(d<0||d>100){ out.innerHTML='<span class="bad">Discount must be between 0 and 100</span>'; return; }
+  const off=p*d/100, fin=p-off;
+  out.innerHTML='Final price: <b>'+enFmt(fin)+'</b><br><span class="hint">You save: '+enFmt(off)+'</span>';
+}
+
+
+function enVat(){
+  const a=+$('enVatA').value, m=$('enVatM').value, out=$('enVatOut');
+  if(isNaN(a)||$('enVatA').value===''){ out.innerHTML='<span class="bad">Enter an amount</span>'; return; }
+  if(a<0){ out.innerHTML='<span class="bad">Amount cannot be negative</span>'; return; }
+  if(m==='add'){
+    const v=a*0.15;
+    out.innerHTML='VAT: <b>'+enFmt(v)+'</b><br>Total with VAT: <b>'+enFmt(a+v)+'</b>';
+  } else {
+    const base=a/1.15, v=a-base;
+    out.innerHTML='Price without VAT: <b>'+enFmt(base)+'</b><br><span class="hint">VAT included: '+enFmt(v)+'</span>';
+  }
+}
+
+
+function enPass(){
+  const L=Math.min(64,Math.max(6,+$('enPwLen').value||16)), set=$('enPwSet').value, out=$('enPwOut');
+  const A='abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ';
+  const N='23456789', S='!@#$%^&*()-_=+[]{}?';
+  let pool=A; if(set!=='alpha') pool+=N; if(set==='all') pool+=S;
+  const buf=new Uint32Array(L); crypto.getRandomValues(buf);
+  let p=''; for(let i=0;i<L;i++) p+=pool[buf[i]%pool.length];
+  out.innerHTML='<b style="font-family:ui-monospace,monospace;font-size:16px;word-break:break-all" dir="ltr">'+p+'</b>'+
+    '<br><span class="hint">Generated on your device · nothing is sent anywhere</span>';
+  if(typeof copyPlain==='function'){ setTimeout(function(){ copyPlain(p,function(){}); },50); }
+}
+
+</script>
+</body></html>
