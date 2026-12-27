@@ -681,9 +681,9 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="btn" onclick="colorShades()">اعرض الدرجات</button>
   <div class="out" id="clrOut"></div>
 </section>
-<section class="tool" data-t="معاينة الخطوط والألوان في صفحة تجريبية اكتب نصاً وشاهد أنماطاً متعددة." style="position:relative">
+<section class="tool" data-t="معاينة الخطوط والألوان في صفحة تجريبية أربعة أنماط خطوط بِلونك — اضغط أي بطاقة لنسخ كود اللون." style="position:relative">
   <h3>٥٣ · معاينة الخطوط والألوان في صفحة تجريبية</h3>
-  <p class="hint">اكتب نصاً وشاهد أنماطاً متعددة.</p>
+  <p class="hint">أربعة أنماط خطوط بِلونك — اضغط أي بطاقة لنسخ كود اللون.</p>
   <label>النص</label><input id="fpText" value="حزمة التهيئة قبل المدرسة">
   <label>اللون</label><input id="fpColor" type="color" value="#0A0B0D">
   <button class="btn" onclick="fontPreview()">اعرض</button>
@@ -1106,6 +1106,26 @@ function makeQR(srcId, boxId, kind){
 }
 
 
+
+/* ---------- نسخ موثوق (مع بديل للبيئات التي تمنع الحافظة) ---------- */
+function copyPlain(text, onDone){
+  var finish=function(){ if(onDone) onDone(); };
+  try {
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(finish).catch(function(){ legacyCopy(text); finish(); });
+      return;
+    }
+  } catch(e){}
+  legacyCopy(text); finish();
+}
+function legacyCopy(text){
+  try {
+    var ta=document.createElement('textarea');
+    ta.value=text; ta.style.position='fixed'; ta.style.top='-1000px';
+    document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); ta.remove();
+  } catch(e){}
+}
 
 /* ---------- نسخ ناتج أي أداة ---------- */
 function copyNode(id, btn){
@@ -2057,15 +2077,23 @@ function colorShades(){
 }
 function copyColorHex(h){
   const note=$('clrCopied');
-  const done=function(){ if(note) note.textContent='✓ نُسخ '+h; };
-  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(h).then(done).catch(done);
-  else done();
+  copyPlain(h, function(){ if(note) note.textContent='✓ نُسخ '+h.toUpperCase(); });
 }
 
 function fontPreview(){
-  const txt=$('fpText').value, c=$('fpColor').value;
-  const fonts=[['Tajawal','عادي'],['"El Messiri"','عنوان'],['Amiri','خط أميري'],['monospace','أحادي المسافة']];
-  $('fpOut').innerHTML=fonts.map(f=>'<div style="color:'+c+';background:#fff;border-radius:8px;padding:8px;margin:5px 0;font-family:'+f[0]+'">'+txt+' — <span style="font-size:10px;opacity:.6">'+f[1]+'</span></div>').join('');
+  const txt=$('fpText').value||'نص تجريبي', c=$('fpColor').value;
+  const fonts=[['Tajawal','عادي'],['"El Messiri"','عنوان'],['Amiri','أميري'],['monospace','أحادي المسافة']];
+  const cards=fonts.map(function(f){
+    return '<div onclick="copyHexNow(&quot;'+c+'&quot;)" title="انسخ '+c+'" style="cursor:pointer;color:'+c+
+      ';background:#fff;border-radius:8px;padding:10px;margin:6px 0;font-family:'+f[0]+'">'+
+      '<div style="font-size:17px">'+txt+'</div>'+
+      '<div style="font-size:10px;color:#777;font-family:Tahoma,sans-serif;margin-top:3px">'+f[1]+' · '+c.toUpperCase()+' (اضغط للنسخ)</div></div>';
+  }).join('');
+  $('fpOut').innerHTML=cards+'<div class="hint" id="fpCopied">اضغط أي بطاقة لنسخ كود اللون</div>';
+}
+function copyHexNow(h){
+  const note=$('fpCopied');
+  copyPlain(h, function(){ if(note) note.textContent='✓ نُسخ '+h.toUpperCase(); });
 }
 
 $('iiFile').addEventListener('change',async ()=>{
