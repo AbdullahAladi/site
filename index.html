@@ -4234,10 +4234,12 @@ function pvPrint(){
     clearTimeout(window.__tstT); window.__tstT=setTimeout(function(){ el.classList.remove('on'); },2200);
   }
   window.__toast = toast;
+  const CLEAN_URLS = document.documentElement.hasAttribute('data-clean-urls');
+  function toolURL(k){ return location.origin + (CLEAN_URLS? '/a/'+encodeURIComponent(k) : '/?t='+encodeURIComponent(k)); }
   function shareTool(k){
     const card=cards.filter(function(c){ return c.dataset.k===k; })[0];
     const title=card? card.querySelector('h3').innerText : 'أداة';
-    const url=location.origin+'/?t='+encodeURIComponent(k);
+    const url=toolURL(k);
     const data={title:title, text:title+' — أدوات مجانية تعمل على متصفحك', url:url};
     const bump=function(){
       if(scache().c[k]!==undefined && sharedOnce().indexOf(k)>-1) return;
@@ -4645,13 +4647,14 @@ function pvPrint(){
   });
   /* رابط مباشر لأداة: ?t=key */
   (function(){
-    const m=/(?:\?|&)t=([^&#]+)/.exec(location.search);
+    const pm=/^\/a\/([a-z0-9\-]+)\/?$/.exec(location.pathname);
+    const m=pm? [null,pm[1]] : /(?:\?|&)t=([^&#]+)/.exec(location.search);
     if(!m) return;
     const k=decodeURIComponent(m[1]);
     const card=cards.filter(function(c){ return c.dataset.k===k; })[0];
     if(!card) return;
     const title=card.querySelector('h3').innerText.replace(/^[٠-٩0-9]+\s*·\s*/,'');
-    const url=location.origin+'/?t='+encodeURIComponent(k);
+    const url=location.origin+(location.pathname.indexOf('/a/')===0? location.pathname : '/?t='+encodeURIComponent(k));
     function meta(sel,attr,val){ const el=document.querySelector(sel); if(el) el.setAttribute(attr,val); }
     document.title=title+' — أدوات مجانية تعمل على متصفحك';
     meta('meta[property="og:title"]','content',title);
