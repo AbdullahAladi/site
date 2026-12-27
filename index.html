@@ -877,13 +877,14 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="btn" onclick="tripCost()">احسب</button>
   <div class="out" id="tcOut"></div>
 </section>
-<section class="tool" data-t="قائمة تجهيزات رمضان أو العيد قوائم جاهزة قابلة للتأشير." style="position:relative">
+<section class="tool" data-t="قائمة تجهيزات رمضان أو العيد قوائم جاهزة قابلة للتأشير مع تقدير التكلفة." style="position:relative">
   <h3>٧٣ · قائمة تجهيزات رمضان أو العيد</h3>
-  <p class="hint">قوائم جاهزة قابلة للتأشير.</p>
+  <p class="hint">قوائم جاهزة قابلة للتأشير مع تقدير التكلفة.</p>
   <label>القائمة</label>
   <select id="rmList"><option value="ramadan">تجهيزات رمضان</option><option value="eid">تجهيزات العيد</option></select>
   <button class="btn" onclick="showChecklist()">اعرض القائمة</button>
   <div class="out" id="rmOut"></div>
+  <div class="out" id="rmTotal" style="margin-top:8px;font-size:15px"></div>
 </section>
 <section class="tool" data-t="تذكير بمواعيد المناسبات مواعيد تُحفظ على جهازك مع العدّ المتبقي." style="position:relative">
   <h3>٧٤ · تذكير بمواعيد المناسبات</h3>
@@ -2399,8 +2400,28 @@ const CHECK={
 };
 function showChecklist(){
   const list=CHECK[$('rmList').value];
-  $('rmOut').innerHTML=list.map(x=>'<div style="display:flex;gap:8px;align-items:center;padding:3px 0"><input type="checkbox" style="width:auto"><span>'+x+'</span></div>').join('');
+  $('rmOut').innerHTML=list.map(function(x,i){
+    return '<div style="display:flex;gap:8px;align-items:center;padding:4px 0">'+
+      '<input type="checkbox" style="width:auto;min-height:auto">'+
+      '<span style="flex:1">'+x+'</span>'+
+      '<input type="text" inputmode="decimal" placeholder="السعر" oninput="shPriceInput(this); rmSum()" id="rmP'+i+'"'+
+      ' style="width:82px;text-align:center">'+
+      '</div>';
+  }).join('');
+  rmSum();
 }
+function rmSum(){
+  const box=$('rmTotal');
+  let total=0, filled=0;
+  CHECK[$('rmList').value].forEach(function(x,i){
+    const v=+shToLatin((document.getElementById('rmP'+i)||{}).value||'')||0;
+    if(v>0) filled++;
+    total+=v;
+  });
+  box.innerHTML='<b>الإجمالي التقديري: '+fmtN(total)+' ر.س</b>'+
+    '<span class="hint"> · '+arD(filled)+' من '+arD(CHECK[$('rmList').value].length)+' بنداً مُسعَّراً</span>';
+}
+showChecklist();
 
 function getRem(){ try{ return JSON.parse(localStorage.getItem('tools_rem')||'[]'); }catch(e){ return []; } }
 function renderRem(){
