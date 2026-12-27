@@ -1042,7 +1042,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
 <section class="tool" data-t="أداة تصويت بسيطة بين خيارات الأصوات تُحفظ على جهازك." style="position:relative">
   <h3>٨٩ · أداة تصويت بسيطة بين خيارات</h3>
   <p class="hint">الأصوات تُحفظ على جهازك.</p>
-  <label>الخيارات (سطر لكل خيار)</label><textarea id="plIn" placeholder="خيار ١\nخيار ٢"></textarea>
+  <label>الخيارات (سطر لكل خيار)</label><textarea id="plIn" placeholder="اكتب كل خيار في سطر منفصل"></textarea>
   <button class="btn" onclick="pollSetup()">أنشئ التصويت</button>
   <div class="out" id="plOut"></div>
 </section>
@@ -1119,7 +1119,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <label>هل تشارك البيانات مع أطراف أخرى؟</label>
   <select id="pvShare"><option value="no">لا نبيع ولا نشارك</option><option value="yes">نشارك مع مزوّدي خدمة فقط</option></select>
   <button class="btn" onclick="pvMake()">أنشئ السياسة</button>
-  <div id="pvOut" dir="rtl" style="margin-top:10px"></div>
+  <div id="pvOut" class="out" dir="rtl" style="margin-top:10px"></div>
   <div class="row2" style="margin-top:8px">
     <button class="btn ghost" onclick="copyNode('pvOut', this)">انسخ النص</button>
     <button class="btn" onclick="pvPrint()">طباعة</button>
@@ -3056,8 +3056,10 @@ function makeMealWeek(){
 
 function getWater(){ return +(localStorage.getItem('tools_water')||0); }
 function renderWater(){
-  const drank=getWater(), goal=Math.max(1,+numVal('wcGoal')||8);
-  $('wcOut').innerHTML='<b>'+arD(drank)+' / '+arD(goal)+'</b><div style="margin-top:6px">'+
+  const raw=Math.round(+numVal('wcGoal')||8), goal=Math.min(40,Math.max(1,raw)), drank=getWater();
+  $('wcOut').innerHTML='<b>'+arD(drank)+' / '+arD(goal)+'</b>'+
+    (raw>40?'<span class="hint"> · الحد الأقصى ٤٠ كوباً</span>':'')+
+    '<div style="margin-top:6px">'+
     Array.from({length:goal},(_,i)=>'<span style="display:inline-block;width:18px;height:18px;margin:2px;border-radius:4px;background:'+(i<drank?'#7BC98A':'#24262A')+'"></span>').join('')+'</div>';
 }
 function waterAdd(){ localStorage.setItem('tools_water', getWater()+1); renderWater(); }
@@ -3070,26 +3072,30 @@ function preCheck(){
 }
 
 function giftIdeas(){
-  const b=+numVal('gfBudget')||200, occ=$('gfOcc').value, out=$('gfOut');
+  const raw=numVal('gfBudget'), b=raw===''?200:+raw, occ=$('gfOcc').value, out=$('gfOut');
+  if(!isFinite(b)||b<=0){ out.innerHTML='<span class="bad">أدخل ميزانية أكبر من صفر</span>'; return; }
   const tiers={low:['كتاب مختار','عطر صغير','كوب مخصص'],mid:['ساعة يد','حقيبة','جهاز صوتي صغير'],high:['جوال','ساعة ذكية','سفر قصير']};
   const picks = b<150? tiers.low : b<600? tiers.mid : tiers.high;
   const extra = occ==='wedding'? ' + طقم منزلي' : occ==='fake'? ' + إطار شهادة' : occ==='eid'? ' + عيدية أنيقة' : '';
-  out.innerHTML=picks.map(p=>'• '+p+extra).join('<br>')+'<br><span class="hint">النطاق: '+b+' ر.س</span>';
+  out.innerHTML=picks.map(p=>'• '+p+extra).join('<br>')+'<br><span class="hint">النطاق: '+fmtN(b)+' ر.س</span>';
 }
 
 function getPoll(){ try{ return JSON.parse(localStorage.getItem('tools_poll')||'{"opts":[],"votes":{}}'); }catch(e){ return {opts:[],votes:{}}; } }
 function pollSetup(){
-  const opts=$('plIn').value.split('\n').map(s=>s.trim()).filter(Boolean);
-  if(opts.length<2){ $('plOut').innerHTML='<span class="bad">أضف خيارين على الأقل</span>'; return; }
+  const all=$('plIn').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  const opts=all.filter((s,i)=>all.indexOf(s)===i);
+  if(opts.length<2){ $('plOut').innerHTML='<span class="bad">أضف خيارين مختلفين على الأقل</span>'; return; }
   localStorage.setItem('tools_poll', JSON.stringify({opts:opts, votes:{}}));
   renderPoll();
+  if(all.length>opts.length) $('plOut').insertAdjacentHTML('beforeend','<div class="hint" style="margin-top:6px">تجاهلت الخيارات المكررة — كل خيار يُحسب مرة واحدة.</div>');
 }
+function pollVotes(v){ return v===0?'لا أصوات':arCount(v,'صوت','صوتان','أصوات','صوتاً'); }
 function renderPoll(){
   const p=getPoll();
   const total=Object.values(p.votes).reduce((a,b)=>a+b,0)||0;
   $('plOut').innerHTML=p.opts.length? p.opts.map((o,i)=>{
     const v=p.votes[i]||0, pct=total? Math.round(v*100/total):0;
-    return '<div style="margin:4px 0"><button class="btn ghost" style="padding:6px" onclick="pollVote('+i+')">'+o+' — '+arD(v)+' صوت ('+arD(pct)+'٪)</button></div>';
+    return '<div style="margin:4px 0"><button class="btn ghost" style="padding:6px" onclick="pollVote('+i+')">'+o+' — '+pollVotes(v)+' ('+arD(pct)+'٪)</button></div>';
   }).join('') : '<span class="hint">أنشئ تصويتاً أولاً</span>';
 }
 function pollVote(i){ const p=getPoll(); p.votes[i]=(p.votes[i]||0)+1; localStorage.setItem('tools_poll',JSON.stringify(p)); renderPoll(); }
@@ -3100,11 +3106,12 @@ const FACTS=['أطول سورة في القرآن هي البقرة وعدد آ�
  'السعودية تضم أكثر من ١٣٠٠ نوع من النباتات.','الأخطبوط لديه ثلاثة قلوب.','بصمة الإصبع تختلف حتى بين التوائم المتطابقة.',
  'أول جامعة في العالم هي جامعة القرويين في فاس.','الماء يشكل نحو ٧١٪ من سطح الأرض.','ليلة القدر في العشر الأواخر من رمضان.'];
 function dailyInfo(){
-  const day=Math.floor(Date.now()/864e5);
+  const local=Date.now()-new Date().getTimezoneOffset()*60000;
+  const day=Math.floor(local/864e5);
   const idx=day%FACTS.length;
   const history=JSON.parse(localStorage.getItem('tools_facts')||'[]');
   if(!history.includes(idx)){ history.push(idx); localStorage.setItem('tools_facts', JSON.stringify(history)); }
-  $('diOut').innerHTML='<b>'+FACTS[idx]+'</b><br><span class="hint">قرأت '+arD(history.length)+' معلومة حتى الآن</span>';
+  $('diOut').innerHTML='<b>'+FACTS[idx]+'</b><br><span class="hint">قرأت حتى الآن: '+arCount(history.length,'معلومة','معلومتان','معلومات','معلومة')+'</span>';
 }
 
 const FC_MAGIC='TOOLSENC1';
@@ -3332,13 +3339,15 @@ async function fpShort(s){
 async function fpRun(){
   const out=$('fpOut2');
   out.textContent='جارٍ الحساب…';
+  const off=-new Date().getTimezoneOffset()/60, tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+  const arNum=x=>arD(String(x).replace('.','٫'));
   const v={
     'المتصفح': navigator.userAgent,
     'اللغة': (navigator.languages||[navigator.language]).join(', '),
-    'المنطقة الزمنية': (Intl.DateTimeFormat().resolvedOptions().timeZone||'')+' ('+new Date().getTimezoneOffset()/60+' س)',
-    'الشاشة': screen.width+'×'+screen.height+' · كثافة '+window.devicePixelRatio,
-    'نظام الجهاز': navigator.platform+' · معالجات '+ (navigator.hardwareConcurrency||'؟'),
-    'الذاكرة التقديرية': (navigator.deviceMemory||'؟')+' جيجا',
+    'المنطقة الزمنية': tz+(off===0?'':' (UTC'+(off>0?'+':'−')+arD(Math.abs(off))+')'),
+    'الشاشة': arNum(screen.width)+'×'+arNum(screen.height)+' · كثافة '+arNum(window.devicePixelRatio),
+    'نظام الجهاز': navigator.platform+' · معالجات '+arNum(navigator.hardwareConcurrency||'؟'),
+    'الذاكرة التقديرية': arNum(navigator.deviceMemory||'؟')+' جيجا',
     'لمس': ('ontouchstart' in window) ? 'مدعوم' : 'غير مدعوم',
     'الكوكيز': navigator.cookieEnabled ? 'مفعّلة' : 'معطّلة',
     'كرت الشاشة': fpGL(),
