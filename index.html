@@ -552,13 +552,13 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="btn" onclick="loanCalc()">احسب القسط</button>
   <div class="out" id="lnOut"></div>
 </section>
-<section class="tool" data-t="حساب تكلفة الوحدة أو المنتج التكلفة الكلية + الربح المطلوب." style="position:relative">
+<section class="tool" data-t="حساب تكلفة الوحدة أو المنتج أدخل التكاليف فتحصل على تكلفة القطعة وسعر البيع المقترح. الأرقام أمثلة توضيحية." style="position:relative">
   <h3>٤١ · حساب تكلفة الوحدة أو المنتج</h3>
-  <p class="hint">التكلفة الكلية + الربح المطلوب.</p>
-  <label>تكلفة المواد</label><input id="ucM" type="number" placeholder="20">
-  <label>التكلفة الثابتة</label><input id="ucF" type="number" placeholder="100">
-  <label>عدد الوحدات</label><input id="ucN" type="number" placeholder="10">
-  <label>هامش الربح ٪</label><input id="ucP" type="number" value="30">
+  <p class="hint">أدخل التكاليف فتحصل على تكلفة القطعة وسعر البيع المقترح. الأرقام أمثلة توضيحية.</p>
+  <label>تكلفة المواد لكل قطعة</label><input id="ucM" type="number" placeholder="مثال: ٢٠ ر.س (خامات + تغليف)">
+  <label>التكلفة الثابتة الكلية</label><input id="ucF" type="number" placeholder="مثال: ١٠٠ ر.س (برنامج · تصميم · إعلان)">
+  <label>عدد الوحدات</label><input id="ucN" type="number" placeholder="مثال: ١٠ وحدات">
+  <label>هامش الربح ٪</label><input id="ucP" type="number" value="30" placeholder="مثال: ٣٠٪">
   <button class="btn" onclick="unitCost()">احسب</button>
   <div class="out" id="ucOut"></div>
 </section>
