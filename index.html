@@ -859,13 +859,23 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="btn" onclick="prayerTimes()">اعرض الأوقات</button>
   <div class="out" id="prOut"></div>
 </section>
-<section class="tool" data-t="أداة لمعرفة اتجاه القبلة الزاوية من الشمال حسب موقعك." style="position:relative">
-  <h3>٧١ · أداة لمعرفة اتجاه القبلة</h3>
-  <p class="hint">الزاوية من الشمال حسب موقعك.</p>
-  <label>خط العرض</label><input id="qbLat" type="number" step="0.0001" placeholder="24.7136">
-  <label>خط الطول</label><input id="qbLon" type="number" step="0.0001" placeholder="46.6753">
-  <button class="btn" onclick="qiblaDir()">احسب الاتجاه</button>
-  <div class="out" id="qbOut"></div>
+<section class="tool" data-t="محوّل هجري/ميلادي مع اختيار طريقة الحساب أم القرى أو التقويم الإسلامي المدني." style="position:relative">
+  <h3>٧١ · محوّل هجري/ميلادي مع اختيار طريقة الحساب</h3>
+  <p class="hint">أم القرى أو التقويم الإسلامي المدني.</p>
+  <label>طريقة الحساب</label>
+  <select id="hmMethod">
+    <option value="umalqura">أم القرى (السعودية)</option>
+    <option value="civil">إسلامي مدني (تقديري)</option>
+  </select>
+  <label>تاريخ ميلادي ← هجري</label><input id="hmG" type="date">
+  <button class="btn" onclick="g2h()">حوّل إلى هجري</button>
+  <div class="row2" style="margin-top:10px">
+    <div><label>سنة هجرية</label><input id="hmY" type="text" inputmode="numeric" placeholder="١٤٤٧"></div>
+    <div><label>شهر</label><input id="hmM" type="text" inputmode="numeric" placeholder="٦"></div>
+  </div>
+  <label>يوم</label><input id="hmD" type="text" inputmode="numeric" placeholder="١٥">
+  <button class="btn ghost" onclick="h2g()">حوّل إلى ميلادي</button>
+  <div class="out" id="hmOut"></div>
 </section>
 <section class="tool" data-t="حاسبة تكلفة مشوار حسب المسافة واستهلاك السيارة وقود + رسوم إن وجدت." style="position:relative">
   <h3>٧٢ · حاسبة تكلفة مشوار حسب المسافة واستهلاك السيارة</h3>
@@ -2376,16 +2386,45 @@ async function prayerTimes(){
   }catch(e){ out.innerHTML='<span class="bad">تعذّر جلب الأوقات</span>'; }
 }
 
-function qiblaDir(){
-  const lat=+numVal('qbLat'), lon=+numVal('qbLon'), out=$('qbOut');
-  if(isNaN(lat)||isNaN(lon)){ out.innerHTML='<span class="bad">أدخل الإحداثيات</span>'; return; }
-  const KLAT=21.4225*Math.PI/180, KLON=39.8262*Math.PI/180;
-  const p1=lat*Math.PI/180, l1=lon*Math.PI/180;
-  const dLon=KLON-l1;
-  const brg=Math.atan2(Math.sin(dLon), Math.cos(p1)*Math.tan(KLAT)-Math.sin(p1)*Math.cos(dLon));
-  let deg=(brg*180/Math.PI+360)%360;
-  out.innerHTML='اتجاه القبلة: <b>'+Math.round(deg)+'°</b> من الشمال<br><span class="hint">أي '+Math.round(deg)+' درجة مع عقارب الساعة.</span>';
+const HM_AR=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+function hmCal(){ return $('hmMethod').value==='civil' ? 'islamic-civil' : 'islamic-umalqura'; }
+function hijriParts(ms, cal){
+  const parts=new Intl.DateTimeFormat('en-u-ca-'+cal,{year:'numeric',month:'numeric',day:'numeric',timeZone:'UTC'})
+    .formatToParts(new Date(ms));
+  const get=function(k){ const p=parts.filter(function(x){return x.type===k;})[0]; return p? p.value : ''; };
+  return {y:parseInt(get('year'),10), m:parseInt(get('month'),10), d:parseInt(get('day'),10)};
 }
+function g2h(){
+  const v=$('hmG').value, out=$('hmOut');
+  if(!v){ out.innerHTML='<span class="bad">اختر تاريخاً ميلادياً</span>'; return; }
+  const d=new Date(v+'T00:00:00Z'), h=hijriParts(d.getTime(), hmCal());
+  $('hmY').value=toArabicDigits(h.y); $('hmM').value=toArabicDigits(h.m); $('hmD').value=toArabicDigits(h.d);
+  out.innerHTML='<b>'+arD(h.d)+' '+(HM_AR[h.m-1]||'')+' '+arD(h.y)+'هـ</b><br>'+
+    '<span class="hint">الموافق '+v+'م · '+(hmCal()==='islamic-civil'?'طريقة الإسلامي المدني':'تقويم أم القرى')+'</span>';
+}
+function h2g(){
+  const out=$('hmOut');
+  const hy=parseInt(toLatinDigits($('hmY').value),10),
+        hm=parseInt(toLatinDigits($('hmM').value),10),
+        hd=parseInt(toLatinDigits($('hmD').value),10);
+  if(!(hy>1300&&hy<1600)||!(hm>=1&&hm<=12)||!(hd>=1&&hd<=30)){
+    out.innerHTML='<span class="bad">أدخل تاريخاً هجرياً صحيحاً (سنة ١٣٠٠–١٦٠٠ · شهر ١–١٢ · يوم ١–٣٠)</span>'; return;
+  }
+  const cal=hmCal();
+  const est=Date.UTC(622,6,16)+(hy-1)*354.367072*864e5+(hm-1)*29.530588*864e5+(hd-1)*864e5;
+  const base=Math.round(est/864e5)*864e5;
+  for(let k=-45;k<=45;k++){
+    const ms=base+k*864e5, hp=hijriParts(ms,cal);
+    if(hp.y===hy&&hp.m===hm&&hp.d===hd){
+      const iso=new Date(ms).toISOString().slice(0,10);
+      out.innerHTML='<b>'+iso+'م</b><br><span class="hint">'+arD(hd)+' '+(HM_AR[hm-1]||'')+' '+arD(hy)+'هـ · '+
+        (cal==='islamic-civil'?'طريقة الإسلامي المدني':'تقويم أم القرى')+'</span>';
+      return;
+    }
+  }
+  out.innerHTML='<span class="bad">لم يُعثر على مقابل — جرّب طريقة أخرى أو تاريخاً أقرب</span>';
+}
+g2h();
 
 function tripCost(){
   const d=+numVal('tcD')*(+numVal('tcR')), c=+numVal('tcC'), p=+numVal('tcP'), out=$('tcOut');
