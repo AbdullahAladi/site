@@ -1658,7 +1658,7 @@ function dedupeLines(){
   if(!kept.length){ out.innerHTML='<span class="bad">لا عناصر صالحة</span>'; return; }
   const joiner = (mode==='line') ? NL : (mode==='word' ? ' ' : '، ');
   const summary = removed
-    ? '<span class="ok">تم حذف '+removed+' مكرراً · بقي '+kept.length+'</span>'
+    ? '<span class="ok">تم حذف '+arD(removed)+' مكرراً · بقي '+arD(kept.length)+'</span>'
     : '<span class="hint">لا يوجد تكرار · العدد '+kept.length+'</span>';
   out.innerHTML = summary + '<div style="margin-top:8px;white-space:pre-wrap">'+kept.join(joiner).replace(/</g,'&lt;')+'</div>';
 }
@@ -1958,7 +1958,13 @@ function pctCalc(){
   const r=p*n/100;
   out.innerHTML=arD(p)+'٪ من '+arD(n)+' = <b>'+fmtN(r)+'</b><br><span class="hint">مع الإضافة: '+fmtN(n+r)+' · بعد الخصم: '+fmtN(n-r)+'</span>';
 }
-function fmtN(v){ return Number(v).toLocaleString('ar-EG',{maximumFractionDigits:2}); }
+function fmtN(v){
+  const n=Number(v);
+  if(!isFinite(n)) return '—';
+  const s=Math.abs(n).toLocaleString('en-US',{maximumFractionDigits:2});
+  const t=s.replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}).replace(/,/g,'٬').replace(/\./g,'٫');
+  return (n<0?'-':'')+t;
+}
 
 function discountCalc(){
   const p=+numVal('dcP'), d=+numVal('dcD'), out=$('dcOut');
@@ -1996,8 +2002,9 @@ function unitCost(){
     '<span class="hint">ربح الوحدة: '+fmtN(sell-base)+' · إجمالي الربح: '+fmtN((sell-base)*n)+'</span>';
 }
 
-const CUR=['SAR','USD','EUR','GBP','AED','EGP','KWD','QAR','TRY','INR','PKR','CNY','JPY'];
-(function(){ const f=$('cuF'), t=$('cuT'); CUR.forEach(c=>{ f.add(new Option(c,c)); t.add(new Option(c,c)); });
+const CUR=[['SAR','ريال سعودي'],['USD','دولار'],['EUR','يورو'],['GBP','جنيه إسترليني'],['AED','درهم إماراتي'],['EGP','جنيه مصري'],['KWD','دينار كويتي'],['QAR','ريال قطري'],['TRY','ليرة تركية'],['INR','روبية هندية'],['PKR','روبية باكستانية'],['CNY','يوان'],['JPY','ين ياباني']];
+function curName(code){ const r=CUR.filter(function(x){return x[0]===code;})[0]; return r? r[1] : code; }
+(function(){ const f=$('cuF'), t=$('cuT'); CUR.forEach(function(c){ f.add(new Option(c[1]+' ('+c[0]+')',c[0])); t.add(new Option(c[1]+' ('+c[0]+')',c[0])); });
   f.value='SAR'; t.value='USD'; })();
 async function convertCurrency(){
   const out=$('cuOut'), a=+numVal('cuA'), f=$('cuF').value, tt=$('cuT').value;
@@ -2006,7 +2013,8 @@ async function convertCurrency(){
     const j=await fetch('https://open.er-api.com/v6/latest/'+f).then(r=>r.json());
     if(!j.rates||!j.rates[tt]) throw 'لا يوجد سعر';
     const v=a*j.rates[tt];
-    out.innerHTML='<b>'+fmtN(v)+' '+tt+'</b><br><span class="hint">1 '+f+' = '+j.rates[tt].toFixed(4)+' '+tt+' · تحديث: '+(j.time_last_update_utc||'')+'</span>';
+    let when=''; try{ when=gDate(new Date(j.time_last_update_utc)); }catch(e){ when=''; }
+    out.innerHTML='<b>'+fmtN(v)+' '+curName(tt)+'</b><br><span class="hint">'+arD(a)+' '+curName(f)+' · سعر الوحدة: '+fmtN(+(j.rates[tt].toFixed(4)))+' '+curName(tt)+(when? ' · تحديث: '+when : '')+'</span>';
   }catch(e){ out.innerHTML='<span class="bad">تعذّر جلب الأسعار</span>'; }
 }
 
@@ -2055,6 +2063,7 @@ function fuelCalc(){
 function calories(){
   const w=+numVal('clW'), h=+numVal('clH'), a=+numVal('clA'), s=$('clS').value, act=+numVal('clAct'), out=$('clOut');
   if(!w||!h||!a){ out.innerHTML='<span class="bad">أكمل البيانات</span>'; return; }
+  if(w<25||w>300||h<90||h>250||a<10||a>110){ out.innerHTML='<span class="bad">تحقق من القيم: الوزن ٢٥–٣٠٠ كجم · الطول ٩٠–٢٥٠ سم · العمر ١٠–١١٠</span>'; return; }
   const bmr = 10*w + 6.25*h - 5*a + (s==='m'?5:-161);
   const tdee = bmr*act;
   out.innerHTML='احتياجك اليومي: <b>'+fmtN(Math.round(tdee))+'</b> سعرة<br>'+
@@ -2063,7 +2072,7 @@ function calories(){
 
 function jsonErr(msg){
   var m = msg||'';
-  if(m.indexOf('Unexpected token')>=0) m = 'رمز غير متوقع: '+m.split('Unexpected token')[1].trim();
+  if(m.indexOf('Unexpected token')>=0) m = 'رمز غير متوقع — تحقق من الأقواس والفواصل';
   else if(m.indexOf('Expected property name')>=0) m = 'متوقع اسم خاصية (ضعه بين " ") أو إغلاق }';
   else if(m.indexOf('Unexpected end')>=0) m = 'النص غير مكتمل — ينقصه إغلاق';
   else if(m.indexOf('after property value')>=0) m = 'خطأ بعد قيمة الخاصية — تحقق من الفاصلة';
@@ -2183,7 +2192,7 @@ function pwStrength(){
   if(/[^\w\s]/.test(p)) score++;
   const levels=['ضعيفة جداً','ضعيفة','متوسطة','جيدة','قوية','قوية جداً'];
   const idx=Math.min(5,Math.max(0,score-1));
-  out.innerHTML='القوة: <b>'+levels[idx]+'</b> ('+score+'/6)<br><span class="hint">الطول: '+p.length+' حرفاً</span>';
+  out.innerHTML='القوة: <b>'+levels[idx]+'</b> ('+arD(score)+'/٦)<br><span class="hint">الطول: '+arD(p.length)+' حرفاً</span>';
 }
 
 const CLR_PRESETS=['#C9A66B','#0A0B0D','#FFFFFF','#C0392B','#2D6CDF','#2E8B57','#8E44AD','#F39C12'];
@@ -2194,7 +2203,7 @@ function colorShades(){
   const steps=[-0.6,-0.4,-0.2,0,0.2,0.4,0.6];
   const cards=steps.map(function(p){
     const h='#'+[mix(r,p),mix(g,p),mix(b,p)].map(function(v){ return v.toString(16).padStart(2,'0'); }).join('');
-    const label=p===0? 'الأساسي' : (p<0? 'أغمق '+Math.round(-p*100)+'٪' : 'أفتح '+Math.round(p*100)+'٪');
+    const label=p===0? 'الأساسي' : (p<0? 'أغمق '+arD(Math.round(-p*100))+'٪' : 'أفتح '+arD(Math.round(p*100))+'٪');
     return '<div onclick="copyColorHex(&quot;'+h+'&quot;)" title="انسخ '+h+'" style="cursor:pointer;text-align:center">'+
       '<div style="height:46px;border-radius:8px;background:'+h+';border:1px solid rgba(255,255,255,.12)"></div>'+
       '<div style="font-size:9.5px;color:#8C8A85;margin-top:3px">'+label+'</div>'+
@@ -2340,7 +2349,7 @@ renderTasks();
 
 let pomoT=null, pomoLeft=1500;
 function pomoPaint(){ const m=Math.floor(pomoLeft/60), s=pomoLeft%60;
-  $('pm2Out').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'); }
+  $('pm2Out').textContent=arD(String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')); }
 function pomoStart(){
   clearInterval(pomoT); pomoLeft=1500; pomoPaint();
   pomoT=setInterval(()=>{ pomoLeft--; pomoPaint();
@@ -2353,14 +2362,14 @@ function timerStart(){
   clearInterval(tmInt);
   let left=Math.max(1,+numVal('tmMin')||10)*60;
   const paint=()=>{ const m=Math.floor(left/60), s=left%60;
-    $('tmOut').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'); };
+    $('tmOut').textContent=arD(String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')); };
   paint();
   tmInt=setInterval(()=>{ left--; paint(); if(left<=0){ clearInterval(tmInt); $('tmOut').textContent='انتهى الوقت ✓'; } },1000);
 }
 
 let swInt=null, swT=0;
 function swPaint(){ const m=Math.floor(swT/60000), s=Math.floor(swT%60000/1000), d=Math.floor(swT%1000/100);
-  $('swOut').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'.'+d; }
+  $('swOut').textContent=arD(String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'))+'.'+d; }
 function swStart(){ if(swInt) return; const t0=Date.now()-swT; swInt=setInterval(()=>{ swT=Date.now()-t0; swPaint(); },100); }
 function swStop(){ clearInterval(swInt); swInt=null; }
 function swReset(){ swStop(); swT=0; swPaint(); }
@@ -2371,7 +2380,7 @@ function makeWeek(){
   let h='<div style="background:#fff;color:#111;border-radius:10px;padding:10px">';
   days.forEach(d=>{
     h+='<div style="margin-bottom:8px"><b>'+d+'</b>';
-    for(let i=1;i<=n;i++) h+='<div style="border-bottom:1px solid #eee;height:26px;font-size:11px;color:#999">فترة '+i+'</div>';
+    for(let i=1;i<=n;i++) h+='<div style="border-bottom:1px solid #eee;height:26px;font-size:11px;color:#999">فترة '+arD(i)+'</div>';
     h+='</div>';
   });
   h+='<div style="text-align:center;margin-top:8px"><button class="btn" onclick="printNode(this)">طباعة</button></div></div>';
@@ -2504,8 +2513,8 @@ async function prayerTimes(){
     const j=await fetch('https://api.aladhan.com/v1/timingsByCity?city='+numVal('prCity')+'&country=SA&method=4').then(r=>r.json());
     const t=j.data.timings;
     const rows=[['الفجر',t.Fajr],['الشروق',t.Sunrise],['الظهر',t.Dhuhr],['العصر',t.Asr],['المغرب',t.Maghrib],['العشاء',t.Isha]];
-    out.innerHTML=rows.map(r=>'<div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(201,166,107,.12);padding:3px 0"><span>'+r[0]+'</span><b dir="ltr">'+r[1]+'</b></div>').join('')+
-      '<p class="hint" style="margin:6px 0 0">'+j.data.date.readable+'</p>';
+    out.innerHTML=rows.map(r=>'<div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(201,166,107,.12);padding:3px 0"><span>'+r[0]+'</span><b dir="ltr">'+arD(r[1])+'</b></div>').join('')+
+      '<p class="hint" style="margin:6px 0 0">'+arD(j.data.date.day)+' '+j.data.date.month.ar+' '+arD(j.data.date.year)+'هـ</p>';
   }catch(e){ out.innerHTML='<span class="bad">تعذّر جلب الأوقات</span>'; }
 }
 
@@ -2540,7 +2549,7 @@ function h2g(){
     const ms=base+k*864e5, hp=hijriParts(ms,cal);
     if(hp.y===hy&&hp.m===hm&&hp.d===hd){
       const iso=new Date(ms).toISOString().slice(0,10);
-      out.innerHTML='<b>'+iso+'م</b><br><span class="hint">'+arD(hd)+' '+(HM_AR[hm-1]||'')+' '+arD(hy)+'هـ · '+
+      out.innerHTML='<b class="gdate" data-iso="'+iso+'">'+gDate(new Date(iso+'T00:00:00Z'))+'</b><br><span class="hint">'+arD(hd)+' '+(HM_AR[hm-1]||'')+' '+arD(hy)+'هـ · '+
         (cal==='islamic-civil'?'طريقة الإسلامي المدني':'تقويم أم القرى')+'</span>';
       return;
     }
@@ -2697,7 +2706,7 @@ function fcAdd(){
   const q=$('fcQ').value.trim(), a=$('fcA').value.trim();
   if(!q||!a) return;
   const arr=getFC(); arr.push({q:q,a:a}); localStorage.setItem('tools_fc',JSON.stringify(arr));
-  $('fcQ').value=''; $('fcA').value=''; $('fcOut').innerHTML='<span class="ok">✓ أُضيفت ('+arr.length+')</span>';
+  $('fcQ').value=''; $('fcA').value=''; $('fcOut').innerHTML='<span class="ok">✓ أُضيفت ('+arD(arr.length)+')</span>';
 }
 let fcIdx=0;
 function fcReview(){
@@ -2790,7 +2799,7 @@ function mtStart(){ mtScore=0; mtN=0; mtNext(); }
 function mtNext(){
   if(mtN>=10){ $('mtzOut').innerHTML='<b>نتيجتك: '+mtScore+' من ١٠</b>'; return; }
   mtA=Math.ceil(Math.random()*12); mtB=Math.ceil(Math.random()*12);
-  $('mtzOut').innerHTML='<b style="font-size:20px">'+mtA+' × '+mtB+' = ?</b><br>'+
+  $('mtzOut').innerHTML='<b style="font-size:20px">'+arD(mtA)+' × '+arD(mtB)+' = ?</b><br>'+
     '<div class="row2" style="margin-top:8px"><input id="mtzAns" type="number" placeholder="الجواب" dir="ltr">'+
     '<button class="btn" onclick="mtCheck()">تحقق</button></div><span class="hint">سؤال '+(mtN+1)+' من ١٠</span>';
 }
@@ -2805,7 +2814,7 @@ function stStart(min){
   clearInterval(stInt);
   let left=min*60;
   const paint=()=>{ const m=Math.floor(left/60), s=left%60;
-    $('stOut').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'); };
+    $('stOut').textContent=arD(String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')); };
   paint();
   stInt=setInterval(()=>{ left--; paint(); if(left<=0){ clearInterval(stInt); $('stOut').textContent='انتهت الجلسة ✓'; } },1000);
 }
@@ -2818,7 +2827,7 @@ function makeStudyPlan(){
   for(let d=1; d<=days; d++){
     const sub=subs[(d-1)%subs.length];
     const extra = d % 3 === 0 ? ' + مراجعة سريعة' : '';
-    h+='<div style="display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:4px 0;font-size:12px"><b>يوم '+d+'</b><span>'+sub+extra+'</span></div>';
+    h+='<div style="display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:4px 0;font-size:12px"><b>يوم '+arD(d)+'</b><span>'+sub+extra+'</span></div>';
   }
   h+='<span style="font-size:11px;color:#777">تُراجع آخر يومين فقط دون مادة جديدة.</span></div>';
   $('spPlanOut').innerHTML=h;
@@ -2894,7 +2903,7 @@ function makeMealWeek(){
 function getWater(){ return +(localStorage.getItem('tools_water')||0); }
 function renderWater(){
   const drank=getWater(), goal=Math.max(1,+numVal('wcGoal')||8);
-  $('wcOut').innerHTML='<b>'+drank+' / '+goal+'</b><div style="margin-top:6px">'+
+  $('wcOut').innerHTML='<b>'+arD(drank)+' / '+arD(goal)+'</b><div style="margin-top:6px">'+
     Array.from({length:goal},(_,i)=>'<span style="display:inline-block;width:18px;height:18px;margin:2px;border-radius:4px;background:'+(i<drank?'#7BC98A':'#24262A')+'"></span>').join('')+'</div>';
 }
 function waterAdd(){ localStorage.setItem('tools_water', getWater()+1); renderWater(); }
@@ -2926,7 +2935,7 @@ function renderPoll(){
   const total=Object.values(p.votes).reduce((a,b)=>a+b,0)||0;
   $('plOut').innerHTML=p.opts.length? p.opts.map((o,i)=>{
     const v=p.votes[i]||0, pct=total? Math.round(v*100/total):0;
-    return '<div style="margin:4px 0"><button class="btn ghost" style="padding:6px" onclick="pollVote('+i+')">'+o+' — '+v+' صوت ('+pct+'٪)</button></div>';
+    return '<div style="margin:4px 0"><button class="btn ghost" style="padding:6px" onclick="pollVote('+i+')">'+o+' — '+arD(v)+' صوت ('+arD(pct)+'٪)</button></div>';
   }).join('') : '<span class="hint">أنشئ تصويتاً أولاً</span>';
 }
 function pollVote(i){ const p=getPoll(); p.votes[i]=(p.votes[i]||0)+1; localStorage.setItem('tools_poll',JSON.stringify(p)); renderPoll(); }
@@ -2941,7 +2950,7 @@ function dailyInfo(){
   const idx=day%FACTS.length;
   const history=JSON.parse(localStorage.getItem('tools_facts')||'[]');
   if(!history.includes(idx)){ history.push(idx); localStorage.setItem('tools_facts', JSON.stringify(history)); }
-  $('diOut').innerHTML='<b>'+FACTS[idx]+'</b><br><span class="hint">قرأت '+history.length+' معلومة حتى الآن</span>';
+  $('diOut').innerHTML='<b>'+FACTS[idx]+'</b><br><span class="hint">قرأت '+arD(history.length)+' معلومة حتى الآن</span>';
 }
 
 const FC_MAGIC='TOOLSENC1';
@@ -3110,7 +3119,8 @@ const TS_TLDS=['com','net','sa','com.sa','org','io','shop','online'];
 const TS_MAP={'o':'0','l':'1','i':'1','e':'3','a':'4','s':'5','g':'6','t':'7','b':'8','m':'rn','w':'vv','h':'nh'};
 function tsDedup(a){ const s={}; return a.filter(function(x){ if(s[x]) return false; s[x]=1; return true; }); }
 function tsGen(){
-  const raw=$('tsDomain').value.trim().toLowerCase();
+  let raw=$('tsDomain').value.trim().toLowerCase();
+  raw=raw.replace(/^https?:\/\//,'').replace(/^www\./,'').split('/')[0].split('?')[0];
   if(!raw || raw.indexOf('.')<0){ $('tsOut').innerHTML='<span class="bad">اكتب النطاق كاملاً مثل: aladi.sa</span>'; return; }
   const parts=raw.split('.');
   const base=parts.shift();
