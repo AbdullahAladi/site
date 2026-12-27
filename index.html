@@ -655,6 +655,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
     <button class="btn ghost" onclick="encDo('unb64')">فك Base64</button>
   </div>
   <div class="out" id="enOut" dir="ltr"></div>
+  <button class="btn ghost" onclick="copyNode('enOut', this)">انسخ الناتج</button>
 </section>
 <section class="tool" data-t="إنشاء كلمة مرور عشوائية طول وأحرف قابلة للضبط." style="position:relative">
   <h3>٥٠ · إنشاء كلمة مرور عشوائية</h3>
@@ -663,6 +664,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <label class="hint" style="margin-top:8px"><input type="checkbox" id="pw2Sym" checked style="width:auto"> تضمين الرموز</label>
   <button class="btn" onclick="genPw2()">أنشئ</button>
   <div class="out" id="pw2Out" dir="ltr" style="font-family:Consolas,monospace;text-align:left"></div>
+  <button class="btn ghost" onclick="copyNode('pw2Out', this)">انسخ كلمة المرور</button>
 </section>
 <section class="tool" data-t="فحص قوة كلمة المرور محليًا لا تُرسل كلمة المرور لأي جهة." style="position:relative">
   <h3>٥١ · فحص قوة كلمة المرور محليًا</h3>
@@ -1103,6 +1105,17 @@ function makeQR(srcId, boxId, kind){
 }
 
 
+
+/* ---------- نسخ ناتج أي أداة ---------- */
+function copyNode(id, btn){
+  const el=document.getElementById(id);
+  const t=(el? el.innerText : '').trim();
+  if(!t) return;
+  const done=function(){ if(!btn) return; const old=btn.textContent; btn.textContent='✓ نُسخ';
+    setTimeout(function(){ btn.textContent=old; }, 1500); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done).catch(done);
+  else done();
+}
 
 /* ---------- طباعة بطاقة واحدة (تعمل مع سَفاري والجوال) ---------- */
 function printNode(btn){
