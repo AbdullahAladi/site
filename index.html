@@ -267,7 +267,16 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
 <section class="tool" data-t="معرفة يوم الأسبوع لأي تاريخ ميلادي أو هجري." style="position:relative">
   <h3>١٢ · معرفة يوم الأسبوع لأي تاريخ</h3>
   <p class="hint">ميلادي أو هجري.</p>
-  <label>التاريخ</label><input id="wdIn" type="date">
+  <label>نوع التاريخ</label>
+      <select id="wdType" onchange="wdToggle()"><option value="g">ميلادي</option><option value="h">هجري</option></select>
+      <div id="wdG"><label>التاريخ الميلادي</label><input id="wdIn" type="date"></div>
+      <div id="wdH" hidden>
+        <div class="row2">
+          <div><label>السنة الهجرية</label><input id="wdHY" type="number" placeholder="1447"></div>
+          <div><label>الشهر</label><input id="wdHM" type="number" min="1" max="12" placeholder="6"></div>
+        </div>
+        <label>اليوم</label><input id="wdHD" type="number" min="1" max="30" placeholder="15">
+      </div>
       <button class="btn" onclick="weekdayOf()">اعرف اليوم</button>
       <div class="out" id="wdOut"></div>
 </section>
@@ -1273,12 +1282,26 @@ function g2h(){
   out.innerHTML='<b>'+fmt(new Date(v+'T12:00:00Z'))+'</b>';
 }
 
+function wdToggle(){
+  const h=$('wdType').value==='h';
+  $('wdG').hidden=h; $('wdH').hidden=!h;
+}
 function weekdayOf(){
-  const v=$('wdIn').value, out=$('wdOut');
-  if(!v){ out.innerHTML='<span class="bad">اختر تاريخاً</span>'; return; }
-  const d=new Date(v+'T12:00:00Z');
-  out.innerHTML='<b>'+d.toLocaleDateString('ar-SA',{weekday:'long',timeZone:'UTC'})+'</b><br>'+
-    '<span class="hint">'+d.toLocaleDateString('ar-SA',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'})+' · '+fmt(d)+'</span>';
+  const out=$('wdOut');
+  let dt=null;
+  if($('wdType').value==='h'){
+    const y=+$('wdHY').value, m=+$('wdHM').value, d=+$('wdHD').value;
+    if(!y||!m||!d){ out.innerHTML='<span class="bad">أدخل السنة والشهر واليوم</span>'; return; }
+    dt=h2gDate(y,m,d);
+    if(!dt){ out.innerHTML='<span class="bad">تاريخ هجري غير موجود</span>'; return; }
+  }else{
+    const v=$('wdIn').value;
+    if(!v){ out.innerHTML='<span class="bad">اختر تاريخاً</span>'; return; }
+    dt=new Date(v+'T12:00:00Z');
+  }
+  out.innerHTML='<b>'+dt.toLocaleDateString('ar-SA',{weekday:'long',timeZone:'UTC'})+'</b><br>'+
+    '<span class="hint">ميلادي: '+dt.toLocaleDateString('ar-SA',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'})+
+    ' · هجري: '+dt.toLocaleDateString('ar-SA-u-ca-islamic-umalqura',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'})+'</span>';
 }
 
 function diffDates(){
