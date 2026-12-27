@@ -480,9 +480,9 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <canvas id="pcCanvas" style="max-width:100%;border-radius:8px;margin-top:8px;cursor:crosshair"></canvas>
   <div id="pcHist" class="out" style="display:flex;gap:6px;flex-wrap:wrap"></div>
 </section>
-<section class="tool" data-t="إنشاء صورة مصغّرة للرابط بطاقة معاينة 1200×630 باسم الموقع والعنوان." style="position:relative">
+<section class="tool" data-t="إنشاء صورة مصغّرة للرابط بطاقة معاينة ١٢٠٠×٦٣٠ باسم الموقع والعنوان." style="position:relative">
   <h3>٣٣ · إنشاء صورة مصغّرة للرابط</h3>
-  <p class="hint">بطاقة معاينة 1200×630 باسم الموقع والعنوان.</p>
+  <p class="hint">بطاقة معاينة ١٢٠٠×٦٣٠ باسم الموقع والعنوان.</p>
   <label>العنوان</label><input id="ogTitle" placeholder="عنوان الصفحة">
   <label>اسم الموقع</label><input id="ogSite" placeholder="example.com" dir="ltr">
   <label>اللون الأساسي</label><input id="ogColor" type="color" value="#0A0B0D">
@@ -1712,11 +1712,11 @@ async function compressImg(){
       const saved=before-after;
       const pct=Math.round(saved*100/before);
       const verdict = saved>0
-        ? '<span class="ok">وفّرت '+kb(saved)+' KB ('+pct+'٪)</span>'
-        : '<span class="bad">الملف أكبر من الأصلي بـ '+kb(-saved)+' KB — جرّب جودة أقل أو WebP</span>';
+        ? '<span class="ok">وفّرت '+arD(kb(saved))+' كيلوبايت ('+arD(pct)+'٪)</span>'
+        : '<span class="bad">الملف أكبر من الأصلي بـ '+arD(kb(-saved))+' كيلوبايت — جرّب جودة أقل أو WebP</span>';
       const ext = fmt==='image/webp'? 'webp' : 'jpg';
-      out.innerHTML='الأبعاد: '+c.width+'×'+c.height+'<br>'+
-        'الأصلي: <b>'+kb(before)+' KB</b> → الجديد: <b>'+kb(after)+' KB</b><br>'+verdict+
+      out.innerHTML='الأبعاد: '+arD(c.width)+'×'+arD(c.height)+'<br>'+
+        'الأصلي: <b>'+arD(kb(before))+' كيلوبايت</b> → الجديد: <b>'+arD(kb(after))+' كيلوبايت</b><br>'+verdict+
         '<br><img src="'+url+'" style="max-width:100%;border-radius:8px;margin-top:8px">'+
         '<a class="btn ghost" download="compressed.'+ext+'" href="'+url+'">تحميل</a>';
     }, fmt, q);
@@ -1732,7 +1732,7 @@ async function resizeImg(){
     c.getContext('2d').drawImage(img,0,0,w,h);
     c.toBlob(b=>{
       const url=URL.createObjectURL(b);
-      out.innerHTML='الجديد: <b>'+w+'×'+h+'</b> · '+Math.round(b.size/1024)+' KB<br>'+
+      out.innerHTML='الجديد: <b>'+arD(w)+'×'+arD(h)+'</b> · '+arD(Math.round(b.size/1024))+' كيلوبايت<br>'+
         '<a class="btn ghost" download="resized.png" href="'+url+'">تحميل</a>';
     },'image/png');
   }catch(e){ out.innerHTML='<span class="bad">'+e+'</span>'; }
@@ -1754,9 +1754,10 @@ async function convertImg(){
       const ext=b.type==='image/jpeg'?'jpg':(b.type.split('/')[1]||'png');
       const mismatch = b.type!==fmt;
       const sizeKb=Math.round(b.size/1024), origKb=Math.round(file.size/1024);
-      out.innerHTML='الأبعاد: '+c.width+'×'+c.height+'<br>'+
-        'الأصلي: <b>'+origKb+' KB</b> → الناتج: <b>'+sizeKb+' KB</b> ('+b.type+')'+
-        (mismatch? '<br><span class="bad">متصفحك لا يدعم إخراج '+fmt.split('/')[1]+' — أُخرج بصيغة '+b.type+'</span>' : '')+
+      const mlab=t=>t==='image/jpeg'?'JPG':t==='image/png'?'PNG':t==='image/webp'?'WebP':t;
+      out.innerHTML='الأبعاد: '+arD(c.width)+'×'+arD(c.height)+'<br>'+
+        'الأصلي: <b>'+arD(origKb)+' كيلوبايت</b> → الناتج: <b>'+arD(sizeKb)+' كيلوبايت</b> ('+mlab(b.type)+')'+
+        (mismatch? '<br><span class="bad">متصفحك لا يدعم إخراج '+mlab(fmt)+' — أُخرج بصيغة '+mlab(b.type)+'</span>' : '')+
         '<br><img src="'+url+'" style="max-width:100%;border-radius:8px;margin-top:8px">'+
         '<a class="btn ghost" download="converted.'+ext+'" href="'+url+'">تحميل</a>';
     }, fmt, 0.92);
@@ -1778,7 +1779,7 @@ async function cropImg(){
     ctx.drawImage(img,sx,sy,sw,sh,-sw/2,-sh/2,sw,sh);
     c.toBlob(b=>{
       const url=URL.createObjectURL(b);
-      out.innerHTML='<b>'+c.width+'×'+c.height+'</b><br><a class="btn ghost" download="cropped.png" href="'+url+'">تحميل</a>';
+      out.innerHTML='<b>'+arD(c.width)+'×'+arD(c.height)+'</b><br><a class="btn ghost" download="cropped.png" href="'+url+'">تحميل</a>';
     },'image/png');
   }catch(e){ out.innerHTML='<span class="bad">'+e+'</span>'; }
 }
@@ -1806,7 +1807,7 @@ async function textOnImage(){
     ctx.fillText(txt, c.width/2, y);
     c.toBlob(function(b){
       const url=URL.createObjectURL(b);
-      out.innerHTML='النص: «'+txt.slice(0,40)+'» · حجم الخط النهائي: <b>'+Math.round(size)+'px</b>'+
+      out.innerHTML='النص: «'+txt.slice(0,40)+'» · حجم الخط النهائي: <b>'+arD(Math.round(size))+' بكسل</b>'+
         '<br><img src="'+url+'" style="max-width:100%;border-radius:8px;margin-top:8px">'+
         '<a class="btn ghost" download="text-image.png" href="'+url+'">تحميل</a>';
     },'image/png');
@@ -1836,7 +1837,7 @@ async function pickColor(){
         '<div><b dir="ltr">'+hex.toUpperCase()+'</b><br><span class="hint" dir="ltr">'+rgb+'</span></div>'+
         '</div><div class="row2" style="margin-top:8px">'+
         '<button class="btn ghost" onclick="copyColor(&quot;'+hex+'&quot;)">انسخ الكود</button>'+
-        '<span class="hint" style="align-self:center">النقطة: '+x+'×'+y+'</span></div>';
+        '<span class="hint" style="align-self:center">النقطة: '+arD(x)+'×'+arD(y)+'</span></div>';
       if(!pcHist.includes(hex)){ pcHist.unshift(hex); pcHist=pcHist.slice(0,8); }
       renderPcHist();
     };
@@ -1911,7 +1912,7 @@ async function imagesToPdf(){
     }
     const data=await pdf.save();
     const url=URL.createObjectURL(new Blob([data],{type:'application/pdf'}));
-    out.innerHTML='<span class="ok">تم إنشاء PDF · '+pdf.getPageCount()+' صفحة · '+Math.round(data.length/1024)+' KB</span><br>'+
+    out.innerHTML='<span class="ok">تم إنشاء PDF · '+arD(pdf.getPageCount())+' صفحة · '+arD(Math.round(data.length/1024))+' كيلوبايت</span><br>'+
       '<span class="hint">'+files.map(function(f){return f.name;}).join(' · ')+'</span><br>'+
       '<a class="btn ghost" download="images.pdf" href="'+url+'">تحميل PDF</a>';
   }catch(e){ out.innerHTML='<span class="bad">'+(e.message||e)+'</span>'; }
@@ -1932,7 +1933,7 @@ async function mergePdfs(){
     }
     const data=await merged.save();
     const url=URL.createObjectURL(new Blob([data],{type:'application/pdf'}));
-    out.innerHTML='الصفحات: <b>'+merged.getPageCount()+'</b><br><a class="btn ghost" download="merged.pdf" href="'+url+'">تحميل ('+Math.round(data.length/1024)+' KB)</a>';
+    out.innerHTML='الصفحات: <b>'+arD(merged.getPageCount())+'</b><br><a class="btn ghost" download="merged.pdf" href="'+url+'">تحميل ('+arD(Math.round(data.length/1024))+' كيلوبايت)</a>';
   }catch(e){ out.innerHTML='<span class="bad">'+(e.message||e)+'</span>'; }
 }
 
@@ -1947,8 +1948,8 @@ async function compressPdf(){
     const data=await doc.save({useObjectStreams:true});
     const url=URL.createObjectURL(new Blob([data],{type:'application/pdf'}));
     const saved=before-data.length;
-    out.innerHTML='قبل: '+Math.round(before/1024)+' KB → بعد: <b>'+Math.round(data.length/1024)+' KB</b>'+
-      (saved>0?' (وفّر '+Math.round(saved/1024)+' KB)':'')+
+    out.innerHTML='قبل: '+arD(Math.round(before/1024))+' كيلوبايت → بعد: <b>'+arD(Math.round(data.length/1024))+' كيلوبايت</b>'+
+      (saved>0?' (وفّر '+arD(Math.round(saved/1024))+' كيلوبايت)':'')+
       '<br><span class="hint">الضغط الحقيقي للصور داخل PDF يحتاج خادماً — هذه إعادة تحسين للبنية فقط.</span>'+
       '<br><a class="btn ghost" download="compressed.pdf" href="'+url+'">تحميل</a>';
   }catch(e){ out.innerHTML='<span class="bad">'+(e.message||e)+'</span>'; }
