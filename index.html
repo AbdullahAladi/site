@@ -84,6 +84,22 @@ padding:5px 0;border-bottom:1px solid rgba(201,166,107,.09)}
 .out .kv b{color:#8C8A85;font-weight:500;flex:0 0 auto;font-size:11.5px}
 .out .kv span{color:#E4E0D8;unicode-bidi:plaintext;text-align:start;flex:1;word-break:break-word}
 .note{border:1px dashed var(--line);border-radius:12px;padding:14px;font-size:12px;color:#B9B6AF;margin:18px 0 0;line-height:1.9}
+.pp{max-width:720px;margin:34px auto 10px;line-height:2}
+.pp[hidden]{display:none}
+.pp h1{font-family:"El Messiri",Tajawal,serif;font-size:26px;font-weight:600;margin:0 0 6px;color:var(--txt)}
+.pp .pp-lead{font-size:13.5px;color:#BEBAB3;margin:0 0 6px}
+.pp h2{font-size:15px;font-weight:600;color:var(--gold2);margin:26px 0 6px;
+ border-top:1px solid rgba(201,166,107,.14);padding-top:16px}
+.pp p{font-size:13px;color:#C4C0B9;margin:0 0 8px}
+.pp ul{margin:6px 0 8px;padding-inline-start:20px}
+.pp li{font-size:13px;color:#C4C0B9;margin-bottom:6px}
+.pp li b{color:#E4E0D8;font-weight:600}
+.pp a{color:var(--gold2)}
+.pp .pp-back{display:inline-block;font-size:12px;color:#8C8A85;text-decoration:none;margin:0 0 18px;
+ border:1px solid rgba(201,166,107,.25);border-radius:900px;padding:5px 13px}
+.pp .pp-back:hover{color:var(--gold2);border-color:rgba(201,166,107,.6)}
+body.viewprivacy .hero,body.viewprivacy .tabs,body.viewprivacy .searchbar,
+body.viewprivacy #toolsGrid,body.viewprivacy #favEmpty{display:none!important}
 a{color:var(--gold2)}
 .hp-wrap{position:relative}
 .hp{position:absolute;top:calc(100% + 6px);right:0;z-index:60;background:#fff;color:#202124;
@@ -192,6 +208,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
     <a href="/" data-k="/" class="on">الأدوات</a>
     <a href="#favorites" id="navFav" class="favlink" title="أدواتك المفضلة">★ المفضلة <b class="favn">٠</b></a>
     <a href="#top" id="navTop" class="favlink" title="الأكثر تفضيلاً بين الزوار">▲ الأكثر تفضيل</a>
+    <a href="#privacy" id="navPriv" class="favlink" title="سياسة الخصوصية">سياسة الخصوصية</a>
   </div>
 </div></nav>
 <div class="wrap">
@@ -1272,10 +1289,41 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   </div>
 </section>
   </main>
-  <div class="note">
-    الأدوات تعمل محلياً في متصفحك، ولا نُخزّن ما تكتبه. الاستثناءات المعلنة: اختصار الروابط (is.gd)، وفحص الروابط (عبر خادم الموقع)،
-    ومعلومات الدومين/الآي بي، وعدّاد الزيارات (عدّ مجهول بلا أي بيانات شخصية).
-  </div>
+  <main class="pp" id="privacyPage" hidden>
+    <a class="pp-back" href="#" id="ppBack">← رجوع إلى الأدوات</a>
+    <h1>سياسة الخصوصية</h1>
+    <p class="pp-lead">أدوات مجانية تعمل داخل متصفحك: بلا حساب، بلا رفع ملفات، وبلا تتبّع إعلاني.</p>
+
+    <h2>ملفاتك تبقى عندك</h2>
+    <p>كل عملية تُجريها — صور، PDF، نصوص، رموز QR، حسابات، تحويل تواريخ — تُنفَّذ داخل متصفحك. لا تُرسَل ملفاتك إلى أي خادم، ولا نحتفظ بأي نسخة منها.</p>
+
+    <h2>لا تسجيل ولا حسابات</h2>
+    <p>لا نطلب بريداً ولا كلمة مرور، ولا نُنشئ لك ملفاً شخصياً. تدخل وتستخدم مباشرة.</p>
+
+    <h2>ما يُخزَّن في متصفحك</h2>
+    <ul>
+      <li><b>المفضلة:</b> قائمة الأدوات التي فضّلتها — محفوظة في متصفحك فقط، لا على خادمنا.</li>
+      <li><b>حالة الجلسة:</b> علامة صغيرة تمنع تكرار عدّ الزيارة في الجلسة نفسها.</li>
+      <li>مسح بيانات المتصفح يمحو هذه المعلومات نهائياً.</li>
+    </ul>
+
+    <h2>الاستثناءات — أدوات تتصل بخدمة خارجية</h2>
+    <p>هذه وحدها تُرسل شيئاً خارج جهازك، وتُذكر صراحةً داخل الأداة:</p>
+    <ul>
+      <li><b>اختصار الروابط:</b> يُرسَل الرابط إلى خدمة is.gd لإنشاء الاختصار.</li>
+      <li><b>فحص صلاحية الرابط وقياس سرعة الصفحة:</b> عبر خادم الموقع.</li>
+      <li><b>معلومات النطاق والآي بي وفحص SPF/DMARC:</b> استعلامات DNS عامة (Cloudflare).</li>
+      <li><b>أوقات الصلاة:</b> خدمة Aladhan المجانية.</li>
+      <li><b>أسعار العملات:</b> خدمة أسعار عامة يومية (open.er-api).</li>
+      <li><b>عدّاد الزيارات وعدّاد التفضيلات:</b> يُرسَل رقم مجهول فقط، بلا أي معرّف شخصي.</li>
+    </ul>
+
+    <h2>لا تتبّع ولا إعلانات</h2>
+    <p>لا كوكيز تتبّع، ولا شبكات إعلانية، ولا نبيع أو نشارك أي بيانات — ببساطة لا نملك ما نبيعه.</p>
+
+    <h2>التواصل</h2>
+    <p>لأي سؤال عن الخصوصية: <a href="https://wa.me/966556677188">واتساب</a>.</p>
+  </main>
 </div>
 <script src="/qr.js"></script>
 <script>
@@ -3781,6 +3829,26 @@ function pvPrint(){
   window.addEventListener('storage',function(e){ if(e.key===KEY){ paint(); apply(); } });
   paint(); apply();
 })();
+/* ---------- صفحة سياسة الخصوصية ---------- */
+(function(){
+  const pg=document.getElementById('privacyPage');
+  if(!pg) return;
+  const back=document.getElementById('ppBack');
+  function show(on){
+    document.body.classList.toggle('viewprivacy', on);
+    pg.hidden=!on;
+    document.title = on? 'سياسة الخصوصية — أدوات مجانية تعمل على متصفحك'
+                      : 'أدوات مجانية تعمل على متصفحك — ٩٦ أداة بلا تسجيل';
+    if(on) window.scrollTo(0,0);
+  }
+  function fromUrl(){ return location.hash==='#privacy' || /(?:\?|&)p=privacy/.test(location.search); }
+  const nav=document.getElementById('navPriv');
+  if(nav) nav.style.display='inline-flex';
+  if(nav) nav.addEventListener('click',function(e){ e.preventDefault(); location.hash='privacy'; });
+  if(back) back.addEventListener('click',function(e){ e.preventDefault(); history.pushState('', '', location.pathname); show(false); });
+  window.addEventListener('hashchange',function(){ show(fromUrl()); });
+  show(fromUrl());
+})();
 /* ---------- عدّاد الزيارات ---------- */
 (function(){
   const el=document.getElementById('vCount'), num=document.getElementById('vCountN');
@@ -3809,6 +3877,8 @@ function pvPrint(){
   <a href="https://www.instagram.com/aladi188">إنستقرام</a>
   <span class="sep">·</span>
   <a href="https://www.snapchat.com/add/aladi188">سناب</a>
+  <span class="sep">·</span>
+  <a href="#privacy">سياسة الخصوصية</a>
 
   <span class="sep">·</span> © 2026
 </footer>
