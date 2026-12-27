@@ -785,7 +785,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <p class="hint">أضف العناصر واحسب الإجمالي.</p>
   <div class="row2">
     <div><label>العنصر</label><input id="shItem" placeholder="عنصر"></div>
-    <div><label>السعر</label><input id="shPrice" type="number" placeholder="السعر"></div>
+    <div><label>السعر</label><input id="shPrice" type="text" inputmode="decimal" placeholder="مثال: ١٠" oninput="shPriceInput(this)"></div>
   </div>
   <button class="btn" onclick="shopAdd()">أضف</button>
   <div class="out" id="shopList"></div>
@@ -2263,6 +2263,15 @@ function makeWeek(){
   $('wpOut').innerHTML=h;
 }
 
+function shToLatin(v){
+  return String(v).replace(/[٠-٩]/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); })
+                  .replace(/٫/g, '.').replace(/,/g, '.');
+}
+function shPriceInput(el){
+  var v=el.value.replace(/[0-9]/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; })
+                 .replace(/\./g,'٫');
+  if(el.value!==v) el.value=v;
+}
 function getShop(){ try{ return JSON.parse(localStorage.getItem('tools_shop')||'[]'); }catch(e){ return []; } }
 function renderShop(){
   const a=getShop();
@@ -2274,7 +2283,7 @@ function renderShop(){
 }
 function shopAdd(){
   const x=$('shItem').value.trim(); if(!x) return;
-  const a=getShop(); a.push({x:x,p:+$('shPrice').value||0});
+  const a=getShop(); a.push({x:x,p:+shToLatin($('shPrice').value)||0});
   localStorage.setItem('tools_shop',JSON.stringify(a));
   $('shItem').value=''; $('shPrice').value=''; renderShop();
 }
