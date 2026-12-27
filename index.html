@@ -1500,8 +1500,9 @@ function diffDates(){
   const a=$('d1').value, b=$('d2').value, out=$('diffOut');
   if(!a||!b){ out.innerHTML='<span class="bad">اختر التاريخين</span>'; return; }
   const days=Math.round(Math.abs(new Date(b)-new Date(a))/864e5);
-  out.innerHTML='<b>'+days.toLocaleString('ar-EG')+'</b> يوماً<br><span class="hint">'+
-    (days/7).toFixed(1)+' أسبوعاً · '+(days/30.44).toFixed(1)+' شهراً · '+(days/365.25).toFixed(2)+' سنة</span>';
+  const dec=(x,n)=>arD(Number(x).toFixed(n)).replace('.','٫');
+  out.innerHTML='<b>'+arD(days)+'</b> يوماً<br><span class="hint">'+
+    dec(days/7,1)+' أسبوعاً · '+dec(days/30.44,1)+' شهراً · '+dec(days/365.25,2)+' سنة</span>';
 }
 
 function addDate(){
@@ -1525,7 +1526,7 @@ function startCountdown(){
     const diff=target-Date.now();
     if(diff<=0){ out.innerHTML='<b>انتهى الموعد ✓</b>'; clearInterval(cdTimer); return; }
     const d=Math.floor(diff/864e5), h=Math.floor(diff%864e5/36e5), m=Math.floor(diff%36e5/6e4), s=Math.floor(diff%6e4/1000);
-    out.innerHTML='<b>'+d+'</b> يوم · <b>'+h+'</b> ساعة · <b>'+m+'</b> دقيقة · <b>'+s+'</b> ثانية';
+    out.innerHTML='<b>'+arD(d)+'</b> يوم · <b>'+arD(h)+'</b> ساعة · <b>'+arD(m)+'</b> دقيقة · <b>'+arD(s)+'</b> ثانية';
   };
   tick(); cdTimer=setInterval(tick,1000);
 }
@@ -1587,9 +1588,9 @@ function listHolidays(){
   const push=(name,date)=>{ if(date && date.getUTCFullYear()===y) items.push([name,date]); };
   /* أعياد هجرية داخل السنة الميلادية */
   for(const hy of [y-580, y-579, y-578]){
-    push('عيد الفطر '+(hy)+'هـ', h2gDate(hy,10,1));
-    push('عيد الأضحى '+(hy)+'هـ', h2gDate(hy,12,10));
-    push('رأس السنة الهجرية '+(hy+1)+'هـ', h2gDate(hy+1,1,1));
+    push('عيد الفطر '+arD(hy)+'هـ', h2gDate(hy,10,1));
+    push('عيد الأضحى '+arD(hy)+'هـ', h2gDate(hy,12,10));
+    push('رأس السنة الهجرية '+arD(hy+1)+'هـ', h2gDate(hy+1,1,1));
   }
   push('يوم التأسيس', new Date(Date.UTC(y,1,22)));
   push('اليوم الوطني', new Date(Date.UTC(y,8,23)));
