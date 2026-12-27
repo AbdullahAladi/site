@@ -1274,7 +1274,7 @@ function hpRender(){
   const dt=h2gDate(hpSel.y,hpSel.m,hpSel.d);
   if(!dt){ out.innerHTML='<span class="bad">تاريخ غير موجود</span>'; return; }
   out.innerHTML='<b>'+dt.toLocaleDateString('ar-SA-u-ca-gregory',{weekday:'long',year:'numeric',month:'long',day:'numeric',timeZone:'UTC'})+'</b>'+
-    '<br><span class="hint">الميلادي: '+dt.toISOString().slice(0,10)+'</span>';
+    '<br><span class="hint">الميلادي: '+arD(dt.toISOString().slice(0,10))+'</span>';
 }
 function g2h(){
   const v=$('gIn').value, out=$('gOut');
@@ -1320,7 +1320,7 @@ function addDate(){
   if(u==='m') d.setUTCMonth(d.getUTCMonth()+n);
   if(u==='y') d.setUTCFullYear(d.getUTCFullYear()+n);
   out.innerHTML='<b>'+d.toLocaleDateString('ar-SA-u-ca-gregory',{weekday:'long',year:'numeric',month:'long',day:'numeric',timeZone:'UTC'})+'</b><br>'+
-    '<span class="hint">الميلادي: '+d.toISOString().slice(0,10)+' · '+fmt(d)+'</span>';
+    '<span class="hint">الميلادي: '+arD(d.toISOString().slice(0,10))+' · '+fmt(d)+'</span>';
 }
 
 let cdTimer=null;
