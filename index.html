@@ -438,9 +438,9 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="btn" onclick="resizeImg()">غيّر الأبعاد</button>
   <div class="out" id="rsOut"></div>
 </section>
-<section class="tool" data-t="تحويل الصور بين PNG وJPG وWebP اختر الصيغة الهدف." style="position:relative">
+<section class="tool" data-t="تحويل الصور بين PNG وJPG وWebP يحفظ الشفافية في PNG، ويعطيك الحجم والصيغة الفعلية." style="position:relative">
   <h3>٢٩ · تحويل الصور بين PNG وJPG وWebP</h3>
-  <p class="hint">اختر الصيغة الهدف.</p>
+  <p class="hint">يحفظ الشفافية في PNG، ويعطيك الحجم والصيغة الفعلية.</p>
   <label>الصورة</label><input id="cvFile" type="file" accept="image/*">
   <label>إلى صيغة</label>
   <select id="cvFmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select>
@@ -1560,16 +1560,26 @@ async function resizeImg(){
 async function convertImg(){
   const out=$('cvOut');
   try{
+    const file=$('cvFile').files[0];
     const img=await readImage($('cvFile'));
     const c=document.createElement('canvas'); c.width=img.naturalWidth; c.height=img.naturalHeight;
-    const ctx=c.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,c.width,c.height); ctx.drawImage(img,0,0);
+    const ctx=c.getContext('2d');
     const fmt=$('cvFmt').value;
-    c.toBlob(b=>{
+    if(fmt==='image/jpeg'){ ctx.fillStyle='#fff'; ctx.fillRect(0,0,c.width,c.height); }
+    ctx.drawImage(img,0,0);
+    c.toBlob(function(b){
+      if(!b){ out.innerHTML='<span class="bad">تعذّر التحويل</span>'; return; }
       const url=URL.createObjectURL(b);
-      const name='converted.'+(fmt==='image/jpeg'?'jpg':fmt.split('/')[1]);
-      out.innerHTML='الحجم: <b>'+Math.round(b.size/1024)+' KB</b><br><a class="btn ghost" download="'+name+'" href="'+url+'">تحميل</a>';
-    },fmt,0.92);
-  }catch(e){ out.innerHTML='<span class="bad">'+e+'</span>'; }
+      const ext=b.type==='image/jpeg'?'jpg':(b.type.split('/')[1]||'png');
+      const mismatch = b.type!==fmt;
+      const sizeKb=Math.round(b.size/1024), origKb=Math.round(file.size/1024);
+      out.innerHTML='الأبعاد: '+c.width+'×'+c.height+'<br>'+
+        'الأصلي: <b>'+origKb+' KB</b> → الناتج: <b>'+sizeKb+' KB</b> ('+b.type+')'+
+        (mismatch? '<br><span class="bad">متصفحك لا يدعم إخراج '+fmt.split('/')[1]+' — أُخرج بصيغة '+b.type+'</span>' : '')+
+        '<br><img src="'+url+'" style="max-width:100%;border-radius:8px;margin-top:8px">'+
+        '<a class="btn ghost" download="converted.'+ext+'" href="'+url+'">تحميل</a>';
+    }, fmt, 0.92);
+  }catch(e){ out.innerHTML='<span class="bad">'+(e.message||e)+'</span>'; }
 }
 
 async function cropImg(){
