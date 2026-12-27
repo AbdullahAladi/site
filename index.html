@@ -458,15 +458,17 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="btn" onclick="cropImg()">نفّذ</button>
   <div class="out" id="crOut"></div>
 </section>
-<section class="tool" data-t="إضافة كتابة على صورة نص عربي فوق الصورة مع تحميل النتيجة." style="position:relative">
+<section class="tool" data-t="إضافة كتابة على صورة نص عربي يُصغَّر تلقائياً ليناسب عرض الصورة، مع حدّ أسود للوضوح." style="position:relative">
   <h3>٣١ · إضافة كتابة على صورة</h3>
-  <p class="hint">نص عربي فوق الصورة مع تحميل النتيجة.</p>
+  <p class="hint">نص عربي يُصغَّر تلقائياً ليناسب عرض الصورة، مع حدّ أسود للوضوح.</p>
   <label>الصورة</label><input id="itFile" type="file" accept="image/*">
   <label>النص</label><input id="itText" placeholder="اكتب هنا…">
   <div class="row2">
-    <div><label>حجم الخط</label><input id="itSize" type="number" value="48"></div>
+    <div><label>حجم الخط</label><input id="itSize" type="number" value="48" min="10" max="300"></div>
     <div><label>اللون</label><input id="itColor" type="color" value="#ffffff"></div>
   </div>
+  <label>الموضع</label>
+  <select id="itPos"><option value="bottom">أسفل الصورة</option><option value="center">وسط الصورة</option><option value="top">أعلى الصورة</option></select>
   <button class="btn" onclick="textOnImage()">أضف النص</button>
   <div class="out" id="itOut"></div>
 </section>
@@ -1603,24 +1605,33 @@ async function cropImg(){
 }
 
 async function textOnImage(){
-  const out=$('itOut');
+  const out=$('itOut'), txt=$('itText').value.trim();
+  if(!txt){ out.innerHTML='<span class="bad">اكتب النص أولاً</span>'; return; }
   try{
+    if(document.fonts && document.fonts.ready) await document.fonts.ready;
     const img=await readImage($('itFile'));
     const c=document.createElement('canvas'); c.width=img.naturalWidth; c.height=img.naturalHeight;
     const ctx=c.getContext('2d'); ctx.drawImage(img,0,0);
-    const size=+$('itSize').value||48;
+    const maxW=c.width*0.92;
+    let size=Math.max(10, +$('itSize').value||48);
     ctx.font='bold '+size+'px Tajawal, Tahoma, sans-serif';
+    let w=ctx.measureText(txt).width;
+    if(w>maxW){ size=Math.max(10, Math.floor(size*maxW/w)); ctx.font='bold '+size+'px Tajawal, Tahoma, sans-serif'; w=ctx.measureText(txt).width; }
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    const pos=$('itPos').value;
+    const y = pos==='top'? size*0.8 : pos==='center'? c.height/2 : c.height-size*0.85;
+    ctx.lineJoin='round';
+    ctx.strokeStyle='rgba(0,0,0,.6)'; ctx.lineWidth=Math.max(2,size/10);
+    ctx.strokeText(txt, c.width/2, y);
     ctx.fillStyle=$('itColor').value;
-    ctx.textAlign='center';
-    ctx.strokeStyle='rgba(0,0,0,.55)'; ctx.lineWidth=Math.max(2,size/12);
-    const y=c.height-size;
-    ctx.strokeText($('itText').value, c.width/2, y);
-    ctx.fillText($('itText').value, c.width/2, y);
-    c.toBlob(b=>{
+    ctx.fillText(txt, c.width/2, y);
+    c.toBlob(function(b){
       const url=URL.createObjectURL(b);
-      out.innerHTML='<a class="btn ghost" download="text-image.png" href="'+url+'">تحميل</a>';
+      out.innerHTML='النص: «'+txt.slice(0,40)+'» · حجم الخط النهائي: <b>'+Math.round(size)+'px</b>'+
+        '<br><img src="'+url+'" style="max-width:100%;border-radius:8px;margin-top:8px">'+
+        '<a class="btn ghost" download="text-image.png" href="'+url+'">تحميل</a>';
     },'image/png');
-  }catch(e){ out.innerHTML='<span class="bad">'+e+'</span>'; }
+  }catch(e){ out.innerHTML='<span class="bad">'+(e.message||e)+'</span>'; }
 }
 
 async function pickColor(){
