@@ -231,8 +231,8 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
 </style>
 </head><body><nav class="sh-nav"><div class="in">
   <div class="sh-links">
-    <a href="/" id="navHome" class="on">الرئيسية</a>
-    <a href="/" data-k="/">الأدوات</a>
+    <a href="/" id="navHome" title="أعلى الصفحة">الرئيسية</a>
+    <a href="/" id="navTools" data-k="/" class="on" title="كل الأدوات">الأدوات</a>
     <a href="#favorites" id="navFav" class="favlink" title="أدواتك المفضلة">★ المفضلة</a>
     <a href="#top" id="navTop" class="favlink" title="الأكثر تفضيلاً بين الزوار">▲ الأكثر تفضيل</a>
     <a href="#privacy" id="navPriv" class="favlink" title="سياسة الخصوصية">سياسة الخصوصية</a>
@@ -3733,6 +3733,14 @@ function pvPrint(){
   const tabs=[...document.querySelectorAll('.tab')];
   const nav=document.getElementById('navFav');
   const navTop=document.getElementById('navTop');
+  const navTools=document.getElementById('navTools');
+  const navHome=document.getElementById('navHome');
+  const navPriv=document.getElementById('navPriv');
+  function navActive(which){
+    [['tools',navTools],['fav',nav],['top',navTop],['priv',navPriv]].forEach(function(pair){
+      if(pair[1]) pair[1].classList.toggle('on', pair[0]===which);
+    });
+  }
   const idxOf=function(c){ return +(c.dataset.i||0); };
   let mode='all';
   if(nav) nav.style.display='inline-flex';
@@ -3824,6 +3832,7 @@ function pvPrint(){
   }
   function setMode(m){
     mode=m;
+    navActive(m==='fav'? 'fav' : (m==='top'? 'top' : 'tools'));
     tabs.forEach(function(t){ const on=t.dataset.view===m; t.classList.toggle('on',on); t.setAttribute('aria-selected',on?'true':'false'); });
     apply();
     if(m==='top'){ found.textContent='جارٍ ترتيب الأدوات…'; loadAll(false).then(function(){ paint(); apply(); }); }
@@ -3835,6 +3844,13 @@ function pvPrint(){
   }
   if(nav) nav.addEventListener('click',function(e){ e.preventDefault(); goMode('fav'); });
   if(navTop) navTop.addEventListener('click',function(e){ e.preventDefault(); goMode('top'); });
+  if(navHome) navHome.addEventListener('click',function(e){
+    e.preventDefault(); location.hash=''; setMode('all');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+  if(navTools) navTools.addEventListener('click',function(e){
+    e.preventDefault(); goMode('all');
+  });
   box.addEventListener('input',apply);
   stars.forEach(function(b){
     b.addEventListener('click',function(e){
@@ -3872,6 +3888,9 @@ function pvPrint(){
     document.title = on? 'سياسة الخصوصية — أدوات مجانية تعمل على متصفحك'
                       : 'أدوات مجانية تعمل على متصفحك — ٩٦ أداة بلا تسجيل';
     if(on) window.scrollTo(0,0);
+    document.querySelectorAll('.sh-links a').forEach(function(a){ a.classList.remove('on'); });
+    const act=document.getElementById(on? 'navPriv' : 'navTools');
+    if(act) act.classList.add('on');
   }
   function fromUrl(){ return location.hash==='#privacy' || /(?:\?|&)p=privacy/.test(location.search); }
   const nav=document.getElementById('navPriv');
