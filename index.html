@@ -804,14 +804,16 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
 <section class="tool" data-t="اختيار اسم عشوائي من قائمة ضع كل اسم من الأسماء في سطر لوحده." style="position:relative">
   <h3>٦٤ · اختيار اسم عشوائي من قائمة</h3>
   <p class="hint">ضع كل اسم من الأسماء في سطر لوحده.</p>
-  <label>الأسماء</label><textarea id="rnIn" placeholder="أحمد\nسارة\nخالد"></textarea>
+  <p class="hint" style="line-height:2">مثال على الشكل المطلوب:<br>محمد<br>خالد<br>احمد</p>
+  <label>الأسماء</label><textarea id="rnIn" dir="rtl" placeholder="محمد&#10;خالد&#10;احمد"></textarea>
   <button class="btn" onclick="randName()">اختر</button>
   <div class="out" id="rnOut"></div>
 </section>
 <section class="tool" data-t="عجلة أسماء أو خيارات عشوائية تدور وتختار خياراً." style="position:relative">
   <h3>٦٥ · عجلة أسماء أو خيارات عشوائية</h3>
   <p class="hint">تدور وتختار خياراً.</p>
-  <label>الخيارات</label><textarea id="whIn" placeholder="خيار ١\nخيار ٢\nخيار ٣"></textarea>
+  <p class="hint" style="line-height:2">مثال على الشكل المطلوب:<br>محمد<br>خالد<br>احمد</p>
+  <label>الخيارات</label><textarea id="whIn" dir="rtl" placeholder="محمد&#10;خالد&#10;احمد"></textarea>
   <button class="btn" onclick="spinWheel()">اختيار عشوائي</button>
   <div class="out" id="whOut" style="font-size:20px;text-align:center;font-weight:700"></div>
 </section>
