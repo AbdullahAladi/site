@@ -744,7 +744,10 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
     <button class="btn" onclick="addTask()">أضف</button>
   </div>
   <div class="out" id="tkList"></div>
-  <button class="btn ghost" onclick="clearTasks()">حذف المكتملة</button>
+  <div class="row2" style="margin-top:8px">
+    <button class="btn ghost" onclick="clearTasks()">حذف المكتملة</button>
+    <button class="btn" onclick="printTasks()">طباعة القائمة</button>
+  </div>
 </section>
 <section class="tool" data-t="مؤقّت تركيز بطريقة بومودورو ٢٥ دقيقة عمل · ٥ راحة." style="position:relative">
   <h3>٥٨ · مؤقّت تركيز بطريقة بومودورو</h3>
@@ -780,15 +783,16 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="btn" onclick="makeWeek()">أنشئ الجدول</button>
   <div class="out" id="wpOut"></div>
 </section>
-<section class="tool" data-t="منشئ قائمة تسوّق أضف العناصر واحسب الإجمالي." style="position:relative">
+<section class="tool" data-t="منشئ قائمة تسوّق أضف العناصر وأسعارها، ثم اطبع المحدد فقط." style="position:relative">
   <h3>٦٢ · منشئ قائمة تسوّق</h3>
-  <p class="hint">أضف العناصر واحسب الإجمالي.</p>
+  <p class="hint">أضف العناصر وأسعارها، ثم اطبع المحدد فقط.</p>
   <div class="row2">
     <div><label>العنصر</label><input id="shItem" placeholder="عنصر"></div>
     <div><label>السعر</label><input id="shPrice" type="text" inputmode="decimal" placeholder="مثال: ١٠" oninput="shPriceInput(this)"></div>
   </div>
-  <button class="btn" onclick="shopAdd()">أضف</button>
+  <button class="btn" onclick="shopAdd()">إضافة</button>
   <div class="out" id="shopList"></div>
+  <button class="btn ghost" style="margin-top:8px" onclick="shopPrint()">طباعة المحدد</button>
 </section>
 <section class="tool" data-t="تقسيم فاتورة بين مجموعة أشخاص مع إمكانية تطبيق نسبة خصم على الإجمالي." style="position:relative">
   <h3>٦٣ · تقسيم فاتورة بين مجموعة أشخاص</h3>
@@ -887,14 +891,23 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="btn" onclick="tripCost()">احسب</button>
   <div class="out" id="tcOut"></div>
 </section>
-<section class="tool" data-t="قائمة تجهيزات رمضان أو العيد قوائم جاهزة قابلة للتأشير مع تقدير التكلفة." style="position:relative">
+<section class="tool" data-t="قائمة تجهيزات رمضان أو العيد أضف بنودك، أشّر ما تريد طباعته، ثم اطبع المحدد فقط." style="position:relative">
   <h3>٧٣ · قائمة تجهيزات رمضان أو العيد</h3>
-  <p class="hint">قوائم جاهزة قابلة للتأشير مع تقدير التكلفة.</p>
+  <p class="hint">أضف بنودك، أشّر ما تريد طباعته، ثم اطبع المحدد فقط.</p>
   <label>القائمة</label>
-  <select id="rmList"><option value="ramadan">تجهيزات رمضان</option><option value="eid">تجهيزات العيد</option></select>
+  <select id="rmList" onchange="showChecklist()"><option value="ramadan">تجهيزات رمضان</option><option value="eid">تجهيزات العيد</option></select>
   <button class="btn" onclick="showChecklist()">اعرض القائمة</button>
   <div class="out" id="rmOut"></div>
-  <div class="out" id="rmTotal" style="margin-top:8px;font-size:15px"></div>
+  <label style="margin-top:10px">أضف بنداً جديداً</label>
+  <div class="row2" style="grid-template-columns:2fr 1fr">
+    <input id="rmNew" placeholder="مثال: شراء فوانيس">
+    <button class="btn" onclick="rmAdd()">إضافة</button>
+  </div>
+  <div class="row2" style="margin-top:8px">
+    <button class="btn ghost" onclick="rmCheckAll()">أشّر الكل</button>
+    <button class="btn" onclick="rmPrint()">طباعة المحدد</button>
+  </div>
+  <div class="out" id="rmCount" style="margin-top:6px"></div>
 </section>
 <section class="tool" data-t="تذكير بمواعيد المناسبات مواعيد تُحفظ على جهازك مع العدّ المتبقي." style="position:relative">
   <h3>٧٤ · تذكير بمواعيد المناسبات</h3>
@@ -905,6 +918,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   </div>
   <button class="btn" onclick="addReminder()">أضف</button>
   <div class="out" id="rmListOut"></div>
+  <button class="btn ghost" style="margin-top:8px" onclick="printRem()">طباعة المواعيد</button>
 </section>
 <section class="tool" data-t="بطاقات مراجعة تعليمية أضف سؤالاً وجواباً وراجعها." style="position:relative">
   <h3>٧٥ · بطاقات مراجعة تعليمية</h3>
@@ -1187,6 +1201,25 @@ function copyNode(id, btn){
 }
 
 /* ---------- طباعة بطاقة واحدة (تعمل مع سَفاري والجوال) ---------- */
+function printCustom(title, subtitle, rowsHtml){
+  const old=document.getElementById('printCustomBox'); if(old) old.remove();
+  const box=document.createElement('div');
+  box.className='tool printtarget'; box.id='printCustomBox';
+  box.innerHTML='<h3 style="text-align:center">'+title+'</h3>'+
+    '<div style="text-align:center;font-size:12px;color:#555;margin-bottom:10px">'+(subtitle||'')+'</div>'+
+    (rowsHtml||'');
+  document.body.appendChild(box);
+  document.body.classList.add('printone');
+  const done=function(){
+    document.body.classList.remove('printone');
+    const b=document.getElementById('printCustomBox'); if(b) b.remove();
+    window.removeEventListener('afterprint', done);
+  };
+  window.addEventListener('afterprint', done);
+  try{ window.print(); }catch(e){}
+  setTimeout(done, 8000);
+}
+
 function printNode(btn){
   const card = btn.closest('.tool');
   if(!card) return;
@@ -2245,6 +2278,17 @@ function addTask(){ const v=$('tkNew').value.trim(); if(!v) return; const a=getT
 function toggleTask(i){ const a=getTasks(); a[i].d=!a[i].d; saveTasks(a); renderTasks(); }
 function delTask(i){ const a=getTasks(); a.splice(i,1); saveTasks(a); renderTasks(); }
 function clearTasks(){ saveTasks(getTasks().filter(t=>!t.d)); renderTasks(); }
+function printTasks(){
+  const a=getTasks();
+  if(!a.length){ return; }
+  const rows=a.map(function(t){
+    return '<div style="display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #ddd">'+
+      '<span style="width:14px;height:14px;border:1.5px solid #333;border-radius:3px;display:inline-block;'+
+      (t.d?'background:#333':'')+'"></span>'+
+      '<span style="'+(t.d?'text-decoration:line-through;color:#777':'')+'">'+t.x.replace(/</g,'&lt;')+'</span></div>';
+  }).join('');
+  printCustom('قائمة المهام', gDate(new Date())+' · '+arD(a.length)+' مهمة', rows);
+}
 renderTasks();
 
 let pomoT=null, pomoLeft=1500;
@@ -2299,11 +2343,15 @@ function shPriceInput(el){
 function getShop(){ try{ return JSON.parse(localStorage.getItem('tools_shop')||'[]'); }catch(e){ return []; } }
 function renderShop(){
   const a=getShop();
-  const total=a.reduce((s,i)=>s+(+i.p||0),0);
-  $('shopList').innerHTML=(a.length? a.map((i,k)=>'<div style="display:flex;justify-content:space-between;padding:3px 0">'+
-    '<span>'+i.x+'</span><span>'+fmtN(i.p||0)+' <b style="color:#E88A8A;cursor:pointer" onclick="shopDel('+k+')">×</b></span></div>').join('')
-    : '<span class="hint">القائمة فارغة</span>')+
-    '<div style="border-top:1px solid rgba(201,166,107,.3);margin-top:6px;padding-top:6px">الإجمالي: <b>'+fmtN(total)+'</b></div>';
+  const total=a.reduce(function(s,i){ return s+(+i.p||0); },0);
+  $('shopList').innerHTML=(a.length? a.map(function(i,k){
+    return '<div style="display:flex;gap:8px;align-items:center;padding:4px 0">'+
+      '<input type="checkbox" id="shC'+k+'" style="width:auto;min-height:auto">'+
+      '<span style="flex:1">'+i.x+'</span>'+
+      '<span>'+fmtN(i.p||0)+'</span>'+
+      '<b style="color:#E88A8A;cursor:pointer;padding:0 4px" onclick="shopDel('+k+')">×</b></div>';
+  }).join('') : '<span class="hint">القائمة فارغة</span>')+
+  '<div style="border-top:1px solid rgba(201,166,107,.3);margin-top:6px;padding-top:6px">الإجمالي: <b>'+fmtN(total)+'</b></div>';
 }
 function shopAdd(){
   const x=$('shItem').value.trim(); if(!x) return;
@@ -2312,6 +2360,34 @@ function shopAdd(){
   $('shItem').value=''; $('shPrice').value=''; renderShop();
 }
 function shopDel(k){ const a=getShop(); a.splice(k,1); localStorage.setItem('tools_shop',JSON.stringify(a)); renderShop(); }
+function shopPrint(){
+  const a=getShop(); const picked=[];
+  a.forEach(function(it,k){
+    const cb=document.getElementById('shC'+k);
+    if(cb && cb.checked) picked.push(it);
+  });
+  if(!picked.length){ $('shopList').insertAdjacentHTML('beforeend','<div class="bad" id="shWarn">أشّر عنصراً واحداً على الأقل</div>'); setTimeout(function(){ const w=document.getElementById('shWarn'); if(w) w.remove(); },2500); return; }
+  const total=picked.reduce(function(s,i){ return s+(+i.p||0); },0);
+  const box=document.createElement('div');
+  box.className='tool printtarget'; box.id='shPrintBox';
+  box.innerHTML='<h3 style="text-align:center">قائمة تسوّق</h3>'+
+    '<div style="text-align:center;font-size:12px;color:#555;margin-bottom:10px">'+gDate(new Date())+' · '+arD(picked.length)+' عنصراً</div>'+
+    picked.map(function(i){
+      return '<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #ddd">'+
+        '<span>'+i.x+'</span><span dir="ltr">'+fmtN(i.p||0)+'</span></div>';
+    }).join('')+
+    '<div style="margin-top:8px;text-align:left"><b>الإجمالي: '+fmtN(total)+'</b></div>';
+  document.body.appendChild(box);
+  document.body.classList.add('printone');
+  const done=function(){
+    document.body.classList.remove('printone');
+    const b=document.getElementById('shPrintBox'); if(b) b.remove();
+    window.removeEventListener('afterprint', done);
+  };
+  window.addEventListener('afterprint', done);
+  try{ window.print(); }catch(e){}
+  setTimeout(done, 8000);
+}
 renderShop();
 
 function splitBill(){
@@ -2438,28 +2514,77 @@ const CHECK={
   ramadan:['تنظيف الثلاجة وتفريغها','شراء التمر والماء','تجهيز مستلزمات السحور','جدول وجبات أسبوعي','تنظيم وقت النوم','خزانة ملابس العيد','توزيع زكاة الفطر','جدولة قراءة القرآن'],
   eid:['كشف ملابس العيد','حجز الحلاق','شراء الهدايا','تجهيز الضيافة','غسل السجاد وترتيب المجلس','تأكيد مواعيد الزيارات','تجهيز العيدية','تخطيط الطلعات']
 };
+function rmExtra(){ try{ return JSON.parse(localStorage.getItem('tools_rm_extra')||'{}'); }catch(e){ return {}; } }
+function rmItems(){
+  const k=$('rmList').value, ex=rmExtra()[k]||[];
+  return CHECK[k].concat(ex).map(function(t){ return {t:t, custom: ex.indexOf(t)>=0}; });
+}
 function showChecklist(){
-  const list=CHECK[$('rmList').value];
-  $('rmOut').innerHTML=list.map(function(x,i){
+  const items=rmItems();
+  $('rmOut').innerHTML=items.map(function(it,i){
     return '<div style="display:flex;gap:8px;align-items:center;padding:4px 0">'+
-      '<input type="checkbox" style="width:auto;min-height:auto">'+
-      '<span style="flex:1">'+x+'</span>'+
-      '<input type="text" inputmode="decimal" placeholder="السعر" oninput="shPriceInput(this); rmSum()" id="rmP'+i+'"'+
-      ' style="width:82px;text-align:center">'+
+      '<input type="checkbox" id="rmC'+i+'" onchange="rmCountUpd()" style="width:auto;min-height:auto">'+
+      '<span style="flex:1">'+it.t+'</span>'+
+      (it.custom? '<b onclick="rmDel(&quot;'+it.t.replace(/"/g,'')+'&quot;)" style="color:#E88A8A;cursor:pointer;padding:0 6px">×</b>' : '')+
       '</div>';
   }).join('');
-  rmSum();
+  rmCountUpd();
 }
-function rmSum(){
-  const box=$('rmTotal');
-  let total=0, filled=0;
-  CHECK[$('rmList').value].forEach(function(x,i){
-    const v=+shToLatin((document.getElementById('rmP'+i)||{}).value||'')||0;
-    if(v>0) filled++;
-    total+=v;
+function rmCountUpd(){
+  const n=[...document.querySelectorAll('#rmOut input[type=checkbox]')].filter(function(c){return c.checked;}).length;
+  $('rmCount').innerHTML='<span class="hint">المحدد: '+arD(n)+' بنداً</span>';
+}
+function rmCheckAll(){
+  const boxes=[...document.querySelectorAll('#rmOut input[type=checkbox]')];
+  const allOn=boxes.every(function(b){return b.checked;});
+  boxes.forEach(function(b){ b.checked=!allOn; });
+  rmCountUpd();
+}
+function rmAdd(){
+  const v=$('rmNew').value.trim();
+  if(!v){ return; }
+  const k=$('rmList').value, all=rmExtra();
+  const list=all[k]||[];
+  if(rmItems().some(function(i){ return i.t===v; })){ $('rmNew').value=''; return; }
+  list.push(v); all[k]=list;
+  localStorage.setItem('tools_rm_extra', JSON.stringify(all));
+  $('rmNew').value=''; showChecklist();
+}
+function rmDel(t){
+  const k=$('rmList').value, all=rmExtra();
+  all[k]=(all[k]||[]).filter(function(x){ return x!==t; });
+  localStorage.setItem('tools_rm_extra', JSON.stringify(all));
+  showChecklist();
+}
+function rmPrint(){
+  const items=rmItems();
+  const picked=[];
+  items.forEach(function(it,i){
+    const cb=document.getElementById('rmC'+i);
+    if(cb && cb.checked) picked.push(it.t);
   });
-  box.innerHTML='<b>الإجمالي التقديري: '+fmtN(total)+' ر.س</b>'+
-    '<span class="hint"> · '+arD(filled)+' من '+arD(CHECK[$('rmList').value].length)+' بنداً مُسعَّراً</span>';
+  if(!picked.length){ $('rmCount').innerHTML='<span class="bad">أشّر بنداً واحداً على الأقل قبل الطباعة</span>'; return; }
+  const name=$('rmList').value==='eid' ? 'تجهيزات العيد' : 'تجهيزات رمضان';
+  const box=document.createElement('div');
+  box.className='tool printtarget'; box.id='rmPrintBox';
+  box.innerHTML='<h3 style="text-align:center">'+name+'</h3>'+
+    '<div style="text-align:center;font-size:12px;color:#555;margin-bottom:10px">'+
+      gDate(new Date())+' · '+arD(picked.length)+' بنداً</div>'+
+    picked.map(function(t){
+      return '<div style="display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #ddd">'+
+        '<span style="width:14px;height:14px;border:1.5px solid #333;border-radius:3px;display:inline-block"></span>'+
+        '<span>'+t+'</span></div>';
+    }).join('');
+  document.body.appendChild(box);
+  document.body.classList.add('printone');
+  const done=function(){
+    document.body.classList.remove('printone');
+    const b=document.getElementById('rmPrintBox'); if(b) b.remove();
+    window.removeEventListener('afterprint', done);
+  };
+  window.addEventListener('afterprint', done);
+  try{ window.print(); }catch(e){}
+  setTimeout(done, 8000);
 }
 showChecklist();
 
@@ -2479,6 +2604,16 @@ function addReminder(){
   $('rmName').value=''; renderRem();
 }
 function delRem(i){ const a=getRem(); a.splice(i,1); localStorage.setItem('tools_rem',JSON.stringify(a)); renderRem(); }
+function printRem(){
+  const a=getRem().sort(function(x,y){ return x.d.localeCompare(y.d); });
+  if(!a.length) return;
+  const rows=a.map(function(r){
+    const days=Math.ceil((new Date(r.d)-new Date())/864e5);
+    return '<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #ddd">'+
+      '<span>'+r.n+'</span><span style="color:#555">'+r.d+' · '+(days>=0? 'بعد '+arD(days)+' يوم':'انقضى')+'</span></div>';
+  }).join('');
+  printCustom('مواعيد المناسبات', gDate(new Date())+' · '+arD(a.length)+' موعداً', rows);
+}
 renderRem();
 
 function getFC(){ try{ return JSON.parse(localStorage.getItem('tools_fc')||'[]'); }catch(e){ return []; } }
