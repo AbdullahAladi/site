@@ -642,19 +642,20 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="btn" onclick="jsonToCsv()">حوّل إلى CSV</button>
   <div class="out" id="jcOut" dir="ltr"></div>
 </section>
-<section class="tool" data-t="ترميز النص وفك ترميزه URL · Base64." style="position:relative">
+<section class="tool" data-t="ترميز النص وفك ترميزه URL وBase64 — رسائل واضحة عند النص غير الصالح." style="position:relative">
   <h3>٤٩ · ترميز النص وفك ترميزه</h3>
-  <p class="hint">URL · Base64.</p>
-  <label>النص</label><textarea id="enIn" placeholder="نص أو رابط…"></textarea>
+  <p class="hint">URL وBase64 — رسائل واضحة عند النص غير الصالح.</p>
+  <label>النص</label><textarea id="enIn" placeholder="نص أو رابط أو ترميز لفكّه…"></textarea>
   <div class="row2" style="margin-top:11px">
     <button class="btn" onclick="encDo('urlenc')">URL ترميز</button>
     <button class="btn ghost" onclick="encDo('urldec')">URL فك</button>
   </div>
   <div class="row2">
-    <button class="btn" onclick="encDo('b64')">Base64</button>
-    <button class="btn ghost" onclick="encDo('unb64')">فك Base64</button>
+    <button class="btn" onclick="encDo('b64')">Base64 ترميز</button>
+    <button class="btn ghost" onclick="encDo('unb64')">Base64 فك</button>
   </div>
-  <div class="out" id="enOut" dir="ltr"></div>
+  <div class="out" id="enStatus"></div>
+  <div class="out" id="enOut" dir="ltr" style="white-space:pre-wrap"></div>
   <button class="btn ghost" onclick="copyNode('enOut', this)">انسخ الناتج</button>
 </section>
 <section class="tool" data-t="إنشاء كلمة مرور عشوائية طول وأحرف قابلة للضبط." style="position:relative">
@@ -1977,14 +1978,44 @@ function jsonToCsv(){
   }catch(e){ $('jcOut').innerHTML='<span class="bad">✗ '+e.message+'</span>'; }
 }
 
+function b64encode(str){
+  const bytes=new TextEncoder().encode(str); let bin='';
+  bytes.forEach(function(b){ bin+=String.fromCharCode(b); });
+  return btoa(bin);
+}
+function b64decode(str){
+  const NL=String.fromCharCode(10), CR=String.fromCharCode(13), TAB=String.fromCharCode(9), SP=String.fromCharCode(32);
+  let s='';
+  for(const ch of str){ if(ch!==NL && ch!==CR && ch!==TAB && ch!==SP) s+=ch; }
+  s=s.split('-').join('+').split('_').join('/');
+  if(s.length % 4) s += '='.repeat(4 - (s.length % 4));
+  if(!new RegExp('^[A-Za-z0-9+/]*={0,2}$').test(s)) throw new Error('bad');
+  const bin=atob(s);
+  const arr=Uint8Array.from(bin, function(c){ return c.charCodeAt(0); });
+  return new TextDecoder().decode(arr);
+}
+
 function encDo(mode){
-  const v=$('enIn').value, out=$('enOut');
+  const v=$('enIn').value, st=$('enStatus'), out=$('enOut');
+  out.textContent='';
+  if(!v.trim()){ st.innerHTML='<span class="bad">اكتب نصاً أولاً</span>'; return; }
   try{
-    if(mode==='urlenc') out.textContent=encodeURIComponent(v);
-    if(mode==='urldec') out.textContent=decodeURIComponent(v);
-    if(mode==='b64') out.textContent=btoa(String.fromCharCode(...new TextEncoder().encode(v)));
-    if(mode==='unb64') out.textContent=new TextDecoder().decode(Uint8Array.from(atob(v.trim()),c=>c.charCodeAt(0)));
-  }catch(e){ out.innerHTML='<span class="bad">نص غير صالح للعملية</span>'; }
+    if(mode==='urlenc'){ out.textContent=encodeURIComponent(v); st.innerHTML='<span class="ok">✓ ترميز URL</span> <span class="hint">· '+arD(out.textContent.length)+' حرفاً</span>'; }
+    else if(mode==='urldec'){
+      if(/%[0-9A-Fa-f]?[^0-9A-Fa-f]/.test(v) || /%(?![0-9A-Fa-f]{2})/.test(v)) throw new Error('url');
+      out.textContent=decodeURIComponent(v);
+      st.innerHTML='<span class="ok">✓ فك ترميز URL</span>';
+    }
+    else if(mode==='b64'){ out.textContent=b64encode(v); st.innerHTML='<span class="ok">✓ ترميز Base64</span>'; }
+    else {
+      out.textContent=b64decode(v);
+      st.innerHTML='<span class="ok">✓ فك Base64</span>';
+    }
+  }catch(e){
+    out.textContent='';
+    if(e.message==='url') st.innerHTML='<span class="bad">✗ ترميز URL غير مكتمل — كل ‎%‎ يجب أن يتبعه رمزان (مثل %D9)</span>';
+    else st.innerHTML='<span class="bad">✗ هذا النص ليس Base64 صالحاً — تأكد أنك نسخته كاملاً (حروف إنجليزية وأرقام و= فقط)</span>';
+  }
 }
 
 function genPw2(){
