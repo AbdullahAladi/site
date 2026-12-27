@@ -790,13 +790,13 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="btn" onclick="shopAdd()">أضف</button>
   <div class="out" id="shopList"></div>
 </section>
-<section class="tool" data-t="تقسيم فاتورة بين مجموعة أشخاص مع إمكانية إضافة البقشيش." style="position:relative">
+<section class="tool" data-t="تقسيم فاتورة بين مجموعة أشخاص مع إمكانية تطبيق نسبة خصم على الإجمالي." style="position:relative">
   <h3>٦٣ · تقسيم فاتورة بين مجموعة أشخاص</h3>
-  <p class="hint">مع إمكانية إضافة البقشيش.</p>
+  <p class="hint">مع إمكانية تطبيق نسبة خصم على الإجمالي.</p>
   <label>إجمالي الفاتورة</label><input id="spTotal" type="number" placeholder="300">
   <div class="row2">
     <div><label>عدد الأشخاص</label><input id="spN" type="number" value="4"></div>
-    <div><label>بقشيش ٪</label><input id="spTip" type="number" value="0"></div>
+    <div><label>نسبة الخصم ٪</label><input id="spTip" type="number" value="0"></div>
   </div>
   <button class="btn" onclick="splitBill()">احسب</button>
   <div class="out" id="spBOut"></div>
@@ -2282,10 +2282,12 @@ function shopDel(k){ const a=getShop(); a.splice(k,1); localStorage.setItem('too
 renderShop();
 
 function splitBill(){
-  const total=+$('spTotal').value, n=+$('spN').value, tip=+$('spTip').value||0, out=$('spBOut');
+  const total=+$('spTotal').value, n=+$('spN').value, disc=+$('spTip').value||0, out=$('spBOut');
   if(!total||!n){ out.innerHTML='<span class="bad">أدخل الإجمالي وعدد الأشخاص</span>'; return; }
-  const withTip=total*(1+tip/100);
-  out.innerHTML='نصيب كل شخص: <b>'+fmtN(withTip/n)+'</b><br><span class="hint">الإجمالي مع البقشيش: '+fmtN(withTip)+'</span>';
+  if(disc<0||disc>100){ out.innerHTML='<span class="bad">نسبة الخصم بين ٠ و١٠٠</span>'; return; }
+  const after=total*(1-disc/100);
+  out.innerHTML='نصيب كل شخص: <b>'+fmtN(after/n)+'</b><br>'+
+    '<span class="hint">قيمة الخصم: '+fmtN(total-after)+' · الإجمالي بعد الخصم: '+fmtN(after)+'</span>';
 }
 
 function randName(){
