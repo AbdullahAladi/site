@@ -191,6 +191,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="sh-links">
     <a href="/" data-k="/" class="on">الأدوات</a>
     <a href="#favorites" id="navFav" class="favlink" title="أدواتك المفضلة">★ المفضلة <b class="favn">٠</b></a>
+    <a href="#top" id="navTop" class="favlink" title="الأكثر تفضيلاً بين الزوار">▲ الأكثر تفضيل</a>
   </div>
 </div></nav>
 <div class="wrap">
@@ -3650,9 +3651,11 @@ function pvPrint(){
   const empty=document.getElementById('favEmpty');
   const tabs=[...document.querySelectorAll('.tab')];
   const nav=document.getElementById('navFav');
+  const navTop=document.getElementById('navTop');
   const idxOf=function(c){ return +(c.dataset.i||0); };
   let mode='all';
   if(nav) nav.style.display='inline-flex';
+  if(navTop) navTop.style.display='inline-flex';
   const norm=function(s){ return String(s||'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase(); };
 
   /* ----- التخزين المحلي ----- */
@@ -3745,10 +3748,12 @@ function pvPrint(){
     if(m==='top'){ found.textContent='جارٍ ترتيب الأدوات…'; loadAll(false).then(function(){ paint(); apply(); }); }
   }
   tabs.forEach(function(t){ t.addEventListener('click',function(){ setMode(t.dataset.view); }); });
-  if(nav) nav.addEventListener('click',function(e){
-    e.preventDefault(); setMode('fav');
+  function goMode(m){
+    setMode(m);
     const t=document.getElementById('toolTabs'); if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
-  });
+  }
+  if(nav) nav.addEventListener('click',function(e){ e.preventDefault(); goMode('fav'); });
+  if(navTop) navTop.addEventListener('click',function(e){ e.preventDefault(); goMode('top'); });
   box.addEventListener('input',apply);
   stars.forEach(function(b){
     b.addEventListener('click',function(e){
