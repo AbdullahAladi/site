@@ -108,6 +108,60 @@ padding:5px 0;border-bottom:1px solid rgba(201,166,107,.09)}
 body.viewprivacy .hero,body.viewprivacy .tabs,body.viewprivacy .searchbar,
 body.viewprivacy #toolsGrid,body.viewprivacy #favEmpty{display:none!important}
 .pp{text-align:right;text-wrap:pretty}
+/* مساعد الاختيار والبطاقة */
+.wiz{border:1px solid rgba(201,166,107,.18);border-radius:14px;padding:14px;background:rgba(255,255,255,.012);margin-top:10px}
+.wrow{margin-bottom:9px}
+.wrow label{display:block;font-size:11.5px;color:#B9B6AF;margin-bottom:4px}
+.wrow select,.wrow input{width:100%;background:#0E1013;border:1px solid rgba(201,166,107,.2);color:var(--txt);
+ border-radius:9px;padding:9px 11px;font-family:inherit;font-size:13px;outline:none}
+.wres{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.wres a{display:flex;justify-content:space-between;gap:8px;text-decoration:none;border:1px solid rgba(201,166,107,.16);
+ border-radius:10px;padding:9px 12px;font-size:12.5px;color:#C4C0B9;background:rgba(255,255,255,.012)}
+.wres a:hover{border-color:#C9A66B;color:#E7D3A8;background:rgba(201,166,107,.08)}
+.recipes{display:grid;gap:10px;margin-top:8px}
+.rc{border:1px solid rgba(201,166,107,.18);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.012)}
+.rc b{color:#E7D3A8;font-size:13px;display:block;margin-bottom:4px}
+.rc ol{margin:6px 0 2px;padding-inline-start:18px}
+.rc li{font-size:12.5px;color:#BEBAB3;margin-bottom:4px}
+.rc a{color:var(--gold2);text-decoration:none;border-bottom:1px dotted rgba(201,166,107,.5)}
+.pcard{margin-top:14px;display:grid;gap:12px;justify-items:center;border:1px solid rgba(201,166,107,.22);
+ border-radius:16px;padding:16px;background:rgba(255,255,255,.015)}
+.pcard-in{text-align:center;line-height:1.9}
+.pcard-in b{display:block;font-size:19px;color:#E7D3A8;font-family:"El Messiri",Tajawal,serif}
+.pcard-in span{font-size:12.5px;color:#BEBAB3;display:block}
+.pcard-in em{font-style:normal;font-size:12px;color:#8C8A85;display:block;unicode-bidi:plaintext}
+.pcard-qr img{width:150px;height:150px;background:#fff;padding:7px;border-radius:10px}
+.pcard-act{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%}
+.pcard-act .btn{width:auto;padding:0 18px}
+/* وضع العرض والتضمين */
+body.present .sh-nav,body.present .tabs,body.present .searchbar,body.present .hero,
+body.present .sh-foot,body.present #recentBar,body.present .favbar,
+body.present .tryex,body.present .rate,body.present .cpres{display:none!important}
+body.present .wrap{max-width:1100px}
+body.present .tool{font-size:1.12em}
+body.embed .sh-nav,body.embed .tabs,body.embed .searchbar,body.embed .hero,
+body.embed .sh-foot,body.embed #recentBar,body.embed .note,body.embed .sh-outro{display:none!important}
+body.embed .grid{grid-template-columns:1fr;margin-top:12px}
+body.embed .tool{display:none}
+body.embed .tool.embtool{display:block}
+body.embed .favbar,body.embed .tryex,body.embed .rate{display:none!important}
+.hbtn{border:1px solid rgba(201,166,107,.26);background:rgba(255,255,255,.015);color:#C9A66B;
+ border-radius:900px;height:34px;padding:0 12px;font-family:inherit;font-size:12px;cursor:pointer;
+ display:inline-flex;align-items:center;gap:5px;transition:.22s}
+.hbtn:hover{border-color:#C9A66B;background:rgba(201,166,107,.11);color:#E7D3A8}
+.hbtn.on{border-color:rgba(201,166,107,.6);background:rgba(201,166,107,.14);color:#E7D3A8}
+.rq{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid rgba(201,166,107,.16);
+ border-radius:10px;padding:9px 12px;font-size:12.5px;color:#C4C0B9;background:rgba(255,255,255,.012)}
+.rq button{border:1px solid rgba(201,166,107,.26);background:rgba(255,255,255,.015);color:#C9A66B;
+ border-radius:900px;padding:3px 11px;font-family:inherit;font-size:11.5px;cursor:pointer}
+.rq button:hover{border-color:#C9A66B;background:rgba(201,166,107,.12)}
+.rq button.voted{border-color:#7BC98A;color:#7BC98A}
+.rq b{color:#E7D3A8;font-variant-numeric:tabular-nums}
+body.viewguide .hero,body.viewguide .tabs,body.viewguide .searchbar,body.viewguide #toolsGrid,
+body.viewguide #favEmpty,body.viewguide #recentBar,
+body.viewcard .hero,body.viewcard .tabs,body.viewcard .searchbar,body.viewcard #toolsGrid,
+body.viewcard #favEmpty,body.viewcard #recentBar{display:none!important}
+@media(max-width:640px){.wiz{padding:12px}.pcard{padding:13px}}
 .sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 6px}
 .scard{border:1px solid rgba(201,166,107,.22);border-radius:14px;background:rgba(255,255,255,.015);
  padding:14px 10px;text-align:center}
@@ -163,11 +217,11 @@ border-radius:10px;padding:11px 14px;font-family:inherit;font-size:13.5px;outlin
 .tab b{font-weight:700}
 .tool h3{padding-left:80px}
 .favbar{position:absolute;top:9px;left:9px;display:flex;gap:6px;z-index:3}
-.shr{width:30px;height:30px;padding:0;border-radius:900px;border:1px solid rgba(201,166,107,.26);
+.shr,.lnk{width:30px;height:30px;padding:0;border-radius:900px;border:1px solid rgba(201,166,107,.26);
  background:rgba(255,255,255,.015);color:#C9A66B;cursor:pointer;display:grid;place-items:center;
  transition:.22s;line-height:1}
-.shr svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.shr:hover{border-color:#C9A66B;background:rgba(201,166,107,.11);color:#E7D3A8}
+.shr svg,.lnk svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.shr:hover,.lnk:hover{border-color:#C9A66B;background:rgba(201,166,107,.11);color:#E7D3A8}
 .shr.done{border-color:#7BC98A;color:#7BC98A}
 .tgt{outline:2px solid rgba(201,166,107,.55);outline-offset:2px}
 .tst{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);background:#E7D3A8;color:#14100A;
@@ -331,6 +385,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
     <a href="/" id="navTools" data-k="/" class="on" title="كل الأدوات">الأدوات</a>
     <a href="#favorites" id="navFav" class="favlink" title="أدواتك المفضلة">★ المفضلة</a>
     <a href="#top" id="navTop" class="favlink" title="الأكثر تفضيلاً بين الزوار">▲ الأكثر تفضيل</a>
+    <a href="#guide" id="navGuide" class="favlink" title="مساعد الاختيار">مساعد</a>
     <a href="#stats" id="navStats" class="favlink" title="إحصاءات الموقع">إحصاءات</a>
     <a href="#privacy" id="navPriv" class="favlink" title="سياسة الخصوصية">سياسة الخصوصية</a>
   </div>
@@ -369,7 +424,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   </div>
   <main class="grid" id="toolsGrid">
 <section class="tool" data-k="qr" data-i="0" data-t="تحويل الرابط إلى رمز QR أي رابط → باركود جاهز للتحميل." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="qr" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="qr" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="qr" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="qr" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="qr" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>١ · تحويل الرابط إلى رمز QR</h3>
   <p class="hint">أي رابط → باركود جاهز للتحميل.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -379,7 +434,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <div class="qr" id="qrBox"></div>
 </section>
 <section class="tool" data-k="wifi" data-i="1" data-t="رمز QR لشبكة Wi‑Fi مثال: يمسحه الضيف فيدخل الشبكة بلا كتابة كلمة المرور." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="wifi" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="wifi" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="wifi" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="wifi" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="wifi" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٢ · رمز QR لشبكة Wi‑Fi</h3>
   <p class="hint">مثال: يمسحه الضيف فيدخل الشبكة بلا كتابة كلمة المرور.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -397,7 +452,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <div class="qr" id="wifiBox"></div>
 </section>
 <section class="tool" data-k="telqr" data-i="2" data-t="رمز QR لرقم هاتف عند المسح يفتح الاتصال بالرقم مباشرة." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="telqr" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="telqr" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="telqr" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="telqr" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="telqr" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٣ · رمز QR لرقم هاتف</h3>
   <p class="hint">عند المسح يفتح الاتصال بالرقم مباشرة.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -406,7 +461,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <div class="qr" id="phoneBox"></div>
 </section>
 <section class="tool" data-k="vcard" data-i="3" data-t="رمز QR لبطاقة جهة اتصال vCard: الاسم والجوال والبريد — تُضاف لجهات الاتصال بمسحة." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="vcard" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="vcard" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="vcard" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="vcard" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="vcard" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٤ · رمز QR لبطاقة جهة اتصال</h3>
   <p class="hint">vCard: الاسم والجوال والبريد — تُضاف لجهات الاتصال بمسحة.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -420,7 +475,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <div class="qr" id="vcardBox"></div>
 </section>
 <section class="tool" data-k="short" data-i="4" data-t="اختصار الروابط تحويل الرابط الطويل الى رابط قصير مختصر" style="position:relative">
-  <div class="favbar"><button class="fav" data-k="short" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="short" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="short" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="short" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="short" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٥ · اختصار الروابط</h3>
   <p class="hint">تحويل الرابط الطويل الى رابط قصير مختصر</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -430,7 +485,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <div class="out" id="shOut"></div>
 </section>
 <section class="tool" data-k="check" data-i="5" data-t="فحص صلاحية الرابط يُفحص من خادم الموقع لا من جهازك، لتجاوز قيود المتصفح." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="check" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="check" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="check" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="check" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="check" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٦ · فحص صلاحية الرابط</h3>
   <p class="hint">يُفحص من خادم الموقع لا من جهازك، لتجاوز قيود المتصفح.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -439,7 +494,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <div class="out" id="chkOut"></div>
 </section>
 <section class="tool" data-k="domain" data-i="6" data-t="استخراج اسم النطاق من رابط يفصل النطاق الأساسي والفرعي والامتداد والمسار." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="domain" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="domain" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="domain" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="domain" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="domain" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٧ · استخراج اسم النطاق من رابط</h3>
   <p class="hint">يفصل النطاق الأساسي والفرعي والامتداد والمسار.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -449,7 +504,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <div class="out" id="domOut"></div>
 </section>
 <section class="tool" data-k="washare" data-i="7" data-t="رابط جاهز للمشاركة عبر واتساب يختصر الرابط أولاً ثم ينشئ رابط مشاركة واتساب مختصراً." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="washare" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="washare" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="washare" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="washare" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="washare" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٨ · رابط جاهز للمشاركة عبر واتساب</h3>
   <p class="hint">يختصر الرابط أولاً ثم ينشئ رابط مشاركة واتساب مختصراً.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -459,7 +514,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <div class="out" id="waShareOut"></div>
 </section>
 <section class="tool" data-k="wachat" data-i="8" data-t="رابط مباشر لمحادثة واتساب يقبل 05… أو 9665… أو +9665…، مع رسالة جاهزة إن أردت." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="wachat" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="wachat" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="wachat" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="wachat" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="wachat" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٩ · رابط مباشر لمحادثة واتساب</h3>
   <p class="hint">يقبل 05… أو 9665… أو +9665…، مع رسالة جاهزة إن أردت.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -469,7 +524,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <div class="out" id="waChatOut"></div>
 </section>
 <section class="tool" data-k="textqr" data-i="9" data-t="رمز QR لنص أو رسالة أي نص قصير → باركود." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="textqr" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="textqr" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="textqr" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="textqr" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="textqr" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>١٠ · رمز QR لنص أو رسالة</h3>
   <p class="hint">أي نص قصير → باركود.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -478,7 +533,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <div class="qr" id="txtBox"></div>
 </section>
 <section class="tool" data-k="hijri" data-i="10" data-t="تحويل التاريخ الهجري إلى ميلادي والعكس تقويم أم القرى — اختر هجرياً أو ميلادياً." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="hijri" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="hijri" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="hijri" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="hijri" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="hijri" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>١١ · تحويل التاريخ الهجري إلى ميلادي والعكس</h3>
   <p class="hint">تقويم أم القرى — اختر هجرياً أو ميلادياً.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -501,7 +556,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <p class="hint" style="margin:8px 0 0">المرجع: تقويم أم القرى (السعودي الرسمي).</p>
 </section>
 <section class="tool" data-k="weekday" data-i="11" data-t="معرفة يوم الأسبوع لأي تاريخ ميلادي أو هجري." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="weekday" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="weekday" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="weekday" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="weekday" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="weekday" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>١٢ · معرفة يوم الأسبوع لأي تاريخ</h3>
   <p class="hint">ميلادي أو هجري.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -519,7 +574,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <div class="out" id="wdOut"></div>
 </section>
 <section class="tool" data-k="diffdates" data-i="12" data-t="حساب الفرق بين تاريخين بالأيام والأسابيع والأشهر والسنوات." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="diffdates" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="diffdates" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="diffdates" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="diffdates" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="diffdates" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>١٣ · حساب الفرق بين تاريخين</h3>
   <p class="hint">بالأيام والأسابيع والأشهر والسنوات.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -529,7 +584,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <div class="out" id="diffOut"></div>
 </section>
 <section class="tool" data-k="adddate" data-i="13" data-t="إضافة أيام أو أشهر إلى تاريخ احسب تاريخاً بعد مدة أو قبلها." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="adddate" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="adddate" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="adddate" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="adddate" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="adddate" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>١٤ · إضافة أيام أو أشهر إلى تاريخ</h3>
   <p class="hint">احسب تاريخاً بعد مدة أو قبلها.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -544,7 +599,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <div class="out" id="adOut"></div>
 </section>
 <section class="tool" data-k="countdown" data-i="14" data-t="عدّ تنازلي لموعد يحدده المستخدم يحدّث نفسه كل ثانية." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="countdown" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="countdown" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="countdown" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="countdown" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="countdown" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>١٥ · عدّ تنازلي لموعد يحدده المستخدم</h3>
   <p class="hint">يحدّث نفسه كل ثانية.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -553,7 +608,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <div class="out" id="cdOut"></div>
 </section>
 <section class="tool" data-k="age" data-i="15" data-t="حساب العمر بالسنوات والأشهر والأيام مع التاريخ الهجري وعدد الأيام." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="age" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="age" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="age" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="age" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="age" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>١٦ · حساب العمر بالسنوات والأشهر والأيام</h3>
   <p class="hint">مع التاريخ الهجري وعدد الأيام.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -562,7 +617,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <div class="out" id="ageOut"></div>
 </section>
 <section class="tool" data-k="worldtime" data-i="16" data-t="الوقت في مدن مختلفة الآن في عدة مدن، محدّث كل ثانية." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="worldtime" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="worldtime" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="worldtime" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="worldtime" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="worldtime" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>١٧ · الوقت في مدن مختلفة</h3>
   <p class="hint">الآن في عدة مدن، محدّث كل ثانية.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -570,7 +625,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <div class="out" id="wtOut"></div>
 </section>
 <section class="tool" data-k="tzconvert" data-i="17" data-t="تحويل الوقت بين المناطق الزمنية أدخل وقتاً في مدينة واعرف مقابله في أخرى." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="tzconvert" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="tzconvert" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="tzconvert" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="tzconvert" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="tzconvert" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>١٨ · تحويل الوقت بين المناطق الزمنية</h3>
   <p class="hint">أدخل وقتاً في مدينة واعرف مقابله في أخرى.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -583,7 +638,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <div class="out" id="tzOut"></div>
 </section>
 <section class="tool" data-k="holidays" data-i="18" data-t="مواعيد العطل والمناسبات الرسمية الأعياد واليوم الوطني والتأسيس — محسوبة للهجري." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="holidays" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="holidays" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="holidays" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="holidays" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="holidays" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>١٩ · مواعيد العطل والمناسبات الرسمية</h3>
   <p class="hint">الأعياد واليوم الوطني والتأسيس — محسوبة للهجري.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -592,7 +647,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <div class="out" id="holOut"></div>
 </section>
 <section class="tool" data-k="tashkeel" data-i="19" data-t="إزالة التشكيل من النص العربي يحذف الفتحة والضمة والكسرة والسكون والتنوين والشدة." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="tashkeel" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="tashkeel" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="tashkeel" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="tashkeel" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="tashkeel" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٢٠ · إزالة التشكيل من النص العربي</h3>
   <p class="hint">يحذف الفتحة والضمة والكسرة والسكون والتنوين والشدة.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -601,7 +656,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="tkOut"></div>
 </section>
 <section class="tool" data-k="spaces" data-i="20" data-t="تصحيح المسافات الزائدة والأسطر الفارغة ينظّف النص من المسافات المكررة والأسطر الفارغة." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="spaces" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="spaces" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="spaces" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="spaces" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="spaces" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٢١ · تصحيح المسافات الزائدة والأسطر الفارغة</h3>
   <p class="hint">ينظّف النص من المسافات المكررة والأسطر الفارغة.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -610,7 +665,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="spOut"></div>
 </section>
 <section class="tool" data-k="case" data-i="21" data-t="تحويل الأحرف اللاتينية إلى كبيرة أو صغيرة يحوّل الأحرف اللاتينية: كبيرة · صغيرة · عنوان." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="case" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="case" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="case" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="case" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="case" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٢٢ · تحويل الأحرف اللاتينية إلى كبيرة أو صغيرة</h3>
   <p class="hint">يحوّل الأحرف اللاتينية: كبيرة · صغيرة · عنوان.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -623,7 +678,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="csOut"></div>
 </section>
 <section class="tool" data-k="compare" data-i="22" data-t="مقارنة نصين وإظهار الاختلافات كلمة بكلمة: المحذوف بالأحمر والمضاف بالأخضر." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="compare" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="compare" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="compare" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="compare" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="compare" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٢٣ · مقارنة نصين وإظهار الاختلافات</h3>
   <p class="hint">كلمة بكلمة: المحذوف بالأحمر والمضاف بالأخضر.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -633,7 +688,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="cmpOut"></div>
 </section>
 <section class="tool" data-k="dedupe" data-i="23" data-t="إزالة الكلمات أو الأسطر المكررة يختار أسطراً أو كلمات ويحذف المكرر مع حفظ الترتيب." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="dedupe" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="dedupe" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="dedupe" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="dedupe" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="dedupe" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٢٤ · إزالة الكلمات أو الأسطر المكررة</h3>
   <p class="hint">يختار أسطراً أو كلمات ويحذف المكرر مع حفظ الترتيب.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -649,7 +704,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="ddOut"></div>
 </section>
 <section class="tool" data-k="numerals" data-i="24" data-t="تحويل الأرقام العربية والهندية عربية-هندية (١٢٣) ↔ لاتينية (123)." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="numerals" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="numerals" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="numerals" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="numerals" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="numerals" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٢٥ · تحويل الأرقام العربية والهندية</h3>
   <p class="hint">عربية-هندية (١٢٣) ↔ لاتينية (123).</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -661,7 +716,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="nmOut"></div>
 </section>
 <section class="tool" data-k="lorem" data-i="25" data-t="إنشاء نص تجريبي للتصميم فقرات عربية جاهزة للتصميم." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="lorem" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="lorem" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="lorem" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="lorem" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="lorem" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٢٦ · إنشاء نص تجريبي للتصميم</h3>
   <p class="hint">فقرات عربية جاهزة للتصميم.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -670,7 +725,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="loOut"></div>
 </section>
 <section class="tool" data-k="imgcompress" data-i="26" data-t="ضغط الصور لتقليل حجمها جودة وصيغة تختارهما، مع مقارنة بالحجم الأصلي." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="imgcompress" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="imgcompress" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="imgcompress" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="imgcompress" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="imgcompress" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٢٧ · ضغط الصور لتقليل حجمها</h3>
   <p class="hint">جودة وصيغة تختارهما، مع مقارنة بالحجم الأصلي.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -685,7 +740,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="icOut"></div>
 </section>
 <section class="tool" data-k="imgresize" data-i="27" data-t="تغيير أبعاد الصورة أدخل العرض والارتفاع المطلوبين." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="imgresize" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="imgresize" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="imgresize" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="imgresize" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="imgresize" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٢٨ · تغيير أبعاد الصورة</h3>
   <p class="hint">أدخل العرض والارتفاع المطلوبين.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -698,7 +753,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="rsOut"></div>
 </section>
 <section class="tool" data-k="imgconvert" data-i="28" data-t="تحويل الصور بين PNG وJPG وWebP يحفظ الشفافية في PNG، ويعطيك الحجم والصيغة الفعلية." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="imgconvert" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="imgconvert" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="imgconvert" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="imgconvert" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="imgconvert" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٢٩ · تحويل الصور بين PNG وJPG وWebP</h3>
   <p class="hint">يحفظ الشفافية في PNG، ويعطيك الحجم والصيغة الفعلية.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -709,7 +764,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="cvOut"></div>
 </section>
 <section class="tool" data-k="imgcrop" data-i="29" data-t="قص الصورة وتدويرها قص مربع من المركز + تدوير ٩٠°." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="imgcrop" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="imgcrop" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="imgcrop" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="imgcrop" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="imgcrop" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٣٠ · قص الصورة وتدويرها</h3>
   <p class="hint">قص مربع من المركز + تدوير ٩٠°.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -722,7 +777,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="crOut"></div>
 </section>
 <section class="tool" data-k="imgtext" data-i="30" data-t="إضافة كتابة على صورة نص عربي يُصغَّر تلقائياً ليناسب عرض الصورة، مع حدّ أسود للوضوح." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="imgtext" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="imgtext" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="imgtext" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="imgtext" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="imgtext" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٣١ · إضافة كتابة على صورة</h3>
   <p class="hint">نص عربي يُصغَّر تلقائياً ليناسب عرض الصورة، مع حدّ أسود للوضوح.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -738,7 +793,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="itOut"></div>
 </section>
 <section class="tool" data-k="imgcolor" data-i="31" data-t="اختيار لون من صورة وعرض رمزه اضغط أي نقطة لتحصل على HEX و RGB، مع نسخ وسجل آخر الألوان." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="imgcolor" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="imgcolor" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="imgcolor" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="imgcolor" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="imgcolor" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٣٢ · اختيار لون من صورة وعرض رمزه</h3>
   <p class="hint">اضغط أي نقطة لتحصل على HEX و RGB، مع نسخ وسجل آخر الألوان.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -748,7 +803,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div id="pcHist" class="out" style="display:flex;gap:6px;flex-wrap:wrap"></div>
 </section>
 <section class="tool" data-k="ogcard" data-i="32" data-t="إنشاء صورة مصغّرة للرابط بطاقة معاينة ١٢٠٠×٦٣٠ باسم الموقع والعنوان." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="ogcard" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="ogcard" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="ogcard" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="ogcard" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="ogcard" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٣٣ · إنشاء صورة مصغّرة للرابط</h3>
   <p class="hint">بطاقة معاينة ١٢٠٠×٦٣٠ باسم الموقع والعنوان.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -759,7 +814,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="ogOut"></div>
 </section>
 <section class="tool" data-k="img2pdf" data-i="33" data-t="تحويل الصور إلى PDF صفحة لكل صورة (A4 أو Letter) — يقبل PNG وJPG وWebP." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="img2pdf" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="img2pdf" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="img2pdf" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="img2pdf" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="img2pdf" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٣٤ · تحويل الصور إلى PDF</h3>
   <p class="hint">صفحة لكل صورة (A4 أو Letter) — يقبل PNG وJPG وWebP.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -774,7 +829,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="ipOut"></div>
 </section>
 <section class="tool" data-k="pdfmerge" data-i="34" data-t="دمج ملفات PDF اختر ملفين أو أكثر بالترتيب." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="pdfmerge" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="pdfmerge" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="pdfmerge" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="pdfmerge" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="pdfmerge" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٣٥ · دمج ملفات PDF</h3>
   <p class="hint">اختر ملفين أو أكثر بالترتيب.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -783,7 +838,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="pmOut"></div>
 </section>
 <section class="tool" data-k="pdfcompress" data-i="35" data-t="ضغط ملف PDF إعادة حفظ بتحسين الكائنات — قد يقل الحجم قليلاً." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="pdfcompress" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="pdfcompress" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="pdfcompress" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="pdfcompress" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="pdfcompress" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٣٦ · ضغط ملف PDF</h3>
   <p class="hint">إعادة حفظ بتحسين الكائنات — قد يقل الحجم قليلاً.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -792,7 +847,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="pcfOut"></div>
 </section>
 <section class="tool" data-k="pctcalc" data-i="36" data-t="حاسبة النسبة المئوية كم يساوي ٪ من رقم؟ والأرقام المتبقية." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="pctcalc" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="pctcalc" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="pctcalc" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="pctcalc" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="pctcalc" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٣٧ · حاسبة النسبة المئوية</h3>
   <p class="hint">كم يساوي ٪ من رقم؟ والأرقام المتبقية.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -802,7 +857,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="pcOut2"></div>
 </section>
 <section class="tool" data-k="discount" data-i="37" data-t="حساب الخصم والسعر بعد الخصم السعر النهائي والمبلغ الموفّر." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="discount" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="discount" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="discount" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="discount" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="discount" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٣٨ · حساب الخصم والسعر بعد الخصم</h3>
   <p class="hint">السعر النهائي والمبلغ الموفّر.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -812,7 +867,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="dcOut"></div>
 </section>
 <section class="tool" data-k="vat" data-i="38" data-t="حساب ضريبة القيمة المضافة إضافة ١٥٪ أو استخراجها من مبلغ يشمل الضريبة." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="vat" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="vat" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="vat" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="vat" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="vat" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٣٩ · حساب ضريبة القيمة المضافة</h3>
   <p class="hint">إضافة ١٥٪ أو استخراجها من مبلغ يشمل الضريبة.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -825,7 +880,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="vtOut"></div>
 </section>
 <section class="tool" data-k="loan" data-i="39" data-t="حاسبة القسط الشهري القسط وإجمالي الفوائد والمدفوعات." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="loan" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="loan" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="loan" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="loan" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="loan" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٤٠ · حاسبة القسط الشهري</h3>
   <p class="hint">القسط وإجمالي الفوائد والمدفوعات.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -836,7 +891,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="lnOut"></div>
 </section>
 <section class="tool" data-k="unitcost" data-i="40" data-t="حساب تكلفة الوحدة أو المنتج أدخل التكاليف فتحصل على تكلفة القطعة وسعر البيع المقترح. الأرقام أمثلة توضيحية." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="unitcost" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="unitcost" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="unitcost" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="unitcost" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="unitcost" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٤١ · حساب تكلفة الوحدة أو المنتج</h3>
   <p class="hint">أدخل التكاليف فتحصل على تكلفة القطعة وسعر البيع المقترح. الأرقام أمثلة توضيحية.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -848,7 +903,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="ucOut"></div>
 </section>
 <section class="tool" data-k="currency" data-i="41" data-t="تحويل العملات أسعار يومية من خدمة مجانية عامة." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="currency" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="currency" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="currency" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="currency" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="currency" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٤٢ · تحويل العملات</h3>
   <p class="hint">أسعار يومية من خدمة مجانية عامة.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -861,7 +916,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="cuOut"></div>
 </section>
 <section class="tool" data-k="units" data-i="42" data-t="تحويل وحدات الطول والوزن والحجم اختر الفئة أولاً (طول · وزن · حجم) ثم حوّل داخل نفس الفئة فقط." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="units" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="units" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="units" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="units" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="units" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٤٣ · تحويل وحدات الطول والوزن والحجم</h3>
   <p class="hint">اختر الفئة أولاً (طول · وزن · حجم) ثم حوّل داخل نفس الفئة فقط.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -880,7 +935,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="unOut"></div>
 </section>
 <section class="tool" data-k="temp" data-i="43" data-t="تحويل درجات الحرارة مئوية · فهرنهايت · كلفن." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="temp" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="temp" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="temp" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="temp" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="temp" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٤٤ · تحويل درجات الحرارة</h3>
   <p class="hint">مئوية · فهرنهايت · كلفن.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -891,7 +946,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="tpOut"></div>
 </section>
 <section class="tool" data-k="fuel" data-i="44" data-t="حساب استهلاك الوقود والتكلفة لترات الرحلة وتكلفتها." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="fuel" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="fuel" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="fuel" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="fuel" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="fuel" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٤٥ · حساب استهلاك الوقود والتكلفة</h3>
   <p class="hint">لترات الرحلة وتكلفتها.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -902,7 +957,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="flOut"></div>
 </section>
 <section class="tool" data-k="calories" data-i="45" data-t="حاسبة السعرات الحرارية اليومية التقديرية تقدير احتياجك اليومي من السعرات حسب الوزن والطول والعمر والجنس ومستوى النشاط." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="calories" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="calories" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="calories" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="calories" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="calories" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٤٦ · حاسبة السعرات الحرارية اليومية التقديرية</h3>
   <p class="hint">تقدير احتياجك اليومي من السعرات حسب الوزن والطول والعمر والجنس ومستوى النشاط.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -919,7 +974,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="clOut"></div>
 </section>
 <section class="tool" data-k="json" data-i="46" data-t="تنسيق JSON والتحقق منه يعرض الأخطاء بالعربية ويُنسّق أو يضغط المخرجات." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="json" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="json" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="json" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="json" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="json" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٤٧ · تنسيق JSON والتحقق منه</h3>
   <p class="hint">يعرض الأخطاء بالعربية ويُنسّق أو يضغط المخرجات.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -933,7 +988,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div id="jsOut" dir="ltr" style="margin-top:8px"></div>
 </section>
 <section class="tool" data-k="jsoncsv" data-i="47" data-t="تحويل JSON إلى CSV مصفوفة كائنات → جدول CSV جاهز لإكسل." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="jsoncsv" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="jsoncsv" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="jsoncsv" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="jsoncsv" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="jsoncsv" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٤٨ · تحويل JSON إلى CSV</h3>
   <p class="hint">مصفوفة كائنات → جدول CSV جاهز لإكسل.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -942,7 +997,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="jcOut" dir="ltr"></div>
 </section>
 <section class="tool" data-k="encode" data-i="48" data-t="ترميز النص وفك ترميزه URL وBase64 — رسائل واضحة عند النص غير الصالح." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="encode" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="encode" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="encode" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="encode" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="encode" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٤٩ · ترميز النص وفك ترميزه</h3>
   <p class="hint">URL وBase64 — رسائل واضحة عند النص غير الصالح.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -960,7 +1015,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="btn ghost" onclick="copyNode('enOut', this)">انسخ الناتج</button>
 </section>
 <section class="tool" data-k="password" data-i="49" data-t="إنشاء كلمة مرور عشوائية طول وأحرف قابلة للضبط." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="password" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="password" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="password" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="password" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="password" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٥٠ · إنشاء كلمة مرور عشوائية</h3>
   <p class="hint">طول وأحرف قابلة للضبط.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -971,7 +1026,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="btn ghost" onclick="copyNode('pw2Out', this)">انسخ كلمة المرور</button>
 </section>
 <section class="tool" data-k="pwstrength" data-i="50" data-t="فحص قوة كلمة المرور محليًا لا تُرسل كلمة المرور لأي جهة." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="pwstrength" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="pwstrength" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="pwstrength" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="pwstrength" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="pwstrength" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٥١ · فحص قوة كلمة المرور محليًا</h3>
   <p class="hint">لا تُرسل كلمة المرور لأي جهة.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -980,7 +1035,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="psOut"></div>
 </section>
 <section class="tool" data-k="colors" data-i="51" data-t="إنشاء رمز لوني وعرض درجاته أفتح وأغمق بسبع درجات، واضغط أي درجة لنسخ كودها." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="colors" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="colors" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="colors" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="colors" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="colors" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٥٢ · إنشاء رمز لوني وعرض درجاته</h3>
   <p class="hint">أفتح وأغمق بسبع درجات، واضغط أي درجة لنسخ كودها.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -989,7 +1044,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="clrOut"></div>
 </section>
 <section class="tool" data-k="fontprev" data-i="52" data-t="معاينة الخطوط والألوان في صفحة تجريبية اختر الخط والنص واللون، ثم انسخ كود التنسيق جاهزاً." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="fontprev" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="fontprev" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="fontprev" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="fontprev" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="fontprev" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٥٣ · معاينة الخطوط والألوان في صفحة تجريبية</h3>
   <p class="hint">اختر الخط والنص واللون، ثم انسخ كود التنسيق جاهزاً.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1019,7 +1074,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="fpOut"></div>
 </section>
 <section class="tool" data-k="imginfo" data-i="53" data-t="فحص حجم الصورة وأبعادها الأبعاد والوزن والصيغة دون رفعها." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="imginfo" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="imginfo" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="imginfo" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="imginfo" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="imginfo" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٥٤ · فحص حجم الصورة وأبعادها</h3>
   <p class="hint">الأبعاد والوزن والصيغة دون رفعها.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1027,7 +1082,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="iiOut"></div>
 </section>
 <section class="tool" data-k="metatags" data-i="54" data-t="إنشاء وسوم Meta أساسية لصفحة ويب عدّاد حروف لكل حقل (٦٠/١٦٠) وزر نسخ للوسوم." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="metatags" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="metatags" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="metatags" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="metatags" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="metatags" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٥٥ · إنشاء وسوم Meta أساسية لصفحة ويب</h3>
   <p class="hint">عدّاد حروف لكل حقل (٦٠/١٦٠) وزر نسخ للوسوم.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1042,7 +1097,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="hint" id="mtWarn" style="margin-top:6px"></div>
 </section>
 <section class="tool" data-k="pagespeed" data-i="55" data-t="اختبار سرعة تحميل صفحة ويب زمن الاستجابة وحجم صفحة HTML، مع تقييم في سطر واحد." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="pagespeed" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="pagespeed" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="pagespeed" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="pagespeed" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="pagespeed" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٥٦ · اختبار سرعة تحميل صفحة ويب</h3>
   <p class="hint">زمن الاستجابة وحجم صفحة HTML، مع تقييم في سطر واحد.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1051,7 +1106,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="pslOut"></div>
 </section>
 <section class="tool" data-k="tasks" data-i="56" data-t="قائمة مهام يومية تُحفظ على الجهاز تُخزَّن في متصفحك وتبقى بعد الإغلاق." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="tasks" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="tasks" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="tasks" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="tasks" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="tasks" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٥٧ · قائمة مهام يومية تُحفظ على الجهاز</h3>
   <p class="hint">تُخزَّن في متصفحك وتبقى بعد الإغلاق.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1067,7 +1122,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   </div>
 </section>
 <section class="tool" data-k="pomodoro" data-i="57" data-t="مؤقّت تركيز بطريقة بومودورو ٢٥ دقيقة عمل · ٥ راحة." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="pomodoro" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="pomodoro" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="pomodoro" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="pomodoro" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="pomodoro" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٥٨ · مؤقّت تركيز بطريقة بومودورو</h3>
   <p class="hint">٢٥ دقيقة عمل · ٥ راحة.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1076,7 +1131,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="pm2Out" style="font-size:26px;text-align:center;font-weight:700"></div>
 </section>
 <section class="tool" data-k="timer" data-i="58" data-t="مؤقّت للعدّ التنازلي أدخل الدقائق ويبدأ العد." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="timer" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="timer" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="timer" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="timer" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="timer" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٥٩ · مؤقّت للعدّ التنازلي</h3>
   <p class="hint">أدخل الدقائق ويبدأ العد.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1087,7 +1142,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="tmOut" style="font-size:26px;text-align:center;font-weight:700"></div>
 </section>
 <section class="tool" data-k="stopwatch" data-i="59" data-t="ساعة إيقاف بدء · إيقاف مؤقت · تصفير." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="stopwatch" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="stopwatch" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="stopwatch" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="stopwatch" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="stopwatch" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٦٠ · ساعة إيقاف</h3>
   <p class="hint">بدء · إيقاف مؤقت · تصفير.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1099,7 +1154,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="swOut" style="font-size:26px;text-align:center;font-weight:700">٠٠:٠٠٫٠</div>
 </section>
 <section class="tool" data-k="weekplan" data-i="60" data-t="مولّد جدول أسبوعي جدول جاهز من الأحد إلى السبت للطباعة." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="weekplan" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="weekplan" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="weekplan" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="weekplan" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="weekplan" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٦١ · مولّد جدول أسبوعي</h3>
   <p class="hint">جدول جاهز من الأحد إلى السبت للطباعة.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1109,7 +1164,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="wpOut"></div>
 </section>
 <section class="tool" data-k="shopping" data-i="61" data-t="منشئ قائمة تسوّق أضف العناصر وأسعارها، ثم اطبع المحدد فقط." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="shopping" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="shopping" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="shopping" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="shopping" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="shopping" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٦٢ · منشئ قائمة تسوّق</h3>
   <p class="hint">أضف العناصر وأسعارها، ثم اطبع المحدد فقط.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1122,7 +1177,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="btn ghost" style="margin-top:8px" onclick="shopPrint()">طباعة المحدد</button>
 </section>
 <section class="tool" data-k="split" data-i="62" data-t="تقسيم فاتورة بين مجموعة أشخاص مع إمكانية تطبيق نسبة خصم على الإجمالي." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="split" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="split" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="split" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="split" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="split" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٦٣ · تقسيم فاتورة بين مجموعة أشخاص</h3>
   <p class="hint">مع إمكانية تطبيق نسبة خصم على الإجمالي.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1135,7 +1190,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="spBOut"></div>
 </section>
 <section class="tool" data-k="wheel" data-i="63" data-t="عجلة أسماء أو خيارات عشوائية اكتب كل خيار في سطر مستقل — مثال: محمد خالد احمد" style="position:relative">
-  <div class="favbar"><button class="fav" data-k="wheel" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="wheel" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="wheel" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="wheel" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="wheel" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٦٤ · عجلة أسماء أو خيارات عشوائية</h3>
   <p class="hint">اكتب كل خيار في سطر مستقل — مثال:<br>محمد<br>خالد<br>احمد</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1144,7 +1199,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="whOut" style="font-size:20px;text-align:center;font-weight:700"></div>
 </section>
 <section class="tool" data-k="notes" data-i="64" data-t="تدوين ملاحظات سريعة تُحفظ محليًا ملاحظة واحدة طويلة تُحفظ تلقائياً." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="notes" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="notes" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="notes" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="notes" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="notes" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٦٥ · تدوين ملاحظات سريعة تُحفظ محليًا</h3>
   <p class="hint">ملاحظة واحدة طويلة تُحفظ تلقائياً.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1153,7 +1208,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="ntOut"></div>
 </section>
 <section class="tool" data-k="vatsa" data-i="65" data-t="حاسبة ضريبة القيمة المضافة بالسعودية ١٥٪ مع تفصيل الفاتورة." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="vatsa" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="vatsa" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="vatsa" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="vatsa" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="vatsa" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٦٦ · حاسبة ضريبة القيمة المضافة بالسعودية</h3>
   <p class="hint">١٥٪ مع تفصيل الفاتورة.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1162,7 +1217,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="vsOut"></div>
 </section>
 <section class="tool" data-k="salary" data-i="66" data-t="حاسبة تحويل الراتب من شهري إلى سنوي شهري ↔ سنوي مع البدلات." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="salary" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="salary" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="salary" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="salary" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="salary" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٦٧ · حاسبة تحويل الراتب من شهري إلى سنوي</h3>
   <p class="hint">شهري ↔ سنوي مع البدلات.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1172,7 +1227,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="sl2Out"></div>
 </section>
 <section class="tool" data-k="gratuity" data-i="67" data-t="حاسبة مكافأة نهاية الخدمة التقديرية نظام العمل السعودي: نصف شهر لأول ٥ سنوات ثم شهر." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="gratuity" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="gratuity" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="gratuity" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="gratuity" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="gratuity" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٦٨ · حاسبة مكافأة نهاية الخدمة التقديرية</h3>
   <p class="hint">نظام العمل السعودي: نصف شهر لأول ٥ سنوات ثم شهر.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1184,7 +1239,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="grOut"></div>
 </section>
 <section class="tool" data-k="service" data-i="68" data-t="حاسبة إجازة أو مدة خدمة بين تاريخين سنوات وأشهر وأيام خدمة." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="service" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="service" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="service" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="service" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="service" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٦٩ · حاسبة إجازة أو مدة خدمة بين تاريخين</h3>
   <p class="hint">سنوات وأشهر وأيام خدمة.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1194,7 +1249,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="svOut"></div>
 </section>
 <section class="tool" data-k="prayer" data-i="69" data-t="معرفة أوقات الصلاة حسب المدينة " style="position:relative">
-  <div class="favbar"><button class="fav" data-k="prayer" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="prayer" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="prayer" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="prayer" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="prayer" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٧٠ · معرفة أوقات الصلاة حسب المدينة</h3>
   <button class="tryex" type="button">↺ جرّب مثال</button>
   <label>المدينة</label>
@@ -1207,7 +1262,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="prOut"></div>
 </section>
 <section class="tool" data-k="hijrimethod" data-i="70" data-t="محوّل هجري/ميلادي مع اختيار طريقة الحساب أم القرى أو التقويم الإسلامي المدني." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="hijrimethod" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="hijrimethod" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="hijrimethod" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="hijrimethod" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="hijrimethod" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٧١ · محوّل هجري/ميلادي مع اختيار طريقة الحساب</h3>
   <p class="hint">أم القرى أو التقويم الإسلامي المدني.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1227,7 +1282,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="hmOut"></div>
 </section>
 <section class="tool" data-k="tripcost" data-i="71" data-t="حاسبة تكلفة مشوار حسب المسافة واستهلاك السيارة وقود + رسوم إن وجدت." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="tripcost" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="tripcost" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="tripcost" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="tripcost" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="tripcost" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٧٢ · حاسبة تكلفة مشوار حسب المسافة واستهلاك السيارة</h3>
   <p class="hint">وقود + رسوم إن وجدت.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1239,7 +1294,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="tcOut"></div>
 </section>
 <section class="tool" data-k="ramadan" data-i="72" data-t="قائمة تجهيزات رمضان أو العيد أضف بنودك، أشّر ما تريد طباعته، ثم اطبع المحدد فقط." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="ramadan" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="ramadan" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="ramadan" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="ramadan" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="ramadan" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٧٣ · قائمة تجهيزات رمضان أو العيد</h3>
   <p class="hint">أضف بنودك، أشّر ما تريد طباعته، ثم اطبع المحدد فقط.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1259,7 +1314,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="rmCount" style="margin-top:6px"></div>
 </section>
 <section class="tool" data-k="reminders" data-i="73" data-t="تذكير بمواعيد المناسبات مواعيد تُحفظ على جهازك مع العدّ المتبقي." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="reminders" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="reminders" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="reminders" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="reminders" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="reminders" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٧٤ · تذكير بمواعيد المناسبات</h3>
   <p class="hint">مواعيد تُحفظ على جهازك مع العدّ المتبقي.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1272,7 +1327,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="btn ghost" style="margin-top:8px" onclick="printRem()">طباعة المواعيد</button>
 </section>
 <section class="tool" data-k="flashcards" data-i="74" data-t="بطاقات مراجعة تعليمية أضف سؤالاً وجواباً وراجعها." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="flashcards" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="flashcards" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="flashcards" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="flashcards" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="flashcards" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٧٥ · بطاقات مراجعة تعليمية</h3>
   <p class="hint">أضف سؤالاً وجواباً وراجعها.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1285,7 +1340,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="fcOut"></div>
 </section>
 <section class="tool" data-k="quizmaker" data-i="75" data-t="اختبار سريع بأسئلة اختيار من متعدد أضف السؤال والخيارات وحدد الصحيح." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="quizmaker" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="quizmaker" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="quizmaker" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="quizmaker" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="quizmaker" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٧٦ · اختبار سريع بأسئلة اختيار من متعدد</h3>
   <p class="hint">أضف السؤال والخيارات وحدد الصحيح.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1300,7 +1355,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="qzOut"></div>
 </section>
 <section class="tool" data-k="randword" data-i="76" data-t="مولّد كلمات عشوائية لتعلّم لغة كلمة إنجليزية ومعناها العربي." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="randword" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="randword" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="randword" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="randword" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="randword" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٧٧ · مولّد كلمات عشوائية لتعلّم لغة</h3>
   <p class="hint">كلمة إنجليزية ومعناها العربي.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1308,7 +1363,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="rwOut" style="font-size:18px"></div>
 </section>
 <section class="tool" data-k="glossary" data-i="77" data-t="قاموس مصطلحات شخصي أضف مصطلحاً وتعريفه، وابحث فيه، واطبع ما تريد." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="glossary" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="glossary" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="glossary" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="glossary" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="glossary" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٧٨ · قاموس مصطلحات شخصي</h3>
   <p class="hint">أضف مصطلحاً وتعريفه، وابحث فيه، واطبع ما تريد.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1326,7 +1381,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   </div>
 </section>
 <section class="tool" data-k="mathtrain" data-i="78" data-t="أداة تدريب على جدول الضرب أسئلة متتالية مع نتيجة فورية." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="mathtrain" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="mathtrain" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="mathtrain" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="mathtrain" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="mathtrain" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٧٩ · أداة تدريب على جدول الضرب</h3>
   <p class="hint">أسئلة متتالية مع نتيجة فورية.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1334,7 +1389,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="mtzOut"></div>
 </section>
 <section class="tool" data-k="studytimer" data-i="79" data-t="مؤقّت جلسة مذاكرة ٤٥ دقيقة مذاكرة ثم ١٠ راحة." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="studytimer" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="studytimer" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="studytimer" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="studytimer" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="studytimer" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٨٠ · مؤقّت جلسة مذاكرة</h3>
   <p class="hint">٤٥ دقيقة مذاكرة ثم ١٠ راحة.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1343,7 +1398,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="stOut" style="font-size:26px;text-align:center;font-weight:700"></div>
 </section>
 <section class="tool" data-k="studyplan" data-i="80" data-t="منشئ جدول مذاكرة قبل الاختبارات يوزّع المواد على الأيام المتبقية." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="studyplan" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="studyplan" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="studyplan" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="studyplan" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="studyplan" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٨١ · منشئ جدول مذاكرة قبل الاختبارات</h3>
   <p class="hint">يوزّع المواد على الأيام المتبقية.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1353,7 +1408,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="spPlanOut"></div>
 </section>
 <section class="tool" data-k="numwords" data-i="81" data-t="تحويل الأرقام إلى كلمات عربية حتى الملايين، مع الكسور." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="numwords" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="numwords" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="numwords" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="numwords" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="numwords" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٨٢ · تحويل الأرقام إلى كلمات عربية</h3>
   <p class="hint">حتى الملايين، مع الكسور.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1362,7 +1417,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="nwOut"></div>
 </section>
 <section class="tool" data-k="typing" data-i="82" data-t="تدريب على الكتابة السريعة ٦٠ ثانية: الكلمات في الدقيقة." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="typing" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="typing" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="typing" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="typing" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="typing" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٨٣ · تدريب على الكتابة السريعة</h3>
   <p class="hint">٦٠ ثانية: الكلمات في الدقيقة.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1370,7 +1425,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="tp2Out"></div>
 </section>
 <section class="tool" data-k="vocab" data-i="83" data-t="قائمة مفردات يومية قابلة للحفظ أضف مفرداتك وراجعها لاحقاً." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="vocab" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="vocab" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="vocab" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="vocab" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="vocab" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٨٤ · قائمة مفردات يومية قابلة للحفظ</h3>
   <p class="hint">أضف مفرداتك وراجعها لاحقاً.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1382,7 +1437,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="vbOut"></div>
 </section>
 <section class="tool" data-k="mealplan" data-i="84" data-t="مخطّط وجبات أسبوعي جدول فارغ جاهز للتعبئة والطباعة." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="mealplan" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="mealplan" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="mealplan" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="mealplan" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="mealplan" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٨٥ · مخطّط وجبات أسبوعي</h3>
   <p class="hint">جدول فارغ جاهز للتعبئة والطباعة.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1390,7 +1445,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="mpOut"></div>
 </section>
 <section class="tool" data-k="water" data-i="85" data-t="قائمة شرب ماء مع تذكيرات أهدافك اليومية وتقدّمك محفوظ." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="water" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="water" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="water" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="water" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="water" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٨٦ · قائمة شرب ماء مع تذكيرات</h3>
   <p class="hint">أهدافك اليومية وتقدّمك محفوظ.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1400,7 +1455,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="wcOut"></div>
 </section>
 <section class="tool" data-k="precheck" data-i="86" data-t="قائمة فحص قبل السفر أشّر على ما أنجزته." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="precheck" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="precheck" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="precheck" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="precheck" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="precheck" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٨٧ · قائمة فحص قبل السفر</h3>
   <p class="hint">أشّر على ما أنجزته.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1408,7 +1463,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="pcListOut"></div>
 </section>
 <section class="tool" data-k="gifts" data-i="87" data-t="مولّد أفكار هدايا حسب المناسبة والميزانية اقتراحات حسب النطاق السعري." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="gifts" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="gifts" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="gifts" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="gifts" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="gifts" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٨٨ · مولّد أفكار هدايا حسب المناسبة والميزانية</h3>
   <p class="hint">اقتراحات حسب النطاق السعري.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1419,7 +1474,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="gfOut"></div>
 </section>
 <section class="tool" data-k="poll" data-i="88" data-t="أداة تصويت بسيطة بين خيارات الأصوات تُحفظ على جهازك." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="poll" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="poll" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="poll" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="poll" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="poll" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٨٩ · أداة تصويت بسيطة بين خيارات</h3>
   <p class="hint">الأصوات تُحفظ على جهازك.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1428,7 +1483,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="plOut"></div>
 </section>
 <section class="tool" data-k="dailyinfo" data-i="89" data-t="معلومة أو سؤال اليوم مع سجل معلومة جديدة يومياً وسجل لما قرأته." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="dailyinfo" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="dailyinfo" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="dailyinfo" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="dailyinfo" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="dailyinfo" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٩٠ · معلومة أو سؤال اليوم مع سجل</h3>
   <p class="hint">معلومة جديدة يومياً وسجل لما قرأته.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1436,7 +1491,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="diOut"></div>
 </section>
 <section class="tool" data-k="filecrypt" data-i="90" data-t="تشفير ملف بكلمة مرور وفكّه AES-256-GCM في المتصفح — الملف لا يغادر جهازك." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="filecrypt" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="filecrypt" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="filecrypt" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="filecrypt" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="filecrypt" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٩١ · تشفير ملف بكلمة مرور وفكّه</h3>
   <p class="hint">AES-256-GCM في المتصفح — الملف لا يغادر جهازك.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1449,7 +1504,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="fcvOut"></div>
 </section>
 <section class="tool" data-k="keysign" data-i="91" data-t="توليد مفاتيح وتوقيع نص والتحقق منه RSA-2048 أو ECDSA P-256 داخل المتصفح." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="keysign" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="keysign" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="keysign" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="keysign" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="keysign" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٩٢ · توليد مفاتيح وتوقيع نص والتحقق منه</h3>
   <p class="hint">RSA-2048 أو ECDSA P-256 داخل المتصفح.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1468,7 +1523,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="ksVerOut"></div>
 </section>
 <section class="tool" data-k="dnsmail" data-i="92" data-t="فحص حماية بريد النطاق SPF و DMARC هل يمكن انتحال بريدك باسم نطاقك؟" style="position:relative">
-  <div class="favbar"><button class="fav" data-k="dnsmail" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="dnsmail" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="dnsmail" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="dnsmail" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="dnsmail" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٩٣ · فحص حماية بريد النطاق SPF و DMARC</h3>
   <p class="hint">هل يمكن انتحال بريدك باسم نطاقك؟</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1477,7 +1532,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="dmOut"></div>
 </section>
 <section class="tool" data-k="typosquat" data-i="93" data-t="كاشف النطاقات المشابهة لعلامتك يولّد النطاقات التي قد يستخدمها المحتالون." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="typosquat" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="typosquat" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="typosquat" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="typosquat" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="typosquat" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٩٤ · كاشف النطاقات المشابهة لعلامتك</h3>
   <p class="hint">يولّد النطاقات التي قد يستخدمها المحتالون.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1486,7 +1541,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="tsOut"></div>
 </section>
 <section class="tool" data-k="fingerprint" data-i="94" data-t="بصمة متصفحك: ماذا تعرف المواقع عنك توعية خصوصية — كل الحساب داخل جهازك." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="fingerprint" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="fingerprint" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="fingerprint" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="fingerprint" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="fingerprint" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٩٥ · بصمة متصفحك: ماذا تعرف المواقع عنك</h3>
   <p class="hint">توعية خصوصية — كل الحساب داخل جهازك.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1494,7 +1549,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="fpOut2"></div>
 </section>
 <section class="tool" data-k="privacygen" data-i="95" data-t="منشئ سياسة خصوصية جاهزة لموقعك تعبّئ بياناتك وتحصل على نص قابل للصق والطباعة." style="position:relative">
-  <div class="favbar"><button class="fav" data-k="privacygen" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="privacygen" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button></div>
+  <div class="favbar"><button class="fav" data-k="privacygen" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="privacygen" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="privacygen" aria-label="نسخ رابط الإعدادات" title="انسخ رابطاً يحمل مدخلاتك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٩٦ · منشئ سياسة خصوصية جاهزة لموقعك</h3>
   <p class="hint">تعبّئ بياناتك وتحصل على نص قابل للصق والطباعة.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
@@ -1520,6 +1575,97 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
     <button class="btn" onclick="pvPrint()">طباعة</button>
   </div>
 </section>
+  </main>
+  <main class="pp" id="guidePage" hidden>
+    <h1>مساعد الاختيار</h1>
+    <p class="pp-lead">٩٦ أداة كثيرة — أجب عن سؤالين ونوصلك للأداة المناسبة، أو ابدأ بوصفة جاهزة.</p>
+
+    <h2>ماذا أحتاج؟</h2>
+    <div class="wiz">
+      <div class="wrow">
+        <label>مجالك</label>
+        <select id="wizField">
+          <option value="shop">متجر أو مشروع صغير</option>
+          <option value="food">مطعم أو كافيه</option>
+          <option value="edu">تعليم أو تدريب</option>
+          <option value="personal">استخدام شخصي</option>
+        </select>
+      </div>
+      <div class="wrow">
+        <label>ماذا تريد أن تفعل الآن؟</label>
+        <select id="wizTask">
+          <option value="qr">أصنع رمز QR</option>
+          <option value="calc">أحسب سعراً أو خصماً</option>
+          <option value="date">أتعامل مع تواريخ</option>
+          <option value="file">أعالج ملفاً (صور/PDF)</option>
+          <option value="text">أنظّف نصاً</option>
+          <option value="security">أحمي شيئاً أو أفحصه</option>
+        </select>
+      </div>
+      <button class="btn" type="button" id="wizGo">اقترح لي أدوات</button>
+      <div class="wres" id="wizRes"></div>
+    </div>
+
+    <h2>وصفات جاهزة</h2>
+    <div class="recipes" id="recipes"></div>
+
+    <h2>حزمة أدوات لنشاطك</h2>
+    <p class="pp-lead">اختر نوع نشاطك، واحصل على رابط جاهز يجمع الأدوات التي يحتاجها — أرسله لعميلك أو ضعه في بايو حسابك.</p>
+    <div class="wiz">
+      <div class="wrow">
+        <label>نوع النشاط</label>
+        <select id="bizType">
+          <option value="rest">مطعم / كافيه</option>
+          <option value="real">عقاري</option>
+          <option value="edu">تعليم / تدريب</option>
+          <option value="shop">متجر إلكتروني</option>
+          <option value="free">مستقل / خدمة</option>
+        </select>
+      </div>
+      <button class="btn" type="button" id="bizGo">كوّن الحزمة</button>
+      <div class="wres" id="bizRes"></div>
+    </div>
+
+    <h2>ضمّن أداة في موقعك</h2>
+    <p class="pp-lead">اختر أداة وانسخ كود التضمين — تعمل داخل موقعك أو متجرك مباشرة.</p>
+    <div class="wiz">
+      <div class="wrow">
+        <label>الأداة</label>
+        <select id="embTool"></select>
+      </div>
+      <button class="btn" type="button" id="embGo">أنشئ كود التضمين</button>
+      <div class="wres" id="embRes"></div>
+    </div>
+
+    <h2>اطلب أداة جديدة</h2>
+    <p class="pp-lead">صوّت للأداة التي تحتاجها — الأكثر طلباً أضيفه أولاً.</p>
+    <div class="wres" id="reqList"></div>
+
+    <h2>بطاقتك الرقمية</h2>
+    <p class="pp-lead">أنشئ بطاقة أعمال فورية مع QR وملف vCard — بلا حساب، وكل شيء داخل متصفحك.</p>
+    <p><a class="btn ghost" href="#card" style="display:inline-flex;width:auto;padding:0 18px">افتح منشئ البطاقة</a></p>
+  </main>
+
+  <main class="pp" id="cardPage" hidden>
+    <h1>بطاقة أعمال رقمية</h1>
+    <p class="pp-lead">اكتب بياناتك — تُنشأ البطاقة ورمز QR وملف vCard فوراً، ولا يخرج شيء من جهازك.</p>
+    <div class="wiz">
+      <div class="wrow"><label>الاسم</label><input id="bcName" placeholder="مثال: عبدالله آل عادي"></div>
+      <div class="wrow"><label>المسمى أو النشاط</label><input id="bcRole" placeholder="مثال: تصميم مواقع ومتاجر"></div>
+      <div class="wrow"><label>الجوال</label><input id="bcPhone" placeholder="مثال: 0556677188" inputmode="tel"></div>
+      <div class="wrow"><label>البريد (اختياري)</label><input id="bcMail" placeholder="مثال: name@example.com"></div>
+      <div class="wrow"><label>الموقع أو الحساب (اختياري)</label><input id="bcSite" placeholder="مثال: https://example.com"></div>
+      <button class="btn" type="button" id="bcGo">أنشئ البطاقة</button>
+    </div>
+    <div id="bcOut" class="pcard" hidden>
+      <div class="pcard-in" id="bcCard"></div>
+      <div class="pcard-qr" id="bcQr"></div>
+      <div class="pcard-act">
+        <button class="btn" type="button" id="bcVcf">تحميل vCard</button>
+        <button class="btn ghost" type="button" id="bcCopy">نسخ رابط البطاقة</button>
+      </div>
+      <p class="pp-lead" style="font-size:11px;color:#6E6C67;margin-top:8px">الرابط يحمل بياناتك داخل عنوان الصفحة فقط — لا يُخزَّن على أي خادم.</p>
+    </div>
   </main>
   <main class="pp" id="statsPage" hidden>
     <h1>إحصاءات الموقع</h1>
@@ -4401,6 +4547,330 @@ function pvPrint(){
   window.addEventListener('storage',function(e){ if(e.key===KEY){ paint(); apply(); } });
   paint(); apply();
 })();
+
+/* ---------- مساعد الاختيار + بطاقة الأعمال ---------- */
+(function(){
+  const A=function(v){ return String(v).replace(/[0-9]/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); };
+  const cards=[...document.querySelectorAll('.tool')];
+  const byKey={}; cards.forEach(function(c){ byKey[c.dataset.k]=c; });
+  const title=function(k){ const c=byKey[k]; return c? c.querySelector('h3').innerText.replace(/^[٠-٩0-9]+\s*·\s*/,'') : k; };
+  function link(k){ return location.origin+'/?t='+encodeURIComponent(k); }
+  function listHTML(keys){
+    const uniq=[...new Set(keys)].filter(function(k){ return byKey[k]; });
+    return uniq.map(function(k){
+      return '<a href="?t='+encodeURIComponent(k)+'"><span>'+title(k)+'</span><span>→</span></a>';
+    }).join('');
+  }
+
+
+  /* ---- رابط الإعدادات (مدخلات داخل الرابط) ---- */
+  const b64e=function(str){ return btoa(unescape(encodeURIComponent(str))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); };
+  const b64d=function(str){ return decodeURIComponent(escape(atob(str.replace(/-/g,'+').replace(/_/g,'/')))); };
+  function grabInputs(card){
+    const o={};
+    [...card.querySelectorAll('input,textarea,select')].forEach(function(el){
+      if(!el.id || el.type==='file') return;
+      if(el.type==='checkbox'||el.type==='radio') o[el.id]=el.checked?1:0;
+      else o[el.id]=el.value;
+    });
+    return o;
+  }
+  function setInputs(card,obj){
+    Object.keys(obj).forEach(function(id){
+      const el=card.querySelector('#'+CSS.escape(id)); if(!el) return;
+      if(el.type==='checkbox'||el.type==='radio') el.checked=!!obj[id];
+      else el.value=obj[id];
+      el.dispatchEvent(new Event('input',{bubbles:true}));
+      el.dispatchEvent(new Event('change',{bubbles:true}));
+    });
+  }
+  const lnks=[...document.querySelectorAll('.lnk')];
+  lnks.forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault(); e.stopPropagation();
+      const card=b.closest('.tool'); const k=card.dataset.k;
+      const url=location.origin+'/?t='+encodeURIComponent(k)+'&s='+b64e(JSON.stringify(grabInputs(card)));
+      const done=function(){ toast('نُسخ رابط الإعدادات ✓'); };
+      if(typeof copyPlain==='function') copyPlain(url,done); else navigator.clipboard.writeText(url).then(done);
+    });
+  });
+  /* استعادة الإعدادات عند فتح رابط يحمل s= */
+  (function(){
+    const m=/(?:\?|&)s=([A-Za-z0-9\-_]+)/.exec(location.search);
+    const t=/(?:\?|&)t=([^&#]+)/.exec(location.search);
+    if(!m || !t) return;
+    const card=cards.filter(function(c){ return c.dataset.k===decodeURIComponent(t[1]); })[0];
+    if(!card) return;
+    try{
+      setInputs(card, JSON.parse(b64d(m[1])));
+      const btn=[...card.querySelectorAll('button.btn')].filter(function(x){ return !x.classList.contains('ghost'); })[0];
+      if(btn) setTimeout(function(){ btn.click(); }, 260);
+    }catch(e){}
+  })();
+  /* ---- معاينة حيّة أثناء الكتابة ---- */
+  const NET=['short','check','pagespeed','spf','dnsmail','currency','prayer','domain','typosquat','nslookup'];
+  cards.forEach(function(card){
+    const k=card.dataset.k;
+    if(NET.indexOf(k)>-1) return;
+    if(card.querySelector('input[type=file]')) return;
+    const btn=[...card.querySelectorAll('button.btn')].filter(function(x){ return !x.classList.contains('ghost'); })[0];
+    if(!btn) return;
+    let t=null;
+    card.addEventListener('input',function(e){
+      if(!e.target.matches('input,textarea,select')) return;
+      if(e.target.type==='file') return;
+      clearTimeout(t);
+      t=setTimeout(function(){ btn.click(); }, 650);
+    });
+    card.addEventListener('change',function(e){
+      if(!e.target.matches('select')) return;
+      clearTimeout(t); t=setTimeout(function(){ btn.click(); }, 250);
+    });
+  });
+  /* ---- وضع التضمين ---- */
+  (function(){
+    const em=/(?:\?|&)embed=1/.test(location.search);
+    const t=/(?:\?|&)t=([^&#]+)/.exec(location.search);
+    if(!em || !t) return;
+    const card=cards.filter(function(c){ return c.dataset.k===decodeURIComponent(t[1]); })[0];
+    if(!card) return;
+    document.body.classList.add('embed');
+    card.classList.add('embtool');
+  })();
+
+  /* ---- الصفحات ---- */
+  const guide=document.getElementById('guidePage'), card=document.getElementById('cardPage');
+  function show(name){
+    const onG=name==='guide', onC=name==='card';
+    if(guide) guide.hidden=!onG;
+    if(card) card.hidden=!onC;
+    document.body.classList.toggle('viewguide', onG);
+    document.body.classList.toggle('viewcard', onC);
+    if(onG||onC){ window.scrollTo(0,0); }
+    document.querySelectorAll('.sh-links a').forEach(function(a){ a.classList.remove('on'); });
+    const act=document.getElementById(onG? 'navGuide' : (onC? 'navGuide':'navTools'));
+    if(act && (onG||onC)) act.classList.add('on');
+  }
+  function route(){
+    const h=location.hash;
+    if(h==='#guide'){ show('guide'); }
+    else if(h==='#card'){ show('card'); }
+    else if(h!=='#privacy' && h!=='#stats'){ show(''); document.querySelectorAll('.sh-links a').forEach(function(a){a.classList.remove('on');});
+      const t=document.getElementById('navTools'); if(t) t.classList.add('on'); }
+  }
+  const navGuide=document.getElementById('navGuide');
+  if(navGuide){ navGuide.style.display='inline-flex'; navGuide.addEventListener('click',function(e){ e.preventDefault(); location.hash='guide'; }); }
+  window.addEventListener('hashchange',route);
+  if(location.hash==='#guide'||location.hash==='#card') route();
+
+  /* ---- المعالج ---- */
+  const TASK={
+    qr:['qr','textqr','wifi','telqr','vcard','washare'],
+    calc:['pctcalc','discount','vat','unitcost','loan','salary','gratuity','split'],
+    date:['hijri','diffdates','adddate','age','weekday','countdown'],
+    file:['imgcompress','imgconvert','imgresize','img2pdf','pdfmerge','pdfcompress','imgcrop'],
+    text:['spaces','tashkeel','dedupe','compare','case','numerals'],
+    security:['password','pwstrength','filecrypt','keysign','dnsmail','typosquat','fingerprint','privacygen']
+  };
+  const FIELD={
+    shop:['discount','unitcost','imgcompress','qr','short','ogcard'],
+    food:['qr','wachat','imgcompress','discount','split'],
+    edu:['studyplan','flashcards','quizmaker','mathtrain','numwords'],
+    personal:['age','hijri','units','weather','tasks']
+  };
+  const go=document.getElementById('wizGo');
+  if(go) go.addEventListener('click',function(){
+    const t=document.getElementById('wizTask').value;
+    const f=document.getElementById('wizField').value;
+    const keys=(TASK[t]||[]).concat(FIELD[f]||[]);
+    document.getElementById('wizRes').innerHTML=listHTML(keys);
+  });
+
+  /* ---- الوصفات ---- */
+  const RECIPES=[
+    {t:'متجر جديد في خمس خطوات', s:[['short','اختصر رابط المتجر'],['qr','حوّل الرابط إلى QR للمطبوعات'],['discount','احسب سعر ما بعد الخصم'],['imgcompress','اضغط صور المنتجات'],['ogcard','اصنع صورة مصغّرة للرابط']]},
+    {t:'مطعم أو كافيه', s:[['qr','QR لقائمة الطعام'],['wachat','رابط مباشر لمحادثة واتساب'],['imgconvert','حوّل صور القائمة إلى WebP أخف'],['split','اقسم الفاتورة بين الضيوف']]},
+    {t:'معلّم أو مدرب', s:[['studyplan','جدول مذاكرة قبل الاختبارات'],['flashcards','بطاقات مراجعة'],['quizmaker','اختبار سريع'],['mathtrain','تدريب جدول الضرب'],['numwords','الأرقام إلى كلمات']]},
+    {t:'استخدام شخصي سريع', s:[['age','احسب عمرك بدقة'],['hijri','التاريخ الهجري والميلادي'],['units','تحويل الوحدات'],['password','كلمة مرور قوية']]}
+  ];
+  const rec=document.getElementById('recipes');
+  if(rec) rec.innerHTML=RECIPES.map(function(r){
+    return '<div class="rc"><b>'+r.t+'</b><ol>'+r.s.map(function(st){
+      return '<li><a href="?t='+encodeURIComponent(st[0])+'">'+st[1]+'</a></li>';
+    }).join('')+'</ol></div>';
+  }).join('');
+
+  /* ---- حزمة النشاط ---- */
+  const BIZ={
+    rest:['qr','wachat','imgconvert','split','discount','vcard'],
+    real:['qr','imgcompress','pdfmerge','loan','metatags','vcard'],
+    edu:['studyplan','flashcards','quizmaker','numwords','mathtrain','vcard'],
+    shop:['short','qr','discount','imgcompress','ogcard','vcard'],
+    free:['vcard','qr','short','invoice','metatags']
+  };
+  const bizGo=document.getElementById('bizGo');
+  function renderBiz(type){
+    const keys=BIZ[type]||BIZ.free;
+    const url=location.origin+'/?g='+type;
+    document.getElementById('bizRes').innerHTML=listHTML(keys)+
+      '<a href="#" id="bizCopy" style="justify-content:center;border-style:dashed">نسخ رابط الحزمة</a>';
+    const cp=document.getElementById('bizCopy');
+    if(cp) cp.addEventListener('click',function(e){
+      e.preventDefault();
+      const done=function(){ if(typeof toast==='function') toast('نُسخ رابط الحزمة ✓'); };
+      if(typeof copyPlain==='function') copyPlain(url,done); else navigator.clipboard.writeText(url).then(done);
+    });
+  }
+  if(bizGo) bizGo.addEventListener('click',function(){ renderBiz(document.getElementById('bizType').value); });
+  const gm=/(?:\?|&)g=([a-z]+)/.exec(location.search);
+  if(gm && document.getElementById('wizRes')){ renderBiz(gm[1]); }
+
+  /* ---- بطاقة الأعمال ---- */
+  const bcGo=document.getElementById('bcGo');
+  function vcard(d){
+    const lines=['BEGIN:VCARD','VERSION:3.0','N:'+d.name+';;;;','FN:'+d.name];
+    if(d.role) lines.push('TITLE:'+d.role);
+    if(d.phone) lines.push('TEL;TYPE=CELL:'+d.phone);
+    if(d.mail) lines.push('EMAIL:'+d.mail);
+    if(d.site) lines.push('URL:'+d.site);
+    lines.push('END:VCARD');
+    return lines.join('\r\n');
+  }
+  function b64u(str){ return btoa(unescape(encodeURIComponent(str))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+  function unb64u(str){ return decodeURIComponent(escape(atob(str.replace(/-/g,'+').replace(/_/g,'/')))); }
+  function makeCard(){
+    const d={name:document.getElementById('bcName').value.trim(), role:document.getElementById('bcRole').value.trim(),
+             phone:document.getElementById('bcPhone').value.trim(), mail:document.getElementById('bcMail').value.trim(),
+             site:document.getElementById('bcSite').value.trim()};
+    if(!d.name){ if(typeof toast==='function') toast('اكتب الاسم أولاً'); return; }
+    const vc=vcard(d);
+    document.getElementById('bcCard').innerHTML='<b>'+d.name+'</b>'+(d.role? '<span>'+d.role+'</span>':'')+
+      (d.phone? '<em dir="ltr">'+d.phone+'</em>':'')+(d.mail? '<em dir="ltr">'+d.mail+'</em>':'')+
+      (d.site? '<em dir="ltr">'+d.site+'</em>':'');
+    const box=document.getElementById('bcQr');
+    if(typeof qrImage==='function'){ qrImage(box, vc, 'QR', (d.name.replace(/\s+/g,'-')||'card')+'.png', '', ''); }
+    document.getElementById('bcOut').hidden=false;
+    window.__vcard=vc;
+    const share=location.origin+'/?card='+b64u(JSON.stringify(d));
+    window.__cardLink=share;
+  }
+  if(bcGo) bcGo.addEventListener('click',makeCard);
+  const vcf=document.getElementById('bcVcf');
+  if(vcf) vcf.addEventListener('click',function(){
+    if(!window.__vcard) return;
+    const blob=new Blob([window.__vcard],{type:'text/vcard;charset=utf-8'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+    a.download=(document.getElementById('bcName').value.trim().replace(/\s+/g,'-')||'card')+'.vcf';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  const bcc=document.getElementById('bcCopy');
+  if(bcc) bcc.addEventListener('click',function(){
+    if(!window.__cardLink) return;
+    const done=function(){ if(typeof toast==='function') toast('نُسخ رابط البطاقة ✓'); };
+    if(typeof copyPlain==='function') copyPlain(window.__cardLink,done); else navigator.clipboard.writeText(window.__cardLink).then(done);
+  });
+
+  /* ---- تضمين أداة ---- */
+  const embSel=document.getElementById('embTool');
+  if(embSel){
+    embSel.innerHTML=cards.map(function(c){
+      const k=c.dataset.k, t=c.querySelector('h3').innerText.replace(/^[٠-٩0-9]+\s*·\s*/,'');
+      return '<option value="'+k+'">'+t+'</option>';
+    }).join('');
+    const goEmb=document.getElementById('embGo');
+    goEmb.addEventListener('click',function(){
+      const k=embSel.value;
+      const code='<iframe src="'+location.origin+'/?t='+k+'&embed=1" width="100%" height="520" style="border:0;border-radius:14px" loading="lazy" title="'+title(k)+'"></iframe>';
+      const box=document.getElementById('embRes');
+      box.innerHTML='<textarea class="embcode" readonly style="width:100%;min-height:90px;background:#0E1013;color:#C9C6BF;'+
+        'border:1px solid rgba(201,166,107,.2);border-radius:10px;padding:10px;font-size:11.5px;'+
+        'font-family:ui-monospace,monospace;direction:ltr" >'+code.replace(/</g,'&lt;')+'</textarea>'+
+        '<a href="#" id="embCopy" style="justify-content:center;border-style:dashed">نسخ الكود</a>';
+      document.getElementById('embCopy').addEventListener('click',function(e){
+        e.preventDefault();
+        const done=function(){ if(typeof toast==='function') toast('نُسخ كود التضمين ✓'); };
+        if(typeof copyPlain==='function') copyPlain(code,done); else navigator.clipboard.writeText(code).then(done);
+      });
+    });
+  }
+
+  /* ---- طلبات الأدوات ---- */
+  const IDEAS=[
+    ['fawt','تذكير فواتير واشتراكات شهرية'],
+    ['zakat','حاسبة الزكاة الشرعية'],
+    ['inherit','حاسبة المواريث'],
+    ['ageschool','حاسبة عمر الدخول للمدرسة'],
+    ['eidiya','حاسبة العيدية بالتوزيع المتساوي'],
+    ['rent','حاسبة زيادة الإيجار السنوية'],
+    ['ticket','توزيع تذاكر أو مقاعد']
+  ];
+  const reqList=document.getElementById('reqList');
+  function voted(){ try{ return JSON.parse(localStorage.getItem('aladi_reqv')||'[]'); }catch(e){ return []; } }
+  function renderReq(){
+    if(!reqList) return;
+    const v=voted();
+    reqList.innerHTML=IDEAS.map(function(it){
+      const on=v.indexOf(it[0])>-1;
+      return '<div class="rq"><span>'+it[1]+'</span>'+
+        '<button data-k="'+it[0]+'" class="'+(on?'voted':'')+'">'+(on?'✓ صوّتت':'صوّت')+' <b></b></button></div>';
+    }).join('');
+    [...reqList.querySelectorAll('button')].forEach(function(b){
+      fetch('https://abacus.jasoncameron.dev/get/abdullah-aladi-tools/rq-'+b.dataset.k,{cache:'no-store'})
+        .then(function(r){ return r.ok? r.json(): null; })
+        .then(function(j){ if(j&&isFinite(+j.value)) b.querySelector('b').textContent=A(+j.value); })
+        .catch(function(){});
+      b.addEventListener('click',function(){
+        if(b.classList.contains('voted')) return;
+        const arr=voted(); arr.push(b.dataset.k);
+        try{ localStorage.setItem('aladi_reqv', JSON.stringify(arr)); }catch(e){}
+        fetch('https://abacus.jasoncameron.dev/hit/abdullah-aladi-tools/rq-'+b.dataset.k,{cache:'no-store'})
+          .then(function(r){ return r.ok? r.json(): null; })
+          .then(function(j){ if(j&&isFinite(+j.value)) b.querySelector('b').textContent=A(+j.value); })
+          .catch(function(){});
+        b.classList.add('voted'); b.innerHTML='✓ صوّتت <b></b>';
+      });
+    });
+  }
+  if(reqList){ renderReq(); }
+
+  /* ---- وضع العرض وتكبير الخط ---- */
+  const bar=document.querySelector('.tabs');
+  if(bar){
+    const pres=document.createElement('button');
+    pres.className='hbtn'; pres.type='button'; pres.textContent='⛶ عرض';
+    pres.addEventListener('click',function(){
+      const on=document.body.classList.toggle('present');
+      pres.classList.toggle('on',on);
+      if(on && mode!=='all') { /* keep as is */ }
+    });
+    bar.appendChild(pres);
+    const mk=function(txt,d){ const b=document.createElement('button'); b.className='hbtn'; b.type='button'; b.textContent=txt;
+      b.addEventListener('click',function(){
+        const cur=+(localStorage.getItem('aladi_fs')||100);
+        const nv=Math.min(140,Math.max(85,cur+d));
+        localStorage.setItem('aladi_fs', nv);
+        document.documentElement.style.fontSize=nv+'%';
+      });
+      bar.appendChild(b);
+    };
+    mk('A+',8); mk('A−',-8);
+    const saved=+(localStorage.getItem('aladi_fs')||100);
+    if(saved!==100) document.documentElement.style.fontSize=saved+'%';
+  }
+
+  const cm=/(?:\?|&)card=([A-Za-z0-9\-_]+)/.exec(location.search);
+  if(cm){
+    try{
+      const d=JSON.parse(unb64u(cm[1]));
+      ['bcName','bcRole','bcPhone','bcMail','bcSite'].forEach(function(id,i){
+        const v=[d.name,d.role,d.phone,d.mail,d.site][i];
+        const el=document.getElementById(id); if(el && v) el.value=v;
+      });
+      location.hash='card'; makeCard();
+    }catch(e){}
+  }
+})();
+
 /* ---------- صفحة الإحصاءات ---------- */
 (function(){
   const pg=document.getElementById('statsPage'); if(!pg) return;
