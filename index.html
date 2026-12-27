@@ -158,7 +158,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <section class="hero">
     <h1>أدوات مجانية تعمل داخل متصفحك</h1>
     <p>لا رفع ملفات، لا تسجيل، ولا مفاتيح. كل عملية تُنفَّذ على جهازك — إلا ما يُذكر صراحة أنه يحتاج استعلاماً خارجياً.</p>
-    <div class="chip">٩٢ أداة تعمل الآن · والمزيد يُضاف باستمرار</div>
+    <div class="chip">٩٠ أداة تعمل الآن · والمزيد يُضاف باستمرار</div>
   </section>
   <div class="searchbar">
     <input id="toolSearch" type="search" placeholder="ابحث بين الأدوات… (مثال: PDF، تاريخ، باركود)" aria-label="بحث في الأدوات">
@@ -1024,31 +1024,14 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="btn ghost" onclick="waterReset()">تصفير اليوم</button>
   <div class="out" id="wcOut"></div>
 </section>
-<section class="tool" data-t="منشئ قائمة سفر حسب الوجهة والمدة قائمة أساسية تُبنى على الأيام." style="position:relative">
-  <h3>٨٧ · منشئ قائمة سفر حسب الوجهة والمدة</h3>
-  <p class="hint">قائمة أساسية تُبنى على الأيام.</p>
-  <label>الوجهة</label><input id="tvDest" placeholder="إسطنبول">
-  <label>عدد الأيام</label><input id="tvDays" type="number" value="5">
-  <button class="btn" onclick="travelList()">أنشئ القائمة</button>
-  <div class="out" id="trvOut"></div>
-</section>
 <section class="tool" data-t="قائمة فحص قبل السفر أشّر على ما أنجزته." style="position:relative">
-  <h3>٨٨ · قائمة فحص قبل السفر</h3>
+  <h3>٨٧ · قائمة فحص قبل السفر</h3>
   <p class="hint">أشّر على ما أنجزته.</p>
   <button class="btn" onclick="preCheck()">اعرض القائمة</button>
   <div class="out" id="pcListOut"></div>
 </section>
-<section class="tool" data-t="منشئ بطاقة تهنئة قابلة للتنزيل صورة بمقاس ١٠٨٠×١٠٨٠." style="position:relative">
-  <h3>٨٩ · منشئ بطاقة تهنئة قابلة للتنزيل</h3>
-  <p class="hint">صورة بمقاس ١٠٨٠×١٠٨٠.</p>
-  <label>العبارة</label><input id="cdrText" value="كل عام وأنت بخير">
-  <label>الاسم</label><input id="cdrName" placeholder="محمد">
-  <label>اللون</label><input id="cdrColor" type="color" value="#0A0B0D">
-  <button class="btn" onclick="makeCard()">أنشئ البطاقة</button>
-  <div class="out" id="cdrOut"></div>
-</section>
 <section class="tool" data-t="مولّد أفكار هدايا حسب المناسبة والميزانية اقتراحات حسب النطاق السعري." style="position:relative">
-  <h3>٩٠ · مولّد أفكار هدايا حسب المناسبة والميزانية</h3>
+  <h3>٨٨ · مولّد أفكار هدايا حسب المناسبة والميزانية</h3>
   <p class="hint">اقتراحات حسب النطاق السعري.</p>
   <label>المناسبة</label>
   <select id="gfOcc"><option value="birthday">عيد ميلاد</option><option value="wedding">زواج</option><option value="fake">تخرج</option><option value="eid">عيد</option></select>
@@ -1057,14 +1040,14 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="out" id="gfOut"></div>
 </section>
 <section class="tool" data-t="أداة تصويت بسيطة بين خيارات الأصوات تُحفظ على جهازك." style="position:relative">
-  <h3>٩١ · أداة تصويت بسيطة بين خيارات</h3>
+  <h3>٨٩ · أداة تصويت بسيطة بين خيارات</h3>
   <p class="hint">الأصوات تُحفظ على جهازك.</p>
   <label>الخيارات (سطر لكل خيار)</label><textarea id="plIn" placeholder="خيار ١\nخيار ٢"></textarea>
   <button class="btn" onclick="pollSetup()">أنشئ التصويت</button>
   <div class="out" id="plOut"></div>
 </section>
 <section class="tool" data-t="معلومة أو سؤال اليوم مع سجل معلومة جديدة يومياً وسجل لما قرأته." style="position:relative">
-  <h3>٩٢ · معلومة أو سؤال اليوم مع سجل</h3>
+  <h3>٩٠ · معلومة أو سؤال اليوم مع سجل</h3>
   <p class="hint">معلومة جديدة يومياً وسجل لما قرأته.</p>
   <button class="btn" onclick="dailyInfo()">معلومة اليوم</button>
   <div class="out" id="diOut"></div>
@@ -2845,35 +2828,9 @@ function waterAdd(){ localStorage.setItem('tools_water', getWater()+1); renderWa
 function waterReset(){ localStorage.setItem('tools_water', 0); renderWater(); }
 renderWater();
 
-function travelList(){
-  const d=$('tvDest').value.trim()||'الوجهة', n=Math.max(1,+numVal('tvDays')||5);
-  const base=['جواز السفر والتأشيرة','حجوزات الطيران والفندق','شرائح اتصال أو eSIM','ملابس حسب الطقس','تأمين السفر','نقود/بطاقة دولية','أدوية شخصية'];
-  const perDay=['جدول يوم '+1+': الوصول والسكن', 'يوم حر للتنقل', 'زيارة المعالم الرئيسية', 'تجربة مطاعم محلية', 'يوم تسوق'];
-  let html='<b>أساسيات '+d+'</b><br>'+base.map(x=>'• '+x).join('<br>');
-  html+='<br><br><b>خطة '+n+' أيام</b><br>';
-  for(let i=1;i<=n;i++) html+='• يوم '+i+': '+(i===1? 'الوصول والاستقرار': i===n? 'التسوق والتحضير للعودة':'استكشاف منطقة جديدة')+'<br>';
-  $('trvOut').innerHTML=html;
-}
-
 const PRECHECK=['تأكيد الحجز','تصوير الوثائق','إبلاغ البنك بالسفر','شحن البطاريات','ماء ووجبة خفيفة','إغلاق الغاز والماء','إفراغ الثلاجة','تسليم المفاتيح لجار'];
 function preCheck(){
   $('pcListOut').innerHTML=PRECHECK.map(x=>'<div style="display:flex;gap:8px;align-items:center;padding:3px 0"><input type="checkbox" style="width:auto"><span>'+x+'</span></div>').join('');
-}
-
-function makeCard(){
-  const c=document.createElement('canvas'); c.width=1080; c.height=1080;
-  const x=c.getContext('2d');
-  x.fillStyle=$('cdrColor').value; x.fillRect(0,0,1080,1080);
-  x.strokeStyle='#C9A66B'; x.lineWidth=6; x.strokeRect(60,60,960,960);
-  x.fillStyle='#E7D3A8'; x.textAlign='center';
-  x.font='bold 76px Tajawal, Tahoma, sans-serif';
-  x.fillText($('cdrText').value.slice(0,40), 540, 520);
-  x.font='54px Tajawal, Tahoma, sans-serif'; x.fillStyle='#F5F1E6';
-  x.fillText($('cdrName').value, 540, 640);
-  c.toBlob(b=>{
-    const url=URL.createObjectURL(b);
-    $('cdrOut').innerHTML='<img src="'+url+'" style="max-width:100%;border-radius:10px"><br><a class="btn ghost" download="card.png" href="'+url+'">تحميل</a>';
-  },'image/png');
 }
 
 function giftIdeas(){
