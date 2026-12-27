@@ -108,6 +108,12 @@ padding:5px 0;border-bottom:1px solid rgba(201,166,107,.09)}
 body.viewprivacy .hero,body.viewprivacy .tabs,body.viewprivacy .searchbar,
 body.viewprivacy #toolsGrid,body.viewprivacy #favEmpty{display:none!important}
 .pp{text-align:right;text-wrap:pretty}
+.disc{font-size:10.5px;color:#7A776F;margin:6px 0 0;line-height:1.7;padding-inline-start:1px}
+.disc b{color:#9A968E;font-weight:600}
+body.viewabout .hero,body.viewabout .tabs,body.viewabout .searchbar,body.viewabout #toolsGrid,
+body.viewabout #favEmpty,body.viewabout #recentBar,body.viewabout .cats,
+body.viewterms .hero,body.viewterms .tabs,body.viewterms .searchbar,body.viewterms #toolsGrid,
+body.viewterms #favEmpty,body.viewterms #recentBar,body.viewterms .cats{display:none!important}
 /* مساعد الاختيار والبطاقة */
 .wiz{border:1px solid rgba(201,166,107,.18);border-radius:14px;padding:14px;background:rgba(255,255,255,.012);margin-top:10px}
 .wrow{margin-bottom:9px}
@@ -201,6 +207,14 @@ cursor:pointer;font-size:16px;line-height:1}
 .hp-grid b{padding:7px 0;border-radius:50%;cursor:pointer;font-weight:400;color:#202124;font-size:12.5px}
 .hp-grid b:hover{background:#f1f3f4}
 .hp-grid b.sel{background:#1a73e8;color:#fff;font-weight:700}
+.cats{display:flex;gap:7px;margin-top:16px;overflow-x:auto;padding-bottom:4px;
+ scrollbar-width:none;-ms-overflow-style:none;scroll-snap-type:x proximity}
+.cats::-webkit-scrollbar{display:none}
+.cat{border:1px solid rgba(201,166,107,.2);background:rgba(255,255,255,.012);color:#A9A69F;
+ border-radius:900px;height:30px;padding:0 13px;font-family:inherit;font-size:11.5px;cursor:pointer;
+ white-space:nowrap;transition:.2s;flex:0 0 auto;scroll-snap-align:center}
+.cat:hover{border-color:#C9A66B;color:#E7D3A8;background:rgba(201,166,107,.09)}
+.cat.on{border-color:rgba(201,166,107,.7);background:rgba(201,166,107,.16);color:#E7D3A8;font-weight:600}
 .searchbar{display:flex;gap:10px;align-items:center;margin-top:22px;flex-wrap:wrap}
 .searchbar input{flex:1 1 260px;background:#0E1013;border:1px solid rgba(201,166,107,.25);color:var(--txt);
 border-radius:10px;padding:11px 14px;font-family:inherit;font-size:13.5px;outline:none}
@@ -260,8 +274,12 @@ border-radius:10px;padding:11px 14px;font-family:inherit;font-size:13.5px;outlin
 .cp-empty{padding:18px;text-align:center;font-size:12.5px;color:#8C8A85}
 .cp-hint{font-size:10.5px;color:#6E6C67;padding:9px 18px;border-top:1px solid rgba(201,166,107,.1);text-align:center}
 /* سطر توضيحي */
+.skip{position:absolute;right:-9999px;top:8px;z-index:200;background:#E7D3A8;color:#14100A;
+ padding:9px 16px;border-radius:10px;font-size:13px;font-weight:600;text-decoration:none}
+.skip:focus{right:12px}
 .legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px;padding:8px 12px;
- border:1px dashed rgba(201,166,107,.24);border-radius:10px;font-size:11px;color:#A9A69F;line-height:1.7}
+ border:1px dashed rgba(201,166,107,.24);border-radius:10px;font-size:11.5px;color:#B8B5AD;line-height:1.7}
+.legend .rep{color:#C9A66B;text-decoration:none;border-bottom:1px dotted rgba(201,166,107,.5);margin-inline-start:auto}
 .legend[hidden]{display:none}
 .legend span{display:inline-flex;align-items:center;gap:5px}
 .legend b{color:#E7D3A8;font-size:13px}
@@ -324,6 +342,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
 .tool .hint{font-size:12px}.tool label{font-size:12px}
 .tool input,.tool select,.tool textarea{font-size:14px;min-height:42px}}
 </style>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"أدوات مجانية تعمل على متصفحك","url":"https://tools.abdullah-aladi.workers.dev/","inLanguage":"ar","description":"٩٦ أداة مجانية تعمل داخل المتصفح بلا تسجيل ولا رفع ملفات.","publisher":{"@type":"Person","name":"عبدالله آل عادي"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"أدوات الموقع","numberOfItems":96,"itemListElement":[{"@type": "ListItem", "position": 1, "name": "تحويل الرابط إلى رمز QR", "url": "https://tools.abdullah-aladi.workers.dev/?t=qr"},{"@type": "ListItem", "position": 2, "name": "رمز QR لشبكة Wi‑Fi", "url": "https://tools.abdullah-aladi.workers.dev/?t=wifi"},{"@type": "ListItem", "position": 3, "name": "رمز QR لرقم هاتف", "url": "https://tools.abdullah-aladi.workers.dev/?t=telqr"},{"@type": "ListItem", "position": 4, "name": "رمز QR لبطاقة جهة اتصال", "url": "https://tools.abdullah-aladi.workers.dev/?t=vcard"},{"@type": "ListItem", "position": 5, "name": "اختصار الروابط", "url": "https://tools.abdullah-aladi.workers.dev/?t=short"},{"@type": "ListItem", "position": 6, "name": "فحص صلاحية الرابط", "url": "https://tools.abdullah-aladi.workers.dev/?t=check"},{"@type": "ListItem", "position": 7, "name": "استخراج اسم النطاق من رابط", "url": "https://tools.abdullah-aladi.workers.dev/?t=domain"},{"@type": "ListItem", "position": 8, "name": "رابط جاهز للمشاركة عبر واتساب", "url": "https://tools.abdullah-aladi.workers.dev/?t=washare"},{"@type": "ListItem", "position": 9, "name": "رابط مباشر لمحادثة واتساب", "url": "https://tools.abdullah-aladi.workers.dev/?t=wachat"},{"@type": "ListItem", "position": 10, "name": "رمز QR لنص أو رسالة", "url": "https://tools.abdullah-aladi.workers.dev/?t=textqr"},{"@type": "ListItem", "position": 11, "name": "تحويل التاريخ الهجري إلى ميلادي والعكس", "url": "https://tools.abdullah-aladi.workers.dev/?t=hijri"},{"@type": "ListItem", "position": 12, "name": "معرفة يوم الأسبوع لأي تاريخ", "url": "https://tools.abdullah-aladi.workers.dev/?t=weekday"},{"@type": "ListItem", "position": 13, "name": "حساب الفرق بين تاريخين", "url": "https://tools.abdullah-aladi.workers.dev/?t=diffdates"},{"@type": "ListItem", "position": 14, "name": "إضافة أيام أو أشهر إلى تاريخ", "url": "https://tools.abdullah-aladi.workers.dev/?t=adddate"},{"@type": "ListItem", "position": 15, "name": "عدّ تنازلي لموعد يحدده المستخدم", "url": "https://tools.abdullah-aladi.workers.dev/?t=countdown"},{"@type": "ListItem", "position": 16, "name": "حساب العمر بالسنوات والأشهر والأيام", "url": "https://tools.abdullah-aladi.workers.dev/?t=age"},{"@type": "ListItem", "position": 17, "name": "الوقت في مدن مختلفة", "url": "https://tools.abdullah-aladi.workers.dev/?t=worldtime"},{"@type": "ListItem", "position": 18, "name": "تحويل الوقت بين المناطق الزمنية", "url": "https://tools.abdullah-aladi.workers.dev/?t=tzconvert"},{"@type": "ListItem", "position": 19, "name": "مواعيد العطل والمناسبات الرسمية", "url": "https://tools.abdullah-aladi.workers.dev/?t=holidays"},{"@type": "ListItem", "position": 20, "name": "إزالة التشكيل من النص العربي", "url": "https://tools.abdullah-aladi.workers.dev/?t=tashkeel"},{"@type": "ListItem", "position": 21, "name": "تصحيح المسافات الزائدة والأسطر الفارغة", "url": "https://tools.abdullah-aladi.workers.dev/?t=spaces"},{"@type": "ListItem", "position": 22, "name": "تحويل الأحرف اللاتينية إلى كبيرة أو صغيرة", "url": "https://tools.abdullah-aladi.workers.dev/?t=case"},{"@type": "ListItem", "position": 23, "name": "مقارنة نصين وإظهار الاختلافات", "url": "https://tools.abdullah-aladi.workers.dev/?t=compare"},{"@type": "ListItem", "position": 24, "name": "إزالة الكلمات أو الأسطر المكررة", "url": "https://tools.abdullah-aladi.workers.dev/?t=dedupe"},{"@type": "ListItem", "position": 25, "name": "تحويل الأرقام العربية والهندية", "url": "https://tools.abdullah-aladi.workers.dev/?t=numerals"},{"@type": "ListItem", "position": 26, "name": "إنشاء نص تجريبي للتصميم", "url": "https://tools.abdullah-aladi.workers.dev/?t=lorem"},{"@type": "ListItem", "position": 27, "name": "ضغط الصور لتقليل حجمها", "url": "https://tools.abdullah-aladi.workers.dev/?t=imgcompress"},{"@type": "ListItem", "position": 28, "name": "تغيير أبعاد الصورة", "url": "https://tools.abdullah-aladi.workers.dev/?t=imgresize"},{"@type": "ListItem", "position": 29, "name": "تحويل الصور بين PNG وJPG وWebP", "url": "https://tools.abdullah-aladi.workers.dev/?t=imgconvert"},{"@type": "ListItem", "position": 30, "name": "قص الصورة وتدويرها", "url": "https://tools.abdullah-aladi.workers.dev/?t=imgcrop"},{"@type": "ListItem", "position": 31, "name": "إضافة كتابة على صورة", "url": "https://tools.abdullah-aladi.workers.dev/?t=imgtext"},{"@type": "ListItem", "position": 32, "name": "اختيار لون من صورة وعرض رمزه", "url": "https://tools.abdullah-aladi.workers.dev/?t=imgcolor"},{"@type": "ListItem", "position": 33, "name": "إنشاء صورة مصغّرة للرابط", "url": "https://tools.abdullah-aladi.workers.dev/?t=ogcard"},{"@type": "ListItem", "position": 34, "name": "تحويل الصور إلى PDF", "url": "https://tools.abdullah-aladi.workers.dev/?t=img2pdf"},{"@type": "ListItem", "position": 35, "name": "دمج ملفات PDF", "url": "https://tools.abdullah-aladi.workers.dev/?t=pdfmerge"},{"@type": "ListItem", "position": 36, "name": "ضغط ملف PDF", "url": "https://tools.abdullah-aladi.workers.dev/?t=pdfcompress"},{"@type": "ListItem", "position": 37, "name": "حاسبة النسبة المئوية", "url": "https://tools.abdullah-aladi.workers.dev/?t=pctcalc"},{"@type": "ListItem", "position": 38, "name": "حساب الخصم والسعر بعد الخصم", "url": "https://tools.abdullah-aladi.workers.dev/?t=discount"},{"@type": "ListItem", "position": 39, "name": "حساب ضريبة القيمة المضافة", "url": "https://tools.abdullah-aladi.workers.dev/?t=vat"},{"@type": "ListItem", "position": 40, "name": "حاسبة القسط الشهري", "url": "https://tools.abdullah-aladi.workers.dev/?t=loan"},{"@type": "ListItem", "position": 41, "name": "حساب تكلفة الوحدة أو المنتج", "url": "https://tools.abdullah-aladi.workers.dev/?t=unitcost"},{"@type": "ListItem", "position": 42, "name": "تحويل العملات", "url": "https://tools.abdullah-aladi.workers.dev/?t=currency"},{"@type": "ListItem", "position": 43, "name": "تحويل وحدات الطول والوزن والحجم", "url": "https://tools.abdullah-aladi.workers.dev/?t=units"},{"@type": "ListItem", "position": 44, "name": "تحويل درجات الحرارة", "url": "https://tools.abdullah-aladi.workers.dev/?t=temp"},{"@type": "ListItem", "position": 45, "name": "حساب استهلاك الوقود والتكلفة", "url": "https://tools.abdullah-aladi.workers.dev/?t=fuel"},{"@type": "ListItem", "position": 46, "name": "حاسبة السعرات الحرارية اليومية التقديرية", "url": "https://tools.abdullah-aladi.workers.dev/?t=calories"},{"@type": "ListItem", "position": 47, "name": "تنسيق JSON والتحقق منه", "url": "https://tools.abdullah-aladi.workers.dev/?t=json"},{"@type": "ListItem", "position": 48, "name": "تحويل JSON إلى CSV", "url": "https://tools.abdullah-aladi.workers.dev/?t=jsoncsv"},{"@type": "ListItem", "position": 49, "name": "ترميز النص وفك ترميزه", "url": "https://tools.abdullah-aladi.workers.dev/?t=encode"},{"@type": "ListItem", "position": 50, "name": "إنشاء كلمة مرور عشوائية", "url": "https://tools.abdullah-aladi.workers.dev/?t=password"},{"@type": "ListItem", "position": 51, "name": "فحص قوة كلمة المرور محليًا", "url": "https://tools.abdullah-aladi.workers.dev/?t=pwstrength"},{"@type": "ListItem", "position": 52, "name": "إنشاء رمز لوني وعرض درجاته", "url": "https://tools.abdullah-aladi.workers.dev/?t=colors"},{"@type": "ListItem", "position": 53, "name": "معاينة الخطوط والألوان في صفحة تجريبية", "url": "https://tools.abdullah-aladi.workers.dev/?t=fontprev"},{"@type": "ListItem", "position": 54, "name": "فحص حجم الصورة وأبعادها", "url": "https://tools.abdullah-aladi.workers.dev/?t=imginfo"},{"@type": "ListItem", "position": 55, "name": "إنشاء وسوم Meta أساسية لصفحة ويب", "url": "https://tools.abdullah-aladi.workers.dev/?t=metatags"},{"@type": "ListItem", "position": 56, "name": "اختبار سرعة تحميل صفحة ويب", "url": "https://tools.abdullah-aladi.workers.dev/?t=pagespeed"},{"@type": "ListItem", "position": 57, "name": "قائمة مهام يومية تُحفظ على الجهاز", "url": "https://tools.abdullah-aladi.workers.dev/?t=tasks"},{"@type": "ListItem", "position": 58, "name": "مؤقّت تركيز بطريقة بومودورو", "url": "https://tools.abdullah-aladi.workers.dev/?t=pomodoro"},{"@type": "ListItem", "position": 59, "name": "مؤقّت للعدّ التنازلي", "url": "https://tools.abdullah-aladi.workers.dev/?t=timer"},{"@type": "ListItem", "position": 60, "name": "ساعة إيقاف", "url": "https://tools.abdullah-aladi.workers.dev/?t=stopwatch"},{"@type": "ListItem", "position": 61, "name": "مولّد جدول أسبوعي", "url": "https://tools.abdullah-aladi.workers.dev/?t=weekplan"},{"@type": "ListItem", "position": 62, "name": "منشئ قائمة تسوّق", "url": "https://tools.abdullah-aladi.workers.dev/?t=shopping"},{"@type": "ListItem", "position": 63, "name": "تقسيم فاتورة بين مجموعة أشخاص", "url": "https://tools.abdullah-aladi.workers.dev/?t=split"},{"@type": "ListItem", "position": 64, "name": "عجلة أسماء أو خيارات عشوائية", "url": "https://tools.abdullah-aladi.workers.dev/?t=wheel"},{"@type": "ListItem", "position": 65, "name": "تدوين ملاحظات سريعة تُحفظ محليًا", "url": "https://tools.abdullah-aladi.workers.dev/?t=notes"},{"@type": "ListItem", "position": 66, "name": "حاسبة ضريبة القيمة المضافة بالسعودية", "url": "https://tools.abdullah-aladi.workers.dev/?t=vatsa"},{"@type": "ListItem", "position": 67, "name": "حاسبة تحويل الراتب من شهري إلى سنوي", "url": "https://tools.abdullah-aladi.workers.dev/?t=salary"},{"@type": "ListItem", "position": 68, "name": "حاسبة مكافأة نهاية الخدمة التقديرية", "url": "https://tools.abdullah-aladi.workers.dev/?t=gratuity"},{"@type": "ListItem", "position": 69, "name": "حاسبة إجازة أو مدة خدمة بين تاريخين", "url": "https://tools.abdullah-aladi.workers.dev/?t=service"},{"@type": "ListItem", "position": 70, "name": "معرفة أوقات الصلاة حسب المدينة", "url": "https://tools.abdullah-aladi.workers.dev/?t=prayer"},{"@type": "ListItem", "position": 71, "name": "محوّل هجري/ميلادي مع اختيار طريقة الحساب", "url": "https://tools.abdullah-aladi.workers.dev/?t=hijrimethod"},{"@type": "ListItem", "position": 72, "name": "حاسبة تكلفة مشوار حسب المسافة واستهلاك السيارة", "url": "https://tools.abdullah-aladi.workers.dev/?t=tripcost"},{"@type": "ListItem", "position": 73, "name": "قائمة تجهيزات رمضان أو العيد", "url": "https://tools.abdullah-aladi.workers.dev/?t=ramadan"},{"@type": "ListItem", "position": 74, "name": "تذكير بمواعيد المناسبات", "url": "https://tools.abdullah-aladi.workers.dev/?t=reminders"},{"@type": "ListItem", "position": 75, "name": "بطاقات مراجعة تعليمية", "url": "https://tools.abdullah-aladi.workers.dev/?t=flashcards"},{"@type": "ListItem", "position": 76, "name": "اختبار سريع بأسئلة اختيار من متعدد", "url": "https://tools.abdullah-aladi.workers.dev/?t=quizmaker"},{"@type": "ListItem", "position": 77, "name": "مولّد كلمات عشوائية لتعلّم لغة", "url": "https://tools.abdullah-aladi.workers.dev/?t=randword"},{"@type": "ListItem", "position": 78, "name": "قاموس مصطلحات شخصي", "url": "https://tools.abdullah-aladi.workers.dev/?t=glossary"},{"@type": "ListItem", "position": 79, "name": "أداة تدريب على جدول الضرب", "url": "https://tools.abdullah-aladi.workers.dev/?t=mathtrain"},{"@type": "ListItem", "position": 80, "name": "مؤقّت جلسة مذاكرة", "url": "https://tools.abdullah-aladi.workers.dev/?t=studytimer"},{"@type": "ListItem", "position": 81, "name": "منشئ جدول مذاكرة قبل الاختبارات", "url": "https://tools.abdullah-aladi.workers.dev/?t=studyplan"},{"@type": "ListItem", "position": 82, "name": "تحويل الأرقام إلى كلمات عربية", "url": "https://tools.abdullah-aladi.workers.dev/?t=numwords"},{"@type": "ListItem", "position": 83, "name": "تدريب على الكتابة السريعة", "url": "https://tools.abdullah-aladi.workers.dev/?t=typing"},{"@type": "ListItem", "position": 84, "name": "قائمة مفردات يومية قابلة للحفظ", "url": "https://tools.abdullah-aladi.workers.dev/?t=vocab"},{"@type": "ListItem", "position": 85, "name": "مخطّط وجبات أسبوعي", "url": "https://tools.abdullah-aladi.workers.dev/?t=mealplan"},{"@type": "ListItem", "position": 86, "name": "قائمة شرب ماء مع تذكيرات", "url": "https://tools.abdullah-aladi.workers.dev/?t=water"},{"@type": "ListItem", "position": 87, "name": "قائمة فحص قبل السفر", "url": "https://tools.abdullah-aladi.workers.dev/?t=precheck"},{"@type": "ListItem", "position": 88, "name": "مولّد أفكار هدايا حسب المناسبة والميزانية", "url": "https://tools.abdullah-aladi.workers.dev/?t=gifts"},{"@type": "ListItem", "position": 89, "name": "أداة تصويت بسيطة بين خيارات", "url": "https://tools.abdullah-aladi.workers.dev/?t=poll"},{"@type": "ListItem", "position": 90, "name": "معلومة أو سؤال اليوم مع سجل", "url": "https://tools.abdullah-aladi.workers.dev/?t=dailyinfo"},{"@type": "ListItem", "position": 91, "name": "تشفير ملف بكلمة مرور وفكّه", "url": "https://tools.abdullah-aladi.workers.dev/?t=filecrypt"},{"@type": "ListItem", "position": 92, "name": "توليد مفاتيح وتوقيع نص والتحقق منه", "url": "https://tools.abdullah-aladi.workers.dev/?t=keysign"},{"@type": "ListItem", "position": 93, "name": "فحص حماية بريد النطاق SPF و DMARC", "url": "https://tools.abdullah-aladi.workers.dev/?t=dnsmail"},{"@type": "ListItem", "position": 94, "name": "كاشف النطاقات المشابهة لعلامتك", "url": "https://tools.abdullah-aladi.workers.dev/?t=typosquat"},{"@type": "ListItem", "position": 95, "name": "بصمة متصفحك: ماذا تعرف المواقع عنك", "url": "https://tools.abdullah-aladi.workers.dev/?t=fingerprint"},{"@type": "ListItem", "position": 96, "name": "منشئ سياسة خصوصية جاهزة لموقعك", "url": "https://tools.abdullah-aladi.workers.dev/?t=privacygen"}]}</script>
 
@@ -372,6 +391,11 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
  display:grid;place-items:center;color:#C9A66B;background:rgba(255,255,255,.015);transition:.22s}
 .sh-soc a:hover{border-color:#C9A66B;background:rgba(201,166,107,.11);color:#E7D3A8;transform:translateY(-1px)}
 .sh-soc svg{width:17px;height:17px;fill:currentColor;opacity:.95}
+.sh-flinks{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:10px 0 8px;font-size:10.5px}
+.sh-flinks a{color:#8C8A85;text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px}
+.sh-flinks a:hover{color:var(--sh-gold2);border-bottom-color:var(--sh-gold)}
+.sh-flinks .sep{color:#3A3A3A}
+.sh-ver{font-size:9.5px;color:#4E4C48;margin-top:8px;letter-spacing:.4px}
 .sh-copy{display:flex;width:fit-content;white-space:nowrap;align-items:center;gap:7px;
  margin:10px auto 0;padding:5px 15px;
  border:1px solid rgba(201,166,107,.26);border-radius:900px;background:rgba(201,166,107,.05);
@@ -400,6 +424,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
     <a href="#privacy" id="navPriv" class="favlink" title="سياسة الخصوصية">سياسة الخصوصية</a>
   </div>
 </div></nav>
+<a class="skip" href="#toolsGrid">تجاوز إلى الأدوات</a>
 <div class="wrap">
   <section class="hero">
     <h1>أدوات مجانية تعمل على متصفحك</h1>
@@ -416,6 +441,20 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
     <button class="tab" role="tab" aria-selected="false" data-view="top">▲ الأكثر تفضيل</button>
     <button class="rnd" type="button" id="rndBtn" title="أداة عشوائية">🎲 أداة عشوائية</button>
   </div>
+  <div class="cats" id="catBar" role="tablist" aria-label="تصفية حسب المجال">
+    <button class="cat on" data-cat="all" role="tab" aria-selected="true">الكل</button>
+    <button class="cat" data-cat="links" role="tab">روابط وQR</button>
+    <button class="cat" data-cat="dates" role="tab">تواريخ</button>
+    <button class="cat" data-cat="text" role="tab">نصوص</button>
+    <button class="cat" data-cat="images" role="tab">صور</button>
+    <button class="cat" data-cat="pdf" role="tab">PDF</button>
+    <button class="cat" data-cat="money" role="tab">حسابات</button>
+    <button class="cat" data-cat="units" role="tab">وحدات</button>
+    <button class="cat" data-cat="security" role="tab">أمن وملفات</button>
+    <button class="cat" data-cat="productivity" role="tab">إنتاجية</button>
+    <button class="cat" data-cat="learn" role="tab">تعلّم</button>
+    <button class="cat" data-cat="health" role="tab">صحة</button>
+  </div>
   <div class="searchbar">
     <input id="toolSearch" type="search" placeholder="ابحث بين الأدوات… (مثال: PDF، تاريخ، باركود)" aria-label="بحث في الأدوات">
     <span class="found" id="toolFound"></span>
@@ -424,6 +463,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
     <span><b>★</b> تفضيل</span>
     <span><b>↗</b> مشاركة</span>
     <span><svg class="lgic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg> رابط النتيجة: ينسخ مدخلاتك كاملة، فتفتح عند غيرك محسوبة جاهزة</span>
+    <a class="rep" id="repBtn" href="#" title="أبلغ عن مشكلة في أداة">أبلغ عن مشكلة</a>
     <button type="button" id="legendX" aria-label="إغلاق">×</button>
   </div>
   <div class="recent" id="recentBar" hidden>
@@ -1591,6 +1631,40 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
     <button class="btn" onclick="pvPrint()">طباعة</button>
   </div>
 </section>
+  </main>
+  <main class="pp" id="aboutPage" hidden>
+    <h1>عن الموقع</h1>
+    <p class="pp-lead">مجموعة أدوات عربية مجانية تعمل داخل متصفحك — صنعها عبدالله آل عادي لاختصار المهام اليومية بلا تسجيل ولا رفع ملفات.</p>
+    <h2>الفكرة</h2>
+    <p>أغلب الأدوات الصغيرة على الإنترنت تطلب حساباً أو ترفع ملفك إلى خادم مجهول. هنا العكس: كل عملية تُنفَّذ على جهازك، والصفحة تُحمَّل مرة واحدة ثم تعمل.</p>
+    <h2>ما يميّزها</h2>
+    <ul>
+      <li><b>٩٦ أداة</b> في صفحة واحدة سريعة، بلا إعلانات ولا نوافذ.</li>
+      <li><b>خصوصية حقيقية:</b> ملفاتك ونصوصك لا تترك جهازك.</li>
+      <li><b>عربية أولاً:</b> أرقام عربية-هندية، تقويم هجري، وضريبة القيمة المضافة السعودية.</li>
+      <li><b>بلا حساب:</b> تفضيلاتك محفوظة في متصفحك فقط.</li>
+    </ul>
+    <h2>من يقف خلفها</h2>
+    <p>عبدالله آل عادي — مبرمج مواقع ومتاجر إلكترونية، وثيقة عمل حر سعودية. للتواصل عبر أيقونة واتساب في التذييل.</p>
+    <h2>ملاحظة</h2>
+    <p>الأدوات تُقدَّم «كما هي» للأغراض العامة، والحاسبات المالية والصحية تقديرية لا تُعد استشارة معتمدة.</p>
+  </main>
+
+  <main class="pp" id="termsPage" hidden>
+    <h1>شروط الاستخدام</h1>
+    <p class="pp-lead">استخدامك للموقع يعني موافقتك على ما يلي — بشروط قصيرة وواضحة.</p>
+    <h2>الاستخدام المسموح</h2>
+    <p>الأدوات مجانية للاستخدام الشخصي والتجاري. يُمنع إعادة بيع الموقع أو إعادة نشر كود الأدوات كمنتج مستقل، ويُمنع الاستخدام المخالف للأنظمة.</p>
+    <h2>دقة النتائج</h2>
+    <p>نبذل جهداً في صحة الحسابات والتحويلات، لكن النتائج تُقدَّم <b>«كما هي»</b> بلا ضمان. تحقّق من النتائج الحرجة قبل الاعتماد عليها.</p>
+    <h2>الحاسبات المالية والصحية</h2>
+    <p>حاسبات القرض والراتب ومكافأة نهاية الخدمة والسعرات <b>تقديرية</b> ولا تُعد استشارة مالية أو قانونية أو طبية. الأنظمة واللوائح هي المرجع.</p>
+    <h2>الخدمات الخارجية</h2>
+    <p>بعض الأدوات تستعين بخدمات عامة (is.gd · Aladhan · أسعار العملات · استعلامات DNS). انقطاعها لا يعني عطلاً في الموقع، ونتائجها تتبع سياسات تلك الخدمات.</p>
+    <h2>المسؤولية</h2>
+    <p>لا نتحمل مسؤولية أي خسارة مباشرة أو غير مباشرة ناتجة عن استخدام النتائج. مسؤوليتك التحقق قبل القرار.</p>
+    <h2>التغييرات</h2>
+    <p>قد تتغير هذه الشروط مع تطوير الموقع، ويُعد استمرارك في الاستخدام موافقة على النسخة المحدّثة.</p>
   </main>
   <main class="pp" id="guidePage" hidden>
     <h1>مساعد الاختيار</h1>
@@ -4243,9 +4317,44 @@ function pvPrint(){
     });
     document.querySelectorAll('#favCount, .favn').forEach(function(e){ e.textContent = A(a.length); });
   }
+
+  /* ---- فلاتر المجالات ---- */
+  const CAT={
+    links:['qr','textqr','wifi','telqr','vcard','washare','wachat','short','check','domain','metatags','pagespeed','ogcard'],
+    dates:['hijri','hijrimethod','weekday','diffdates','adddate','age','countdown','worldtime','tzconvert','holidays','prayer','service'],
+    text:['tashkeel','spaces','case','compare','dedupe','numerals','lorem','numwords','typing'],
+    images:['imgcompress','imgresize','imgconvert','imgcrop','imgtext','imgcolor','imginfo'],
+    pdf:['pdfmerge','pdfcompress','img2pdf'],
+    money:['pctcalc','discount','vat','vatsa','unitcost','loan','salary','gratuity','currency','split','tripcost','fuel'],
+    units:['units','temp'],
+    security:['password','pwstrength','filecrypt','keysign','dnsmail','typosquat','fingerprint','privacygen','encode','json','jsoncsv'],
+    productivity:['tasks','pomodoro','timer','stopwatch','weekplan','shopping','notes','wheel','poll','reminders','ramadan','precheck','gifts'],
+    learn:['flashcards','quizmaker','randword','glossary','mathtrain','studytimer','studyplan','vocab','dailyinfo'],
+    health:['calories','water','mealplan']
+  };
+  const catOf={};
+  Object.keys(CAT).forEach(function(c){ CAT[c].forEach(function(k){ catOf[k]=catOf[k]||c; }); });
+  cards.forEach(function(c){ c.dataset.cat=catOf[c.dataset.k]||'other'; });
+  let cat='all';
+  const catBar=document.getElementById('catBar');
+  if(catBar){
+    [...catBar.querySelectorAll('.cat')].forEach(function(b){
+      b.addEventListener('click',function(){
+        cat=b.dataset.cat;
+        [...catBar.querySelectorAll('.cat')].forEach(function(x){
+          const on=x.dataset.cat===cat; x.classList.toggle('on',on); x.setAttribute('aria-selected',on?'true':'false');
+        });
+        apply();
+      });
+    });
+  }
+
   function apply(){
     const q=norm(box.value.trim()); const a=list();
-    const inMode=function(c){ return mode==='all' || (mode==='fav'? a.indexOf(c.dataset.k)>-1 : true); };
+    const inMode=function(c){
+      if(cat!=='all' && c.dataset.cat!==cat) return false;
+      return mode==='all' || (mode==='fav'? a.indexOf(c.dataset.k)>-1 : true);
+    };
     const hit=function(c){ return !q || norm(c.dataset.t).indexOf(q)>-1; };
     let vis=cards.filter(function(c){ return inMode(c) && hit(c); });
     if(mode==='top'){
@@ -4797,6 +4906,62 @@ function pvPrint(){
     if(typeof copyPlain==='function') copyPlain(window.__cardLink,done); else navigator.clipboard.writeText(window.__cardLink).then(done);
   });
 
+
+
+  /* ---- وصولية: قراءة النتائج + زر الإبلاغ ---- */
+  document.querySelectorAll('.out').forEach(function(o){ o.setAttribute('aria-live','polite'); });
+  (function(){
+    const rep=document.getElementById('repBtn');
+    if(!rep) return;
+    rep.addEventListener('click',function(e){
+      e.preventDefault();
+      const txt='السلام عليكم، واجهت مشكلة في موقع الأدوات:%0A- الأداة: (اكتب اسم الأداة)%0A- المتصفح: '+encodeURIComponent(navigator.userAgent.slice(0,90));
+      window.open('https://wa.me/966556677188?text='+txt.replace(/%0A/g,'%0A'),'_blank');
+    });
+  })();
+
+  /* ---- صفحات عن الموقع وشروط الاستخدام ---- */
+  (function(){
+    const about=document.getElementById('aboutPage'), terms=document.getElementById('termsPage');
+    function paint(name){
+      const onA=name==='about', onT=name==='terms';
+      if(about) about.hidden=!onA;
+      if(terms) terms.hidden=!onT;
+      document.body.classList.toggle('viewabout', onA);
+      document.body.classList.toggle('viewterms', onT);
+      if(onA||onT){
+        window.scrollTo(0,0);
+        document.title=(onA?'عن الموقع':'شروط الاستخدام')+' — أدوات مجانية تعمل على متصفحك';
+        document.querySelectorAll('.sh-links a').forEach(function(a){ a.classList.remove('on'); });
+      }
+    }
+    function route(){
+      if(location.hash==='#about') paint('about');
+      else if(location.hash==='#terms') paint('terms');
+      else if(['#privacy','#stats','#guide','#card'].indexOf(location.hash)===-1) paint('');
+    }
+    window.addEventListener('hashchange',route);
+    if(location.hash==='#about'||location.hash==='#terms') route();
+  })();
+  /* ---- إخلاء مسؤولية داخل الأدوات الحساسة ---- */
+  (function(){
+    const MONEY=['loan','salary','gratuity','vat','vatsa','discount','pctcalc','unitcost','currency','split','fuel','tripcost','service'];
+    const HEALTH=['calories','water','mealplan'];
+    const PEACE=['prayer','hijri','hijrimethod','holidays'];
+    cards.forEach(function(c){
+      const k=c.dataset.k, hint=c.querySelector('.hint');
+      if(!hint) return;
+      let txt='';
+      if(MONEY.indexOf(k)>-1) txt='<b>تقديرية</b> — لا تُعد استشارة مالية أو نظامية.';
+      else if(HEALTH.indexOf(k)>-1) txt='<b>تقديرية</b> — لا تُعد استشارة طبية.';
+      else if(PEACE.indexOf(k)>-1) txt='<b>للاسترشاد</b> — تحقّق من المصدر الرسمي عند الحاجة.';
+      if(!txt) return;
+      const d=document.createElement('p');
+      d.className='disc'; d.innerHTML=txt;
+      hint.insertAdjacentElement('afterend', d);
+    });
+  })();
+
   /* ---- تضمين أداة ---- */
   const embSel=document.getElementById('embTool');
   if(embSel){
@@ -4996,6 +5161,12 @@ function pvPrint(){
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4c3 0 4.9 2 4.9 5v1.7c0 .5.3.8.9 1 .7.2 1.4.5 1.4 1.1 0 .5-.6.9-1.3 1.1-.2.1-.3.2-.3.4.2 1.4 1 2.3 2.2 2.6-.3.7-1.5 1.1-2.5 1.2-.4.7-1 1.5-2 1.5-.7 0-1.2-.3-2-.3-.9 0-1.4.7-2.1.7-1 0-1.6-.8-2-1.5-1-.1-2.2-.5-2.5-1.2 1.2-.3 2-1.2 2.2-2.6 0-.2-.1-.3-.3-.4-.7-.2-1.3-.6-1.3-1.1 0-.6.7-.9 1.4-1.1.6-.2.9-.5.9-1V8.4c0-3 1.9-5 4.9-5z"/></svg>
     </a>
   </div>
+  <div class="sh-flinks">
+    <a href="#about">عن الموقع</a><span class="sep">·</span>
+    <a href="#privacy">سياسة الخصوصية</a><span class="sep">·</span>
+    <a href="#terms">شروط الاستخدام</a>
+  </div>
   <div class="sh-copy"><span class="sh-name">عبدالله آل عادي</span><span class="sh-mark">©</span><span class="sh-year" dir="ltr">2027</span></div>
+  <div class="sh-ver">آخر تحديث: ٢٠٢٦/١٢/٢٧</div>
 </footer>
 </body></html>
