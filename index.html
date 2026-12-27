@@ -177,8 +177,14 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
 .sh-brand{font-weight:700;font-size:12.5px;letter-spacing:.6px;color:var(--sh-gold2)}
 .sh-brand span{display:block;font-size:9.5px;letter-spacing:1.6px;color:var(--sh-dim);font-weight:400;margin-top:2px}
 .sh-links{display:flex;gap:16px;font-size:12.5px}
-.sh-links a{padding:4px 0;border-bottom:1px solid transparent;transition:.2s}
-.sh-links a:hover,.sh-links a.on{color:var(--sh-gold2);border-bottom-color:var(--sh-gold)}
+.sh-links a{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:900px;
+ border:1px solid transparent;transition:.22s;line-height:1.2}
+.sh-links a.on{color:var(--sh-gold2);border-color:rgba(201,166,107,.35)}
+.sh-nav .sh-links a:hover{color:var(--sh-gold2);
+ background:linear-gradient(180deg,rgba(201,166,107,.26),rgba(201,166,107,.12));
+ border-color:rgba(201,166,107,.75);position:relative;top:-2px;
+ box-shadow:0 8px 20px rgba(0,0,0,.45),inset 0 1px 0 rgba(231,211,168,.18)}
+.sh-nav .sh-links a:hover b{background:rgba(201,166,107,.28) !important;color:var(--sh-gold2) !important}
 .sh-links a.buy{color:#14100A;background:linear-gradient(180deg,#DCC08C,#C9A66B);padding:6px 13px;
  border-radius:7px;font-weight:600;border:0}
 .sh-outro{background:var(--sh-ink);color:#F2EFE9;font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
