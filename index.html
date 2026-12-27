@@ -18,14 +18,12 @@
 body{margin:0;background:radial-gradient(70% 40% at 50% 0%,#171a1f 0%,rgba(10,11,13,0) 65%),var(--ink);
 color:var(--txt);font-family:Tajawal,"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;line-height:1.8}
 .wrap{max-width:920px;margin:0 auto;padding:0 16px}
-.hero{text-align:center;padding:46px 0 6px}
-.hero h1{font-family:"El Messiri",Tajawal,serif;font-size:29px;margin:0 0 8px;font-weight:600}
-.hero p{color:#BEBAB3;font-size:14px;margin:0 auto;max-width:600px}
-.hero p.l1{color:var(--gold2);font-size:15.5px;font-weight:600;margin:0 auto 5px}
-.hero p.l2{color:#C9C6BF;font-size:13px;margin:0 auto 4px}
-.hero p.l3{color:#8C8A85;font-size:12px;max-width:640px}
-.hero .chip{display:inline-block;margin-top:14px;font-size:12px;font-weight:500;color:var(--gold2);border:1px solid var(--line);
-border-radius:900px;padding:5px 13px;background:rgba(201,166,107,.07)}
+.hero{text-align:center;padding:44px 0 4px}
+.hero h1{font-family:"El Messiri",Tajawal,serif;font-size:28px;margin:0 0 14px;font-weight:600;line-height:1.45}
+.hero p{color:#C4C0B9;font-size:13.5px;line-height:1.95;margin:0 auto 6px;max-width:640px;text-wrap:balance}
+.hero p:last-of-type{margin-bottom:0}
+.hero .chip{display:inline-block;margin-top:18px;font-size:11.5px;font-weight:500;color:var(--gold2);
+border:1px solid var(--line);border-radius:900px;padding:5px 14px;background:rgba(201,166,107,.07)}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:26px}
 .tool{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#101215,#0C0E10);padding:16px}
 .tool h3{margin:0 0 4px;font-size:15px;font-weight:600}
@@ -118,6 +116,8 @@ border-radius:10px;padding:11px 14px;font-family:inherit;font-size:13.5px;outlin
 .tool[hidden]{display:none}
 .btn:focus-visible,.tool input:focus-visible,.tool select:focus-visible,.tool textarea:focus-visible,
 a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
+@media(max-width:520px){.hero{padding:30px 0 2px}.hero h1{font-size:23px;margin-bottom:11px}
+ .hero p{font-size:12.5px;line-height:1.9}}
 @media print{
   body{background:#fff!important;color:#000!important}
   body.printone .sh-nav,body.printone .searchbar,body.printone .hero,
