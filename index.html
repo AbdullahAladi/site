@@ -1649,6 +1649,7 @@ function diffDates(){
   const a=$('d1').value, b=$('d2').value, out=$('diffOut');
   if(!a||!b){ out.innerHTML='<span class="bad">اختر التاريخين</span>'; return; }
   const days=Math.round(Math.abs(new Date(b)-new Date(a))/864e5);
+  if(days===0){ out.innerHTML='<span class="ok">التاريخان متطابقان — لا فرق بينهما</span>'; return; }
   const dec=(x,n)=>arD(Number(x).toFixed(n)).replace('.','٫');
   out.innerHTML='<b>'+arD(days)+'</b> يوماً<br><span class="hint">'+
     dec(days/7,1)+' أسبوعاً · '+dec(days/30.44,1)+' شهراً · '+dec(days/365.25,2)+' سنة</span>';
@@ -1658,9 +1659,18 @@ function addDate(){
   const v=$('adBase').value, n=parseInt(numVal('adNum'),10)||0, u=$('adUnit').value, out=$('adOut');
   if(!v){ out.innerHTML='<span class="bad">اختر تاريخاً</span>'; return; }
   const d=new Date(v+'T12:00:00Z');
+  const day0=d.getUTCDate();
   if(u==='d') d.setUTCDate(d.getUTCDate()+n);
-  if(u==='m') d.setUTCMonth(d.getUTCMonth()+n);
-  if(u==='y') d.setUTCFullYear(d.getUTCFullYear()+n);
+  if(u==='m'){
+    d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth()+n);
+    const last=new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth()+1, 0)).getUTCDate();
+    d.setUTCDate(Math.min(day0,last));
+  }
+  if(u==='y'){
+    d.setUTCDate(1); d.setUTCFullYear(d.getUTCFullYear()+n);
+    const last=new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth()+1, 0)).getUTCDate();
+    d.setUTCDate(Math.min(day0,last));
+  }
   out.innerHTML='<b>'+gDay(d)+'، '+gDate(d)+'</b><br>'+
     '<span class="hint">المقابل الهجري: '+hDate(d)+'</span>';
 }
@@ -1675,7 +1685,12 @@ function startCountdown(){
     const diff=target-Date.now();
     if(diff<=0){ out.innerHTML='<b>انتهى الموعد ✓</b>'; clearInterval(cdTimer); return; }
     const d=Math.floor(diff/864e5), h=Math.floor(diff%864e5/36e5), m=Math.floor(diff%36e5/6e4), s=Math.floor(diff%6e4/1000);
-    out.innerHTML='<b>'+arD(d)+'</b> يوم · <b>'+arD(h)+'</b> ساعة · <b>'+arD(m)+'</b> دقيقة · <b>'+arD(s)+'</b> ثانية';
+    const parts=[];
+    if(d) parts.push(arCount(d,'يوم','يومان','أيام','يوماً'));
+    if(h) parts.push(arCount(h,'ساعة','ساعتان','ساعات','ساعة'));
+    if(m) parts.push(arCount(m,'دقيقة','دقيقتان','دقائق','دقيقة'));
+    if(s) parts.push(arCount(s,'ثانية','ثانيتان','ثوانٍ','ثانية'));
+    out.innerHTML = parts.length ? '<b>'+parts.join('</b> · <b>')+'</b>' : '<b>أقل من ثانية</b>';
   };
   tick(); cdTimer=setInterval(tick,1000);
 }
@@ -1684,11 +1699,16 @@ function ageCalc(){
   const v=$('bIn').value, out=$('ageOut');
   if(!v){ out.innerHTML='<span class="bad">اختر تاريخ الميلاد</span>'; return; }
   const b=new Date(v+'T12:00:00Z'), n=new Date();
+  if(b>n){ out.innerHTML='<span class="bad">تاريخ الميلاد في المستقبل — اختر تاريخاً سابقاً</span>'; return; }
   let y=n.getFullYear()-b.getFullYear(), m=n.getMonth()-b.getMonth(), d=n.getDate()-b.getDate();
   if(d<0){ m--; d+=new Date(n.getFullYear(), n.getMonth(), 0).getDate(); }
   if(m<0){ y--; m+=12; }
   const days=Math.max(0, Math.floor((n-b)/864e5));
-  out.innerHTML='<b>'+arD(y)+'</b> سنة و<b>'+arD(m)+'</b> شهر و<b>'+arD(d)+'</b> يوم<br>'+
+  const seg=[];
+  if(y) seg.push(arCount(y,'سنة','سنتان','سنوات','سنة'));
+  if(m) seg.push(arCount(m,'شهر','شهران','أشهر','شهراً'));
+  if(d) seg.push(arCount(d,'يوم','يومان','أيام','يوماً'));
+  out.innerHTML='<b>'+(seg.length? seg.join(' و') : 'أقل من يوم')+'</b><br>'+
     '<span class="hint">'+(days===0? 'تاريخ الميلاد اليوم' : arD(days)+' يوماً')+' — الميلاد بالهجري: '+fmt(b)+'</span>';
 }
 
@@ -1754,12 +1774,14 @@ function listHolidays(){
 
 function removeTashkeel(){
   const s=$('tkIn').value;
+  if(!s.trim()){ $('tkOut').innerHTML='<span class="bad">اكتب نصاً أولاً</span>'; return; }
   const clean=s.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g,'');
   $('tkOut').textContent=clean;
 }
 
 function cleanSpaces(){
   const s=$('spIn').value;
+  if(!s.trim()){ $('spOut').innerHTML='<span class="bad">اكتب نصاً أولاً</span>'; return; }
   const clean=s.replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').split('\n').map(l=>l.trim()).join('\n').trim();
   $('spOut').textContent=clean;
 }
@@ -1775,9 +1797,10 @@ function doCase(mode){
 }
 
 function compareTexts(){
+  const out=$('cmpOut');
+  if(!$('cmpA').value.trim() || !$('cmpB').value.trim()){ out.innerHTML='<span class="bad">اكتب النصين أولاً</span>'; return; }
   const a=$('cmpA').value.split(/\\s+/).filter(Boolean);
   const b=$('cmpB').value.split(/\\s+/).filter(Boolean);
-  const out=$('cmpOut');
   const setB=new Set(b), setA=new Set(a);
   const removed=a.filter(w=>!setB.has(w)), added=b.filter(w=>!setA.has(w));
   if(!removed.length && !added.length){ out.innerHTML='<span class="ok">النصان متطابقان (كلمة بكلمة)</span>'; return; }
@@ -1809,7 +1832,7 @@ function dedupeLines(){
   if(!kept.length){ out.innerHTML='<span class="bad">لا عناصر صالحة</span>'; return; }
   const joiner = (mode==='line') ? NL : (mode==='word' ? ' ' : '، ');
   const summary = removed
-    ? '<span class="ok">تم حذف '+arD(removed)+' مكرراً · بقي '+arD(kept.length)+'</span>'
+    ? '<span class="ok">تم حذف '+(removed===1? 'مكرر واحد' : arCount(removed,'مكرر','مكررين','مكررات','مكرراً'))+' · الناتج '+(kept.length===1? 'عنصر واحد' : arCount(kept.length,'عنصر','عنصران','عناصر','عنصراً'))+'</span>'
     : '<span class="hint">لا يوجد تكرار · العدد '+arD(kept.length)+'</span>';
   out.innerHTML = summary + '<div style="margin-top:8px;white-space:pre-wrap">'+kept.join(joiner).replace(/</g,'&lt;')+'</div>';
 }
