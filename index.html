@@ -983,7 +983,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <h3>٨١ · منشئ جدول مذاكرة قبل الاختبارات</h3>
   <p class="hint">يوزّع المواد على الأيام المتبقية.</p>
   <label>الأيام المتبقية</label><input id="spDays" type="number" value="10">
-  <label>المواد (سطر لكل مادة)</label><textarea id="spSubs" placeholder="رياضيات\nعلوم\nلغة عربية"></textarea>
+  <label>المواد (سطر لكل مادة)</label><textarea id="spSubs" placeholder="اكتب كل مادة في سطر منفصل"></textarea>
   <button class="btn" onclick="makeStudyPlan()">أنشئ الخطة</button>
   <div class="out" id="spPlanOut"></div>
 </section>
@@ -2658,7 +2658,12 @@ function showChecklist(){
 }
 function rmCountUpd(){
   const n=[...document.querySelectorAll('#rmOut input[type=checkbox]')].filter(function(c){return c.checked;}).length;
-  $('rmCount').innerHTML='<span class="hint">المحدد: '+arD(n)+' بنداً</span>';
+  $('rmCount').innerHTML='<span class="hint">'+(n===0?'لم تحدّد أي بند بعد':'المحدد: '+arCount(n,'بند','بندان','بنود','بنداً'))+'</span>';
+}
+function rmMsg(t){
+  $('rmCount').innerHTML='<span class="bad">'+t+'</span>';
+  clearTimeout(window.__rmMsgT);
+  window.__rmMsgT=setTimeout(rmCountUpd,2500);
 }
 function rmCheckAll(){
   const boxes=[...document.querySelectorAll('#rmOut input[type=checkbox]')];
@@ -2668,10 +2673,10 @@ function rmCheckAll(){
 }
 function rmAdd(){
   const v=$('rmNew').value.trim();
-  if(!v){ return; }
+  if(!v){ rmMsg('اكتب اسم البند أولاً'); return; }
   const k=$('rmList').value, all=rmExtra();
   const list=all[k]||[];
-  if(rmItems().some(function(i){ return i.t===v; })){ $('rmNew').value=''; return; }
+  if(rmItems().some(function(i){ return i.t===v; })){ rmMsg('هذا البند موجود في القائمة'); return; }
   list.push(v); all[k]=list;
   localStorage.setItem('tools_rm_extra', JSON.stringify(all));
   $('rmNew').value=''; showChecklist();
@@ -2689,13 +2694,13 @@ function rmPrint(){
     const cb=document.getElementById('rmC'+i);
     if(cb && cb.checked) picked.push(it.t);
   });
-  if(!picked.length){ $('rmCount').innerHTML='<span class="bad">أشّر بنداً واحداً على الأقل قبل الطباعة</span>'; return; }
+  if(!picked.length){ rmMsg('أشّر بنداً واحداً على الأقل قبل الطباعة'); return; }
   const name=$('rmList').value==='eid' ? 'تجهيزات العيد' : 'تجهيزات رمضان';
   const box=document.createElement('div');
   box.className='tool printtarget'; box.id='rmPrintBox';
   box.innerHTML='<h3 style="text-align:center">'+name+'</h3>'+
     '<div style="text-align:center;font-size:12px;color:#555;margin-bottom:10px">'+
-      gDate(new Date())+' · '+arD(picked.length)+' بنداً</div>'+
+      gDate(new Date())+' · '+arCount(picked.length,'بند','بندان','بنود','بنداً')+'</div>'+
     picked.map(function(t){
       return '<div style="display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #ddd">'+
         '<span style="width:14px;height:14px;border:1.5px solid #333;border-radius:3px;display:inline-block"></span>'+
@@ -2730,11 +2735,20 @@ function remDays(iso){
 function remLabel(iso){
   try{ return gDate(new Date(iso+'T00:00:00Z')); }catch(e){ return iso; }
 }
+function remWhen(days){
+  if(days===0) return 'اليوم';
+  if(days===1) return 'غداً';
+  if(days===2) return 'بعد يومين';
+  if(days>2) return 'بعد '+arCount(days,'يوم','يومان','أيام','يوماً');
+  if(days===-1) return 'مضى يوم';
+  if(days===-2) return 'مضى يومان';
+  return 'انقضى';
+}
 function renderRem(){
   const a=remSorted();
   $('rmListOut').innerHTML=a.length? a.map(function(r){
     const days=remDays(r.d);
-    const when = days>0 ? 'بعد '+arD(days)+' يوم' : (days===0 ? 'اليوم' : 'انقضى');
+    const when = remWhen(days);
     return '<div style="display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid rgba(201,166,107,.12)">'+
       '<span>'+r.n.replace(/</g,'&lt;')+'</span>'+
       '<span class="hint" style="white-space:nowrap">'+remLabel(r.d)+' · '+when+
@@ -2749,6 +2763,11 @@ function addReminder(){
     return;
   }
   const a=getRem();
+  if(a.some(function(r){ return r.n===n && r.d===d; })){
+    out.insertAdjacentHTML('afterbegin','<div class="bad" id="rmDupErr">هذا الموعد مضاف مسبقاً</div>');
+    setTimeout(function(){ const e=document.getElementById('rmDupErr'); if(e) e.remove(); }, 2500);
+    return;
+  }
   a.push({id: Date.now()+'_'+Math.random().toString(36).slice(2,7), n:n, d:d});
   saveRem(a.sort(function(x,y){ return x.d.localeCompare(y.d); }));
   $('rmName').value=''; $('rmDate').value='';
@@ -2760,23 +2779,30 @@ function delRem(id){
 }
 function printRem(){
   const a=remSorted();
-  if(!a.length){ return; }
+  if(!a.length){
+    $('rmListOut').innerHTML='<span class="bad">لا مواعيد للطباعة — أضف موعداً أولاً</span>';
+    setTimeout(renderRem,2500);
+    return;
+  }
   const rows=a.map(function(r){
     const days=remDays(r.d);
-    const when = days>0 ? 'بعد '+arD(days)+' يوم' : (days===0 ? 'اليوم' : 'انقضى');
+    const when = remWhen(days);
     return '<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #ddd">'+
       '<span>'+r.n+'</span><span style="color:#555">'+remLabel(r.d)+' · '+when+'</span></div>';
   }).join('');
-  printCustom('مواعيد المناسبات', gDate(new Date())+' · '+arD(a.length)+' موعداً', rows);
+  printCustom('مواعيد المناسبات', gDate(new Date())+' · '+arCount(a.length,'موعد','موعدان','مواعيد','موعداً'), rows);
 }
 renderRem();
 
 function getFC(){ try{ return JSON.parse(localStorage.getItem('tools_fc')||'[]'); }catch(e){ return []; } }
 function fcAdd(){
   const q=$('fcQ').value.trim(), a=$('fcA').value.trim();
-  if(!q||!a) return;
+  if(!q||!a){
+    $('fcOut').innerHTML='<span class="bad">'+(!q?'اكتب السؤال أولاً':'اكتب الجواب أولاً')+'</span>';
+    return;
+  }
   const arr=getFC(); arr.push({q:q,a:a}); localStorage.setItem('tools_fc',JSON.stringify(arr));
-  $('fcQ').value=''; $('fcA').value=''; $('fcOut').innerHTML='<span class="ok">✓ أُضيفت · البطاقات: '+arD(arr.length)+'</span>';
+  $('fcQ').value=''; $('fcA').value=''; $('fcOut').innerHTML='<span class="ok">✓ أُضيفت · '+arCount(arr.length,'بطاقة','بطاقتان','بطاقات','بطاقة')+'</span>';
 }
 let fcIdx=0;
 function fcReview(){
@@ -2786,17 +2812,25 @@ function fcReview(){
   const c=arr[fcIdx];
   $('fcOut').innerHTML='<div style="padding:8px;border:1px solid rgba(201,166,107,.3);border-radius:8px">'+
     '<b>'+c.q+'</b><br><span class="hint" id="fcAns" style="filter:blur(5px);cursor:pointer" onclick="this.style.filter=\'none\'">'+c.a+'</span>'+
-    '</div><span class="hint">اضغط الجواب لكشفه · '+arD(arr.length)+' بطاقة</span>';
+    '</div><span class="hint">اضغط الجواب لكشفه · '+arCount(arr.length,'بطاقة','بطاقتان','بطاقات','بطاقة')+'</span>';
 }
 
 function getQZ(){ try{ return JSON.parse(localStorage.getItem('tools_qz')||'[]'); }catch(e){ return []; } }
 function qzAdd(){
   const q=$('qzQ').value.trim();
-  const opts=[$('qz1').value,$('qz2').value,$('qz3').value,$('qz4').value].map(s=>s.trim()).filter(Boolean);
-  const c=+numVal('qzC')-1;
-  if(!q||opts.length<2||!opts[c]){ $('qzOut').innerHTML='<span class="bad">أكمل السؤال وخيارين على الأقل</span>'; return; }
-  const arr=getQZ(); arr.push({q:q,o:opts,c:c}); localStorage.setItem('tools_qz',JSON.stringify(arr));
-  $('qzOut').innerHTML='<span class="ok">✓ أُضيف · الأسئلة: '+arD(arr.length)+'</span>';
+  const raw=[$('qz1').value,$('qz2').value,$('qz3').value,$('qz4').value].map(s=>s.trim());
+  const opts=raw.filter(Boolean);
+  const rawIdx=+numVal('qzC')-1;
+  const err=t=>{ $('qzOut').innerHTML='<span class="bad">'+t+'</span>'; };
+  if(!q) return err('اكتب نص السؤال');
+  if(opts.length<2) return err('أضف خيارين على الأقل');
+  if(isNaN(rawIdx)||rawIdx<0||rawIdx>3) return err('اكتب رقم الخيار الصحيح من ١ إلى ٤');
+  if(!raw[rawIdx]) return err('الخيار رقم '+arD(rawIdx+1)+' فارغ — اكتبه أو اختر رقماً آخر');
+  const c=raw.slice(0,rawIdx).filter(Boolean).length;
+  const arr=getQZ();
+  if(arr.some(function(x){ return x.q===q; })) return err('هذا السؤال مضاف مسبقاً');
+  arr.push({q:q,o:opts,c:c}); localStorage.setItem('tools_qz',JSON.stringify(arr));
+  $('qzOut').innerHTML='<span class="ok">✓ أُضيف · '+arCount(arr.length,'سؤال','سؤالان','أسئلة','سؤالاً')+' في الاختبار</span>';
 }
 let qzState=null;
 function qzStart(){
@@ -2806,13 +2840,16 @@ function qzStart(){
 }
 function qzShow(){
   const s=qzState, cur=s.arr[s.i];
-  if(!cur){ $('qzOut').innerHTML='<b>النتيجة: '+arD(s.score)+' من '+arD(s.arr.length)+'</b>'; qzState=null; return; }
-  $('qzOut').innerHTML='<b>'+cur.q+'</b><br>'+cur.o.map((o,i)=>
+  if(!cur){ $('qzOut').innerHTML='<b>النتيجة: '+arD(s.score)+' من '+arD(s.arr.length)+'</b> <span class="hint">('+arD(Math.round(s.score/s.arr.length*100))+'٪)</span>'; qzState=null; return; }
+  $('qzOut').innerHTML='<span class="hint">سؤال '+arD(s.i+1)+' من '+arD(s.arr.length)+'</span><br><b>'+cur.q+'</b><br>'+cur.o.map((o,i)=>
     '<button class="btn ghost" style="margin-top:6px" onclick="qzAnswer('+i+')">'+o+'</button>').join('');
 }
 function qzAnswer(i){
-  if(i===qzState.arr[qzState.i].c) qzState.score++;
-  qzState.i++; qzShow();
+  const cur=qzState.arr[qzState.i], ok=(i===cur.c);
+  if(ok) qzState.score++;
+  qzState.i++;
+  $('qzOut').innerHTML='<b class="'+(ok?'ok':'bad')+'">'+(ok?'✓ صحيح':'✗ الصواب: '+cur.o[cur.c])+'</b>';
+  setTimeout(qzShow,700);
 }
 
 const WORDS=[['improve','يُحسّن'],['increase','يزيد'],['decrease','ينقص'],['purchase','يشتري'],['deliver','يُسلّم'],
@@ -2837,11 +2874,18 @@ function gsRender(){
 }
 function gsAdd(){
   const x=$('gsTerm').value.trim(), d=$('gsDef').value.trim();
-  if(!x) return;
+  if(!x){ gsMsg('اكتب المصطلح أولاً',1); return; }
   const a=gsGet();
-  if(a.some(function(t){ return t.x===x; })){ $('gsTerm').value=''; return; }
+  if(a.some(function(t){ return t.x===x; })){ gsMsg('«'+x+'» موجود مسبقاً',1); return; }
   a.unshift({x:x, d:d});
-  gsSave(a); $('gsTerm').value=''; $('gsDef').value=''; gsRender();
+  gsSave(a); $('gsTerm').value=''; $('gsDef').value=''; gsRender(); gsMsg('✓ أُضيف «'+x+'»',0);
+}
+function gsMsg(t,bad){
+  let e=document.getElementById('gsNote');
+  if(!e){ $('gsList').insertAdjacentHTML('afterbegin','<div id="gsNote"></div>'); e=document.getElementById('gsNote'); }
+  e.className=bad?'bad':'ok'; e.textContent=t;
+  clearTimeout(window.__gsT);
+  window.__gsT=setTimeout(function(){ const n=document.getElementById('gsNote'); if(n) n.remove(); },2500);
 }
 function gsDel(enc){
   const x=decodeURIComponent(enc);
@@ -2850,33 +2894,42 @@ function gsDel(enc){
 }
 function gsCount(){
   const n=gsGet().length;
-  $('gsList').insertAdjacentHTML('afterbegin','<div class="hint" id="gsCnt">لديك '+arD(n)+' مصطلحاً محفوظاً</div>');
+  const t = n===0 ? 'لا مصطلحات محفوظة بعد — أضف أول مصطلح' : 'لديك '+arCount(n,'مصطلح','مصطلحان','مصطلحات','مصطلحاً')+' في القاموس';
+  $('gsList').insertAdjacentHTML('afterbegin','<div class="hint" id="gsCnt">'+t+'</div>');
   setTimeout(function(){ const e=document.getElementById('gsCnt'); if(e) e.remove(); }, 2500);
 }
 function gsPrint(){
   const a=gsGet();
-  if(!a.length) return;
+  if(!a.length){ gsMsg('لا مصطلحات للطباعة — أضف مصطلحاً أولاً',1); return; }
   const rows=a.map(function(t){
     return '<div style="padding:6px 0;border-bottom:1px solid #ddd"><b>'+t.x+'</b>'+
       (t.d? '<div style="color:#555;font-size:12px;margin-top:2px">'+t.d+'</div>' : '')+'</div>';
   }).join('');
-  printCustom('قاموس المصطلحات', gDate(new Date())+' · '+arD(a.length)+' مصطلحاً', rows);
+  printCustom('قاموس المصطلحات', gDate(new Date())+' · '+arCount(a.length,'مصطلح','مصطلحان','مصطلحات','مصطلحاً'), rows);
 }
 gsRender();
 
-let mtA=0, mtB=0, mtScore=0, mtN=0;
-function mtStart(){ mtScore=0; mtN=0; mtNext(); }
+let mtA=0, mtB=0, mtScore=0, mtN=0, mtT=null;
+function mtStart(){ mtScore=0; mtN=0; clearTimeout(mtT); mtNext(); }
 function mtNext(){
-  if(mtN>=10){ $('mtzOut').innerHTML='<b>نتيجتك: '+arD(mtScore)+' من ١٠</b>'; return; }
-  mtA=Math.ceil(Math.random()*12); mtB=Math.ceil(Math.random()*12);
+  if(mtN>=10){ $('mtzOut').innerHTML='<b>نتيجتك: '+arD(mtScore)+' من ١٠</b> <span class="hint">('+arD(mtScore*10)+'٪)</span>'; return; }
+  mtA=Math.floor(Math.random()*12)+1; mtB=Math.floor(Math.random()*12)+1;
   $('mtzOut').innerHTML='<b style="font-size:20px">'+arD(mtA)+' × '+arD(mtB)+' = ?</b><br>'+
     '<div class="row2" style="margin-top:8px"><input id="mtzAns" type="number" placeholder="الجواب" dir="ltr">'+
     '<button class="btn" onclick="mtCheck()">تحقق</button></div><span class="hint">سؤال '+arD(mtN+1)+' من ١٠</span>';
 }
 function mtCheck(){
-  const v=+numVal('mtzAns');
-  if(v===mtA*mtB) mtScore++;
-  mtN++; mtNext();
+  const raw=numVal('mtzAns');
+  if(String(raw).trim()===''||isNaN(+raw)){
+    const el=$('mtzAns'); if(el){ el.placeholder='اكتب الجواب أولاً'; el.focus(); }
+    return;
+  }
+  const ok=Math.round(+raw)===mtA*mtB;
+  if(ok) mtScore++;
+  const good=arD(mtA*mtB);
+  mtN++;
+  $('mtzOut').innerHTML='<b class="'+(ok?'ok':'bad')+'" style="font-size:18px">'+(ok?'✓ صحيح':'✗ الصواب: '+good)+'</b>';
+  mtT=setTimeout(mtNext,800);
 }
 
 let stInt=null;
@@ -2890,40 +2943,57 @@ function stStart(min){
 }
 
 function makeStudyPlan(){
-  const days=Math.max(1,+numVal('spDays')||10);
-  const subs=$('spSubs').value.split('\n').map(s=>s.trim()).filter(Boolean);
-  if(!subs.length){ $('spPlanOut').innerHTML='<span class="bad">أضف المواد</span>'; return; }
+  const raw=String(numVal('spDays')).trim();
+  const days=Math.floor(+raw);
+  const err=t=>{ $('spPlanOut').innerHTML='<span class="bad">'+t+'</span>'; };
+  if(!raw || isNaN(days) || days<1) return err('أدخل عدد الأيام المتبقية (١ أو أكثر)');
+  if(days>60) return err('الحد الأقصى ٦٠ يوماً — قلّل عدد الأيام');
+  const subs=$('spSubs').value.split(String.fromCharCode(10)).map(s=>s.trim()).filter(Boolean);
+  if(!subs.length){ err('أضف المواد — سطر لكل مادة'); return; }
   let h='<div style="background:#fff;color:#111;border-radius:10px;padding:10px">';
   for(let d=1; d<=days; d++){
     const sub=subs[(d-1)%subs.length];
     const extra = d % 3 === 0 ? ' + مراجعة سريعة' : '';
     h+='<div style="display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:4px 0;font-size:12px"><b>يوم '+arD(d)+'</b><span>'+sub+extra+'</span></div>';
   }
-  h+='<span style="font-size:11px;color:#777">تُراجع آخر يومين فقط دون مادة جديدة.</span></div>';
+  h+='<span style="font-size:11px;color:#777">يتكرر ترتيب المواد كلما انتهت القائمة · مراجعة سريعة كل ثلاثة أيام.</span></div>';
   $('spPlanOut').innerHTML=h;
 }
 
 const ONES=['','واحد','اثنان','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة','عشرة','أحد عشر','اثنا عشر','ثلاثة عشر','أربعة عشر','خمسة عشر','ستة عشر','سبعة عشر','ثمانية عشر','تسعة عشر'];
 const TENS=['','','عشرون','ثلاثون','أربعون','خمسون','ستون','سبعون','ثمانون','تسعون'];
 const HUND=['','مئة','مئتان','ثلاثمئة','أربعمئة','خمسمئة','ستمئة','سبعمئة','ثمانمئة','تسعمئة'];
+function n2Scale(n, sing, dual, plur, acc){
+  if(n===1) return sing;
+  if(n===2) return dual;
+  if(n>=3 && n<=10) return n2w(n)+' '+plur;
+  if(n<100) return n2w(n)+' '+acc;
+  return n2w(n)+' '+sing;
+}
 function n2w(n){
   if(n===0) return 'صفر';
   let parts=[];
   const millions=Math.floor(n/1000000); n%=1000000;
   const thousands=Math.floor(n/1000); n%=1000;
   const hundreds=Math.floor(n/100); n%=100;
-  if(millions) parts.push(n2w(millions)+' مليون');
-  if(thousands) parts.push(n2w(thousands)+' ألف');
+  if(millions) parts.push(n2Scale(millions,'مليون','مليونان','ملايين','مليوناً'));
+  if(thousands) parts.push(n2Scale(thousands,'ألف','ألفان','آلاف','ألفاً'));
   if(hundreds) parts.push(HUND[hundreds]);
   if(n){ if(n<20) parts.push(ONES[n]); else { const u=n%10, t=Math.floor(n/10); parts.push((u?ONES[u]+' و':'')+TENS[t]); } }
   return parts.join(' و');
 }
 function numToWords(){
-  const v=parseFloat(numVal('nwIn')), out=$('nwOut');
-  if(isNaN(v)){ out.innerHTML='<span class="bad">أدخل رقماً</span>'; return; }
-  const whole=Math.floor(Math.abs(v)), frac=Math.round((Math.abs(v)-whole)*100);
-  let s=(v<0?'سالب ':'')+n2w(whole);
-  if(frac) s+=' و'+frac+' من المئة';
+  const raw=String(numVal('nwIn')).trim(), out=$('nwOut');
+  const v=parseFloat(raw);
+  if(!raw || isNaN(v)){ out.innerHTML='<span class="bad">أدخل رقماً</span>'; return; }
+  const abs=Math.abs(v);
+  if(abs>999999999.99){ out.innerHTML='<span class="bad">الحد الأقصى ٩٩٩٬٩٩٩٬٩٩٩ — أدخل رقماً أصغر</span>'; return; }
+  let whole=Math.floor(abs), frac=Math.floor((abs-whole)*100+1e-9);
+  if(frac>=100){ whole++; frac=0; }
+  let s=n2w(whole);
+  if(v<0) s=s.replace(/مليونان/g,'مليونين').replace(/ألفان/g,'ألفين');
+  s=(v<0?'سالب ':'')+s;
+  if(frac) s+=' و'+arD(frac)+' من المئة';
   out.innerHTML='<b>'+s+'</b>';
 }
 
@@ -2935,26 +3005,40 @@ function startTyping(){
     '<textarea id="tpInput" style="min-height:80px" placeholder="اكتب النص هنا…"></textarea>'+
     '<div class="hint" style="margin-top:6px">'+TP_TEXT+'</div>';
   tpInt=setInterval(()=>{
-    tpLeft--; const el=$('tpTimer'); if(el) el.textContent=String(tpLeft);
+    tpLeft--; const el=$('tpTimer'); if(el) el.textContent=arD(tpLeft);
     if(tpLeft<=0){ clearInterval(tpInt); finishTyping(); }
   },1000);
 }
 function finishTyping(){
   const val=($('tpInput')||{}).value||'';
   const words=val.trim()? val.trim().split(/\s+/).length : 0;
-  const wpm=Math.round(words/(60/60));
-  $('tp2Out').innerHTML='<b>'+wpm+'</b> كلمة/دقيقة<br><span class="hint">كتبت '+words+' كلمة في ٦٠ ثانية</span>';
+  const wpm=words;
+  if(!words){
+    $('tp2Out').innerHTML='<b>٠</b> كلمة/دقيقة<br><span class="hint">لم تكتب شيئاً في ٦٠ ثانية — اضغط الزر وجرّب مرة أخرى</span>';
+    return;
+  }
+  $('tp2Out').innerHTML='<b>'+arD(wpm)+'</b> كلمة/دقيقة<br><span class="hint">كتبت '+arCount(words,'كلمة','كلمتان','كلمات','كلمة')+' في ٦٠ ثانية</span>';
 }
 
 function getVB(){ try{ return JSON.parse(localStorage.getItem('tools_vb')||'[]'); }catch(e){ return []; } }
+function vbEsc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function vbMsg(t){
+  let e=document.getElementById('vbNote');
+  if(!e){ $('vbOut').insertAdjacentHTML('afterbegin','<div id="vbNote"></div>'); e=document.getElementById('vbNote'); }
+  e.className='bad'; e.textContent=t;
+  clearTimeout(window.__vbT); window.__vbT=setTimeout(renderVB,2500);
+}
 function renderVB(){
   const a=getVB();
-  $('vbOut').innerHTML=a.length? a.map((x,i)=>'<div style="display:flex;justify-content:space-between;padding:3px 0"><span dir="ltr">'+x.w+'</span><span>'+x.m+' <b style="color:#E88A8A;cursor:pointer" onclick="vbDel('+i+')">×</b></span></div>').join('') : '<span class="hint">لا مفردات</span>';
+  const head=a.length? '<div class="hint" style="margin-bottom:4px">عدد المفردات: '+arD(a.length)+'</div>' : '';
+  $('vbOut').innerHTML=head+(a.length? a.map((x,i)=>'<div style="display:flex;justify-content:space-between;padding:3px 0"><span dir="ltr">'+vbEsc(x.w)+'</span><span>'+vbEsc(x.m)+' <b style="color:#E88A8A;cursor:pointer" onclick="vbDel('+i+')">×</b></span></div>').join('') : '<span class="hint">لا مفردات بعد — أضف أول مفردة أعلاه</span>');
 }
 function vbAdd(){
   const w=$('vbW').value.trim(), m=$('vbM').value.trim();
-  if(!w||!m) return;
-  const a=getVB(); a.push({w:w,m:m}); localStorage.setItem('tools_vb',JSON.stringify(a));
+  if(!w||!m){ vbMsg(!w?'اكتب الكلمة أولاً':'اكتب المعنى أولاً'); return; }
+  const a=getVB();
+  if(a.some(function(x){ return String(x.w).toLowerCase()===w.toLowerCase(); })){ vbMsg('«'+w+'» موجودة مسبقاً'); return; }
+  a.push({w:w,m:m}); localStorage.setItem('tools_vb',JSON.stringify(a));
   $('vbW').value=''; $('vbM').value=''; renderVB();
 }
 function vbDel(i){ const a=getVB(); a.splice(i,1); localStorage.setItem('tools_vb',JSON.stringify(a)); renderVB(); }
