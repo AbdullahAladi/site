@@ -1352,6 +1352,9 @@ function numVal(id){
   var el=document.getElementById(id);
   return el? toLatinDigits(el.value) : '';
 }
+function blankNum(id){
+  return String(numVal(id)).trim()==='';
+}
 function arabizeNumberInputs(){
   document.querySelectorAll('input[type="number"]').forEach(function(el){
     el.type='text';
@@ -2155,7 +2158,7 @@ async function compressPdf(){
 
 function pctCalc(){
   const p=+numVal('pc1'), n=+numVal('pc2'), out=$('pcOut2');
-  if(isNaN(p)||isNaN(n)){ out.innerHTML='<span class="bad">أدخل الرقمين</span>'; return; }
+  if(blankNum('pc1')||blankNum('pc2')||isNaN(p)||isNaN(n)){ out.innerHTML='<span class="bad">أدخل الرقمين</span>'; return; }
   const r=p*n/100;
   const after=(n-r)>=0 ? ' · بعد الخصم: '+fmtN(n-r) : '';
   out.innerHTML=arD(p)+'٪ من '+arD(n)+' = <b>'+fmtN(r)+'</b><br><span class="hint">مع الإضافة: '+fmtN(n+r)+after+'</span>';
@@ -2171,16 +2174,20 @@ function fmtN(v){
 
 function discountCalc(){
   const p=+numVal('dcP'), d=+numVal('dcD'), out=$('dcOut');
-  if(isNaN(p)||isNaN(d)){ out.innerHTML='<span class="bad">أدخل القيمتين</span>'; return; }
-  if(p<0){ out.innerHTML='<span class="bad">أدخل سعراً صحيحاً أكبر من صفر</span>'; return; }
+  if(blankNum('dcP')||blankNum('dcD')||isNaN(p)||isNaN(d)){ out.innerHTML='<span class="bad">أدخل القيمتين</span>'; return; }
+  if(p<=0){ out.innerHTML='<span class="bad">أدخل سعراً صحيحاً أكبر من صفر</span>'; return; }
   if(d<0||d>100){ out.innerHTML='<span class="bad">نسبة الخصم بين ٠ و١٠٠٪</span>'; return; }
   const off=p*d/100, final=p-off;
   out.innerHTML='السعر بعد الخصم: <b>'+fmtN(final)+'</b> ر.س<br><span class="hint">وفّرت: '+fmtN(off)+' ر.س</span>';
 }
 
 function vatCalc(inclusive){
-  const a=+numVal('vtA'), r=(+numVal('vtR')||15)/100, out=$('vtOut');
-  if(isNaN(a)){ out.innerHTML='<span class="bad">أدخل المبلغ</span>'; return; }
+  const out=$('vtOut');
+  if(blankNum('vtA')){ out.innerHTML='<span class="bad">أدخل المبلغ</span>'; return; }
+  const a=+numVal('vtA'), rv=blankNum('vtR')?15:+numVal('vtR');
+  if(isNaN(a)||a<=0){ out.innerHTML='<span class="bad">أدخل مبلغاً أكبر من صفر</span>'; return; }
+  if(isNaN(rv)||rv<0||rv>100){ out.innerHTML='<span class="bad">النسبة بين ٠ و١٠٠٪</span>'; return; }
+  const r=rv/100;
   if(inclusive){
     const base=a/(1+r), tax=a-base;
     out.innerHTML='قبل الضريبة: <b>'+fmtN(base)+'</b><br>الضريبة: <b>'+fmtN(tax)+'</b><br>الإجمالي: '+fmtN(a);
@@ -2191,8 +2198,12 @@ function vatCalc(inclusive){
 }
 
 function loanCalc(){
-  const P=+numVal('lnP'), R=(+numVal('lnR'))/1200, Y=+numVal('lnY'), out=$('lnOut');
-  if(!P||!Y){ out.innerHTML='<span class="bad">أدخل المبلغ والسنوات</span>'; return; }
+  const out=$('lnOut');
+  if(blankNum('lnP')||blankNum('lnY')){ out.innerHTML='<span class="bad">أدخل المبلغ والسنوات</span>'; return; }
+  const P=+numVal('lnP'), Y=+numVal('lnY'), Rv=blankNum('lnR')?0:+numVal('lnR');
+  if(isNaN(P)||isNaN(Y)||P<=0||Y<=0){ out.innerHTML='<span class="bad">أدخل مبلغاً وعدد سنوات أكبر من صفر</span>'; return; }
+  if(isNaN(Rv)||Rv<0||Rv>100){ out.innerHTML='<span class="bad">نسبة الفائدة بين ٠ و١٠٠٪</span>'; return; }
+  const R=Rv/1200;
   const n=Y*12;
   const pay = R>0 ? P*R/(1-Math.pow(1+R,-n)) : P/n;
   const total=pay*n;
@@ -2200,8 +2211,12 @@ function loanCalc(){
 }
 
 function unitCost(){
-  const m=+numVal('ucM')||0, f=+numVal('ucF')||0, n=+numVal('ucN')||0, p=+numVal('ucP')||0, out=$('ucOut');
-  if(!n){ out.innerHTML='<span class="bad">أدخل عدد الوحدات</span>'; return; }
+  const m=+numVal('ucM')||0, f=+numVal('ucF')||0, out=$('ucOut');
+  if(blankNum('ucN')){ out.innerHTML='<span class="bad">أدخل عدد الوحدات</span>'; return; }
+  const n=+numVal('ucN'), p=blankNum('ucP')?0:+numVal('ucP');
+  if(isNaN(n)||n<=0){ out.innerHTML='<span class="bad">عدد الوحدات يجب أن يكون أكبر من صفر</span>'; return; }
+  if(m<0||f<0||p<0){ out.innerHTML='<span class="bad">لا تُدخل قيماً سالبة</span>'; return; }
+  if(m+f<=0){ out.innerHTML='<span class="bad">أدخل تكلفة المواد أو التكلفة الثابتة</span>'; return; }
   const base=m+f/n, sell=base*(1+p/100);
   out.innerHTML='تكلفة الوحدة: <b>'+fmtN(base)+'</b><br>سعر البيع المقترح: <b>'+fmtN(sell)+'</b><br>'+
     '<span class="hint">ربح الوحدة: '+fmtN(sell-base)+' · إجمالي الربح: '+fmtN((sell-base)*n)+'</span>';
@@ -2212,7 +2227,11 @@ function curName(code){ const r=CUR.filter(function(x){return x[0]===code;})[0];
 (function(){ const f=$('cuF'), t=$('cuT'); CUR.forEach(function(c){ f.add(new Option(c[1]+' ('+c[0]+')',c[0])); t.add(new Option(c[1]+' ('+c[0]+')',c[0])); });
   f.value='SAR'; t.value='USD'; })();
 async function convertCurrency(){
-  const out=$('cuOut'), a=+numVal('cuA'), f=$('cuF').value, tt=$('cuT').value;
+  const out=$('cuOut'), f=$('cuF').value, tt=$('cuT').value;
+  if(blankNum('cuA')){ out.innerHTML='<span class="bad">أدخل المبلغ</span>'; return; }
+  const a=+numVal('cuA');
+  if(isNaN(a)||a<=0){ out.innerHTML='<span class="bad">أدخل مبلغاً أكبر من صفر</span>'; return; }
+  if(f===tt){ out.innerHTML='<span class="bad">اختر عملتين مختلفتين</span>'; return; }
   out.textContent='جارٍ الجلب…';
   try{
     const j=await fetch('https://open.er-api.com/v6/latest/'+f).then(r=>r.json());
@@ -2243,7 +2262,8 @@ function unitConvert(){
   const f=UNITS_CAT[cat].filter(function(u){return u[0]===fk;})[0];
   const t=UNITS_CAT[cat].filter(function(u){return u[0]===tk;})[0];
   if(!f || !t){ out.innerHTML='<span class="bad">اختر وحدتين من نفس الفئة</span>'; return; }
-  if(isNaN(v)){ out.innerHTML='<span class="bad">أدخل قيمة رقمية</span>'; return; }
+  if(blankNum('unV')||isNaN(v)){ out.innerHTML='<span class="bad">أدخل قيمة رقمية</span>'; return; }
+  if(v<0){ out.innerHTML='<span class="bad">أدخل قيمة موجبة</span>'; return; }
   if(fk===tk){ out.innerHTML='<b>'+fmtN(v)+'</b> '+t[1]+'<br><span class="hint">الوحدتان متطابقتان — النتيجة نفس القيمة</span>'; return; }
   const res = v*f[2]/t[2];
   out.innerHTML='<b>'+fmtN(res)+'</b> '+t[1]+
@@ -2253,7 +2273,7 @@ unFill();
 
 function tempConvert(){
   const v=+numVal('tpV'), u=$('tpU').value, out=$('tpOut');
-  if(isNaN(v)){ out.innerHTML='<span class="bad">أدخل قيمة</span>'; return; }
+  if(blankNum('tpV')||isNaN(v)){ out.innerHTML='<span class="bad">أدخل قيمة</span>'; return; }
   let c = u==='C' ? v : u==='F' ? (v-32)*5/9 : v-273.15;
   if(c < -273.15){ out.innerHTML='<span class="bad">أقل من الصفر المطلق (−٢٧٣٫١٥ مئوية) — تحقق من القيمة</span>'; return; }
   const iso=x=>'<span dir="ltr" style="unicode-bidi:isolate">'+fmtN(x)+'</span>';
@@ -2264,6 +2284,7 @@ function tempConvert(){
 function fuelCalc(){
   const d=+numVal('flD'), c=+numVal('flC'), p=+numVal('flP'), out=$('flOut');
   if(!d||!c){ out.innerHTML='<span class="bad">أدخل المسافة والاستهلاك</span>'; return; }
+  if(d<0||c<0||p<0){ out.innerHTML='<span class="bad">لا تُدخل قيماً سالبة</span>'; return; }
   const liters=d*c/100;
   out.innerHTML='الوقود: <b>'+fmtN(liters)+'</b> لتر<br>'+(p? 'التكلفة: <b>'+fmtN(liters*p)+'</b> ر.س':'');
 }
@@ -2279,14 +2300,20 @@ function calories(){
 }
 
 function jsonErr(msg){
-  var m = msg||'';
-  if(m.indexOf('Unexpected token')>=0) m = 'رمز غير متوقع — تحقق من الأقواس والفواصل';
-  else if(m.indexOf('Expected property name')>=0) m = 'متوقع اسم خاصية (ضعه بين " ") أو إغلاق }';
-  else if(m.indexOf('Unexpected end')>=0) m = 'النص غير مكتمل — ينقصه إغلاق';
-  else if(m.indexOf('after property value')>=0) m = 'خطأ بعد قيمة الخاصية — تحقق من الفاصلة';
-  var pos = (msg||'').match(/position ([0-9]+)/);
-  if(pos) m += ' · الموضع ' + pos[1];
-  return m;
+  var m = String(msg||''), low = m.toLowerCase(), ar = '';
+  if(low.indexOf('unexpected end')>=0 || low.indexOf('end of json')>=0 || low.indexOf('unterminated')>=0)
+    ar = 'النص غير مكتمل — ينقصه إغلاق';
+  else if(low.indexOf('double-quoted property name')>=0 || low.indexOf('expected property name')>=0)
+    ar = 'متوقع اسم خاصية بين علامتي تنصيص أو إغلاق }';
+  else if(low.indexOf('after property value')>=0)
+    ar = 'خطأ بعد قيمة الخاصية — تحقق من الفاصلة أو القوس';
+  else if(low.indexOf('unexpected token')>=0 || low.indexOf('unexpected non-whitespace')>=0)
+    ar = 'رمز غير متوقع — تحقق من الأقواس والفواصل';
+  else
+    ar = 'صياغة JSON غير صحيحة — تحقق من الأقواس والفواصل وعلامات التنصيص';
+  var pos = m.match(/position ([0-9]+)/);
+  if(pos) ar += ' · الموضع ' + arD(+pos[1]);
+  return ar;
 }
 function jsonShow(obj, text){
   var keys=0, items=0;
