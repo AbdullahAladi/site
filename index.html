@@ -674,9 +674,9 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="btn" onclick="pwStrength()">افحص</button>
   <div class="out" id="psOut"></div>
 </section>
-<section class="tool" data-t="إنشاء رمز لوني وعرض درجاته HEX و RGB وتدرج فاتح/غامق." style="position:relative">
+<section class="tool" data-t="إنشاء رمز لوني وعرض درجاته أفتح وأغمق بسبع درجات، واضغط أي درجة لنسخ كودها." style="position:relative">
   <h3>٥٢ · إنشاء رمز لوني وعرض درجاته</h3>
-  <p class="hint">HEX و RGB وتدرج فاتح/غامق.</p>
+  <p class="hint">أفتح وأغمق بسبع درجات، واضغط أي درجة لنسخ كودها.</p>
   <label>اختر لوناً</label><input id="clrIn" type="color" value="#C9A66B">
   <button class="btn" onclick="colorShades()">اعرض الدرجات</button>
   <div class="out" id="clrOut"></div>
@@ -2041,12 +2041,25 @@ function pwStrength(){
 function colorShades(){
   const hex=$('clrIn').value;
   const r=parseInt(hex.slice(1,3),16), g=parseInt(hex.slice(3,5),16), b=parseInt(hex.slice(5,7),16);
-  const mix=(c,p)=>Math.round(c+(p>0?255-c:c)*Math.abs(p));
-  const shades=[-.6,-.4,-.2,0,.2,.4,.6].map(p=>{
-    const c='#'+[mix(r,p),mix(g,p),mix(b,p)].map(v=>v.toString(16).padStart(2,'0')).join('');
-    return '<div style="display:inline-block;width:34px;height:34px;border-radius:6px;background:'+c+';margin:3px;border:1px solid #333" title="'+c+'"></div>';
+  function mix(c,p){ return Math.max(0, Math.min(255, Math.round(p>=0 ? c+(255-c)*p : c*(1+p)))); }
+  const steps=[-0.6,-0.4,-0.2,0,0.2,0.4,0.6];
+  const cards=steps.map(function(p){
+    const h='#'+[mix(r,p),mix(g,p),mix(b,p)].map(function(v){ return v.toString(16).padStart(2,'0'); }).join('');
+    const label=p===0? 'الأساسي' : (p<0? 'أغمق '+Math.round(-p*100)+'٪' : 'أفتح '+Math.round(p*100)+'٪');
+    return '<div onclick="copyColorHex(&quot;'+h+'&quot;)" title="انسخ '+h+'" style="cursor:pointer;text-align:center">'+
+      '<div style="height:46px;border-radius:8px;background:'+h+';border:1px solid rgba(255,255,255,.12)"></div>'+
+      '<div style="font-size:9.5px;color:#8C8A85;margin-top:3px">'+label+'</div>'+
+      '<div style="font-size:9.5px;color:#B9B6AF;direction:ltr" dir="ltr">'+h.toUpperCase()+'</div></div>';
   }).join('');
-  $('clrOut').innerHTML='<b dir="ltr">'+hex.toUpperCase()+'</b> · rgb('+r+','+g+','+b+')<br>'+shades;
+  $('clrOut').innerHTML='<div style="margin-bottom:8px"><b dir="ltr">'+hex.toUpperCase()+'</b> <span class="hint" dir="ltr">· rgb('+r+','+g+','+b+')</span></div>'+
+    '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:6px">'+cards+'</div>'+
+    '<div class="hint" style="margin-top:6px" id="clrCopied">اضغط أي درجة لنسخ كودها</div>';
+}
+function copyColorHex(h){
+  const note=$('clrCopied');
+  const done=function(){ if(note) note.textContent='✓ نُسخ '+h; };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(h).then(done).catch(done);
+  else done();
 }
 
 function fontPreview(){
