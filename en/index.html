@@ -663,7 +663,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <div class="row2">
         <div><label>Amount</label><input id="adNum" type="number" value="30"></div>
         <div><label>Unit</label>
-          <select id="adUnit"><option value="d">days</option><option value="m">Months</option><option value="y">Years</option></select>
+          <select id="adUnit"><option value="d">Days</option><option value="m">Months</option><option value="y">Years</option></select>
         </div>
       </div>
       <button class="btn" onclick="addDate()">Calculate the date</button>
@@ -702,7 +702,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="tryex" type="button">↺ Try an example</button>
   <label>Date and time</label><input id="tzWhen" type="datetime-local">
       <div class="row2">
-        <div><label>From region</label><select id="tzFrom"></select></div>
+        <div><label>From zone</label><select id="tzFrom"></select></div>
         <div><label>To zone</label><select id="tzTo"></select></div>
       </div>
       <button class="btn" onclick="convertTz()">Convert the time</button>
@@ -742,8 +742,8 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="tryex" type="button">↺ Try an example</button>
   <label>Text</label><textarea id="csIn" placeholder="Text…"></textarea>
   <div class="row2" style="margin-top:11px">
-    <button class="btn" onclick="doCase('upper')">Large</button>
-    <button class="btn ghost" onclick="doCase('lower')">Small</button>
+    <button class="btn" onclick="doCase('upper')">UPPERCASE</button>
+    <button class="btn ghost" onclick="doCase('lower')">lowercase</button>
   </div>
   <button class="btn ghost" onclick="doCase('title')">Title (first letter of each word)</button>
   <div class="out" id="csOut" style="white-space:pre-wrap"></div>
@@ -2200,12 +2200,16 @@ function weekdayOf(){
 
 function diffDates(){
   const a=$('d1').value, b=$('d2').value, out=$('diffOut');
-  if(!a||!b){ out.innerHTML='<span class="bad">Choose both dates</span>'; return; }
+  if(!a||!b){ out.innerHTML='<span class="bad">Pick both dates</span>'; return; }
   const days=Math.round(Math.abs(new Date(b)-new Date(a))/864e5);
   if(days===0){ out.innerHTML='<span class="ok">The two dates match — no difference</span>'; return; }
-  const dec=(x,n)=>arD(Number(x).toFixed(n)).replace('.','.');
-  out.innerHTML='<b>'+arD(days)+'</b> days<br><span class="hint">'+
-    dec(days/7,1)+' weeks · '+dec(days/30.44,1)+' months · '+dec(days/365.25,2)+' years</span>';
+  const trimZ=function(s){ let t=String(s); if(t.indexOf('.')>=0){ while(t.charAt(t.length-1)==='0') t=t.slice(0,-1); if(t.charAt(t.length-1)==='.') t=t.slice(0,-1); } return t; };
+  const unit=function(v,dp,one,many){
+    if(Math.abs(v-Math.round(v))<1e-9){ const i=Math.round(v); return i+' '+(i===1?one:many); }
+    return trimZ(Number(v.toFixed(dp)))+' '+many;
+  };
+  out.innerHTML='<b>'+(days===1?'1 day':days+' days')+'</b><br><span class="hint">'+
+    unit(days/7,1,'week','weeks')+' · '+unit(days/30.44,1,'month','months')+' · '+unit(days/365.25,2,'year','years')+'</span>';
 }
 
 function addDate(){
@@ -2215,6 +2219,9 @@ function addDate(){
   if(raw===''){ out.innerHTML='<span class="bad">Enter the amount</span>'; return; }
   const n=parseInt(raw,10);
   if(!isFinite(n)){ out.innerHTML='<span class="bad">Enter the amount</span>'; return; }
+  /* 100000000 يوم كان يرمي RangeError من hDate فيبقى الصندوق بلا رسالة */
+  const asDays = u==='d' ? Math.abs(n) : (u==='m' ? Math.abs(n)*30.44 : Math.abs(n)*365.25);
+  if(asDays>73050){ out.innerHTML='<span class="bad">The period is longer than 200 years — enter a shorter one</span>'; return; }
   const d=new Date(v+'T12:00:00Z');
   const day0=d.getUTCDate();
   if(u==='d') d.setUTCDate(d.getUTCDate()+n);
@@ -2258,9 +2265,24 @@ function ageCalc(){
   if(!v){ out.innerHTML='<span class="bad">Select the birth date</span>'; return; }
   const b=new Date(v+'T00:00:00'), n=new Date();
   if(b.getTime()>n.getTime()){ out.innerHTML='<span class="bad">Date of birth is in the future — pick an earlier date</span>'; return; }
-  let y=n.getFullYear()-b.getFullYear(), m=n.getMonth()-b.getMonth(), d=n.getDate()-b.getDate();
-  if(d<0){ m--; d+=new Date(n.getFullYear(), n.getMonth(), 0).getDate(); }
-  if(m<0){ y--; m+=12; }
+  /* اقتراض اليوم من الشهر السابق كان يخطئ في نهايات الشهور: مولود 31 يناير ويوم 1 مارس كان
+     يعطي "يومان" بدل يوم واحد، ومولود 29 فبراير 2000 كان يعطي "25 سنة و11 شهراً و30 يوماً"
+     بدل 26 سنة. الحساب الآن من ذكرى الميلاد مع تثبيت اليوم على آخر يوم في الشهر الهدف. */
+  const agePlus=function(dt,months){
+    const y=dt.getFullYear(), mo=dt.getMonth()+months;
+    const first=new Date(y, mo, 1);
+    const last=new Date(first.getFullYear(), first.getMonth()+1, 0).getDate();
+    return new Date(first.getFullYear(), first.getMonth(), Math.min(dt.getDate(), last));
+  };
+  let y=n.getFullYear()-b.getFullYear();
+  let anchor=agePlus(b, y*12);
+  if(anchor.getTime()>n.getTime()){ y--; anchor=agePlus(b, y*12); }
+  let m=0, cur=anchor;
+  while(m<11){
+    const nx=agePlus(anchor, m+1);
+    if(nx.getTime()<=n.getTime()){ m++; cur=nx; } else break;
+  }
+  const d=Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(cur.getFullYear(),cur.getMonth(),cur.getDate()))/864e5);
   const days=Math.max(0, Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(b.getFullYear(),b.getMonth(),b.getDate()))/864e5));
   const seg=[];
   if(y) seg.push(arCount(y,'Year','Two years','years','Year'));

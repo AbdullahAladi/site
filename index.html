@@ -2210,9 +2210,17 @@ function diffDates(){
   if(!a||!b){ out.innerHTML='<span class="bad">اختر التاريخين</span>'; return; }
   const days=Math.round(Math.abs(new Date(b)-new Date(a))/864e5);
   if(days===0){ out.innerHTML='<span class="ok">التاريخان متطابقان — لا فرق بينهما</span>'; return; }
-  const dec=(x,n)=>arD(Number(x).toFixed(n)).replace('.','٫');
-  out.innerHTML='<b>'+arD(days)+'</b> يوماً<br><span class="hint">'+
-    dec(days/7,1)+' أسبوعاً · '+dec(days/30.44,1)+' شهراً · '+dec(days/365.25,2)+' سنة</span>';
+  /* جمع عربي صحيح: «١ يوم» و«يومان» و«٥ أيام» و«١٤ يوماً» — لا «يوماً» لكل عدد */
+  const trimZ=function(s){ let t=String(s); if(t.indexOf('.')>=0){ while(t.charAt(t.length-1)==='0') t=t.slice(0,-1); if(t.charAt(t.length-1)==='.') t=t.slice(0,-1); } return t; };
+  const dec=function(x,n){ return arD(trimZ(Number(x).toFixed(n))).replace('.','٫'); };
+  const approx=function(v,dp,one,two,few,many){
+    if(Math.abs(v-Math.round(v))<1e-9) return arCount(Math.round(v),one,two,few,many);
+    return dec(v,dp)+' '+many;
+  };
+  out.innerHTML='<b>'+arCount(days,'يوم','يومان','أيام','يوماً')+'</b><br><span class="hint">'+
+    approx(days/7,1,'أسبوع','أسبوعان','أسابيع','أسبوعاً')+' · '+
+    approx(days/30.44,1,'شهر','شهران','أشهر','شهراً')+' · '+
+    approx(days/365.25,2,'سنة','سنتان','سنوات','سنة')+'</span>';
 }
 
 function addDate(){
@@ -2222,6 +2230,9 @@ function addDate(){
   if(raw===''){ out.innerHTML='<span class="bad">أدخل المقدار</span>'; return; }
   const n=parseInt(raw,10);
   if(!isFinite(n)){ out.innerHTML='<span class="bad">أدخل المقدار</span>'; return; }
+  /* ١٠٠٠٠٠٠٠٠ يوم كان يرمي RangeError من hDate فيبقى الصندوق بلا رسالة */
+  const asDays = u==='d' ? Math.abs(n) : (u==='m' ? Math.abs(n)*30.44 : Math.abs(n)*365.25);
+  if(asDays>73050){ out.innerHTML='<span class="bad">المدة أكبر من ٢٠٠ سنة — أدخل مدة أقصر</span>'; return; }
   const d=new Date(v+'T12:00:00Z');
   const day0=d.getUTCDate();
   if(u==='d') d.setUTCDate(d.getUTCDate()+n);
@@ -2265,9 +2276,24 @@ function ageCalc(){
   if(!v){ out.innerHTML='<span class="bad">اختر تاريخ الميلاد</span>'; return; }
   const b=new Date(v+'T00:00:00'), n=new Date();
   if(b.getTime()>n.getTime()){ out.innerHTML='<span class="bad">تاريخ الميلاد في المستقبل — اختر تاريخاً سابقاً</span>'; return; }
-  let y=n.getFullYear()-b.getFullYear(), m=n.getMonth()-b.getMonth(), d=n.getDate()-b.getDate();
-  if(d<0){ m--; d+=new Date(n.getFullYear(), n.getMonth(), 0).getDate(); }
-  if(m<0){ y--; m+=12; }
+  /* اقتراض اليوم من الشهر السابق كان يخطئ في نهايات الشهور: مولود ٣١ يناير ويوم ١ مارس كان
+     يعطي «يومان» بدل يوم واحد، ومولود ٢٩ فبراير ٢٠٠٠ كان يعطي «٢٥ سنة و١١ شهراً و٣٠ يوماً»
+     بدل ٢٦ سنة. الحساب الآن من ذكرى الميلاد مع تثبيت اليوم على آخر يوم في الشهر الهدف. */
+  const agePlus=function(dt,months){
+    const y=dt.getFullYear(), mo=dt.getMonth()+months;
+    const first=new Date(y, mo, 1);
+    const last=new Date(first.getFullYear(), first.getMonth()+1, 0).getDate();
+    return new Date(first.getFullYear(), first.getMonth(), Math.min(dt.getDate(), last));
+  };
+  let y=n.getFullYear()-b.getFullYear();
+  let anchor=agePlus(b, y*12);
+  if(anchor.getTime()>n.getTime()){ y--; anchor=agePlus(b, y*12); }
+  let m=0, cur=anchor;
+  while(m<11){
+    const nx=agePlus(anchor, m+1);
+    if(nx.getTime()<=n.getTime()){ m++; cur=nx; } else break;
+  }
+  const d=Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(cur.getFullYear(),cur.getMonth(),cur.getDate()))/864e5);
   const days=Math.max(0, Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(b.getFullYear(),b.getMonth(),b.getDate()))/864e5));
   const seg=[];
   if(y) seg.push(arCount(y,'سنة','سنتان','سنوات','سنة'));
