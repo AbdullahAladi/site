@@ -3995,7 +3995,7 @@ function pollSetup(){
   renderPoll();
   if(all.length>opts.length) $('plOut').insertAdjacentHTML('beforeend','<div class="hint" style="margin-top:6px">Duplicate options ignored — each option counts once.</div>');
 }
-function pollVotes(v){ return v===0?'No votes':arCount(v,'Sound','Two sounds','votes','Votes'); }
+function pollVotes(v){ v=Math.abs(parseInt(v,10)||0); return v===0? 'No votes' : (v===1? '1 vote' : v+' votes'); }
 function renderPoll(){
   const p=getPoll();
   const total=Object.values(p.votes).reduce((a,b)=>a+b,0)||0;
