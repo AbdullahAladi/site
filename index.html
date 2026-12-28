@@ -721,7 +721,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="tryex" type="button">↺ جرّب مثال</button>
   <label>النص</label><textarea id="tkIn" placeholder="النَّصُ المُشَكَّل…"></textarea>
   <button class="btn" onclick="removeTashkeel()">أزل التشكيل</button>
-  <div class="out" id="tkOut"></div>
+  <div class="out" id="tkOut" style="white-space:pre-wrap"></div>
 </section>
 <section class="tool" data-k="spaces" data-i="20" data-t="تصحيح المسافات الزائدة والأسطر الفارغة ينظّف النص من المسافات المكررة والأسطر الفارغة." style="position:relative">
   <div class="favbar"><button class="fav" data-k="spaces" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="spaces" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="spaces" aria-label="نسخ رابط الإعدادات" title="رابط النتيجة: ينسخ مدخلاتك كاملة لتجربة الغير"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
@@ -730,7 +730,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="tryex" type="button">↺ جرّب مثال</button>
   <label>النص</label><textarea id="spIn" placeholder="نص فيه    مسافات زائدة…"></textarea>
   <button class="btn" onclick="cleanSpaces()">نظّف النص</button>
-  <div class="out" id="spOut"></div>
+  <div class="out" id="spOut" style="white-space:pre-wrap"></div>
 </section>
 <section class="tool" data-k="case" data-i="21" data-t="تحويل الأحرف اللاتينية إلى كبيرة أو صغيرة يحوّل الأحرف اللاتينية: كبيرة · صغيرة · عنوان." style="position:relative">
   <div class="favbar"><button class="fav" data-k="case" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="case" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="case" aria-label="نسخ رابط الإعدادات" title="رابط النتيجة: ينسخ مدخلاتك كاملة لتجربة الغير"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
@@ -743,7 +743,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
     <button class="btn ghost" onclick="doCase('lower')">صغيرة</button>
   </div>
   <button class="btn ghost" onclick="doCase('title')">عنوان (أول كل كلمة)</button>
-  <div class="out" id="csOut"></div>
+  <div class="out" id="csOut" style="white-space:pre-wrap"></div>
 </section>
 <section class="tool" data-k="compare" data-i="22" data-t="مقارنة نصين وإظهار الاختلافات كلمة بكلمة: المحذوف بالأحمر والمضاف بالأخضر." style="position:relative">
   <div class="favbar"><button class="fav" data-k="compare" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="compare" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="compare" aria-label="نسخ رابط الإعدادات" title="رابط النتيجة: ينسخ مدخلاتك كاملة لتجربة الغير"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
@@ -2202,8 +2202,12 @@ function diffDates(){
 }
 
 function addDate(){
-  const v=$('adBase').value, n=parseInt(numVal('adNum'),10)||0, u=$('adUnit').value, out=$('adOut');
+  const v=$('adBase').value, u=$('adUnit').value, out=$('adOut');
   if(!v){ out.innerHTML='<span class="bad">اختر تاريخاً</span>'; return; }
+  const raw=numVal('adNum');
+  if(raw===''){ out.innerHTML='<span class="bad">أدخل المقدار</span>'; return; }
+  const n=parseInt(raw,10);
+  if(!isFinite(n)){ out.innerHTML='<span class="bad">أدخل المقدار</span>'; return; }
   const d=new Date(v+'T12:00:00Z');
   const day0=d.getUTCDate();
   if(u==='d') d.setUTCDate(d.getUTCDate()+n);
@@ -2220,6 +2224,7 @@ function addDate(){
   out.innerHTML='<b>'+gDay(d)+'، '+gDate(d)+'</b><br>'+
     '<span class="hint">المقابل الهجري: '+hDate(d)+'</span>';
 }
+
 
 let cdTimer=null;
 function startCountdown(){
@@ -2244,12 +2249,12 @@ function startCountdown(){
 function ageCalc(){
   const v=$('bIn').value, out=$('ageOut');
   if(!v){ out.innerHTML='<span class="bad">اختر تاريخ الميلاد</span>'; return; }
-  const b=new Date(v+'T12:00:00Z'), n=new Date();
-  if(b>n){ out.innerHTML='<span class="bad">تاريخ الميلاد في المستقبل — اختر تاريخاً سابقاً</span>'; return; }
+  const b=new Date(v+'T00:00:00'), n=new Date();
+  if(b.getTime()>n.getTime()){ out.innerHTML='<span class="bad">تاريخ الميلاد في المستقبل — اختر تاريخاً سابقاً</span>'; return; }
   let y=n.getFullYear()-b.getFullYear(), m=n.getMonth()-b.getMonth(), d=n.getDate()-b.getDate();
   if(d<0){ m--; d+=new Date(n.getFullYear(), n.getMonth(), 0).getDate(); }
   if(m<0){ y--; m+=12; }
-  const days=Math.max(0, Math.floor((n-b)/864e5));
+  const days=Math.max(0, Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(b.getFullYear(),b.getMonth(),b.getDate()))/864e5));
   const seg=[];
   if(y) seg.push(arCount(y,'سنة','سنتان','سنوات','سنة'));
   if(m) seg.push(arCount(m,'شهر','شهران','أشهر','شهراً'));
@@ -2257,6 +2262,7 @@ function ageCalc(){
   out.innerHTML='<b>'+(seg.length? seg.join(' و') : 'أقل من يوم')+'</b><br>'+
     '<span class="hint">'+(days===0? 'تاريخ الميلاد اليوم' : arD(days)+' يوماً')+' — الميلاد بالهجري: '+fmt(b)+'</span>';
 }
+
 
 const CITIES=[['الرياض','Asia/Riyadh'],['مكة','Asia/Riyadh'],['دبي','Asia/Dubai'],['القاهرة','Africa/Cairo'],
               ['لندن','Europe/London'],['باريس','Europe/Paris'],['نيويورك','America/New_York'],['طوكيو','Asia/Tokyo']];
@@ -2292,7 +2298,7 @@ function convertTz(){
   if(!v){ out.innerHTML='<span class="bad">اختر التاريخ والوقت</span>'; return; }
   const from=$('tzFrom').value, to=$('tzTo').value;
   const utc = zonedToUTC(v, from);
-  out.innerHTML='<b dir="ltr">'+utc.toLocaleString('ar-SA',{timeZone:to,dateStyle:'full',timeStyle:'short'})+'</b>'+
+  out.innerHTML='<b dir="auto">'+utc.toLocaleString('ar-SA',{timeZone:to,dateStyle:'full',timeStyle:'short'})+'</b>'+
     '<br><span class="hint">'+$('tzTo').selectedOptions[0].text+'</span>';
 }
 
@@ -2345,13 +2351,33 @@ function doCase(mode){
 function compareTexts(){
   const out=$('cmpOut');
   if(!$('cmpA').value.trim() || !$('cmpB').value.trim()){ out.innerHTML='<span class="bad">اكتب النصين أولاً</span>'; return; }
-  const a=$('cmpA').value.split(/\\s+/).filter(Boolean);
-  const b=$('cmpB').value.split(/\\s+/).filter(Boolean);
-  const setB=new Set(b), setA=new Set(a);
-  const removed=a.filter(w=>!setB.has(w)), added=b.filter(w=>!setA.has(w));
+  const a=$('cmpA').value.split(/\s+/).filter(Boolean);
+  const b=$('cmpB').value.split(/\s+/).filter(Boolean);
+  const safe=function(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
+  const n=a.length, m=b.length;
+  const L=[];
+  for(let i=0;i<=n;i++){ L.push(new Array(m+1).fill(0)); }
+  for(let i=n-1;i>=0;i--){
+    for(let j=m-1;j>=0;j--){
+      L[i][j] = (a[i]===b[j]) ? L[i+1][j+1]+1 : Math.max(L[i+1][j], L[i][j+1]);
+    }
+  }
+  const removed=[], added=[];
+  let i=0, j=0;
+  while(i<n && j<m){
+    if(a[i]===b[j]){ i++; j++; }
+    else if(L[i+1][j] >= L[i][j+1]){ removed.push(a[i]); i++; }
+    else { added.push(b[j]); j++; }
+  }
+  while(i<n){ removed.push(a[i]); i++; }
+  while(j<m){ added.push(b[j]); j++; }
   if(!removed.length && !added.length){ out.innerHTML='<span class="ok">النصان متطابقان (كلمة بكلمة)</span>'; return; }
-  out.innerHTML='<span class="bad">محذوف: '+removed.join(' ')+'</span><br><span class="ok">مضاف: '+added.join(' ')+'</span>';
+  const rows=[];
+  if(removed.length) rows.push('<span class="bad">محذوف: '+removed.map(safe).join(' ')+'</span>');
+  if(added.length) rows.push('<span class="ok">مضاف: '+added.map(safe).join(' ')+'</span>');
+  out.innerHTML=rows.join('<br>');
 }
+
 
 const NL=String.fromCharCode(10);
 function ddHint(){

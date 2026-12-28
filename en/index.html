@@ -722,7 +722,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="tryex" type="button">↺ Try an example</button>
   <label>Text</label><textarea id="tkIn" placeholder="The vocalized text…"></textarea>
   <button class="btn" onclick="removeTashkeel()">Remove diacritics</button>
-  <div class="out" id="tkOut"></div>
+  <div class="out" id="tkOut" style="white-space:pre-wrap"></div>
 </section>
 <section class="tool" data-k="spaces" data-i="20" data-t="Cleans text of repeated spaces and blank lines." style="position:relative">
   <div class="favbar"><button class="fav" data-k="spaces" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="spaces" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="spaces" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
@@ -731,7 +731,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="tryex" type="button">↺ Try an example</button>
   <label>Text</label><textarea id="spIn" placeholder="Text with    extra spaces…"></textarea>
   <button class="btn" onclick="cleanSpaces()">Clean text</button>
-  <div class="out" id="spOut"></div>
+  <div class="out" id="spOut" style="white-space:pre-wrap"></div>
 </section>
 <section class="tool" data-k="case" data-i="21" data-t="Convert Latin letters to upper or lower case Converts Latin letters: uppercase · lowercase · title case." style="position:relative">
   <div class="favbar"><button class="fav" data-k="case" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="case" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="case" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
@@ -744,7 +744,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
     <button class="btn ghost" onclick="doCase('lower')">Small</button>
   </div>
   <button class="btn ghost" onclick="doCase('title')">Title (first letter of each word)</button>
-  <div class="out" id="csOut"></div>
+  <div class="out" id="csOut" style="white-space:pre-wrap"></div>
 </section>
 <section class="tool" data-k="compare" data-i="22" data-t="Compare two texts and show word-by-word differences: removed in red, added in green." style="position:relative">
   <div class="favbar"><button class="fav" data-k="compare" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="compare" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="compare" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
@@ -1821,13 +1821,8 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
 
 const $ = id => document.getElementById(id);
 const arD = n => String(n).replace(/[0-9]/g,d=>'0123456789'[+d]);
-function arCount(n, one, two, few, many){
-  n = Math.abs(parseInt(n,10)||0);
-  if(n===2) return two;
-  const w = n===1?one : (n>=3 && n<=10?few:many);
-  return arD(n)+' '+w;
-}
-const fmt = d => d.toLocaleDateString('ar-SA-u-ca-islamic-umalqura',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+function arCount(n, one, two, few, many){ n = Math.abs(parseInt(n,10)||0); return n+' '+(n===1? one : few); }
+const fmt = d => d.toLocaleDateString('en-GB-u-ca-islamic-umalqura',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
 /* أخطاء /api/* تصل عربية من الخادم — النسخة الإنجليزية تستبدل هذه الخريطة بترجماتها */
 var API_ERR = {"رابط غير صالح":"Invalid link","بروتوكول غير مدعوم":"Protocol not supported (http or https only)","عنوان محلي غير مسموح":"Local addresses are not allowed","تعذّر الوصول للرابط":"Could not reach the link"};
 
@@ -2203,8 +2198,12 @@ function diffDates(){
 }
 
 function addDate(){
-  const v=$('adBase').value, n=parseInt(numVal('adNum'),10)||0, u=$('adUnit').value, out=$('adOut');
+  const v=$('adBase').value, u=$('adUnit').value, out=$('adOut');
   if(!v){ out.innerHTML='<span class="bad">Pick a date</span>'; return; }
+  const raw=numVal('adNum');
+  if(raw===''){ out.innerHTML='<span class="bad">Enter the amount</span>'; return; }
+  const n=parseInt(raw,10);
+  if(!isFinite(n)){ out.innerHTML='<span class="bad">Enter the amount</span>'; return; }
   const d=new Date(v+'T12:00:00Z');
   const day0=d.getUTCDate();
   if(u==='d') d.setUTCDate(d.getUTCDate()+n);
@@ -2221,6 +2220,7 @@ function addDate(){
   out.innerHTML='<b>'+gDay(d)+', '+gDate(d)+'</b><br>'+
     '<span class="hint">Hijri equivalent: '+hDate(d)+'</span>';
 }
+
 
 let cdTimer=null;
 function startCountdown(){
@@ -2245,12 +2245,12 @@ function startCountdown(){
 function ageCalc(){
   const v=$('bIn').value, out=$('ageOut');
   if(!v){ out.innerHTML='<span class="bad">Select the birth date</span>'; return; }
-  const b=new Date(v+'T12:00:00Z'), n=new Date();
-  if(b>n){ out.innerHTML='<span class="bad">Date of birth is in the future — pick an earlier date</span>'; return; }
+  const b=new Date(v+'T00:00:00'), n=new Date();
+  if(b.getTime()>n.getTime()){ out.innerHTML='<span class="bad">Date of birth is in the future — pick an earlier date</span>'; return; }
   let y=n.getFullYear()-b.getFullYear(), m=n.getMonth()-b.getMonth(), d=n.getDate()-b.getDate();
   if(d<0){ m--; d+=new Date(n.getFullYear(), n.getMonth(), 0).getDate(); }
   if(m<0){ y--; m+=12; }
-  const days=Math.max(0, Math.floor((n-b)/864e5));
+  const days=Math.max(0, Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(b.getFullYear(),b.getMonth(),b.getDate()))/864e5));
   const seg=[];
   if(y) seg.push(arCount(y,'Year','Two years','Years','Year'));
   if(m) seg.push(arCount(m,'Month','2 months','Months','months'));
@@ -2258,6 +2258,7 @@ function ageCalc(){
   out.innerHTML='<b>'+(seg.length? seg.join(' and') : 'Less than a day')+'</b><br>'+
     '<span class="hint">'+(days===0? 'Birth date Today' : arD(days)+' days')+' — Hijri birth date: '+fmt(b)+'</span>';
 }
+
 
 const CITIES=[['Riyadh','Asia/Riyadh'],['Makkah','Asia/Riyadh'],['Dubai','Asia/Dubai'],['Cairo','Africa/Cairo'],
               ['London','Europe/London'],['Paris','Europe/Paris'],['New York','America/New_York'],['Tokyo','Asia/Tokyo']];
@@ -2293,7 +2294,7 @@ function convertTz(){
   if(!v){ out.innerHTML='<span class="bad">Select the date and time</span>'; return; }
   const from=$('tzFrom').value, to=$('tzTo').value;
   const utc = zonedToUTC(v, from);
-  out.innerHTML='<b dir="ltr">'+utc.toLocaleString('en-GB',{timeZone:to,dateStyle:'full',timeStyle:'short'})+'</b>'+
+  out.innerHTML='<b dir="auto">'+utc.toLocaleString('en-GB',{timeZone:to,dateStyle:'full',timeStyle:'short'})+'</b>'+
     '<br><span class="hint">'+$('tzTo').selectedOptions[0].text+'</span>';
 }
 
@@ -2346,13 +2347,33 @@ function doCase(mode){
 function compareTexts(){
   const out=$('cmpOut');
   if(!$('cmpA').value.trim() || !$('cmpB').value.trim()){ out.innerHTML='<span class="bad">Enter both texts first</span>'; return; }
-  const a=$('cmpA').value.split(/\\s+/).filter(Boolean);
-  const b=$('cmpB').value.split(/\\s+/).filter(Boolean);
-  const setB=new Set(b), setA=new Set(a);
-  const removed=a.filter(w=>!setB.has(w)), added=b.filter(w=>!setA.has(w));
+  const a=$('cmpA').value.split(/\s+/).filter(Boolean);
+  const b=$('cmpB').value.split(/\s+/).filter(Boolean);
+  const safe=function(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
+  const n=a.length, m=b.length;
+  const L=[];
+  for(let i=0;i<=n;i++){ L.push(new Array(m+1).fill(0)); }
+  for(let i=n-1;i>=0;i--){
+    for(let j=m-1;j>=0;j--){
+      L[i][j] = (a[i]===b[j]) ? L[i+1][j+1]+1 : Math.max(L[i+1][j], L[i][j+1]);
+    }
+  }
+  const removed=[], added=[];
+  let i=0, j=0;
+  while(i<n && j<m){
+    if(a[i]===b[j]){ i++; j++; }
+    else if(L[i+1][j] >= L[i][j+1]){ removed.push(a[i]); i++; }
+    else { added.push(b[j]); j++; }
+  }
+  while(i<n){ removed.push(a[i]); i++; }
+  while(j<m){ added.push(b[j]); j++; }
   if(!removed.length && !added.length){ out.innerHTML='<span class="ok">Both texts match (word for word)</span>'; return; }
-  out.innerHTML='<span class="bad">Deleted: '+removed.join(' ')+'</span><br><span class="ok">Added: '+added.join(' ')+'</span>';
+  const rows=[];
+  if(removed.length) rows.push('<span class="bad">Deleted: '+removed.map(safe).join(' ')+'</span>');
+  if(added.length) rows.push('<span class="ok">Added: '+added.map(safe).join(' ')+'</span>');
+  out.innerHTML=rows.join('<br>');
 }
+
 
 const NL=String.fromCharCode(10);
 function ddHint(){
@@ -2379,7 +2400,7 @@ function dedupeLines(){
   if(!kept.length){ out.innerHTML='<span class="bad">No valid items</span>'; return; }
   const joiner = (mode==='line') ? NL : (mode==='word' ? ' ' : ', ');
   const summary = removed
-    ? '<span class="ok">Removed '+(removed===1? 'One duplicate' : arCount(removed,'Duplicate','Duplicates','Duplicates','Duplicated'))+' · Result '+(kept.length===1? 'One item' : arCount(kept.length,'Item','2 items','items','items'))+'</span>'
+    ? '<span class="ok">Removed '+(removed===1? 'one duplicate' : arCount(removed,'Duplicate','Duplicates','Duplicates','Duplicated'))+' · Result '+(kept.length===1? 'One item' : arCount(kept.length,'Item','2 items','items','items'))+'</span>'
     : '<span class="hint">No duplicates · Count '+arD(kept.length)+'</span>';
   out.innerHTML = summary + '<div style="margin-top:8px;white-space:pre-wrap">'+kept.join(joiner).replace(/</g,'&lt;')+'</div>';
 }
