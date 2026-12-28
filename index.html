@@ -2085,7 +2085,7 @@ async function shorten(){
   try{
     const j = await fetch('https://is.gd/create.php?format=json&url='+encodeURIComponent(u)).then(r=>r.json());
     if(j.shorturl) out.innerHTML='<a href="'+j.shorturl+'" target="_blank" rel="noopener" dir="ltr">'+j.shorturl+'</a>';
-    else out.innerHTML='<span class="bad">'+(j.errormessage||'تعذّر الاختصار')+'</span>';
+    else out.innerHTML='<span class="bad">تعذّر اختصار الرابط — تأكد أنه رابط عام صالح</span>';
   }catch(e){ out.innerHTML='<span class="bad">تعذّر الاتصال بالخدمة</span>'; }
 }
 
@@ -2095,9 +2095,9 @@ async function checkUrl(){
   out.textContent='جارٍ الفحص…';
   try{
     const j = await fetch('/api/check?url='+encodeURIComponent(u)).then(r=>r.json());
-    if(!j.ok){ out.innerHTML='<span class="bad">✗ '+(j.error||'غير متاح')+(j.status?' ('+j.status+')':'')+'</span>'; return; }
+    if(!j.ok){ out.innerHTML='<span class="bad">✗ '+(j.error||'غير متاح')+(j.status?' (رمز '+arD(j.status)+')':'')+'</span>'; return; }
     const good = j.status>=200 && j.status<400;
-    const meta = j.own ? ('الحالة: '+j.status+' · فحص داخلي للموقع') : ('الحالة: '+j.status+' · الزمن: '+j.ms+'ms');
+    const meta = j.own ? ('الحالة: '+arD(j.status)+' · فحص داخلي للموقع') : ('الحالة: '+arD(j.status)+' · الزمن: '+arD(j.ms)+' مللي ثانية');
     out.innerHTML='<span class="'+(good?'ok':'bad')+'">'+(good?'✓ الرابط يعمل':'✗ الرابط لا يعمل')+'</span><br>'+
       '<span class="hint">'+meta+'</span><br>'+
       '<span class="hint" dir="ltr" style="display:inline-block">'+(j.final||u)+'</span>';

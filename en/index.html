@@ -2086,7 +2086,7 @@ async function shorten(){
   try{
     const j = await fetch('https://is.gd/create.php?format=json&url='+encodeURIComponent(u)).then(r=>r.json());
     if(j.shorturl) out.innerHTML='<a href="'+j.shorturl+'" target="_blank" rel="noopener" dir="ltr">'+j.shorturl+'</a>';
-    else out.innerHTML='<span class="bad">'+(j.errormessage||'Could not shorten')+'</span>';
+    else out.innerHTML='<span class="bad">Could not shorten the link — make sure it is a valid public URL</span>';
   }catch(e){ out.innerHTML='<span class="bad">Could not reach the service</span>'; }
 }
 
@@ -2096,9 +2096,9 @@ async function checkUrl(){
   out.textContent='Checking…';
   try{
     const j = await fetch('/api/check?url='+encodeURIComponent(u)).then(r=>r.json());
-    if(!j.ok){ out.innerHTML='<span class="bad">✗ '+(j.error||'Not available')+(j.status?' ('+j.status+')':'')+'</span>'; return; }
+    if(!j.ok){ out.innerHTML='<span class="bad">✗ '+(j.error||'Not available')+(j.status?' (code '+arD(j.status)+')':'')+'</span>'; return; }
     const good = j.status>=200 && j.status<400;
-    const meta = j.own ? ('Status: '+j.status+' · internal site check') : ('Status: '+j.status+' · duration: '+j.ms+'ms');
+    const meta = j.own ? ('Status: '+arD(j.status)+' · internal site check') : ('Status: '+arD(j.status)+' · duration: '+arD(j.ms)+' ms');
     out.innerHTML='<span class="'+(good?'ok':'bad')+'">'+(good?'✓ Link works':'✗ The link is not working')+'</span><br>'+
       '<span class="hint">'+meta+'</span><br>'+
       '<span class="hint" dir="ltr" style="display:inline-block">'+(j.final||u)+'</span>';
