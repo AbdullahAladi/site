@@ -807,10 +807,10 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="btn" onclick="compressImg()">اضغط الصورة</button>
   <div class="out" id="icOut"></div>
 </section>
-<section class="tool" data-k="imgresize" data-i="27" data-t="تغيير أبعاد الصورة أدخل العرض والارتفاع المطلوبين." style="position:relative">
+<section class="tool" data-k="imgresize" data-i="27" data-t="تغيير أبعاد الصورة أدخل العرض أو الارتفاع — يكفي واحد ويُحسب الآخر بنفس النسبة." style="position:relative">
   <div class="favbar"><button class="fav" data-k="imgresize" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="imgresize" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="imgresize" aria-label="نسخ رابط الإعدادات" title="رابط النتيجة: ينسخ مدخلاتك كاملة لتجربة الغير"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٢٨ · تغيير أبعاد الصورة</h3>
-  <p class="hint">أدخل العرض والارتفاع المطلوبين.</p>
+  <p class="hint">أدخل العرض أو الارتفاع — يكفي واحد ويُحسب الآخر بنفس النسبة.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
   <label>الصورة</label><input id="rsFile" type="file" accept="image/*">
   <div class="row2">
@@ -838,7 +838,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="tryex" type="button">↺ جرّب مثال</button>
   <label>الصورة</label><input id="crFile" type="file" accept="image/*">
   <div class="row2">
-    <div><label>قص (٪ من العرض)</label><input id="crPct" type="number" value="80" min="10" max="100"></div>
+    <div><label>قص مربّع (٪)</label><input id="crPct" type="number" value="80" min="10" max="100"></div>
     <div><label>التدوير</label><select id="crRot"><option value="0">بدون</option><option value="90">٩٠°</option><option value="180">١٨٠°</option><option value="270">٢٧٠°</option></select></div>
   </div>
   <button class="btn" onclick="cropImg()">نفّذ</button>
@@ -1826,6 +1826,12 @@ function arCount(n, one, two, few, many){
   const w = n===1?one : (n>=3 && n<=10?few:many);
   return arD(n)+' '+w;
 }
+/* حجم ملف: بايت تحت ١ كيلوبايت، وإلا كيلوبايت بمنزلة عشرية واحدة (لا «٠ كيلوبايت») */
+function szAr(n){
+  n = Math.max(0, Math.round(+n||0));
+  if(n<1024) return arD(n)+' بايت';
+  return arD((n/1024).toFixed(1).replace('.0','')).replace('.', '٫')+' كيلوبايت';
+}
 const fmt = d => d.toLocaleDateString('ar-SA-u-ca-islamic-umalqura',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
 /* أخطاء /api/* تصل عربية من الخادم — النسخة الإنجليزية تستبدل هذه الخريطة بترجماتها */
 var API_ERR = {};
@@ -2409,7 +2415,8 @@ function dedupeLines(){
   out.innerHTML = summary + '<div style="margin-top:8px;white-space:pre-wrap">'+kept.join(joiner).replace(/</g,'&lt;')+'</div>';
 }
 
-const ARDIG='٠١٢٣٤٥٦٧٨٩';
+const ARDIG=String.fromCharCode(1632,1633,1634,1635,1636,1637,1638,1639,1640,1641);
+const ARRE=new RegExp('['+String.fromCharCode(1632)+'-'+String.fromCharCode(1641)+']','g');
 const nmEsc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 function nmShow(v,n,msg){
   const out=$('nmOut');
@@ -2425,8 +2432,8 @@ function numToArabic(){
 function numToLatin(){
   const v=$('nmIn').value;
   if(!v.trim()){ $('nmOut').innerHTML='<span class="bad">اكتب نصاً فيه أرقام أولاً</span>'; return; }
-  const n=(v.match(/[٠-٩]/g)||[]).length;
-  nmShow(v.replace(/[٠-٩]/g,function(d){return ARDIG.indexOf(d);}), n, 'لا توجد أرقام عربية-هندية (٠–٩) في النص');
+  const n=(v.match(ARRE)||[]).length;
+  nmShow(v.replace(ARRE,function(d){return ARDIG.indexOf(d);}), n, 'لا توجد أرقام عربية-هندية (٠–٩) في النص');
 }
 
 
@@ -2446,7 +2453,6 @@ function readImage(input){ return new Promise((res,rej)=>{
   const img=new Image(); img.onload=()=>res(img); img.onerror=()=>rej('ملف غير صالح');
   img.src=URL.createObjectURL(f);
 }); }
-const kb = n => Math.round(n/1024);
 async function compressImg(){
   const out=$('icOut');
   try{
@@ -2464,11 +2470,11 @@ async function compressImg(){
       const saved=before-after;
       const pct=Math.round(saved*100/before);
       const verdict = saved>0
-        ? '<span class="ok">وفّرت '+arD(kb(saved))+' كيلوبايت ('+arD(pct)+'٪)</span>'
-        : '<span class="bad">الملف أكبر من الأصلي بـ '+arD(kb(-saved))+' كيلوبايت — جرّب جودة أقل أو WebP</span>';
+        ? '<span class="ok">وفّرت '+szAr(saved)+' ('+arD(pct)+'٪)</span>'
+        : '<span class="bad">الملف أكبر من الأصلي بـ '+szAr(-saved)+' — جرّب جودة أقل أو WebP</span>';
       const ext = fmt==='image/webp'? 'webp' : 'jpg';
       out.innerHTML='الأبعاد: '+arD(c.width)+'×'+arD(c.height)+'<br>'+
-        'الأصلي: <b>'+arD(kb(before))+' كيلوبايت</b> → الجديد: <b>'+arD(kb(after))+' كيلوبايت</b><br>'+verdict+
+        'الأصلي: <b>'+szAr(before)+'</b> → الجديد: <b>'+szAr(after)+'</b><br>'+verdict+
         '<br><img src="'+url+'" style="max-width:100%;border-radius:8px;margin-top:8px">'+
         '<a class="btn ghost" download="compressed.'+ext+'" href="'+url+'">تحميل</a>';
     }, fmt, q);
@@ -2480,7 +2486,10 @@ async function resizeImg(){
   try{
     const img=await readImage($('rsFile'));
     const wv=numVal('rsW').trim(), hv=numVal('rsH').trim();
-    const w=wv?Math.round(+wv):img.naturalWidth, h=hv?Math.round(+hv):img.naturalHeight;
+    let w=wv?Math.round(+wv):0, h=hv?Math.round(+hv):0;
+    if(!w && !h){ out.innerHTML='<span class="bad">أدخل العرض أو الارتفاع المطلوب</span>'; return; }
+    if(!w) w=Math.round(h*img.naturalWidth/img.naturalHeight);
+    if(!h) h=Math.round(w*img.naturalHeight/img.naturalWidth);
     if(!isFinite(w)||!isFinite(h)||w<1||h<1){ out.innerHTML='<span class="bad">العرض والارتفاع يجب أن يكونا رقمين أكبر من صفر</span>'; return; }
     if(w>8000||h>8000){ out.innerHTML='<span class="bad">الحد الأقصى ٨٠٠٠ بكسل لكل بُعد</span>'; return; }
     const c=document.createElement('canvas'); c.width=w; c.height=h;
@@ -2508,10 +2517,9 @@ async function convertImg(){
       const url=URL.createObjectURL(b);
       const ext=b.type==='image/jpeg'?'jpg':(b.type.split('/')[1]||'png');
       const mismatch = b.type!==fmt;
-      const sizeKb=Math.round(b.size/1024), origKb=Math.round(file.size/1024);
       const mlab=t=>t==='image/jpeg'?'JPG':t==='image/png'?'PNG':t==='image/webp'?'WebP':t;
       out.innerHTML='الأبعاد: '+arD(c.width)+'×'+arD(c.height)+'<br>'+
-        'الأصلي: <b>'+arD(origKb)+' كيلوبايت</b> → الناتج: <b>'+arD(sizeKb)+' كيلوبايت</b> ('+mlab(b.type)+')'+
+        'الأصلي: <b>'+szAr(file.size)+'</b> → الناتج: <b>'+szAr(b.size)+'</b> ('+mlab(b.type)+')'+
         (mismatch? '<br><span class="bad">متصفحك لا يدعم إخراج '+mlab(fmt)+' — أُخرج بصيغة '+mlab(b.type)+'</span>' : '')+
         '<br><img src="'+url+'" style="max-width:100%;border-radius:8px;margin-top:8px">'+
         '<a class="btn ghost" download="converted.'+ext+'" href="'+url+'">تحميل</a>';
@@ -2524,7 +2532,8 @@ async function cropImg(){
   try{
     const img=await readImage($('crFile'));
     const pct=Math.min(100,Math.max(10,+numVal('crPct')||80))/100;
-    const sw=img.naturalWidth*pct, sh=img.naturalHeight*pct;
+    const side=Math.min(img.naturalWidth,img.naturalHeight)*pct;
+    const sw=side, sh=side;
     const sx=(img.naturalWidth-sw)/2, sy=(img.naturalHeight-sh)/2;
     const rot=+numVal('crRot')||0;
     const rot90=(rot===90||rot===270);
@@ -2676,7 +2685,7 @@ async function imagesToPdf(){
     }
     const data=await pdf.save();
     const url=URL.createObjectURL(new Blob([data],{type:'application/pdf'}));
-    out.innerHTML='<span class="ok">تم إنشاء PDF · '+arD(pdf.getPageCount())+' صفحة · '+arD(Math.round(data.length/1024))+' كيلوبايت</span><br>'+
+    out.innerHTML='<span class="ok">تم إنشاء PDF · '+arD(pdf.getPageCount())+' صفحة · '+szAr(data.length)+'</span><br>'+
       '<span class="hint">'+files.map(function(f){return f.name;}).join(' · ')+'</span><br>'+
       '<a class="btn ghost" download="images.pdf" href="'+url+'">تحميل PDF</a>';
   }catch(e){ out.innerHTML='<span class="bad">'+(e.message||e)+'</span>'; }
@@ -2699,7 +2708,7 @@ async function mergePdfs(){
     }
     const data=await merged.save();
     const url=URL.createObjectURL(new Blob([data],{type:'application/pdf'}));
-    out.innerHTML='الصفحات: <b>'+arD(merged.getPageCount())+'</b><br><a class="btn ghost" download="merged.pdf" href="'+url+'">تحميل ('+arD(Math.round(data.length/1024))+' كيلوبايت)</a>';
+    out.innerHTML='الصفحات: <b>'+arD(merged.getPageCount())+'</b><br><a class="btn ghost" download="merged.pdf" href="'+url+'">تحميل ('+szAr(data.length)+')</a>';
   }catch(e){ out.innerHTML='<span class="bad">'+(e.message||e)+'</span>'; }
 }
 
