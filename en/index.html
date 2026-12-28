@@ -108,7 +108,8 @@ padding:5px 0;border-bottom:1px solid rgba(201,166,107,.09)}
  border:1px solid rgba(201,166,107,.25);border-radius:900px;padding:5px 13px}
 .pp .pp-back:hover{color:var(--gold2);border-color:rgba(201,166,107,.6)}
 body.viewprivacy .hero,body.viewprivacy .tabs,body.viewprivacy .searchbar,
-body.viewprivacy #toolsGrid,body.viewprivacy #favEmpty{display:none!important}
+body.viewprivacy #toolsGrid,body.viewprivacy #favEmpty,body.viewprivacy .cats,
+body.viewprivacy #catBar,body.viewprivacy #recentBar{display:none!important}
 .pp{text-align:start;text-wrap:pretty}
 .disc{font-size:10.5px;color:#7A776F;margin:6px 0 0;line-height:1.7;padding-inline-start:1px}
 .disc b{color:#9A968E;font-weight:600}
@@ -436,7 +437,6 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
     <a href="#top" id="navTop" class="favlink" title="Most favorited by visitors">▲ Most popular</a>
     <a href="#guide" id="navGuide" class="favlink" title="Choice assistant">Assistant</a>
     <a href="#stats" id="navStats" class="favlink" title="Site statistics">Stats</a>
-    <a href="#privacy" id="navPriv" class="favlink" title="Privacy policy">Privacy policy</a>
     <a href="/" hreflang="ar" id="navLang" style="border-color:rgba(201,166,107,.55);color:#E7D3A8">العربية</a>
   </div>
 </div></nav>
@@ -1276,7 +1276,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <h3>65 · Quick notes saved locally</h3>
   <p class="hint">One long note, saved automatically.</p>
   <button class="tryex" type="button">↺ Try an example</button>
-  <label>Your note</label><textarea id="ntIn" placeholder="Type what you want…" style="min-height:130px"></textarea>
+  <label>Your note</label><textarea id="ntIn" placeholder="Type what you want…" style="min-height:130px" oninput="noteAuto()"></textarea>
   <button class="btn" onclick="saveNote()">Save</button>
   <div class="out" id="ntOut"></div>
 </section>
@@ -1294,7 +1294,10 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <h3>67 · Salary converter from monthly to yearly</h3>
   <p class="hint">Monthly ↔ yearly with allowances.</p>
   <button class="tryex" type="button">↺ Try an example</button>
-  <label>Salary</label><input id="sl2A" type="number" placeholder="8000">
+  <div class="row2">
+    <div><label>Salary</label><input id="sl2A" type="number" placeholder="8000"></div>
+    <div><label>Allowances (optional)</label><input id="sl2B" type="number" placeholder="0"></div>
+  </div>
   <select id="sl2M"><option value="m">Monthly</option><option value="y">Annual</option></select>
   <button class="btn" onclick="salaryCalc()">Convert</button>
   <div class="out" id="sl2Out"></div>
@@ -1363,6 +1366,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <label>Round trip?</label><select id="tcR"><option value="2">Yes</option><option value="1">No</option></select>
   <label>Consumption per 100 km (liters)</label><input id="tcC" type="number" placeholder="e.g. 8">
   <label>Price per liter</label><input id="tcP" type="number" value="2.33" placeholder="Example: 2.33">
+  <label>Road fees (optional)</label><input id="tcF" type="number" value="0" placeholder="0">
   <button class="btn" onclick="tripCost()">Calculate</button>
   <div class="out" id="tcOut"></div>
 </section>
@@ -3444,7 +3448,7 @@ function makeWeek(){
   $('wpOut').innerHTML=h;
 }
 
-function shToLatin(v){ var A=new RegExp('['+String.fromCharCode(0x660)+'-'+String.fromCharCode(0x669)+']','g'), S=new RegExp(String.fromCharCode(0x66B),'g'); return String(v==null?'':v).replace(A,function(d){ return String(d.charCodeAt(0)-0x660); }).replace(S,'.').replace(/,/g,'.'); }
+function shToLatin(v){ var A=new RegExp('['+String.fromCharCode(0x660)+'-'+String.fromCharCode(0x669)+']','g'), S=new RegExp(String.fromCharCode(0x66B),'g'); return String(v==null?'':v).replace(A,function(d){ return String(d.charCodeAt(0)-0x660); }).replace(S,'.').replace(/,/g,function(m,off,str){ var rest=str.slice(off+1), before=str.slice(0,off); return (/^[0-9]{3}([^0-9]|$)/.test(rest) && /[0-9]/.test(before)) ? '' : '.'; }); }
 function shPriceInput(el){
   var v=el.value.replace(/[0-9]/g,function(d){ return '0123456789'[+d]; })
                  .replace(/\./g,'.');
@@ -3530,6 +3534,16 @@ function spinWheel(){
   },70);
 }
 
+let ntT=null;
+function noteAuto(){
+  clearTimeout(ntT);
+  ntT=setTimeout(function(){
+    const v=$('ntIn').value;
+    if(!v.trim()) return;
+    localStorage.setItem('tools_note',v);
+    $('ntOut').innerHTML='<span class="ok">✓ Saved</span>';
+  },700);
+}
 function saveNote(){
   const v=$('ntIn').value, out=$('ntOut');
   if(!v.trim()){ out.innerHTML='<span class="bad">Write a note first</span>'; return; }
@@ -3546,10 +3560,11 @@ function vatSaudi(){
 }
 
 function salaryCalc(){
-  const a=+numVal('sl2A'), mode=$('sl2M').value, out=$('sl2Out');
+  const a=+numVal('sl2A'), b=+numVal('sl2B')||0, mode=$('sl2M').value, out=$('sl2Out');
   if(!a){ out.innerHTML='<span class="bad">Enter the salary</span>'; return; }
   if(a<0){ out.innerHTML='<span class="bad">Salary cannot be negative</span>'; return; }
-  const y = mode==='m'? a*12 : a;
+  if(b<0){ out.innerHTML='<span class="bad">Allowances cannot be negative</span>'; return; }
+  const tot=a+b, y = mode==='m'? tot*12 : tot;
   out.innerHTML='Yearly: <b>'+fmtN(y)+'</b> · Monthly: <b>'+fmtN(y/12)+'</b><br>'+
     '<span class="hint">Daily: '+fmtN(y/360)+' (counting the month as 30 days)</span>';
 }
@@ -3647,12 +3662,14 @@ function h2g(){
 }
 
 function tripCost(){
-  const dist=+numVal('tcD'), rt=+numVal('tcR'), c=+numVal('tcC'), p=+numVal('tcP'), out=$('tcOut');
+  const dist=+numVal('tcD'), rt=+numVal('tcR'), c=+numVal('tcC'), p=+numVal('tcP'), f=+numVal('tcF')||0, out=$('tcOut');
   if(!(dist>0)||!(c>0)){ out.innerHTML='<span class="bad">Enter distance and consumption (greater than zero)</span>'; return; }
   if(!(p>0)){ out.innerHTML='<span class="bad">Enter the price per liter (above zero)</span>'; return; }
-  const d=dist*rt, liters=d*c/100;
+  if(f<0){ out.innerHTML='<span class="bad">Fees cannot be negative</span>'; return; }
+  const d=dist*rt, liters=d*c/100, fuel=liters*p;
   out.innerHTML='Distance: '+fmtN(d)+' km<br>Fuel: '+fmtN(liters)+' L<br>'+
-    'Cost: <b>'+fmtN(liters*p)+'</b> SAR';
+    (f>0?'Fees: '+fmtN(f)+' SAR<br>':'')+
+    'Cost: <b>'+fmtN(fuel+f)+'</b> SAR';
 }
 
 const CHECK={

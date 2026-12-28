@@ -106,7 +106,8 @@ padding:5px 0;border-bottom:1px solid rgba(201,166,107,.09)}
  border:1px solid rgba(201,166,107,.25);border-radius:900px;padding:5px 13px}
 .pp .pp-back:hover{color:var(--gold2);border-color:rgba(201,166,107,.6)}
 body.viewprivacy .hero,body.viewprivacy .tabs,body.viewprivacy .searchbar,
-body.viewprivacy #toolsGrid,body.viewprivacy #favEmpty{display:none!important}
+body.viewprivacy #toolsGrid,body.viewprivacy #favEmpty,body.viewprivacy .cats,
+body.viewprivacy #catBar,body.viewprivacy #recentBar{display:none!important}
 .pp{text-align:start;text-wrap:pretty}
 .disc{font-size:10.5px;color:#7A776F;margin:6px 0 0;line-height:1.7;padding-inline-start:1px}
 .disc b{color:#9A968E;font-weight:600}
@@ -434,7 +435,6 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
     <a href="#top" id="navTop" class="favlink" title="الأكثر تفضيلاً بين الزوار">▲ الأكثر تفضيل</a>
     <a href="#guide" id="navGuide" class="favlink" title="مساعد الاختيار">مساعد</a>
     <a href="#stats" id="navStats" class="favlink" title="إحصاءات الموقع">إحصاءات</a>
-    <a href="#privacy" id="navPriv" class="favlink" title="سياسة الخصوصية">سياسة الخصوصية</a>
     <a href="/en" hreflang="en" id="navEn" title="English version" style="border-color:rgba(201,166,107,.55);color:#E7D3A8">English</a>
   </div>
 </div></nav>
@@ -1274,7 +1274,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <h3>٦٥ · تدوين ملاحظات سريعة تُحفظ محليًا</h3>
   <p class="hint">ملاحظة واحدة طويلة تُحفظ تلقائياً.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
-  <label>ملاحظتك</label><textarea id="ntIn" placeholder="اكتب ما تريد…" style="min-height:130px"></textarea>
+  <label>ملاحظتك</label><textarea id="ntIn" placeholder="اكتب ما تريد…" style="min-height:130px" oninput="noteAuto()"></textarea>
   <button class="btn" onclick="saveNote()">حفظ</button>
   <div class="out" id="ntOut"></div>
 </section>
@@ -1292,7 +1292,10 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <h3>٦٧ · حاسبة تحويل الراتب من شهري إلى سنوي</h3>
   <p class="hint">شهري ↔ سنوي مع البدلات.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
-  <label>الراتب</label><input id="sl2A" type="number" placeholder="8000">
+  <div class="row2">
+    <div><label>الراتب</label><input id="sl2A" type="number" placeholder="8000"></div>
+    <div><label>البدلات (اختياري)</label><input id="sl2B" type="number" placeholder="0"></div>
+  </div>
   <select id="sl2M"><option value="m">شهري</option><option value="y">سنوي</option></select>
   <button class="btn" onclick="salaryCalc()">حوّل</button>
   <div class="out" id="sl2Out"></div>
@@ -1361,6 +1364,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <label>ذهاب وعودة؟</label><select id="tcR"><option value="2">نعم</option><option value="1">لا</option></select>
   <label>استهلاك ١٠٠كم (لتر)</label><input id="tcC" type="number" placeholder="مثال: ٨">
   <label>سعر اللتر</label><input id="tcP" type="number" value="2.33" placeholder="مثال: ٢٫٣٣">
+  <label>رسوم الطريق (اختياري)</label><input id="tcF" type="number" value="0" placeholder="0">
   <button class="btn" onclick="tripCost()">احسب</button>
   <div class="out" id="tcOut"></div>
 </section>
@@ -3463,8 +3467,14 @@ function makeWeek(){
 }
 
 function shToLatin(v){
-  return String(v).replace(/[٠-٩]/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); })
-                  .replace(/٫/g, '.').replace(/,/g, '.');
+  var s=String(v==null?'':v), ar='٠١٢٣٤٥٦٧٨٩', o='';
+  for(var i=0;i<s.length;i++){ var k=ar.indexOf(s.charAt(i)); o+=(k>-1?String(k):s.charAt(i)); }
+  s=o.split(String.fromCharCode(0x66B)).join('.').split(String.fromCharCode(0x66C)).join('');
+  /* فاصلة الآلاف: «1,000» ألفاً لا واحداً — تُزال حين يتبعها ثلاث خانات بالضبط */
+  return s.replace(/,/g,function(m,off,str){
+    var rest=str.slice(off+1), before=str.slice(0,off);
+    return (/^[0-9]{3}([^0-9]|$)/.test(rest) && /[0-9]/.test(before)) ? '' : '.';
+  });
 }
 function shPriceInput(el){
   var v=el.value.replace(/[0-9]/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; })
@@ -3551,6 +3561,16 @@ function spinWheel(){
   },70);
 }
 
+let ntT=null;
+function noteAuto(){
+  clearTimeout(ntT);
+  ntT=setTimeout(function(){
+    const v=$('ntIn').value;
+    if(!v.trim()) return;
+    localStorage.setItem('tools_note',v);
+    $('ntOut').innerHTML='<span class="ok">✓ حُفظت</span>';
+  },700);
+}
 function saveNote(){
   const v=$('ntIn').value, out=$('ntOut');
   if(!v.trim()){ out.innerHTML='<span class="bad">اكتب ملاحظة أولاً</span>'; return; }
@@ -3567,10 +3587,11 @@ function vatSaudi(){
 }
 
 function salaryCalc(){
-  const a=+numVal('sl2A'), mode=$('sl2M').value, out=$('sl2Out');
+  const a=+numVal('sl2A'), b=+numVal('sl2B')||0, mode=$('sl2M').value, out=$('sl2Out');
   if(!a){ out.innerHTML='<span class="bad">أدخل الراتب</span>'; return; }
   if(a<0){ out.innerHTML='<span class="bad">الراتب لا يكون سالباً</span>'; return; }
-  const y = mode==='m'? a*12 : a;
+  if(b<0){ out.innerHTML='<span class="bad">البدلات لا تكون سالبة</span>'; return; }
+  const tot=a+b, y = mode==='m'? tot*12 : tot;
   out.innerHTML='سنوي: <b>'+fmtN(y)+'</b> · شهري: <b>'+fmtN(y/12)+'</b><br>'+
     '<span class="hint">اليومي: '+fmtN(y/360)+' (باعتبار الشهر ٣٠ يوماً)</span>';
 }
@@ -3668,12 +3689,14 @@ function h2g(){
 }
 
 function tripCost(){
-  const dist=+numVal('tcD'), rt=+numVal('tcR'), c=+numVal('tcC'), p=+numVal('tcP'), out=$('tcOut');
+  const dist=+numVal('tcD'), rt=+numVal('tcR'), c=+numVal('tcC'), p=+numVal('tcP'), f=+numVal('tcF')||0, out=$('tcOut');
   if(!(dist>0)||!(c>0)){ out.innerHTML='<span class="bad">أدخل المسافة والاستهلاك (أكبر من صفر)</span>'; return; }
   if(!(p>0)){ out.innerHTML='<span class="bad">أدخل سعر اللتر (أكبر من صفر)</span>'; return; }
-  const d=dist*rt, liters=d*c/100;
+  if(f<0){ out.innerHTML='<span class="bad">الرسوم لا تكون سالبة</span>'; return; }
+  const d=dist*rt, liters=d*c/100, fuel=liters*p;
   out.innerHTML='المسافة: '+fmtN(d)+' كم<br>الوقود: '+fmtN(liters)+' لتر<br>'+
-    'التكلفة: <b>'+fmtN(liters*p)+'</b> ر.س';
+    (f>0?'الرسوم: '+fmtN(f)+' ر.س<br>':'')+
+    'التكلفة: <b>'+fmtN(fuel+f)+'</b> ر.س';
 }
 
 const CHECK={
