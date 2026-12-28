@@ -1827,6 +1827,8 @@ function arCount(n, one, two, few, many){
   return arD(n)+' '+w;
 }
 const fmt = d => d.toLocaleDateString('ar-SA-u-ca-islamic-umalqura',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+/* أخطاء /api/* تصل عربية من الخادم — النسخة الإنجليزية تستبدل هذه الخريطة بترجماتها */
+var API_ERR = {};
 
 /* ---------- أدوات مساعدة ---------- */
 function loadScript(src){
@@ -2095,7 +2097,7 @@ async function checkUrl(){
   out.textContent='جارٍ الفحص…';
   try{
     const j = await fetch('/api/check?url='+encodeURIComponent(u)).then(r=>r.json());
-    if(!j.ok){ out.innerHTML='<span class="bad">✗ '+(j.error||'غير متاح')+(j.status?' (رمز '+arD(j.status)+')':'')+'</span>'; return; }
+    if(!j.ok){ out.innerHTML='<span class="bad">✗ '+(API_ERR[j.error]||j.error||'غير متاح')+(j.status?' (رمز '+arD(j.status)+')':'')+'</span>'; return; }
     const good = j.status>=200 && j.status<400;
     const meta = j.own ? ('الحالة: '+arD(j.status)+' · فحص داخلي للموقع') : ('الحالة: '+arD(j.status)+' · الزمن: '+arD(j.ms)+' مللي ثانية');
     out.innerHTML='<span class="'+(good?'ok':'bad')+'">'+(good?'✓ الرابط يعمل':'✗ الرابط لا يعمل')+'</span><br>'+

@@ -1828,6 +1828,8 @@ function arCount(n, one, two, few, many){
   return arD(n)+' '+w;
 }
 const fmt = d => d.toLocaleDateString('ar-SA-u-ca-islamic-umalqura',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+/* أخطاء /api/* تصل عربية من الخادم — النسخة الإنجليزية تستبدل هذه الخريطة بترجماتها */
+var API_ERR = {"رابط غير صالح":"Invalid link","بروتوكول غير مدعوم":"Protocol not supported (http or https only)","عنوان محلي غير مسموح":"Local addresses are not allowed","تعذّر الوصول للرابط":"Could not reach the link"};
 
 /* ---------- أدوات مساعدة ---------- */
 function loadScript(src){
@@ -1980,7 +1982,7 @@ const GMONTHS=['January','February','March','April','May','June','July','August'
 const GDAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 function gDate(dt){ return arD(dt.getUTCDate())+' '+GMONTHS[dt.getUTCMonth()]+' '+arD(dt.getUTCFullYear()); }
 function gDay(dt){ return GDAYS[dt.getUTCDay()]; }
-function hDate(dt){ const p=hparts(dt.getTime()); return arD(p[2])+' '+HMONTHS[p[1]-1]+' '+arD(p[0])+'AH'; }
+function hDate(dt){ const p=hparts(dt.getTime()); return arD(p[2])+' '+HMONTHS[p[1]-1]+' '+arD(p[0])+' AH'; }
 
 /* ---------- تقويم هجري ---------- */
 const hf = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric',timeZone:'UTC'});
@@ -2024,7 +2026,7 @@ function hpMove(dir){
 }
 function hpPick(d){
   hpSel={y:hpY,m:hpM,d:d};
-  if($('hIn')) $('hIn').value = String(d).padStart(2,'0')+'/'+String(hpM).padStart(2,'0')+'/'+hpY+'AH';
+  if($('hIn')) $('hIn').value = String(d).padStart(2,'0')+'/'+String(hpM).padStart(2,'0')+'/'+hpY+' AH';
   hpClose();
   if(typeof hpRender==='function') hpRender();
 }
@@ -2096,7 +2098,7 @@ async function checkUrl(){
   out.textContent='Checking…';
   try{
     const j = await fetch('/api/check?url='+encodeURIComponent(u)).then(r=>r.json());
-    if(!j.ok){ out.innerHTML='<span class="bad">✗ '+(j.error||'Not available')+(j.status?' (code '+arD(j.status)+')':'')+'</span>'; return; }
+    if(!j.ok){ out.innerHTML='<span class="bad">✗ '+(API_ERR[j.error]||j.error||'Not available')+(j.status?' (code '+arD(j.status)+')':'')+'</span>'; return; }
     const good = j.status>=200 && j.status<400;
     const meta = j.own ? ('Status: '+arD(j.status)+' · internal site check') : ('Status: '+arD(j.status)+' · duration: '+arD(j.ms)+' ms');
     out.innerHTML='<span class="'+(good?'ok':'bad')+'">'+(good?'✓ Link works':'✗ The link is not working')+'</span><br>'+
@@ -2151,7 +2153,7 @@ function waChat(){
 
 function hpPickDo(d){
   hpSel={y:hpY,m:hpM,d:d};
-  $('hIn').value = String(d).padStart(2,'0')+'/'+String(hpM).padStart(2,'0')+'/'+hpY+'AH';
+  $('hIn').value = String(d).padStart(2,'0')+'/'+String(hpM).padStart(2,'0')+'/'+hpY+' AH';
   hpClose(); hpRender();
 }
 function hpRender(){
@@ -2302,9 +2304,9 @@ function listHolidays(){
   const push=(name,date)=>{ if(date && date.getUTCFullYear()===y) items.push([name,date]); };
   /* أعياد هجرية داخل السنة الميلادية */
   for(const hy of [y-580, y-579, y-578]){
-    push('Eid al-Fitr '+arD(hy)+'AH', h2gDate(hy,10,1));
-    push('Eid al-Adha '+arD(hy)+'AH', h2gDate(hy,12,10));
-    push('Hijri New Year '+arD(hy+1)+'AH', h2gDate(hy+1,1,1));
+    push('Eid al-Fitr '+arD(hy)+' AH', h2gDate(hy,10,1));
+    push('Eid al-Adha '+arD(hy)+' AH', h2gDate(hy,12,10));
+    push('Hijri New Year '+arD(hy+1)+' AH', h2gDate(hy+1,1,1));
   }
   push('Founding Day', new Date(Date.UTC(y,1,22)));
   push('National Day', new Date(Date.UTC(y,8,23)));
@@ -3363,7 +3365,7 @@ function hmG2H(){
   if(!v){ out.innerHTML='<span class="bad">Pick a Gregorian date</span>'; return; }
   const d=new Date(v+'T00:00:00Z'), h=hijriParts(d.getTime(), hmCal());
   $('hmY').value=toArabicDigits(h.y); $('hmM').value=toArabicDigits(h.m); $('hmD').value=toArabicDigits(h.d);
-  out.innerHTML='<b>'+arD(h.d)+' '+(HM_AR[h.m-1]||'')+' '+arD(h.y)+'AH</b><br>'+
+  out.innerHTML='<b>'+arD(h.d)+' '+(HM_AR[h.m-1]||'')+' '+arD(h.y)+' AH</b><br>'+
     '<span class="hint">Corresponding '+toArabicDigits(v)+'m · '+(hmCal()==='islamic-civil'?'Islamic civil method':'Umm al-Qura calendar')+'</span>';
 }
 function h2g(){
