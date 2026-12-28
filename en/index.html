@@ -1755,7 +1755,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   </main>
   <main class="pp" id="aboutPage" hidden>
     <h1>About</h1>
-    <p class="pp-lead">A free set of Arabic tools that runs inside your browser — built by Abdullah Al Aadi to shorten daily tasks with no signup and no file uploads.</p>
+    <p class="pp-lead">A free set of Arabic tools that runs inside your browser to shorten daily tasks with no signup and no file uploads.</p>
     <h2>Idea</h2>
     <p>Most small online tools ask for an account or upload your file to an unknown server. Here it is the opposite: everything runs on your device, and the page loads once then keeps working.</p>
     <h2>What sets it apart</h2>
@@ -2907,7 +2907,7 @@ function pctCalc(){
   const p=+numVal('pc1'), n=+numVal('pc2'), out=$('pcOut2');
   if(blankNum('pc1')||blankNum('pc2')||isNaN(p)||isNaN(n)){ out.innerHTML='<span class="bad">Enter both numbers</span>'; return; }
   const r=p*n/100;
-  const after=(n-r)>=0 ? ' · After discount: '+fmtN(n-r) : '';
+  const after=(n-r)>=0 ? ' · after discount: '+fmtN(n-r) : '';
   out.innerHTML=fmtN(p)+'% of '+fmtN(n)+' = <b>'+fmtN(r)+'</b><br><span class="hint">Increased: '+fmtN(n+r)+after+'</span>';
 }
 function fmtN(v){ return Number(v).toLocaleString('en-US',{maximumFractionDigits:2}); }
