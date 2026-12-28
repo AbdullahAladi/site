@@ -1885,15 +1885,27 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <main class="pp" id="statsPage" hidden>
     <h1>Site statistics</h1>
     <div class="sgrid">
-      <div class="scard"><b id="stTools">—</b><span>tools that run in the browser</span></div>
-      <div class="scard"><b id="stVisits">—</b><span>site visits</span></div>
+      <div class="scard"><b id="stTools">—</b><span>A tool that runs in the browser</span></div>
+      <div class="scard"><b id="stVisits">—</b><span>Site visit</span></div>
       <div class="scard"><b id="stToday">—</b><span>visits today</span></div>
-      <div class="scard"><b id="stEng">—</b><span>interactions (favorites + shares)</span></div>
+      <div class="scard"><b id="stEng">—</b><span>Interaction (like + share)</span></div>
       <div class="scard"><b id="stOps">—</b><span>operations run on your device</span></div>
       <div class="scard"><b id="stSpeed">—</b><span>page load time on your device</span></div>
     </div>
     <h2>The five most used tools</h2>
     <div id="stTop" class="sttop"><div class="cp-empty">Calculating…</div></div>
+
+    <h2>Your usage on this device</h2>
+    <div class="sgrid">
+      <div class="scard"><b id="stTried">—</b><span>tools you tried out of 100</span></div>
+      <div class="scard"><b id="stTopTool">—</b><span>your most used tool</span></div>
+      <div class="scard"><b id="stStreak">—</b><span>days in a row</span></div>
+      <div class="scard"><b id="stFilesN">—</b><span>files processed locally</span></div>
+      <div class="scard"><b id="stAvg">—</b><span>average operations per session</span></div>
+      <div class="scard"><b id="stSavedV">—</b><span>size saved by compression tools</span></div>
+      <div class="scard"><b id="stLast">—</b><span>your last used tool</span></div>
+      <div class="scard"><b id="stDur">—</b><span>average tool run time</span></div>
+    </div>
     <p class="pp-lead" style="margin-top:18px;font-size:11px;color:#6E6C67">
       Numbers are fully anonymous: no personal ID and no tracking — just a simple count per click.
     </p>
@@ -2637,6 +2649,7 @@ async function compressImg(){
       const url=URL.createObjectURL(b);
       const before=file.size, after=b.size;
       const saved=before-after;
+      if(saved>0 && window.__addSaved) window.__addSaved(saved);
       const pct=Math.round(saved*100/before);
       const verdict = saved>0
         ? '<span class="ok">Saved '+szAr(saved)+' ('+arD(pct)+'%)</span>'
@@ -2901,6 +2914,7 @@ async function compressPdf(){
     const data=await doc.save({useObjectStreams:true});
     const url=URL.createObjectURL(new Blob([data],{type:'application/pdf'}));
     const saved=before-data.length;
+    if(saved>0 && window.__addSaved) window.__addSaved(saved);
     const sz=function(n){ return n<1024 ? arD(n)+' bytes' : arD((n/1024).toFixed(1).replace('.0',''))+' KB'; };
     out.innerHTML='Before: '+sz(before)+' → After: <b>'+sz(data.length)+'</b>'+
       (saved>0?' (save '+sz(saved)+')':(saved<0?' (increased '+sz(-saved)+')':''))+
@@ -4789,6 +4803,7 @@ async function biGo(){
   }
   if(!n){ out.innerHTML='<span class="bad">No image was processed — check the format</span>'; return; }
   const pct=before?Math.round((before-after)*100/before):0;
+  if(before>after && window.__addSaved) window.__addSaved(before-after);
   const sz=function(b){ return b<1048576 ? arD(Math.round(b/1024))+' KB' : arD((b/1048576).toFixed(1))+' MB'; };
   out.innerHTML='<div class="kv"><b>Images</b><span>'+arD(n)+'</span></div>'+
     '<div class="kv"><b>Size</b><span>'+sz(before)+' → '+sz(after)+' ('+arD(pct)+'%)</span></div>'+
@@ -5794,6 +5809,40 @@ function savCalc(){
     const stt=document.getElementById('stTools'); if(stt) stt.textContent=A(cards.length);
     const sto=document.getElementById('stOps');
     if(sto){ let ops=0; try{ ops=Number(localStorage.getItem('aladi_ops_v1')||'0')||0; }catch(e){} sto.textContent=A(ops); }
+    // إحصاءات الاستخدام المحلي
+    const LG=function(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } };
+    const setB=function(id,val,suffix){ const el=document.getElementById(id); if(!el) return;
+      const s=String(val)+(suffix||'');
+      el.textContent=s;
+      el.style.fontSize = (s.replace(/[0-90-9]/g,'').trim().length>4) ? '13px' : '';
+      el.style.lineHeight = (s.replace(/[0-90-9]/g,'').trim().length>4) ? '1.5' : '';
+    };
+    try{
+      const used=LG('aladi_used_v1',[]);
+      const cnt=LG('aladi_usecnt_v1',{});
+      const stk=LG('aladi_streak_v1',{n:0});
+      const files=Number(LG('aladi_files_v1',0))||0;
+      const sess=Number(LG('aladi_sess_v1',0))||1;
+      const saved=Number(LG('aladi_saved_v1',0))||0;
+      const last=LG('aladi_last_v1',null);
+      const dur=LG('aladi_dur_v1',{n:0,sum:0});
+      const opsNow=Number(LG('aladi_ops_v1',0))||0;
+      setB('stTried', A(Array.isArray(used)?used.length:0));
+      let topKey=null, topVal=0;
+      Object.keys(cnt||{}).forEach(function(k2){ const v2=Number(cnt[k2])||0; if(v2>topVal){ topVal=v2; topKey=k2; } });
+      let topName='—';
+      if(topKey){
+        const c2=cards.filter(function(x){ return x.dataset.k===topKey; })[0];
+        if(c2) topName=c2.querySelector('h3').innerText.replace(/^[0-90-9]+\s*·\s*/,'').slice(0,18);
+      }
+      setB('stTopTool', topName||'—');
+      setB('stStreak', A(Number(stk&&stk.n)||0));
+      setB('stFilesN', A(files));
+      setB('stAvg', sess? A(Math.round(opsNow/sess)) : '0');
+      setB('stSavedV', saved>=1048576 ? A((saved/1048576).toFixed(1))+' MB' : A(Math.round(saved/1024))+' KB');
+      setB('stLast', last&&last.t ? String(last.t).replace(/^[0-90-9]+\s*·\s*/,'').slice(0,18) : '—');
+      setB('stDur', (dur&&dur.n)? A(Math.round(dur.sum/dur.n))+' ms' : '—');
+    }catch(e){}
     top.innerHTML=rows.map(function(r,i){
       return '<div class="strow"><span><span class="n">'+A(i+1)+'</span>'+r.t+'</span><b>'+A(r.v)+'</b></div>';
     }).join('') || '<div class="cp-empty">No engagement recorded yet</div>';
@@ -5844,18 +5893,70 @@ function savCalc(){
   window.addEventListener('hashchange',function(){ show(fromUrl()); });
   show(fromUrl());
 })();
-/* ---------- عدّاد العمليات على الجهاز (محلي فقط، لا يُرسَل لأي مكان) ---------- */
+/* ---------- عدّادات محلية: عمليات · أدوات مستخدمة · ملفات · سلسلة أيام · زمن التنفيذ ---------- */
 (function(){
+  const G=function(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } };
+  const S=function(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} };
+  // جلسات
+  (function(){
+    let seen=false;
+    try{ seen = sessionStorage.getItem('sess_counted')==='1'; }catch(e){}
+    if(!seen){
+      let n=Number(G('aladi_sess_v1',0))||0; S('aladi_sess_v1', n+1);
+      try{ sessionStorage.setItem('sess_counted','1'); }catch(e){}
+    }
+  })();
+  // سلسلة الأيام
+  (function(){
+    const pad=function(x){ return String(x).padStart(2,'0'); };
+    const iso=function(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); };
+    const today=new Date(), y=new Date(today.getTime()-864e5);
+    let st=G('aladi_streak_v1',{last:'',n:0});
+    if(!st || st.last===iso(today)) return;
+    st.n = (st.last===iso(y)) ? (Number(st.n)||0)+1 : 1;
+    st.last = iso(today); S('aladi_streak_v1',st);
+  })();
+  // عدّاد الملفات المعالجة محلياً
+  document.addEventListener('change',function(e){
+    const t=e.target;
+    if(!t || t.type!=='file') return;
+    const n=(t.files && t.files.length)||0;
+    if(!n) return;
+    let f=Number(G('aladi_files_v1',0))||0; S('aladi_files_v1', f+n);
+  },true);
+  // العمليات + الأدوات + آخر أداة + زمن التنفيذ
   document.addEventListener('click',function(e){
     const el=e.target;
     const b=el && el.closest ? el.closest('.tool .btn') : null;
     if(!b) return;
-    try{
-      const k='aladi_ops_v1';
-      const n=Number(localStorage.getItem(k)||'0')||0;
-      localStorage.setItem(k,String(n+1));
-    }catch(err){}
+    const card=b.closest('.tool'); const k=card && card.dataset.k; if(!k) return;
+    let ops=Number(G('aladi_ops_v1',0))||0; S('aladi_ops_v1', ops+1);
+    let used=G('aladi_used_v1',[]); if(!Array.isArray(used)) used=[];
+    if(used.indexOf(k)<0){ used.push(k); S('aladi_used_v1',used); }
+    let cnt=G('aladi_usecnt_v1',{}); if(!cnt||typeof cnt!=='object') cnt={};
+    cnt[k]=(Number(cnt[k])||0)+1; S('aladi_usecnt_v1',cnt);
+    const h=card.querySelector('h3');
+    S('aladi_last_v1',{k:k,t:h?h.innerText:''});
+    const out=card.querySelector('.out');
+    if(out && window.MutationObserver){
+      const t0=performance.now(); let done=false;
+      const ob=new MutationObserver(function(){
+        if(done) return; done=true; ob.disconnect();
+        const d=G('aladi_dur_v1',{n:0,sum:0});
+        d.n=(Number(d.n)||0)+1; d.sum=(Number(d.sum)||0)+Math.max(0,Math.round(performance.now()-t0));
+        S('aladi_dur_v1',d);
+      });
+      try{ ob.observe(out,{childList:true,subtree:true,characterData:true}); }catch(err){}
+      setTimeout(function(){ if(!done){ done=true; try{ob.disconnect();}catch(err){} } },5000);
+    }
   },true);
+  // أدوات الضغط تُبلّغ عن الbytesات الموفّرة
+  window.__addSaved=function(bytes){
+    const n=Number(bytes);
+    if(!isFinite(n) || n<=0) return;
+    let s=Number(G('aladi_saved_v1',0))||0;
+    S('aladi_saved_v1', s+n);
+  };
 })();
 /* ---------- تسجيل تطبيق الويب (PWA) + زر التثبيت ---------- */
 let __installEvt=null;
