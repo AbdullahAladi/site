@@ -3865,9 +3865,14 @@ renderVB();
 
 function makeMealWeek(){
   const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const meals=['Breakfast','Lunch','Dinner'];
   let h='<div style="background:#fff;color:#111;border-radius:10px;padding:10px">';
   days.forEach(d=>{
-    h+='<div style="margin-bottom:6px"><b>'+d+'</b><div style="border-bottom:1px solid #eee;height:22px"></div><div style="border-bottom:1px solid #eee;height:22px"></div></div>';
+    h+='<div style="margin-bottom:8px"><b style="color:#111">'+d+'</b>'+
+      meals.map(function(m){
+        return '<div style="display:flex;align-items:center;gap:6px;border-bottom:1px solid #eee;height:22px">'+
+          '<span style="font-size:10.5px;color:#666;min-width:32px">'+m+'</span><span style="flex:1"></span></div>';
+      }).join('')+'</div>';
   });
   h+='<div style="text-align:center;margin-top:8px"><button class="btn" onclick="printNode(this)">Print</button></div></div>';
   $('mpOut').innerHTML=h;
@@ -3876,19 +3881,41 @@ function makeMealWeek(){
 function getWater(){ return +(localStorage.getItem('tools_water')||0); }
 function renderWater(){
   const raw=Math.round(+numVal('wcGoal')||8), goal=Math.min(40,Math.max(1,raw)), drank=getWater();
+  const left=Math.max(0,goal-drank);
+  const rem = drank===0 ? 'Start with a cup now — a reminder every 30 minutes'
+    : left===0 ? 'You hit todays goal ✓'
+    : 'Left today: '+arD(left)+' / '+arD(goal)+' — drink a cup every 30 minutes';
   $('wcOut').innerHTML='<b>'+arD(drank)+' / '+arD(goal)+'</b>'+
     (raw>40?'<span class="hint"> · max 40 cups</span>':'')+
     '<div style="margin-top:6px">'+
-    Array.from({length:goal},(_,i)=>'<span style="display:inline-block;width:18px;height:18px;margin:2px;border-radius:4px;background:'+(i<drank?'#7BC98A':'#24262A')+'"></span>').join('')+'</div>';
+    Array.from({length:goal},(_,i)=>'<span style="display:inline-block;width:18px;height:18px;margin:2px;border-radius:4px;background:'+(i<drank?'#7BC98A':'#24262A')+'"></span>').join('')+'</div>'+
+    '<div class="hint" style="margin-top:6px">'+rem+'</div>';
 }
 function waterAdd(){ localStorage.setItem('tools_water', getWater()+1); renderWater(); }
 function waterReset(){ localStorage.setItem('tools_water', 0); renderWater(); }
 renderWater();
 
 const PRECHECK=['Confirm booking','Document scanning','Notify the bank about travel','Charging batteries','Water and a snack','Turn off gas and water','Empty the fridge','Hand keys to a neighbor'];
-function preCheck(){
-  $('pcListOut').innerHTML=PRECHECK.map(x=>'<div style="display:flex;gap:8px;align-items:center;padding:3px 0"><input type="checkbox" style="width:auto"><span>'+x+'</span></div>').join('');
+function pcState(){ try{ return JSON.parse(localStorage.getItem('tools_precheck')||'{}')||{}; }catch(e){ return {}; } }
+function pcRender(){
+  const st=pcState(), done=PRECHECK.filter(function(x,i){ return st[i]; }).length;
+  $('pcListOut').innerHTML=PRECHECK.map(function(x,i){
+    return '<label style="display:flex;gap:8px;align-items:center;padding:3px 0;cursor:pointer">'+
+      '<input type="checkbox" style="width:auto" onchange="pcToggle('+i+',this.checked)"'+(st[i]?' checked':'')+'>'+
+      '<span style="'+(st[i]?'opacity:.55;text-decoration:line-through':'')+'">'+x+'</span></label>';
+  }).join('')+
+  '<div class="hint" style="margin-top:8px">Done '+arD(done)+' / '+arD(PRECHECK.length)+
+    (done===PRECHECK.length?' — all set, have a good trip ✓':'')+'</div>'+
+  (done?'<button class="btn ghost" style="margin-top:8px" onclick="pcReset()">Clear the list</button>':'');
 }
+function pcToggle(i,on){
+  const st=pcState();
+  if(on) st[i]=1; else delete st[i];
+  localStorage.setItem('tools_precheck', JSON.stringify(st));
+  pcRender();
+}
+function pcReset(){ localStorage.removeItem('tools_precheck'); pcRender(); }
+function preCheck(){ pcRender(); }
 
 function giftIdeas(){
   const raw=numVal('gfBudget'), b=raw===''?200:+raw, occ=$('gfOcc').value, out=$('gfOut');
@@ -3896,7 +3923,7 @@ function giftIdeas(){
   const tiers={low:['Selected book','Small perfume','Custom cup'],mid:['Wristwatch','Bag','Small speaker'],high:['Mobile','Smartwatch','Short trip']};
   const picks = b<150? tiers.low : b<600? tiers.mid : tiers.high;
   const extra = occ==='wedding'? ' + home set' : occ==='fake'? ' + certificate frame' : occ==='eid'? ' + elegant Eid gift' : '';
-  out.innerHTML=picks.map(p=>'• '+p+extra).join('<br>')+'<br><span class="hint">Domain: '+fmtN(b)+' SAR</span>';
+  out.innerHTML=picks.map(p=>'• '+p+extra).join('<br>')+'<br><span class="hint">Budget: '+fmtN(b)+' SAR'+(b<50?' — lowest tier, pick the smallest gift only':'')+'</span>';
 }
 
 function getPoll(){ try{ return JSON.parse(localStorage.getItem('tools_poll')||'{"opts":[],"votes":{}}'); }catch(e){ return {opts:[],votes:{}}; } }
@@ -3914,7 +3941,7 @@ function renderPoll(){
   const total=Object.values(p.votes).reduce((a,b)=>a+b,0)||0;
   $('plOut').innerHTML=p.opts.length? p.opts.map((o,i)=>{
     const v=p.votes[i]||0, pct=total? Math.round(v*100/total):0;
-    return '<div style="margin:4px 0"><button class="btn ghost" style="padding:6px" onclick="pollVote('+i+')">'+o+' — '+pollVotes(v)+' ('+arD(pct)+'%)</button></div>';
+    return '<div style="margin:4px 0"><button class="btn ghost" style="padding:6px" onclick="pollVote('+i+')">'+shEsc(o)+' — '+pollVotes(v)+' ('+arD(pct)+'%)</button></div>';
   }).join('') : '<span class="hint">Create a poll first</span>';
 }
 function pollVote(i){ const p=getPoll(); p.votes[i]=(p.votes[i]||0)+1; localStorage.setItem('tools_poll',JSON.stringify(p)); renderPoll(); }
@@ -3928,7 +3955,7 @@ function dailyInfo(){
   const local=Date.now()-new Date().getTimezoneOffset()*60000;
   const day=Math.floor(local/864e5);
   const idx=day%FACTS.length;
-  const history=JSON.parse(localStorage.getItem('tools_facts')||'[]');
+  let history=[]; try{ const h=JSON.parse(localStorage.getItem('tools_facts')||'[]'); history=Array.isArray(h)?h:[]; }catch(e){ history=[]; }
   if(!history.includes(idx)){ history.push(idx); localStorage.setItem('tools_facts', JSON.stringify(history)); }
   $('diOut').innerHTML='<b>'+FACTS[idx]+'</b><br><span class="hint">Read so far: '+arCount(history.length,'fact','Two facts','Info','fact')+'</span>';
 }
@@ -3947,7 +3974,7 @@ async function fcDerive(pw, salt, usage){
   return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:150000,hash:'SHA-256'},
     base, {name:'AES-GCM',length:256}, false, usage);
 }
-function fcSize(n){ return n<1024 ? arD(n)+' bytes' : arD(Math.round(n/1024))+' KB'; }
+function fcSize(n){ return szAr(n); }
 function fcSave(blob, name){
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a'); a.href=url; a.download=name; a.textContent='⬇  Download '+name;
@@ -4087,7 +4114,7 @@ async function dmCheck(){
     const badge = score>=85 ? '<span class="ok">Strong protection</span>' : score>=50 ? '<span class="hint" style="color:#E0B060">Partial protection</span>' : '<span class="bad">Weak protection — your domain is open to spoofing</span>';
     out.innerHTML='<b>'+badge+'</b> <span class="hint">· Rating '+arD(score)+'/100</span>'+
       '<div style="margin-top:8px">SPF: '+(spfRec? '<span class="ok">Found</span> <span class="hint" dir="ltr">'+spfRec+'</span>' : '<span class="bad">Not found</span>')+'</div>'+
-      '<div style="margin-top:4px">DMARC: '+(dmarcRec? '<span class="ok">Found</span> <span class="hint">Policy: '+arD(pol||'Nothing')+'</span>' : '<span class="bad">Not found</span>')+'</div>'+
+      '<div style="margin-top:4px">DMARC: '+(dmarcRec? '<span class="ok">Found</span> <span class="hint">Policy: <bdi dir="ltr">'+(pol?'p='+pol:'not set')+'</bdi></span>' : '<span class="bad">Not found</span>')+'</div>'+
       '<div class="hint" style="margin-top:8px">'+ (spfRec&&dmarcRec && score>=85 ? 'Your domain is well protected — keep monitoring.' :
         'Recommendation: add an SPF record ending with ‎-all, and a DMARC record with p=reject or p=quarantine policy.')+'</div>';
   }catch(e){
