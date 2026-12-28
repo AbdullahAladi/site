@@ -2439,25 +2439,29 @@ function numToArabic(){
   const v=$('nmIn').value;
   if(!v.trim()){ $('nmOut').innerHTML='<span class="bad">اكتب نصاً فيه أرقام أولاً</span>'; return; }
   const n=(v.match(/[0-9]/g)||[]).length;
-  nmShow(v.replace(/[0-9]/g,function(d){return ARDIG[+d];}), n, 'لا توجد أرقام لاتينية (0–9) في النص');
+  nmShow(v.replace(/[0-9]/g,function(d){return ARDIG[+d];}), n, 'لا يوجد أي رقم لاتيني في النص');
 }
 function numToLatin(){
   const v=$('nmIn').value;
   if(!v.trim()){ $('nmOut').innerHTML='<span class="bad">اكتب نصاً فيه أرقام أولاً</span>'; return; }
   const n=(v.match(ARRE)||[]).length;
-  nmShow(v.replace(ARRE,function(d){return ARDIG.indexOf(d);}), n, 'لا توجد أرقام عربية-هندية (٠–٩) في النص');
+  nmShow(v.replace(ARRE,function(d){return ARDIG.indexOf(d);}), n, 'لا يوجد أي رقم عربي-هندي في النص');
 }
 
 
 function makeLorem(){
-  const n=Math.min(20,Math.max(1,+numVal('loN')||3));
+  const raw=numVal('loN').trim();
+  let n = raw==='' ? 3 : Math.round(+raw);
+  if(!isFinite(n)||n<1) n=1;
+  let note='';
+  if(n>20){ n=20; note='<div class="hint">الحد الأقصى ٢٠ فقرة</div>'; }
   const sent=['هذا نص تجريبي يُستخدم لمعاينة التصميم قبل إضافة المحتوى الحقيقي.',
     'الغرض منه قياس طول السطور وتناسب العناوين مع الفقرات.',
     'يمكنك استبداله لاحقاً بنصك الفعلي دون أي تغيير في التنسيق.',
     'الوضوح في القراءة أهم من زخرفة النص.'];
   let out=[];
   for(let i=0;i<n;i++){ out.push(sent[i%4]+' '+sent[(i+1)%4]+' '+sent[(i+2)%4]); }
-  $('loOut').innerText=out.join(String.fromCharCode(10,10));
+  $('loOut').innerHTML = note + '<div style="white-space:pre-wrap">'+out.join(String.fromCharCode(10,10))+'</div>';
 }
 
 function readImage(input){ return new Promise((res,rej)=>{
@@ -2483,7 +2487,8 @@ async function compressImg(){
       const pct=Math.round(saved*100/before);
       const verdict = saved>0
         ? '<span class="ok">وفّرت '+szAr(saved)+' ('+arD(pct)+'٪)</span>'
-        : '<span class="bad">الملف أكبر من الأصلي بـ '+szAr(-saved)+' — جرّب جودة أقل أو WebP</span>';
+        : (saved<0 ? '<span class="bad">الملف أكبر من الأصلي بـ '+szAr(-saved)+' — جرّب جودة أقل أو WebP</span>'
+                   : '<span class="hint">الحجم نفسه — لم يتغيّر شيء</span>');
       const ext = fmt==='image/webp'? 'webp' : 'jpg';
       out.innerHTML='الأبعاد: '+arD(c.width)+'×'+arD(c.height)+'<br>'+
         'الأصلي: <b>'+szAr(before)+'</b> → الجديد: <b>'+szAr(after)+'</b><br>'+verdict+
@@ -2555,7 +2560,7 @@ async function cropImg(){
     ctx.drawImage(img,sx,sy,sw,sh,-sw/2,-sh/2,sw,sh);
     c.toBlob(b=>{
       const url=URL.createObjectURL(b);
-      out.innerHTML='<b>'+arD(c.width)+'×'+arD(c.height)+'</b><br><a class="btn ghost" download="cropped.png" href="'+url+'">تحميل</a>';
+      out.innerHTML='الأبعاد: <b>'+arD(c.width)+'×'+arD(c.height)+'</b> بكسل'+(rot? ' · التدوير '+arD(rot)+'°':'')+'<br><a class="btn ghost" download="cropped.png" href="'+url+'">تحميل</a>';
     },'image/png');
   }catch(e){ out.innerHTML='<span class="bad">'+e+'</span>'; }
 }
@@ -2569,10 +2574,12 @@ async function textOnImage(){
     const c=document.createElement('canvas'); c.width=img.naturalWidth; c.height=img.naturalHeight;
     const ctx=c.getContext('2d'); ctx.drawImage(img,0,0);
     const maxW=c.width*0.92;
-    let size=Math.max(10, +numVal('itSize')||48);
+    const want=Math.max(10, +numVal('itSize')||48);
+    let size=want;
     ctx.font='bold '+size+'px Tajawal, Tahoma, sans-serif';
     let w=ctx.measureText(txt).width;
     if(w>maxW){ size=Math.max(10, Math.floor(size*maxW/w)); ctx.font='bold '+size+'px Tajawal, Tahoma, sans-serif'; w=ctx.measureText(txt).width; }
+    if(size>c.height*0.5){ size=Math.max(10, Math.floor(c.height*0.5)); ctx.font='bold '+size+'px Tajawal, Tahoma, sans-serif'; }
     ctx.textAlign='center'; ctx.textBaseline='middle';
     const pos=$('itPos').value;
     const y = pos==='top'? size*0.8 : pos==='center'? c.height/2 : c.height-size*0.85;
@@ -2584,6 +2591,7 @@ async function textOnImage(){
     c.toBlob(function(b){
       const url=URL.createObjectURL(b);
       out.innerHTML='النص: «'+txt.slice(0,40)+'» · حجم الخط النهائي: <b>'+arD(Math.round(size))+' بكسل</b>'+
+        (size<want? ' · صُغّر ليتناسب مع الصورة':'')+
         '<br><img src="'+url+'" style="max-width:100%;border-radius:8px;margin-top:8px">'+
         '<a class="btn ghost" download="text-image.png" href="'+url+'">تحميل</a>';
     },'image/png');
@@ -2697,7 +2705,7 @@ async function imagesToPdf(){
     }
     const data=await pdf.save();
     const url=URL.createObjectURL(new Blob([data],{type:'application/pdf'}));
-    out.innerHTML='<span class="ok">تم إنشاء PDF · '+arD(pdf.getPageCount())+' صفحة · '+szAr(data.length)+'</span><br>'+
+    out.innerHTML='<span class="ok">تم إنشاء PDF · عدد الصفحات: '+arD(pdf.getPageCount())+' · '+szAr(data.length)+'</span><br>'+
       '<span class="hint">'+files.map(function(f){return f.name;}).join(' · ')+'</span><br>'+
       '<a class="btn ghost" download="images.pdf" href="'+url+'">تحميل PDF</a>';
   }catch(e){ out.innerHTML='<span class="bad">'+(e.message||e)+'</span>'; }

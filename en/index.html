@@ -2432,25 +2432,29 @@ function numToArabic(){
   const v=$('nmIn').value;
   if(!v.trim()){ $('nmOut').innerHTML='<span class="bad">Enter text that contains numbers first</span>'; return; }
   const n=(v.match(/[0-9]/g)||[]).length;
-  nmShow(v.replace(/[0-9]/g,function(d){return ARDIG[+d];}), n, 'No Latin digits (0–9) in the text');
+  nmShow(v.replace(/[0-9]/g,function(d){return ARDIG[+d];}), n, 'No Latin digits in the text');
 }
 function numToLatin(){
   const v=$('nmIn').value;
   if(!v.trim()){ $('nmOut').innerHTML='<span class="bad">Enter text that contains numbers first</span>'; return; }
   const n=(v.match(ARRE)||[]).length;
-  nmShow(v.replace(ARRE,function(d){return ARDIG.indexOf(d);}), n, 'No Arabic-Indic digits (0–9) in the text');
+  nmShow(v.replace(ARRE,function(d){return ARDIG.indexOf(d);}), n, 'No Arabic-Indic digits in the text');
 }
 
 
 function makeLorem(){
-  const n=Math.min(20,Math.max(1,+numVal('loN')||3));
+  const raw=numVal('loN').trim();
+  let n = raw==='' ? 3 : Math.round(+raw);
+  if(!isFinite(n)||n<1) n=1;
+  let note='';
+  if(n>20){ n=20; note='<div class="hint">Maximum 20 paragraphs</div>'; }
   const sent=['This is placeholder text used to preview the design before adding real content.',
     'Its purpose is to measure line length and how headings fit with paragraphs.',
     'You can replace it later with your own text without changing the layout.',
     'Readability matters more than decorated text.'];
   let out=[];
   for(let i=0;i<n;i++){ out.push(sent[i%4]+' '+sent[(i+1)%4]+' '+sent[(i+2)%4]); }
-  $('loOut').innerText=out.join(String.fromCharCode(10,10));
+  $('loOut').innerHTML = note + '<div style="white-space:pre-wrap">'+out.join(String.fromCharCode(10,10))+'</div>';
 }
 
 function readImage(input){ return new Promise((res,rej)=>{
@@ -2476,7 +2480,8 @@ async function compressImg(){
       const pct=Math.round(saved*100/before);
       const verdict = saved>0
         ? '<span class="ok">Saved '+szAr(saved)+' ('+arD(pct)+'%)</span>'
-        : '<span class="bad">The file is larger than the original by '+szAr(-saved)+' — try a lower quality or WebP</span>';
+        : (saved<0 ? '<span class="bad">The file is larger than the original by '+szAr(-saved)+' — try a lower quality or WebP</span>'
+                   : '<span class="hint">Same size — nothing changed</span>');
       const ext = fmt==='image/webp'? 'webp' : 'jpg';
       out.innerHTML='Dimensions: '+arD(c.width)+'×'+arD(c.height)+'<br>'+
         'Original: <b>'+szAr(before)+'</b> → new: <b>'+szAr(after)+'</b><br>'+verdict+
@@ -2548,7 +2553,7 @@ async function cropImg(){
     ctx.drawImage(img,sx,sy,sw,sh,-sw/2,-sh/2,sw,sh);
     c.toBlob(b=>{
       const url=URL.createObjectURL(b);
-      out.innerHTML='<b>'+arD(c.width)+'×'+arD(c.height)+'</b><br><a class="btn ghost" download="cropped.png" href="'+url+'">Download</a>';
+      out.innerHTML='Dimensions: <b>'+arD(c.width)+'×'+arD(c.height)+'</b> px'+(rot? ' · Rotation '+arD(rot)+'°':'')+'<br><a class="btn ghost" download="cropped.png" href="'+url+'">Download</a>';
     },'image/png');
   }catch(e){ out.innerHTML='<span class="bad">'+e+'</span>'; }
 }
@@ -2562,10 +2567,12 @@ async function textOnImage(){
     const c=document.createElement('canvas'); c.width=img.naturalWidth; c.height=img.naturalHeight;
     const ctx=c.getContext('2d'); ctx.drawImage(img,0,0);
     const maxW=c.width*0.92;
-    let size=Math.max(10, +numVal('itSize')||48);
+    const want=Math.max(10, +numVal('itSize')||48);
+    let size=want;
     ctx.font='bold '+size+'px Tajawal, Tahoma, sans-serif';
     let w=ctx.measureText(txt).width;
     if(w>maxW){ size=Math.max(10, Math.floor(size*maxW/w)); ctx.font='bold '+size+'px Tajawal, Tahoma, sans-serif'; w=ctx.measureText(txt).width; }
+    if(size>c.height*0.5){ size=Math.max(10, Math.floor(c.height*0.5)); ctx.font='bold '+size+'px Tajawal, Tahoma, sans-serif'; }
     ctx.textAlign='center'; ctx.textBaseline='middle';
     const pos=$('itPos').value;
     const y = pos==='top'? size*0.8 : pos==='center'? c.height/2 : c.height-size*0.85;
@@ -2577,6 +2584,7 @@ async function textOnImage(){
     c.toBlob(function(b){
       const url=URL.createObjectURL(b);
       out.innerHTML='Text: "'+txt.slice(0,40)+'" · Final font size: <b>'+arD(Math.round(size))+' px</b>'+
+        (size<want? ' · reduced to fit the image':'')+
         '<br><img src="'+url+'" style="max-width:100%;border-radius:8px;margin-top:8px">'+
         '<a class="btn ghost" download="text-image.png" href="'+url+'">Download</a>';
     },'image/png');
@@ -2690,7 +2698,7 @@ async function imagesToPdf(){
     }
     const data=await pdf.save();
     const url=URL.createObjectURL(new Blob([data],{type:'application/pdf'}));
-    out.innerHTML='<span class="ok">PDF created · '+arD(pdf.getPageCount())+' pages · '+szAr(data.length)+'</span><br>'+
+    out.innerHTML='<span class="ok">PDF created · Page count: '+arD(pdf.getPageCount())+' · '+szAr(data.length)+'</span><br>'+
       '<span class="hint">'+files.map(function(f){return f.name;}).join(' · ')+'</span><br>'+
       '<a class="btn ghost" download="images.pdf" href="'+url+'">Download PDF</a>';
   }catch(e){ out.innerHTML='<span class="bad">'+(e.message||e)+'</span>'; }
