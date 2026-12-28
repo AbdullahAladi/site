@@ -5910,7 +5910,7 @@ window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); _
        const ms=nav ? (nav.responseEnd||nav.domContentLoadedEventEnd) : (performance.timing.responseEnd-performance.timing.navigationStart);
        const st3=document.getElementById('stSpeed');
        if(st3 && isFinite(ms) && ms>0){
-         st3.textContent = ms<1000 ? ar((ms/1000).toFixed(2)).replace('.','.')+'ث' : ar((ms/1000).toFixed(1)).replace('.','.')+'ث';
+         st3.textContent = ms<1000 ? ar((ms/1000).toFixed(2)).replace('.','.')+'s' : ar((ms/1000).toFixed(1)).replace('.','.')+'s';
        }
      }catch(e){}
      try{ sessionStorage.setItem('v_seen','1'); }catch(e){}
