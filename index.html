@@ -3245,13 +3245,14 @@ function shPriceInput(el){
   if(el.value!==v) el.value=v;
 }
 function getShop(){ try{ return JSON.parse(localStorage.getItem('tools_shop')||'[]'); }catch(e){ return []; } }
+function shEsc(s){ return String(s==null?'':s).split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;').split('"').join('&quot;'); }
 function renderShop(){
   const a=getShop();
   const total=a.reduce(function(s,i){ return s+(+i.p||0); },0);
   $('shopList').innerHTML=(a.length? a.map(function(i,k){
     return '<div style="display:flex;gap:8px;align-items:center;padding:4px 0">'+
       '<input type="checkbox" id="shC'+k+'" style="width:auto;min-height:auto">'+
-      '<span style="flex:1">'+i.x+'</span>'+
+      '<span style="flex:1">'+shEsc(i.x)+'</span>'+
       '<span>'+fmtN(i.p||0)+'</span>'+
       '<b style="color:#E88A8A;cursor:pointer;padding:0 4px" onclick="shopDel('+k+')">×</b></div>';
   }).join('') : '<span class="hint">القائمة فارغة</span>')+
@@ -3285,7 +3286,7 @@ function shopPrint(){
     '<div style="text-align:center;font-size:12px;color:#555;margin-bottom:10px">'+gDate(new Date())+' · '+arD(picked.length)+' عنصراً</div>'+
     picked.map(function(i){
       return '<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #ddd">'+
-        '<span>'+i.x+'</span><span dir="ltr">'+fmtN(i.p||0)+'</span></div>';
+        '<span>'+shEsc(i.x)+'</span><span dir="ltr">'+fmtN(i.p||0)+'</span></div>';
     }).join('')+
     '<div style="margin-top:8px;text-align:left"><b>الإجمالي: '+fmtN(total)+'</b></div>';
   document.body.appendChild(box);
@@ -3377,7 +3378,7 @@ function serviceCalc(){
   while(addM(A,months+1)<=B){ months++; cur=addM(A,months); }
   const y=Math.floor(months/12), m=months%12, d=Math.round((B-cur)/864e5);
   const days=Math.round((B-A)/864e5);
-  out.innerHTML='<b>'+arD(y)+'</b> سنة · <b>'+arD(m)+'</b> شهر · <b>'+arD(d)+'</b> يوم<br>'+
+  out.innerHTML='<b>'+arCount(y,'سنة','سنتان','سنوات','سنة')+'</b> · <b>'+arCount(m,'شهر','شهران','أشهر','شهراً')+'</b> · <b>'+arCount(d,'يوم','يومان','أيام','يوماً')+'</b><br>'+
     '<span class="hint">'+(days?arCount(days,'يوم','يومان','أيام','يوماً'):'نفس اليوم — لا فرق')+'</span>';
 }
 
@@ -3406,7 +3407,7 @@ function hmG2H(){
   const d=new Date(v+'T00:00:00Z'), h=hijriParts(d.getTime(), hmCal());
   $('hmY').value=toArabicDigits(h.y); $('hmM').value=toArabicDigits(h.m); $('hmD').value=toArabicDigits(h.d);
   out.innerHTML='<b>'+arD(h.d)+' '+(HM_AR[h.m-1]||'')+' '+arD(h.y)+'هـ</b><br>'+
-    '<span class="hint">الموافق '+toArabicDigits(v)+'م · '+(hmCal()==='islamic-civil'?'طريقة الإسلامي المدني':'تقويم أم القرى')+'</span>';
+    '<span class="hint">الموافق '+gDate(d)+' · '+(hmCal()==='islamic-civil'?'حسب التقويم الإسلامي المدني':'حسب تقويم أم القرى')+'</span>';
 }
 function h2g(){
   const out=$('hmOut');
@@ -3424,13 +3425,12 @@ function h2g(){
     if(hp.y===hy&&hp.m===hm&&hp.d===hd){
       const iso=new Date(ms).toISOString().slice(0,10);
       out.innerHTML='<b class="gdate" data-iso="'+iso+'">'+gDate(new Date(iso+'T00:00:00Z'))+'</b><br><span class="hint">'+arD(hd)+' '+(HM_AR[hm-1]||'')+' '+arD(hy)+'هـ · '+
-        (cal==='islamic-civil'?'طريقة الإسلامي المدني':'تقويم أم القرى')+'</span>';
+        (cal==='islamic-civil'?'حسب التقويم الإسلامي المدني':'حسب تقويم أم القرى')+'</span>';
       return;
     }
   }
   out.innerHTML='<span class="bad">لم يُعثر على مقابل — جرّب طريقة أخرى أو تاريخاً أقرب</span>';
 }
-g2h();
 
 function tripCost(){
   const dist=+numVal('tcD'), rt=+numVal('tcR'), c=+numVal('tcC'), p=+numVal('tcP'), out=$('tcOut');

@@ -2254,8 +2254,8 @@ function ageCalc(){
   if(m<0){ y--; m+=12; }
   const days=Math.max(0, Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(b.getFullYear(),b.getMonth(),b.getDate()))/864e5));
   const seg=[];
-  if(y) seg.push(arCount(y,'Year','Two years','Years','Year'));
-  if(m) seg.push(arCount(m,'Month','2 months','Months','months'));
+  if(y) seg.push(arCount(y,'Year','Two years','years','Year'));
+  if(m) seg.push(arCount(m,'Month','2 months','months','months'));
   if(d) seg.push(arCount(d,'Day','Two days','days','days'));
   out.innerHTML='<b>'+(seg.length? seg.join(' and') : 'Less than a day')+'</b><br>'+
     '<span class="hint">'+(days===0? 'Birth date Today' : arD(days)+' days')+' — Hijri birth date: '+fmt(b)+'</span>';
@@ -3228,13 +3228,14 @@ function shPriceInput(el){
   if(el.value!==v) el.value=v;
 }
 function getShop(){ try{ return JSON.parse(localStorage.getItem('tools_shop')||'[]'); }catch(e){ return []; } }
+function shEsc(s){ return String(s==null?'':s).split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;').split('"').join('&quot;'); }
 function renderShop(){
   const a=getShop();
   const total=a.reduce(function(s,i){ return s+(+i.p||0); },0);
   $('shopList').innerHTML=(a.length? a.map(function(i,k){
     return '<div style="display:flex;gap:8px;align-items:center;padding:4px 0">'+
       '<input type="checkbox" id="shC'+k+'" style="width:auto;min-height:auto">'+
-      '<span style="flex:1">'+i.x+'</span>'+
+      '<span style="flex:1">'+shEsc(i.x)+'</span>'+
       '<span>'+fmtN(i.p||0)+'</span>'+
       '<b style="color:#E88A8A;cursor:pointer;padding:0 4px" onclick="shopDel('+k+')">×</b></div>';
   }).join('') : '<span class="hint">The list is empty</span>')+
@@ -3268,7 +3269,7 @@ function shopPrint(){
     '<div style="text-align:center;font-size:12px;color:#555;margin-bottom:10px">'+gDate(new Date())+' · '+arD(picked.length)+' items</div>'+
     picked.map(function(i){
       return '<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #ddd">'+
-        '<span>'+i.x+'</span><span dir="ltr">'+fmtN(i.p||0)+'</span></div>';
+        '<span>'+shEsc(i.x)+'</span><span dir="ltr">'+fmtN(i.p||0)+'</span></div>';
     }).join('')+
     '<div style="margin-top:8px;text-align:left"><b>Total: '+fmtN(total)+'</b></div>';
   document.body.appendChild(box);
@@ -3360,7 +3361,7 @@ function serviceCalc(){
   while(addM(A,months+1)<=B){ months++; cur=addM(A,months); }
   const y=Math.floor(months/12), m=months%12, d=Math.round((B-cur)/864e5);
   const days=Math.round((B-A)/864e5);
-  out.innerHTML='<b>'+arD(y)+'</b> years · <b>'+arD(m)+'</b> months · <b>'+arD(d)+'</b> day<br>'+
+  out.innerHTML='<b>'+arCount(y,'Year','Two years','years','Year')+'</b> · <b>'+arCount(m,'Month','2 months','months','months')+'</b> · <b>'+arCount(d,'Day','Two days','days','days')+'</b><br>'+
     '<span class="hint">'+(days?arCount(days,'Day','Two days','days','days'):'Same day — no difference')+'</span>';
 }
 
@@ -3389,7 +3390,7 @@ function hmG2H(){
   const d=new Date(v+'T00:00:00Z'), h=hijriParts(d.getTime(), hmCal());
   $('hmY').value=toArabicDigits(h.y); $('hmM').value=toArabicDigits(h.m); $('hmD').value=toArabicDigits(h.d);
   out.innerHTML='<b>'+arD(h.d)+' '+(HM_AR[h.m-1]||'')+' '+arD(h.y)+' AH</b><br>'+
-    '<span class="hint">Corresponding '+toArabicDigits(v)+'m · '+(hmCal()==='islamic-civil'?'Islamic civil method':'Umm al-Qura calendar')+'</span>';
+    '<span class="hint">Corresponding '+gDate(d)+' · '+(hmCal()==='islamic-civil'?'according to the Islamic civil calendar':'according to the Umm al-Qura calendar')+'</span>';
 }
 function h2g(){
   const out=$('hmOut');
@@ -3407,13 +3408,12 @@ function h2g(){
     if(hp.y===hy&&hp.m===hm&&hp.d===hd){
       const iso=new Date(ms).toISOString().slice(0,10);
       out.innerHTML='<b class="gdate" data-iso="'+iso+'">'+gDate(new Date(iso+'T00:00:00Z'))+'</b><br><span class="hint">'+arD(hd)+' '+(HM_AR[hm-1]||'')+' '+arD(hy)+'AH · '+
-        (cal==='islamic-civil'?'Islamic civil method':'Umm al-Qura calendar')+'</span>';
+        (cal==='islamic-civil'?'according to the Islamic civil calendar':'according to the Umm al-Qura calendar')+'</span>';
       return;
     }
   }
   out.innerHTML='<span class="bad">No equivalent found — try another method or a nearer date</span>';
 }
-g2h();
 
 function tripCost(){
   const dist=+numVal('tcD'), rt=+numVal('tcR'), c=+numVal('tcC'), p=+numVal('tcP'), out=$('tcOut');
