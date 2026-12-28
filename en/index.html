@@ -49,6 +49,7 @@ color:var(--txt);border-radius:8px;padding:9px 11px;font-family:inherit;font-siz
 .tool input:focus,.tool textarea:focus,.tool select:focus{border-color:rgba(201,166,107,.55)}
 .tool textarea{min-height:70px;resize:vertical}
 .tool .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tool .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 .tool select{min-height:40px}
 .tool input[type=color]{height:42px;padding:3px;cursor:pointer}
 .tool input[type=checkbox]{width:auto;height:18px}
@@ -635,13 +636,19 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="tryex" type="button">↺ Try an example</button>
   <label>Date type</label>
       <select id="wdType" onchange="wdToggle()"><option value="g">Gregorian</option><option value="h">Hijri</option></select>
-      <div id="wdG"><label>Gregorian date</label><input id="wdIn" type="date"></div>
-      <div id="wdH" hidden>
-        <div class="row2">
-          <div><label>Hijri year</label><input id="wdHY" type="number" placeholder="1447"></div>
-          <div><label>Month</label><input id="wdHM" type="number" min="1" max="12" placeholder="6"></div>
+      <div id="wdG">
+        <div class="row3">
+          <div><label>Today</label><input id="wdGD" type="number" min="1" max="31" placeholder="27"></div>
+          <div><label>Month</label><input id="wdGM" type="number" min="1" max="12" placeholder="12"></div>
+          <div><label>Year</label><input id="wdGY" type="number" placeholder="2026"></div>
         </div>
-        <label>Day</label><input id="wdHD" type="number" min="1" max="30" placeholder="15">
+      </div>
+      <div id="wdH" hidden>
+        <div class="row3">
+          <div><label>Day</label><input id="wdHD" type="number" min="1" max="30" placeholder="15"></div>
+          <div><label>Month</label><input id="wdHM" type="number" min="1" max="12" placeholder="6"></div>
+          <div><label>Year</label><input id="wdHY" type="number" placeholder="1447"></div>
+        </div>
       </div>
       <button class="btn" onclick="weekdayOf()">Know the day</button>
       <div class="out" id="wdOut"></div>
@@ -2309,13 +2316,16 @@ function weekdayOf(){
   let dt=null;
   if($('wdType').value==='h'){
     const y=+numVal('wdHY'), m=+numVal('wdHM'), d=+numVal('wdHD');
-    if(!y||!m||!d){ out.innerHTML='<span class="bad">Enter the year, month and day</span>'; return; }
+    if(!y||!m||!d){ out.innerHTML='<span class="bad">أدخل اليوم والشهر والسنة</span>'; return; }
     dt=h2gDate(y,m,d);
     if(!dt){ out.innerHTML='<span class="bad">Hijri date does not exist</span>'; return; }
   }else{
-    const v=$('wdIn').value;
-    if(!v){ out.innerHTML='<span class="bad">Pick a date</span>'; return; }
-    dt=new Date(v+'T12:00:00Z');
+    const y=+numVal('wdGY'), m=+numVal('wdGM'), d=+numVal('wdGD');
+    if(!y||!m||!d){ out.innerHTML='<span class="bad">أدخل اليوم والشهر والسنة</span>'; return; }
+    dt=new Date(Date.UTC(y, m-1, d, 12));
+    if(isNaN(dt.getTime()) || dt.getUTCFullYear()!==y || dt.getUTCMonth()!==m-1 || dt.getUTCDate()!==d){
+      out.innerHTML='<span class="bad">تاريخ ميلادي غير موجود</span>'; return;
+    }
   }
   out.innerHTML='<b>'+gDay(dt)+'</b><br>'+
     '<span class="hint">Gregorian: '+gDate(dt)+' · Hijri: '+hDate(dt)+'</span>';
