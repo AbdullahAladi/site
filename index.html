@@ -2266,8 +2266,11 @@ function ageCalc(){
   if(y) seg.push(arCount(y,'سنة','سنتان','سنوات','سنة'));
   if(m) seg.push(arCount(m,'شهر','شهران','أشهر','شهراً'));
   if(d) seg.push(arCount(d,'يوم','يومان','أيام','يوماً'));
+  const hint = days===0
+    ? 'تاريخ الميلاد اليوم — '+fmt(b)
+    : ((y||m) ? arCount(days,'يوم','يومان','أيام','يوماً')+' — ' : '')+'الميلاد بالهجري: '+fmt(b);
   out.innerHTML='<b>'+(seg.length? seg.join(' و') : 'أقل من يوم')+'</b><br>'+
-    '<span class="hint">'+(days===0? 'تاريخ الميلاد اليوم' : arD(days)+' يوماً')+' — الميلاد بالهجري: '+fmt(b)+'</span>';
+    '<span class="hint">'+hint+'</span>';
 }
 
 
@@ -2311,7 +2314,7 @@ function convertTz(){
 
 function listHolidays(){
   const y=parseInt(numVal('holYear'),10), out=$('holOut');
-  if(!y||y<2000||y>2100){ out.innerHTML='<span class="bad">أدخل سنة صحيحة</span>'; return; }
+  if(!y||y<2000||y>2100){ out.innerHTML='<span class="bad">أدخل سنة صحيحة بين ٢٠٠٠ و٢١٠٠</span>'; return; }
   const items=[];
   const push=(name,date)=>{ if(date && date.getUTCFullYear()===y) items.push([name,date]); };
   /* أعياد هجرية داخل السنة الميلادية */
@@ -2341,7 +2344,7 @@ function removeTashkeel(){
 function cleanSpaces(){
   const s=$('spIn').value;
   if(!s.trim()){ $('spOut').innerHTML='<span class="bad">اكتب نصاً أولاً</span>'; return; }
-  const clean=s.replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').split('\n').map(l=>l.trim()).join('\n').trim();
+  const clean=s.replace(/[ \t]+/g,' ').replace(/\n{2,}/g,'\n').split('\n').map(l=>l.trim()).join('\n').trim();
   $('spOut').textContent=clean;
 }
 
@@ -2379,7 +2382,15 @@ function compareTexts(){
   while(i<n){ removed.push(a[i]); i++; }
   while(j<m){ added.push(b[j]); j++; }
   if(!removed.length && !added.length){ out.innerHTML='<span class="ok">النصان متطابقان (كلمة بكلمة)</span>'; return; }
+  /* كلمة في المحذوف والمضاف معاً = تغيّر موضعها فقط، لا تُعرض «محذوف: أحمد مضاف: أحمد» */
+  const moved=[];
+  for(let k=removed.length-1;k>=0;k--){
+    const p=added.indexOf(removed[k]);
+    if(p>=0){ moved.unshift(removed[k]); removed.splice(k,1); added.splice(p,1); }
+  }
   const rows=[];
+  if(moved.length) rows.push('<span class="hint">تغيّر موضعها: '+moved.map(safe).join(' ')+'</span>');
+  if(!removed.length && !added.length){ out.innerHTML=rows.join('<br>'); return; }
   if(removed.length) rows.push('<span class="bad">محذوف: '+removed.map(safe).join(' ')+'</span>');
   if(added.length) rows.push('<span class="ok">مضاف: '+added.map(safe).join(' ')+'</span>');
   out.innerHTML=rows.join('<br>');

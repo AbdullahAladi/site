@@ -1823,7 +1823,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
 
 const $ = id => document.getElementById(id);
 const arD = n => String(n).replace(/[0-9]/g,d=>'0123456789'[+d]);
-function arCount(n, one, two, few, many){ n = Math.abs(parseInt(n,10)||0); return n+' '+(n===1? one : few); }
+function arCount(n, one, two, few, many){ n = Math.abs(parseInt(n,10)||0); var w = String(n===1? one : few); return n+' '+(w.charAt(0).toLowerCase()+w.slice(1)); }
 /* حجم ملف: bytes تحت 1 كيلوbytes، وإلا كيلوbytes بمنزلة عشرية واحدة (لا "0 كيلوbytes") */
 function szAr(n){
   n = Math.max(0, Math.round(+n||0));
@@ -2259,8 +2259,11 @@ function ageCalc(){
   if(y) seg.push(arCount(y,'Year','Two years','years','Year'));
   if(m) seg.push(arCount(m,'Month','2 months','months','months'));
   if(d) seg.push(arCount(d,'Day','Two days','days','days'));
-  out.innerHTML='<b>'+(seg.length? seg.join(' and') : 'Less than a day')+'</b><br>'+
-    '<span class="hint">'+(days===0? 'Birth date Today' : arD(days)+' days')+' — Hijri birth date: '+fmt(b)+'</span>';
+  const hint = days===0
+    ? 'Birth date is today — '+fmt(b)
+    : ((y||m) ? arCount(days,'Day','Two days','days','days')+' — ' : '')+'Hijri birth date: '+fmt(b);
+  out.innerHTML='<b>'+(seg.length? seg.join(' and ') : 'Less than a day')+'</b><br>'+
+    '<span class="hint">'+hint+'</span>';
 }
 
 
@@ -2304,7 +2307,7 @@ function convertTz(){
 
 function listHolidays(){
   const y=parseInt(numVal('holYear'),10), out=$('holOut');
-  if(!y||y<2000||y>2100){ out.innerHTML='<span class="bad">Enter a valid year</span>'; return; }
+  if(!y||y<2000||y>2100){ out.innerHTML='<span class="bad">Enter a year between 2000 and 2100</span>'; return; }
   const items=[];
   const push=(name,date)=>{ if(date && date.getUTCFullYear()===y) items.push([name,date]); };
   /* أعياد هجرية داخل السنة الميلادية */
@@ -2334,7 +2337,7 @@ function removeTashkeel(){
 function cleanSpaces(){
   const s=$('spIn').value;
   if(!s.trim()){ $('spOut').innerHTML='<span class="bad">Enter some text first</span>'; return; }
-  const clean=s.replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').split('\n').map(l=>l.trim()).join('\n').trim();
+  const clean=s.replace(/[ \t]+/g,' ').replace(/\n{2,}/g,'\n').split('\n').map(l=>l.trim()).join('\n').trim();
   $('spOut').textContent=clean;
 }
 
@@ -2372,7 +2375,15 @@ function compareTexts(){
   while(i<n){ removed.push(a[i]); i++; }
   while(j<m){ added.push(b[j]); j++; }
   if(!removed.length && !added.length){ out.innerHTML='<span class="ok">Both texts match (word for word)</span>'; return; }
+  /* كلمة في المحذوف والمضاف معاً = تغيّر موضعها فقط، لا تُعرض "محذوف: أحمد مضاف: أحمد" */
+  const moved=[];
+  for(let k=removed.length-1;k>=0;k--){
+    const p=added.indexOf(removed[k]);
+    if(p>=0){ moved.unshift(removed[k]); removed.splice(k,1); added.splice(p,1); }
+  }
   const rows=[];
+  if(moved.length) rows.push('<span class="hint">Moved: '+moved.map(safe).join(' ')+'</span>');
+  if(!removed.length && !added.length){ out.innerHTML=rows.join('<br>'); return; }
   if(removed.length) rows.push('<span class="bad">Deleted: '+removed.map(safe).join(' ')+'</span>');
   if(added.length) rows.push('<span class="ok">Added: '+added.map(safe).join(' ')+'</span>');
   out.innerHTML=rows.join('<br>');
@@ -2404,7 +2415,7 @@ function dedupeLines(){
   if(!kept.length){ out.innerHTML='<span class="bad">No valid items</span>'; return; }
   const joiner = (mode==='line') ? NL : (mode==='word' ? ' ' : ', ');
   const summary = removed
-    ? '<span class="ok">Removed '+(removed===1? 'One duplicate' : arCount(removed,'Duplicate','Duplicates','Duplicates','Duplicated'))+' · Result '+(kept.length===1? 'One item' : arCount(kept.length,'item','2 items','items','items'))+'</span>'
+    ? '<span class="ok">Removed '+(removed===1? '1 duplicate' : arCount(removed,'Duplicate','Duplicates','Duplicates','Duplicated'))+' · Result '+(kept.length===1? 'One item' : arCount(kept.length,'item','2 items','items','items'))+'</span>'
     : '<span class="hint">No duplicates · Count '+arD(kept.length)+'</span>';
   out.innerHTML = summary + '<div style="margin-top:8px;white-space:pre-wrap">'+kept.join(joiner).replace(/</g,'&lt;')+'</div>';
 }
@@ -3785,7 +3796,7 @@ function n2w(n){
   if(thousands) parts.push(n2Scale(thousands,'thousand','Two thousand','Thousands','thousand'));
   if(hundreds) parts.push(HUND[hundreds]);
   if(n){ if(n<20) parts.push(ONES[n]); else { const u=n%10, t=Math.floor(n/10); parts.push((u?ONES[u]+' and':'')+TENS[t]); } }
-  return parts.join(' and');
+  return parts.join(' and ');
 }
 function numToWords(){
   const raw=String(numVal('nwIn')).trim(), out=$('nwOut');
