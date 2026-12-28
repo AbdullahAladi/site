@@ -1521,7 +1521,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <h3>86 · Water intake list with reminders</h3>
   <p class="hint">Your daily goals and progress are saved.</p>
   <button class="tryex" type="button">↺ Try an example</button>
-  <label>Target number of cups</label><input id="wcGoal" type="number" value="8">
+  <label>Target number of cups</label><input id="wcGoal" type="number" value="8" min="1" max="40" oninput="waterGoalSet()">
   <button class="btn" onclick="waterAdd()">Log a cup</button>
   <button class="btn ghost" onclick="waterReset()">Reset day</button>
   <div class="out" id="wcOut"></div>
@@ -3939,20 +3939,29 @@ function makeMealWeek(){
 }
 
 function getWater(){ return +(localStorage.getItem('tools_water')||0); }
+function wGoalRaw(){ return Math.round(+numVal('wcGoal')||0); }
 function renderWater(){
-  const raw=Math.round(+numVal('wcGoal')||8), goal=Math.min(40,Math.max(1,raw)), drank=getWater();
+  const raw=wGoalRaw(), goal=Math.min(40,Math.max(1,raw||+(localStorage.getItem('tools_water_goal')||0)||8)), drank=getWater();
   const left=Math.max(0,goal-drank);
   const rem = drank===0 ? 'Start with a cup now — a reminder every 30 minutes'
+    : drank>goal ? 'Goal exceeded ✓ — target '+arCount(goal,'Cup','cups','cups','cup')
     : left===0 ? 'You hit todays goal ✓'
     : 'Left today: '+arD(left)+' / '+arD(goal)+' — drink a cup every 30 minutes';
-  $('wcOut').innerHTML='<b>'+arD(drank)+' / '+arD(goal)+'</b>'+
+  const counter = drank>goal ? arD(drank)+' (Goal '+arD(goal)+')' : arD(drank)+' / '+arD(goal);
+  $('wcOut').innerHTML='<b>'+counter+'</b>'+
     (raw>40?'<span class="hint"> · max 40 cups</span>':'')+
     '<div style="margin-top:6px">'+
     Array.from({length:goal},(_,i)=>'<span style="display:inline-block;width:18px;height:18px;margin:2px;border-radius:4px;background:'+(i<drank?'#7BC98A':'#24262A')+'"></span>').join('')+'</div>'+
     '<div class="hint" style="margin-top:6px">'+rem+'</div>';
 }
+function waterGoalSet(){
+  const g=wGoalRaw();
+  if(g>=1) localStorage.setItem('tools_water_goal', Math.min(40,g));
+  renderWater();
+}
 function waterAdd(){ localStorage.setItem('tools_water', getWater()+1); renderWater(); }
 function waterReset(){ localStorage.setItem('tools_water', 0); renderWater(); }
+(function(){ const s=+(localStorage.getItem('tools_water_goal')||0); if(s>=1 && $('wcGoal')) $('wcGoal').value=Math.min(40,s); })();
 renderWater();
 
 const PRECHECK=['Confirm booking','Document scanning','Notify the bank about travel','Charging batteries','Water and a snack','Turn off gas and water','Empty the fridge','Hand keys to a neighbor'];
@@ -4152,20 +4161,24 @@ async function dnsTxt(name){
   const r=await fetch(url,{headers:{'accept':'application/dns-json'}});
   if(!r.ok) throw new Error('dns');
   const j=await r.json();
-  return (j.Answer||[]).map(function(a){ return String(a.data).replace(/^"|"$/g,'').replace(/"\s+"/g,''); });
+  return {status:+(j.Status||0), list:(j.Answer||[]).map(function(a){ return String(a.data).replace(/^"|"$/g,'').replace(/"\s+"/g,''); })};
 }
 async function dmCheck(){
   const out=$('dmOut');
   let d=$('dmDomain').value.trim().toLowerCase();
   if(!d){ out.innerHTML='<span class="bad">Enter the domain first</span>'; return; }
   d=d.replace(/^https?:\/\//,'').replace(/\/.*$/,'').replace(/^www\./,'');
+  if(!/^[a-z0-9][a-z0-9.-]*\.[a-z]{2,}$/.test(d)){ out.innerHTML='<span class="bad">Write the full domain, e.g. aladi.sa</span>'; return; }
   out.textContent='Checking…';
   try{
-    let spf=[], dmarc=[];
-    try{ spf=await dnsTxt(d); }catch(e){}
-    try{ dmarc=await dnsTxt('_dmarc.'+d); }catch(e){}
-    const spfRec=spf.filter(function(x){ return x.indexOf('v=spf1')===0; })[0]||'';
-    const dmarcRec=dmarc.filter(function(x){ return x.indexOf('v=DMARC1')===0; })[0]||'';
+    let spf=null, dmarc=null, fail=0;
+    try{ spf=await dnsTxt(d); }catch(e){ fail++; }
+    try{ dmarc=await dnsTxt('_dmarc.'+d); }catch(e){ fail++; }
+    if(fail===2){ out.innerHTML='<span class="bad">Check failed — verify your connection and try again</span>'; return; }
+    if(spf && spf.status===3){ out.innerHTML='<span class="bad">Domain not found — check the spelling</span>'; return; }
+    if(!spf || spf.status!==0){ out.innerHTML='<span class="bad">Could not read the domain records — check the name or try later</span>'; return; }
+    const spfRec=spf.list.filter(function(x){ return x.indexOf('v=spf1')===0; })[0]||'';
+    const dmarcRec=((dmarc&&dmarc.list)||[]).filter(function(x){ return x.indexOf('v=DMARC1')===0; })[0]||'';
     const strict=/-all\s*$/.test(spfRec);
     const pol=(dmarcRec.match(/p=([a-z]+)/)||[])[1]||'';
     let score=0;
@@ -4191,6 +4204,7 @@ function tsGen(){
   if(!raw || raw.indexOf('.')<0){ $('tsOut').innerHTML='<span class="bad">Write the full domain, e.g. aladi.sa</span>'; return; }
   const parts=raw.split('.');
   const base=parts.shift();
+  if(base.length<3){ $('tsOut').innerHTML='<span class="bad">Name too short — use at least three letters before the extension</span>'; return; }
   let list=[];
   // حذف حرف
   for(let i=0;i<base.length;i++) list.push(base.slice(0,i)+base.slice(i+1));
@@ -4212,6 +4226,7 @@ function tsGen(){
   full=full.concat(list.slice(0,8).map(function(x){ return x+'.sa'; }));
   full=tsDedup(full).slice(0,80);
   window.__tsList=full;
+  if(!full.length){ $('tsOut').innerHTML='<span class="bad">No similar domains found — try a longer name</span>'; return; }
   $('tsOut').innerHTML='<span class="hint">'+arD(full.length)+' similar domains — these names may be used for phishing:</span>'+
     '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;margin-top:8px;direction:ltr;text-align:left;font-family:Consolas,monospace;font-size:11.5px">'+
     full.map(function(x){ return '<span>'+x+'</span>'; }).join('')+'</div>'+
@@ -4252,7 +4267,7 @@ async function fpRun(){
     'Language': (navigator.languages||[navigator.language]).join(', '),
     'Time zone': tz+(off===0?'':' (UTC'+(off>0?'+':'−')+arD(Math.abs(off))+')'),
     'Screen': arNum(screen.width)+'×'+arNum(screen.height)+' · density '+arNum(window.devicePixelRatio),
-    'System': navigator.platform+' · processors '+arNum(navigator.hardwareConcurrency||'?'),
+    'System': navigator.platform+' · '+arCount(navigator.hardwareConcurrency||0,'core','cores','cores','core'),
     'Estimated memory': arNum(navigator.deviceMemory||'?')+' GB',
     'Touch': ('ontouchstart' in window) ? 'Supported' : 'Not supported',
     'Cookies': navigator.cookieEnabled ? 'Enabled' : 'Disabled',
@@ -4289,7 +4304,7 @@ function pvMake(){
     'Privacy policy — '+name,
     'Last updated: '+pvDate(),
     '',
-    name+' ('+(url||'Site')+') respects your privacy. This policy explains what we collect and how we use it.',
+    name+(url?' ('+url+')':'')+' respects your privacy. This policy explains what we collect and how we use it.',
     '',
     '1) Data we collect',
     dataLine,
@@ -4316,11 +4331,12 @@ function pvMake(){
   ].join(String.fromCharCode(10));
   window.__pvText=txt;
   $('pvOut').innerHTML='<div style="background:#fff;color:#111;border-radius:10px;padding:14px;white-space:pre-wrap;'+
-    'font-size:12.5px;line-height:1.9;text-align:right">'+txt.replace(/</g,'&lt;')+'</div>';
+    'font-size:12.5px;line-height:1.9;text-align:right">'+pvEsc(txt)+'</div>';
 }
+function pvEsc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
 function pvPrint(){
   if(!window.__pvText) pvMake();
-  const rows='<div style="white-space:pre-wrap;font-size:12px;line-height:1.9">'+String(window.__pvText).replace(/</g,'&lt;')+'</div>';
+  const rows='<div style="white-space:pre-wrap;font-size:12px;line-height:1.9">'+pvEsc(window.__pvText)+'</div>';
   printCustom('Privacy policy', ($('pvName').value||''), rows);
 }
 
