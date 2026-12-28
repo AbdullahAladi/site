@@ -2050,9 +2050,10 @@ function makeWifi(){
   const esc = t => t.replace(/([\\;,":])/g, '\\$1');
   const txt = (e==='nopass') ? 'WIFI:T:nopass;S:'+esc(s)+';H:'+h+';;'
                              : 'WIFI:T:'+e+';S:'+esc(s)+';P:'+esc(p)+';H:'+h+';;';
-  const row=(k,v)=>'<div class="kv"><b>'+k+'</b><span>'+String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span></div>';
+  const he = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const row=(k,v)=>'<div class="kv"><b>'+k+'</b><span>'+he(v)+'</span></div>';
   qrImage(box, txt, 'WiFi QR', 'wifi-qr.png',
-    '<b>'+esc(s)+'</b>',
+    '<b>'+he(s)+'</b>',
     row('اسم الشبكة', s) + row('نوع الحماية', e==='nopass'?'بدون كلمة مرور':e) +
     row('كلمة المرور', p? 'مضبوطة (مخفيّة عن العرض)' : 'لا توجد') + row('شبكة مخفية', h==='true'?'نعم':'لا'));
 }
@@ -2116,16 +2117,21 @@ async function checkUrl(){
 
 function extractDomain(){
   const v=$('domIn').value.trim(), out=$('domOut');
+  if(!v){ out.innerHTML='<span class="bad">اكتب الرابط أولاً</span>'; return; }
   try{
     const u = new URL(/^https?:\/\//i.test(v) ? v : 'https://'+v);
     const host = u.hostname.replace(/^www\./,'');
     const p = host.split('.');
+    const isIP = p.length === 4 && p.every(function(x){ return /^[0-9]{1,3}$/.test(x); });
+    const nameOK = p.length >= 2 && p.every(function(x){ return /^[a-z0-9-]+$/i.test(x); }) && /^[a-z]{2,24}$/i.test(p[p.length-1]);
+    if(!isIP && !nameOK){ out.innerHTML='<span class="bad">لا يوجد نطاق في هذا الرابط — اكتب نطاقاً مثل example.com</span>'; return; }
     const twoLevel = p.length >= 3 && /^(co|com|org|net|gov|edu|ac|sch)$/.test(p[p.length-2]) && p[p.length-1].length === 2;
     const suf = twoLevel ? 2 : 1;
-    const base = p.slice(-(suf+1)).join('.');
-    const sub = p.length > suf+1 ? p.slice(0, -(suf+1)).join('.') : 'لا يوجد';
+    const base = isIP ? host : p.slice(-(suf+1)).join('.');
+    const ext = isIP ? '—' : p.slice(-suf).join('.');
+    const sub = isIP ? 'لا يوجد' : (p.length > suf+1 ? p.slice(0, -(suf+1)).join('.') : 'لا يوجد');
     out.innerHTML='النطاق الأساسي: <b dir="ltr" style="display:inline-block">'+base+'</b><br>'+
-      '<span class="hint">المضيف: '+u.hostname+' · الامتداد: '+p.slice(-suf).join('.')+' · النطاق الفرعي: '+sub+'<br>المسار: '+(u.pathname||'/')+'</span>';
+      '<span class="hint">المضيف: '+u.hostname+' · الامتداد: '+ext+' · النطاق الفرعي: '+sub+'<br>المسار: '+(u.pathname||'/')+'</span>';
   }catch(e){ out.innerHTML='<span class="bad">رابط غير صالح</span>'; }
 }
 
