@@ -2080,7 +2080,7 @@ function makeVcard(){
 
 async function shorten(){
   const u=$('shIn').value.trim(), out=$('shOut');
-  if(!/^https?:\/\//i.test(u)){ out.innerHTML='<span class="bad">اكتب رابطاً يبدأ بـ http</span>'; return; }
+  if(!/^https?:\/\//i.test(u)){ out.innerHTML='<span class="bad">Enter a link starting with http</span>'; return; }
   out.textContent='Shortening…';
   try{
     const j = await fetch('https://is.gd/create.php?format=json&url='+encodeURIComponent(u)).then(r=>r.json());
@@ -2091,7 +2091,7 @@ async function shorten(){
 
 async function checkUrl(){
   const u=$('chkIn').value.trim(), out=$('chkOut');
-  if(!/^https?:\/\//i.test(u)){ out.innerHTML='<span class="bad">اكتب رابطاً يبدأ بـ http</span>'; return; }
+  if(!/^https?:\/\//i.test(u)){ out.innerHTML='<span class="bad">Enter a link starting with http</span>'; return; }
   out.textContent='Checking…';
   try{
     const j = await fetch('/api/check?url='+encodeURIComponent(u)).then(r=>r.json());
@@ -2122,7 +2122,7 @@ function extractDomain(){
 async function waShare(){
   const u=$('waLink').value.trim(), t=$('waText').value.trim(), out=$('waShareOut');
   if(!u){ out.innerHTML='<span class="bad">Enter the link</span>'; return; }
-  if(!/^https?:\/\//i.test(u)){ out.innerHTML='<span class="bad">الرابط يجب أن يبدأ بـ http</span>'; return; }
+  if(!/^https?:\/\//i.test(u)){ out.innerHTML='<span class="bad">The link must start with http</span>'; return; }
   out.textContent='Shortening the link…';
   let short=u, note='';
   try{
@@ -3076,10 +3076,9 @@ $('iiFile').addEventListener('change',async ()=>{
   const f=$('iiFile').files[0], out=$('iiOut');
   if(!f) return;
   const img=await readImage($('iiFile'));
-  const kb=f.size/1024;
-  const sz=f.size<1024 ? arD(f.size)+' bytes' : (kb<10 ? arD(kb.toFixed(1)).replace('.','.')+' KB' : arD(Math.round(kb))+' KB');
+  const sz=szAr(f.size);
   out.innerHTML='Dimensions: <b>'+arD(img.naturalWidth)+'×'+arD(img.naturalHeight)+'</b><br>Size: <b>'+sz+'</b><br>'+
-    '<span class="hint">Format: '+(f.type||'—')+' · percentage: '+arD((img.naturalWidth/img.naturalHeight).toFixed(2)).replace('.','.')+'</span>';
+    '<span class="hint">Format: '+(f.type||'—')+' · Aspect ratio: '+arD((img.naturalWidth/img.naturalHeight).toFixed(2)).replace('.','.')+'</span>';
 });
 
 function mtCount(){
@@ -3123,7 +3122,7 @@ async function pageSpeed(){
   try{
     const j=await fetch('/api/perf?url='+encodeURIComponent(u)).then(function(r){ return r.json(); });
     if(!j.ok){ out.innerHTML='<span class="bad">'+(j.error||'Could not measure')+'</span>'; return; }
-    const kb=Math.round(j.bytes/1024), ms=j.ms;
+    const kb=j.bytes/1024, ms=j.ms;
     if(j.status>=400){
       out.innerHTML='<span class="bad">The site refused the measurement (code '+arD(j.status)+')</span>'+
         '<br><span class="hint">Some sites block automated checks — try another link.</span>';
@@ -3134,19 +3133,20 @@ async function pageSpeed(){
     else if(ms<2000 && kb<1500){ grade='Medium'; line='It opens in about a second or two.'; }
     else { grade='Slow'; line='It takes more than two seconds, or its size is large.'; }
     out.innerHTML='Response time: <b>'+arD(ms)+' milliseconds</b><br>'+
-      'HTML page size: <b>'+arD(kb)+' KB</b><br>'+
+      'HTML page size: <b>'+szAr(j.bytes)+'</b><br>'+
       '<span class="hint">Status: '+arD(j.status)+'</span>'+
       '<div style="margin-top:8px"><b>Score: '+grade+'</b> — '+line+'</div>';
   }catch(e){ out.innerHTML='<span class="bad">Could not measure — check the link or your connection</span>'; }
 }
 
 function getTasks(){ try{ return JSON.parse(localStorage.getItem('tools_tasks')||'[]'); }catch(e){ return []; } }
+function escTask(s){ return String(s==null?'':s).split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;'); }
 function saveTasks(a){ localStorage.setItem('tools_tasks', JSON.stringify(a)); }
 function renderTasks(){
   const a=getTasks();
   $('tkList').innerHTML=a.length? a.map((t,i)=>
     '<div style="display:flex;gap:8px;align-items:center;padding:4px 0"><input type="checkbox" style="width:auto" '+(t.d?'checked':'')+
-    ' onchange="toggleTask('+i+')"><span style="flex:1;'+(t.d?'text-decoration:line-through;opacity:.6':'')+'">'+t.x.replace(/</g,'&lt;')+'</span>'+
+    ' onchange="toggleTask('+i+')"><span style="flex:1;'+(t.d?'text-decoration:line-through;opacity:.6':'')+'">'+escTask(t.x)+'</span>'+
     '<b style="cursor:pointer;color:#E88A8A" onclick="delTask('+i+')">×</b></div>').join('') : '<span class="hint">No tasks yet</span>';
 }
 function addTask(){ const v=$('tkNew').value.trim();
@@ -3168,7 +3168,7 @@ function printTasks(){
     return '<div style="display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #ddd">'+
       '<span style="width:14px;height:14px;border:1.5px solid #333;border-radius:3px;display:inline-block;'+
       (t.d?'background:#333':'')+'"></span>'+
-      '<span style="'+(t.d?'text-decoration:line-through;color:#777':'')+'">'+t.x.replace(/</g,'&lt;')+'</span></div>';
+      '<span style="'+(t.d?'text-decoration:line-through;color:#777':'')+'">'+escTask(t.x)+'</span></div>';
   }).join('');
   printCustom('Task list', gDate(new Date())+' · '+arCount(a.length,'Task','2 tasks','Tasks','Task'), rows);
 }

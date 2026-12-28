@@ -3090,10 +3090,9 @@ $('iiFile').addEventListener('change',async ()=>{
   const f=$('iiFile').files[0], out=$('iiOut');
   if(!f) return;
   const img=await readImage($('iiFile'));
-  const kb=f.size/1024;
-  const sz=f.size<1024 ? arD(f.size)+' بايت' : (kb<10 ? arD(kb.toFixed(1)).replace('.','٫')+' كيلوبايت' : arD(Math.round(kb))+' كيلوبايت');
+  const sz=szAr(f.size);
   out.innerHTML='الأبعاد: <b>'+arD(img.naturalWidth)+'×'+arD(img.naturalHeight)+'</b><br>الحجم: <b>'+sz+'</b><br>'+
-    '<span class="hint">الصيغة: '+(f.type||'—')+' · النسبة: '+arD((img.naturalWidth/img.naturalHeight).toFixed(2)).replace('.','٫')+'</span>';
+    '<span class="hint">الصيغة: '+(f.type||'—')+' · نسبة العرض للارتفاع: '+arD((img.naturalWidth/img.naturalHeight).toFixed(2)).replace('.','٫')+'</span>';
 });
 
 function mtCount(){
@@ -3137,7 +3136,7 @@ async function pageSpeed(){
   try{
     const j=await fetch('/api/perf?url='+encodeURIComponent(u)).then(function(r){ return r.json(); });
     if(!j.ok){ out.innerHTML='<span class="bad">'+(j.error||'تعذّر القياس')+'</span>'; return; }
-    const kb=Math.round(j.bytes/1024), ms=j.ms;
+    const kb=j.bytes/1024, ms=j.ms;
     if(j.status>=400){
       out.innerHTML='<span class="bad">الموقع رفض القياس (رمز '+arD(j.status)+')</span>'+
         '<br><span class="hint">بعض المواقع تحجب الفحص الآلي — جرّب رابطاً آخر.</span>';
@@ -3148,19 +3147,20 @@ async function pageSpeed(){
     else if(ms<2000 && kb<1500){ grade='متوسطة'; line='تفتح في نحو ثانية أو ثانيتين.'; }
     else { grade='بطيئة'; line='تحتاج أكثر من ثانيتين أو حجمها كبير.'; }
     out.innerHTML='زمن الاستجابة: <b>'+arD(ms)+' مللي ثانية</b><br>'+
-      'حجم صفحة HTML: <b>'+arD(kb)+' كيلوبايت</b><br>'+
+      'حجم صفحة HTML: <b>'+szAr(j.bytes)+'</b><br>'+
       '<span class="hint">الحالة: '+arD(j.status)+'</span>'+
       '<div style="margin-top:8px"><b>التقييم: '+grade+'</b> — '+line+'</div>';
   }catch(e){ out.innerHTML='<span class="bad">تعذّر القياس — تحقق من الرابط أو اتصالك</span>'; }
 }
 
 function getTasks(){ try{ return JSON.parse(localStorage.getItem('tools_tasks')||'[]'); }catch(e){ return []; } }
+function escTask(s){ return String(s==null?'':s).split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;'); }
 function saveTasks(a){ localStorage.setItem('tools_tasks', JSON.stringify(a)); }
 function renderTasks(){
   const a=getTasks();
   $('tkList').innerHTML=a.length? a.map((t,i)=>
     '<div style="display:flex;gap:8px;align-items:center;padding:4px 0"><input type="checkbox" style="width:auto" '+(t.d?'checked':'')+
-    ' onchange="toggleTask('+i+')"><span style="flex:1;'+(t.d?'text-decoration:line-through;opacity:.6':'')+'">'+t.x.replace(/</g,'&lt;')+'</span>'+
+    ' onchange="toggleTask('+i+')"><span style="flex:1;'+(t.d?'text-decoration:line-through;opacity:.6':'')+'">'+escTask(t.x)+'</span>'+
     '<b style="cursor:pointer;color:#E88A8A" onclick="delTask('+i+')">×</b></div>').join('') : '<span class="hint">لا مهام بعد</span>';
 }
 function addTask(){ const v=$('tkNew').value.trim();
@@ -3182,7 +3182,7 @@ function printTasks(){
     return '<div style="display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #ddd">'+
       '<span style="width:14px;height:14px;border:1.5px solid #333;border-radius:3px;display:inline-block;'+
       (t.d?'background:#333':'')+'"></span>'+
-      '<span style="'+(t.d?'text-decoration:line-through;color:#777':'')+'">'+t.x.replace(/</g,'&lt;')+'</span></div>';
+      '<span style="'+(t.d?'text-decoration:line-through;color:#777':'')+'">'+escTask(t.x)+'</span></div>';
   }).join('');
   printCustom('قائمة المهام', gDate(new Date())+' · '+arCount(a.length,'مهمة','مهمتان','مهام','مهمة'), rows);
 }
