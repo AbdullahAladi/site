@@ -3310,7 +3310,7 @@ function shopPrint(){
   const box=document.createElement('div');
   box.className='tool printtarget'; box.id='shPrintBox';
   box.innerHTML='<h3 style="text-align:center">قائمة تسوّق</h3>'+
-    '<div style="text-align:center;font-size:12px;color:#555;margin-bottom:10px">'+gDate(new Date())+' · '+arD(picked.length)+' عنصراً</div>'+
+    '<div style="text-align:center;font-size:12px;color:#555;margin-bottom:10px">'+gDate(new Date())+' · '+arCount(picked.length,'عنصر','عنصران','عناصر','عنصراً')+'</div>'+
     picked.map(function(i){
       return '<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #ddd">'+
         '<span>'+shEsc(i.x)+'</span><span dir="ltr">'+fmtN(i.p||0)+'</span></div>';
@@ -3405,8 +3405,16 @@ function serviceCalc(){
   while(addM(A,months+1)<=B){ months++; cur=addM(A,months); }
   const y=Math.floor(months/12), m=months%12, d=Math.round((B-cur)/864e5);
   const days=Math.round((B-A)/864e5);
-  out.innerHTML='<b>'+arCount(y,'سنة','سنتان','سنوات','سنة')+'</b> · <b>'+arCount(m,'شهر','شهران','أشهر','شهراً')+'</b> · <b>'+arCount(d,'يوم','يومان','أيام','يوماً')+'</b><br>'+
-    '<span class="hint">'+(days?arCount(days,'يوم','يومان','أيام','يوماً'):'نفس اليوم — لا فرق')+'</span>';
+  if(!days){ out.innerHTML='<span class="ok">نفس اليوم — لا فرق</span>'; return; }
+  /* لا تُطبع خانات صفرية: «٠ سنة · ٠ شهراً» قراءة سيئة — اذكر الوحدات التي لها قيمة فقط */
+  const parts=[];
+  if(y) parts.push('<b>'+arCount(y,'سنة','سنتان','سنوات','سنة')+'</b>');
+  if(m) parts.push('<b>'+arCount(m,'شهر','شهران','أشهر','شهراً')+'</b>');
+  if(d) parts.push('<b>'+arCount(d,'يوم','يومان','أيام','يوماً')+'</b>');
+  /* مدة أقل من شهر: التفصيل هو نفسه الإجمالي — لا تكرّر الرقم في سطرين */
+  out.innerHTML=(y||m)
+    ? parts.join(' · ')+'<br><span class="hint">'+arCount(days,'يوم','يومان','أيام','يوماً')+'</span>'
+    : '<b>'+arCount(days,'يوم','يومان','أيام','يوماً')+'</b>';
 }
 
 async function prayerTimes(){

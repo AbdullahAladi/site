@@ -3293,7 +3293,7 @@ function shopPrint(){
   const box=document.createElement('div');
   box.className='tool printtarget'; box.id='shPrintBox';
   box.innerHTML='<h3 style="text-align:center">Shopping list</h3>'+
-    '<div style="text-align:center;font-size:12px;color:#555;margin-bottom:10px">'+gDate(new Date())+' · '+arD(picked.length)+' items</div>'+
+    '<div style="text-align:center;font-size:12px;color:#555;margin-bottom:10px">'+gDate(new Date())+' · '+arCount(picked.length,'item','2 items','items','items')+'</div>'+
     picked.map(function(i){
       return '<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #ddd">'+
         '<span>'+shEsc(i.x)+'</span><span dir="ltr">'+fmtN(i.p||0)+'</span></div>';
@@ -3388,8 +3388,16 @@ function serviceCalc(){
   while(addM(A,months+1)<=B){ months++; cur=addM(A,months); }
   const y=Math.floor(months/12), m=months%12, d=Math.round((B-cur)/864e5);
   const days=Math.round((B-A)/864e5);
-  out.innerHTML='<b>'+arCount(y,'Year','Two years','years','Year')+'</b> · <b>'+arCount(m,'Month','2 months','months','months')+'</b> · <b>'+arCount(d,'Day','Two days','days','days')+'</b><br>'+
-    '<span class="hint">'+(days?arCount(days,'Day','Two days','days','days'):'Same day — no difference')+'</span>';
+  if(!days){ out.innerHTML='<span class="ok">Same day — no difference</span>'; return; }
+  /* لا تُطبع خانات صفرية: "0 سنة · 0 شهراً" قراءة سيئة — اذكر الوحدات التي لها قيمة فقط */
+  const parts=[];
+  if(y) parts.push('<b>'+arCount(y,'Year','Two years','years','Year')+'</b>');
+  if(m) parts.push('<b>'+arCount(m,'Month','2 months','months','months')+'</b>');
+  if(d) parts.push('<b>'+arCount(d,'Day','Two days','days','days')+'</b>');
+  /* مدة أقل من شهر: التفصيل هو نفسه الإجمالي — لا تكرّر الرقم في سطرين */
+  out.innerHTML=(y||m)
+    ? parts.join(' · ')+'<br><span class="hint">'+arCount(days,'Day','Two days','days','days')+'</span>'
+    : '<b>'+arCount(days,'Day','Two days','days','days')+'</b>';
 }
 
 async function prayerTimes(){
@@ -3397,9 +3405,9 @@ async function prayerTimes(){
   try{
     const j=await fetch('https://api.aladhan.com/v1/timingsByCity?city='+numVal('prCity')+'&country=SA&method=4').then(r=>r.json());
     const t=j.data.timings;
-    const rows=[['Dawn',t.Fajr],['Sunrise',t.Sunrise],['Noon',t.Dhuhr],['Asr',t.Asr],['Morocco',t.Maghrib],['Dinner',t.Isha]];
+    const rows=[['Fajr',t.Fajr],['Sunrise',t.Sunrise],['Dhuhr',t.Dhuhr],['Asr',t.Asr],['Maghrib',t.Maghrib],['Isha',t.Isha]];
     out.innerHTML=rows.map(r=>'<div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(201,166,107,.12);padding:3px 0"><span>'+r[0]+'</span><b dir="ltr">'+arD(r[1])+'</b></div>').join('')+
-      '<p class="hint" style="margin:6px 0 0">'+arD(j.data.date.day)+' '+j.data.date.month.ar+' '+arD(j.data.date.year)+' AH</p>';
+      '<p class="hint" style="margin:6px 0 0">'+arD(j.data.date.day)+' '+j.data.date.month.en+' '+arD(j.data.date.year)+' AH</p>';
   }catch(e){ out.innerHTML='<span class="bad">Could not fetch the times</span>'; }
 }
 
