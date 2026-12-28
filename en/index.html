@@ -2907,8 +2907,8 @@ function pctCalc(){
   const p=+numVal('pc1'), n=+numVal('pc2'), out=$('pcOut2');
   if(blankNum('pc1')||blankNum('pc2')||isNaN(p)||isNaN(n)){ out.innerHTML='<span class="bad">Enter both numbers</span>'; return; }
   const r=p*n/100;
-  const after=(n-r)>=0 ? ' · after discount: '+fmtN(n-r) : '';
-  out.innerHTML=fmtN(p)+'% of '+fmtN(n)+' = <b>'+fmtN(r)+'</b><br><span class="hint">With the add-on: '+fmtN(n+r)+after+'</span>';
+  const after=(n-r)>=0 ? ' · After discount: '+fmtN(n-r) : '';
+  out.innerHTML=fmtN(p)+'% of '+fmtN(n)+' = <b>'+fmtN(r)+'</b><br><span class="hint">Increased: '+fmtN(n+r)+after+'</span>';
 }
 function fmtN(v){ return Number(v).toLocaleString('en-US',{maximumFractionDigits:2}); }
 
@@ -4973,17 +4973,17 @@ function savCalc(){
 
   /* ---- فلاتر المجالات ---- */
   const CAT={
-    links:['qr','textqr','wifi','telqr','vcard','washare','wachat','short','check','domain','metatags','pagespeed','ogcard'],
-    dates:['hijri','hijrimethod','weekday','diffdates','adddate','age','countdown','worldtime','tzconvert','holidays','prayer','service'],
-    text:['tashkeel','spaces','case','compare','dedupe','numerals','lorem','numwords','typing'],
-    images:['imgcompress','imgresize','imgconvert','imgcrop','imgtext','imgcolor','imginfo'],
-    pdf:['pdfmerge','pdfcompress','img2pdf'],
-    money:['pctcalc','discount','vat','vatsa','unitcost','loan','salary','gratuity','currency','split','tripcost','fuel'],
+    links:['qr','textqr','wifi','telqr','vcard','washare','wachat','short','check','domain','metatags','pagespeed','ogcard','ean'],
+    dates:['hijri','hijrimethod','weekday','diffdates','adddate','age','countdown','worldtime','tzconvert','holidays','prayer','service','due'],
+    text:['tashkeel','spaces','case','compare','dedupe','numerals','lorem','numwords'],
+    images:['imgcompress','imgresize','imgconvert','imgcrop','imgtext','imgcolor','imginfo','batchimg'],
+    pdf:['pdfmerge','pdfcompress','img2pdf','pdfpages','pdfwm'],
+    money:['pctcalc','discount','vat','vatsa','unitcost','loan','salary','gratuity','currency','split','tripcost','fuel','save','iban','invoice','zakat'],
     units:['units','temp'],
     security:['password','pwstrength','filecrypt','keysign','dnsmail','typosquat','fingerprint','privacygen','encode','json','jsoncsv'],
-    productivity:['tasks','pomodoro','timer','stopwatch','weekplan','shopping','notes','wheel','poll','reminders','ramadan','precheck','gifts'],
-    learn:['flashcards','quizmaker','randword','glossary','mathtrain','studytimer','studyplan','vocab','dailyinfo'],
-    health:['calories','water','mealplan']
+    productivity:['tasks','pomodoro','timer','stopwatch','weekplan','shopping','notes','wheel','poll','reminders','ramadan','cv'],
+    learn:['flashcards','quizmaker','randword','glossary','mathtrain','studyplan'],
+    health:['calories','bmi']
   };
   const catOf={};
   Object.keys(CAT).forEach(function(c){ CAT[c].forEach(function(k){ catOf[k]=catOf[k]||c; }); });
