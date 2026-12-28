@@ -3455,8 +3455,8 @@ function showChecklist(){
   $('rmOut').innerHTML=items.map(function(it,i){
     return '<div style="display:flex;gap:8px;align-items:center;padding:4px 0">'+
       '<input type="checkbox" id="rmC'+i+'" onchange="rmCountUpd()" style="width:auto;min-height:auto">'+
-      '<span style="flex:1">'+it.t+'</span>'+
-      (it.custom? '<b onclick="rmDel(&quot;'+it.t.replace(/"/g,'')+'&quot;)" style="color:#E88A8A;cursor:pointer;padding:0 6px">×</b>' : '')+
+      '<span style="flex:1">'+shEsc(it.t)+'</span>'+
+      (it.custom? '<b onclick="rmDel(&quot;'+encodeURIComponent(it.t)+'&quot;)" style="color:#E88A8A;cursor:pointer;padding:0 6px">×</b>' : '')+
       '</div>';
   }).join('');
   rmCountUpd();
@@ -3487,6 +3487,7 @@ function rmAdd(){
   $('rmNew').value=''; showChecklist();
 }
 function rmDel(t){
+  t=decodeURIComponent(t);
   const k=$('rmList').value, all=rmExtra();
   all[k]=(all[k]||[]).filter(function(x){ return x!==t; });
   localStorage.setItem('tools_rm_extra', JSON.stringify(all));
@@ -3509,7 +3510,7 @@ function rmPrint(){
     picked.map(function(t){
       return '<div style="display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #ddd">'+
         '<span style="width:14px;height:14px;border:1.5px solid #333;border-radius:3px;display:inline-block"></span>'+
-        '<span>'+t+'</span></div>';
+        '<span>'+shEsc(t)+'</span></div>';
     }).join('');
   document.body.appendChild(box);
   document.body.classList.add('printone');
@@ -3545,9 +3546,13 @@ function remWhen(days){
   if(days===1) return 'غداً';
   if(days===2) return 'بعد يومين';
   if(days>2) return 'بعد '+arCount(days,'يوم','يومان','أيام','يوماً');
-  if(days===-1) return 'مضى يوم';
-  if(days===-2) return 'مضى يومان';
-  return 'انقضى';
+  if(days<0){
+    const d=Math.abs(days);
+    if(document.documentElement.lang==='en') return d+(d===1?' day':' days')+' ago';
+    if(d===1) return 'مضى يوم';
+    if(d===2) return 'مضى يومان';
+    return 'مضى '+arCount(d,'يوم','يومان','أيام','يوماً');
+  }
 }
 function renderRem(){
   const a=remSorted();
@@ -3593,7 +3598,7 @@ function printRem(){
     const days=remDays(r.d);
     const when = remWhen(days);
     return '<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #ddd">'+
-      '<span>'+r.n+'</span><span style="color:#555">'+remLabel(r.d)+' · '+when+'</span></div>';
+      '<span>'+shEsc(r.n)+'</span><span style="color:#555">'+remLabel(r.d)+' · '+when+'</span></div>';
   }).join('');
   printCustom('مواعيد المناسبات', gDate(new Date())+' · '+arCount(a.length,'موعد','موعدان','مواعيد','موعداً'), rows);
 }
@@ -3606,7 +3611,11 @@ function fcAdd(){
     $('fcOut').innerHTML='<span class="bad">'+(!q?'اكتب السؤال أولاً':'اكتب الجواب أولاً')+'</span>';
     return;
   }
-  const arr=getFC(); arr.push({q:q,a:a}); localStorage.setItem('tools_fc',JSON.stringify(arr));
+  const arr=getFC();
+  if(arr.some(function(c){ return c.q===q && c.a===a; })){
+    $('fcOut').innerHTML='<span class="bad">هذه البطاقة موجودة مسبقاً</span>'; return;
+  }
+  arr.push({q:q,a:a}); localStorage.setItem('tools_fc',JSON.stringify(arr));
   $('fcQ').value=''; $('fcA').value=''; $('fcOut').innerHTML='<span class="ok">✓ أُضيفت · '+arCount(arr.length,'بطاقة','بطاقتان','بطاقات','بطاقة')+'</span>';
 }
 let fcIdx=0;
@@ -3646,23 +3655,28 @@ function qzStart(){
 function qzShow(){
   const s=qzState, cur=s.arr[s.i];
   if(!cur){ $('qzOut').innerHTML='<b>النتيجة: '+arD(s.score)+' من '+arD(s.arr.length)+'</b> <span class="hint">('+arD(Math.round(s.score/s.arr.length*100))+'٪)</span>'; qzState=null; return; }
-  $('qzOut').innerHTML='<span class="hint">سؤال '+arD(s.i+1)+' من '+arD(s.arr.length)+'</span><br><b>'+cur.q+'</b><br>'+cur.o.map((o,i)=>
-    '<button class="btn ghost" style="margin-top:6px" onclick="qzAnswer('+i+')">'+o+'</button>').join('');
+  $('qzOut').innerHTML='<span class="hint">سؤال '+arD(s.i+1)+' من '+arD(s.arr.length)+'</span><br><b>'+shEsc(cur.q)+'</b><br>'+cur.o.map((o,i)=>
+    '<button class="btn ghost" style="margin-top:6px" onclick="qzAnswer('+i+')">'+shEsc(o)+'</button>').join('');
 }
 function qzAnswer(i){
+  if(!qzState || qzState.busy) return;
   const cur=qzState.arr[qzState.i], ok=(i===cur.c);
   if(ok) qzState.score++;
   qzState.i++;
-  $('qzOut').innerHTML='<b class="'+(ok?'ok':'bad')+'">'+(ok?'✓ صحيح':'✗ الصواب: '+cur.o[cur.c])+'</b>';
-  setTimeout(qzShow,700);
+  qzState.busy=true;
+  $('qzOut').innerHTML='<b class="'+(ok?'ok':'bad')+'">'+(ok?'✓ صحيح':'✗ الصواب: '+shEsc(cur.o[cur.c]))+'</b>';
+  clearTimeout(window.__qzT);
+  window.__qzT=setTimeout(function(){ if(qzState) qzState.busy=false; qzShow(); },700);
 }
 
-const WORDS=[['improve','يُحسّن'],['increase','يزيد'],['decrease','ينقص'],['purchase','يشتري'],['deliver','يُسلّم'],
- ['afford','يستطيع تحمّل التكلفة'],['schedule','جدول/يحدد موعداً'],['require','يتطلب'],['avoid','يتجنب'],['explain','يشرح'],
- ['measure','يقيس'],['compare','يقارن'],['arrange','يرتب'],['confirm','يؤكد'],['suggest','يقترح'],['achieve','يحقق']];
+const WORDS=[['improve','يُحسّن','better'],['increase','يزيد','more'],['decrease','ينقص','less'],['purchase','يشتري','buy'],
+ ['deliver','يُسلّم','hand over'],['afford','يستطيع تحمّل التكلفة','can pay for'],['schedule','جدول/يحدد موعداً','plan'],['require','يتطلب','need'],
+ ['avoid','يتجنب','stay away from'],['explain','يشرح','make clear'],['measure','يقيس','size up'],['compare','يقارن','weigh up'],
+ ['arrange','يرتب','put in order'],['confirm','يؤكد','make sure'],['suggest','يقترح','propose'],['achieve','يحقق','reach']];
 function randWord(){
   const w=WORDS[Math.floor(Math.random()*WORDS.length)];
-  $('rwOut').innerHTML='<b dir="ltr">'+w[0]+'</b><br><span class="hint">'+w[1]+'</span>';
+  const gloss = document.documentElement.lang==='en' ? w[2] : w[1];
+  $('rwOut').innerHTML='<b dir="ltr">'+w[0]+'</b><br><span class="hint">'+gloss+'</span>';
 }
 
 function gsGet(){ try{ return JSON.parse(localStorage.getItem('tools_gloss')||'[]'); }catch(e){ return []; } }
@@ -3707,8 +3721,8 @@ function gsPrint(){
   const a=gsGet();
   if(!a.length){ gsMsg('لا مصطلحات للطباعة — أضف مصطلحاً أولاً',1); return; }
   const rows=a.map(function(t){
-    return '<div style="padding:6px 0;border-bottom:1px solid #ddd"><b>'+t.x+'</b>'+
-      (t.d? '<div style="color:#555;font-size:12px;margin-top:2px">'+t.d+'</div>' : '')+'</div>';
+    return '<div style="padding:6px 0;border-bottom:1px solid #ddd"><b>'+shEsc(t.x)+'</b>'+
+      (t.d? '<div style="color:#555;font-size:12px;margin-top:2px">'+shEsc(t.d)+'</div>' : '')+'</div>';
   }).join('');
   printCustom('قاموس المصطلحات', gDate(new Date())+' · '+arCount(a.length,'مصطلح','مصطلحان','مصطلحات','مصطلحاً'), rows);
 }
@@ -3759,7 +3773,7 @@ function makeStudyPlan(){
   for(let d=1; d<=days; d++){
     const sub=subs[(d-1)%subs.length];
     const extra = d % 3 === 0 ? ' + مراجعة سريعة' : '';
-    h+='<div style="display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:4px 0;font-size:12px"><b>يوم '+arD(d)+'</b><span>'+sub+extra+'</span></div>';
+    h+='<div style="display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:4px 0;font-size:12px"><b>يوم '+arD(d)+'</b><span>'+shEsc(sub)+extra+'</span></div>';
   }
   h+='<span style="font-size:11px;color:#777">يتكرر ترتيب المواد كلما انتهت القائمة · مراجعة سريعة كل ثلاثة أيام.</span></div>';
   $('spPlanOut').innerHTML=h;
@@ -3773,7 +3787,8 @@ function n2Scale(n, sing, dual, plur, acc){
   if(n===2) return dual;
   if(n>=3 && n<=10) return n2w(n)+' '+plur;
   if(n<100) return n2w(n)+' '+acc;
-  return n2w(n)+' '+sing;
+  const last=n%100;
+  return n2w(n)+' '+((last>=11 && last<=99)?acc:sing);
 }
 function n2w(n){
   if(n===0) return 'صفر';

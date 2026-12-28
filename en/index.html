@@ -2381,7 +2381,7 @@ const NL=String.fromCharCode(10);
 function ddHint(){
   const m=$('ddMode').value;
   $('ddLabel').textContent = m==='line'? 'Items (one per line)' : m==='word'? 'Text (words)' : 'Items (comma separated)';
-  $('ddIn').placeholder = m==='line'? ('Item'+NL+'Item'+NL+'Last') : m==='word'? 'Ahmed Sarah Ahmed Khalid' : 'Ahmed, Sarah, Ahmed, Khalid';
+  $('ddIn').placeholder = m==='line'? ('item'+NL+'item'+NL+'Last') : m==='word'? 'Ahmed Sarah Ahmed Khalid' : 'Ahmed, Sarah, Ahmed, Khalid';
 }
 function dedupeLines(){
   const mode=$('ddMode').value, raw=$('ddIn').value, out=$('ddOut');
@@ -2402,7 +2402,7 @@ function dedupeLines(){
   if(!kept.length){ out.innerHTML='<span class="bad">No valid items</span>'; return; }
   const joiner = (mode==='line') ? NL : (mode==='word' ? ' ' : ', ');
   const summary = removed
-    ? '<span class="ok">Removed '+(removed===1? 'One duplicate' : arCount(removed,'Duplicate','Duplicates','Duplicates','Duplicated'))+' · Result '+(kept.length===1? 'One item' : arCount(kept.length,'Item','2 items','items','items'))+'</span>'
+    ? '<span class="ok">Removed '+(removed===1? 'One duplicate' : arCount(removed,'Duplicate','Duplicates','Duplicates','Duplicated'))+' · Result '+(kept.length===1? 'One item' : arCount(kept.length,'item','2 items','items','items'))+'</span>'
     : '<span class="hint">No duplicates · Count '+arD(kept.length)+'</span>';
   out.innerHTML = summary + '<div style="margin-top:8px;white-space:pre-wrap">'+kept.join(joiner).replace(/</g,'&lt;')+'</div>';
 }
@@ -3438,15 +3438,15 @@ function showChecklist(){
   $('rmOut').innerHTML=items.map(function(it,i){
     return '<div style="display:flex;gap:8px;align-items:center;padding:4px 0">'+
       '<input type="checkbox" id="rmC'+i+'" onchange="rmCountUpd()" style="width:auto;min-height:auto">'+
-      '<span style="flex:1">'+it.t+'</span>'+
-      (it.custom? '<b onclick="rmDel(&quot;'+it.t.replace(/"/g,'')+'&quot;)" style="color:#E88A8A;cursor:pointer;padding:0 6px">×</b>' : '')+
+      '<span style="flex:1">'+shEsc(it.t)+'</span>'+
+      (it.custom? '<b onclick="rmDel(&quot;'+encodeURIComponent(it.t)+'&quot;)" style="color:#E88A8A;cursor:pointer;padding:0 6px">×</b>' : '')+
       '</div>';
   }).join('');
   rmCountUpd();
 }
 function rmCountUpd(){
   const n=[...document.querySelectorAll('#rmOut input[type=checkbox]')].filter(function(c){return c.checked;}).length;
-  $('rmCount').innerHTML='<span class="hint">'+(n===0?'You have not selected any item yet':'Selected: '+arCount(n,'Item','2 items','items','items'))+'</span>';
+  $('rmCount').innerHTML='<span class="hint">'+(n===0?'You have not selected any item yet':'Selected: '+arCount(n,'item','2 items','items','items'))+'</span>';
 }
 function rmMsg(t){
   $('rmCount').innerHTML='<span class="bad">'+t+'</span>';
@@ -3470,6 +3470,7 @@ function rmAdd(){
   $('rmNew').value=''; showChecklist();
 }
 function rmDel(t){
+  t=decodeURIComponent(t);
   const k=$('rmList').value, all=rmExtra();
   all[k]=(all[k]||[]).filter(function(x){ return x!==t; });
   localStorage.setItem('tools_rm_extra', JSON.stringify(all));
@@ -3488,11 +3489,11 @@ function rmPrint(){
   box.className='tool printtarget'; box.id='rmPrintBox';
   box.innerHTML='<h3 style="text-align:center">'+name+'</h3>'+
     '<div style="text-align:center;font-size:12px;color:#555;margin-bottom:10px">'+
-      gDate(new Date())+' · '+arCount(picked.length,'Item','2 items','items','items')+'</div>'+
+      gDate(new Date())+' · '+arCount(picked.length,'item','2 items','items','items')+'</div>'+
     picked.map(function(t){
       return '<div style="display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #ddd">'+
         '<span style="width:14px;height:14px;border:1.5px solid #333;border-radius:3px;display:inline-block"></span>'+
-        '<span>'+t+'</span></div>';
+        '<span>'+shEsc(t)+'</span></div>';
     }).join('');
   document.body.appendChild(box);
   document.body.classList.add('printone');
@@ -3528,9 +3529,13 @@ function remWhen(days){
   if(days===1) return 'Tomorrow';
   if(days===2) return 'In two days';
   if(days>2) return 'After '+arCount(days,'Day','Two days','days','days');
-  if(days===-1) return '1 day ago';
-  if(days===-2) return '2 days ago';
-  return 'Elapsed';
+  if(days<0){
+    const d=Math.abs(days);
+    if(document.documentElement.lang==='en') return d+(d===1?' day':' days')+' ago';
+    if(d===1) return '1 day ago';
+    if(d===2) return '2 days ago';
+    return ' ago '+arCount(d,'Day','Two days','days','days');
+  }
 }
 function renderRem(){
   const a=remSorted();
@@ -3576,7 +3581,7 @@ function printRem(){
     const days=remDays(r.d);
     const when = remWhen(days);
     return '<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #ddd">'+
-      '<span>'+r.n+'</span><span style="color:#555">'+remLabel(r.d)+' · '+when+'</span></div>';
+      '<span>'+shEsc(r.n)+'</span><span style="color:#555">'+remLabel(r.d)+' · '+when+'</span></div>';
   }).join('');
   printCustom('Occasion dates', gDate(new Date())+' · '+arCount(a.length,'Appointment','Two appointments','Appointments','appointments'), rows);
 }
@@ -3589,8 +3594,12 @@ function fcAdd(){
     $('fcOut').innerHTML='<span class="bad">'+(!q?'Type the question first':'Type the answer first')+'</span>';
     return;
   }
-  const arr=getFC(); arr.push({q:q,a:a}); localStorage.setItem('tools_fc',JSON.stringify(arr));
-  $('fcQ').value=''; $('fcA').value=''; $('fcOut').innerHTML='<span class="ok">✓ Added · '+arCount(arr.length,'Card','Two cards','Cards','Card')+'</span>';
+  const arr=getFC();
+  if(arr.some(function(c){ return c.q===q && c.a===a; })){
+    $('fcOut').innerHTML='<span class="bad">This card already exists</span>'; return;
+  }
+  arr.push({q:q,a:a}); localStorage.setItem('tools_fc',JSON.stringify(arr));
+  $('fcQ').value=''; $('fcA').value=''; $('fcOut').innerHTML='<span class="ok">✓ Added · '+arCount(arr.length,'card','Two cards','cards','card')+'</span>';
 }
 let fcIdx=0;
 function fcReview(){
@@ -3600,7 +3609,7 @@ function fcReview(){
   const c=arr[fcIdx];
   $('fcOut').innerHTML='<div style="padding:8px;border:1px solid rgba(201,166,107,.3);border-radius:8px">'+
     '<b>'+c.q+'</b><br><span class="hint" id="fcAns" style="filter:blur(5px);cursor:pointer" onclick="this.style.filter=\'none\'">'+c.a+'</span>'+
-    '</div><span class="hint">Tap the answer to reveal it · '+arCount(arr.length,'Card','Two cards','Cards','Card')+'</span>';
+    '</div><span class="hint">Tap the answer to reveal it · '+arCount(arr.length,'card','Two cards','cards','card')+'</span>';
 }
 
 function getQZ(){ try{ return JSON.parse(localStorage.getItem('tools_qz')||'[]'); }catch(e){ return []; } }
@@ -3629,23 +3638,28 @@ function qzStart(){
 function qzShow(){
   const s=qzState, cur=s.arr[s.i];
   if(!cur){ $('qzOut').innerHTML='<b>Result: '+arD(s.score)+' of '+arD(s.arr.length)+'</b> <span class="hint">('+arD(Math.round(s.score/s.arr.length*100))+'%)</span>'; qzState=null; return; }
-  $('qzOut').innerHTML='<span class="hint">Question '+arD(s.i+1)+' of '+arD(s.arr.length)+'</span><br><b>'+cur.q+'</b><br>'+cur.o.map((o,i)=>
-    '<button class="btn ghost" style="margin-top:6px" onclick="qzAnswer('+i+')">'+o+'</button>').join('');
+  $('qzOut').innerHTML='<span class="hint">Question '+arD(s.i+1)+' of '+arD(s.arr.length)+'</span><br><b>'+shEsc(cur.q)+'</b><br>'+cur.o.map((o,i)=>
+    '<button class="btn ghost" style="margin-top:6px" onclick="qzAnswer('+i+')">'+shEsc(o)+'</button>').join('');
 }
 function qzAnswer(i){
+  if(!qzState || qzState.busy) return;
   const cur=qzState.arr[qzState.i], ok=(i===cur.c);
   if(ok) qzState.score++;
   qzState.i++;
-  $('qzOut').innerHTML='<b class="'+(ok?'ok':'bad')+'">'+(ok?'✓ Correct':'✗ Correct: '+cur.o[cur.c])+'</b>';
-  setTimeout(qzShow,700);
+  qzState.busy=true;
+  $('qzOut').innerHTML='<b class="'+(ok?'ok':'bad')+'">'+(ok?'✓ Correct':'✗ Correct: '+shEsc(cur.o[cur.c]))+'</b>';
+  clearTimeout(window.__qzT);
+  window.__qzT=setTimeout(function(){ if(qzState) qzState.busy=false; qzShow(); },700);
 }
 
-const WORDS=[['improve','Enhanced'],['increase','increases'],['decrease','Short by'],['purchase','buys'],['deliver','Delivered'],
- ['afford','Can cover the cost'],['schedule','Schedule / set a time'],['require','Requires'],['avoid','Avoids'],['explain','Explains'],
- ['measure','measures'],['compare','compares'],['arrange','Sorts'],['confirm','Confirm'],['suggest','Suggests'],['achieve','achieves']];
+const WORDS=[['improve','Enhanced','better'],['increase','increases','more'],['decrease','Short by','less'],['purchase','buys','buy'],
+ ['deliver','Delivered','hand over'],['afford','Can cover the cost','can pay for'],['schedule','Schedule / set a time','plan'],['require','Requires','need'],
+ ['avoid','Avoids','stay away from'],['explain','Explains','make clear'],['measure','measures','size up'],['compare','compares','weigh up'],
+ ['arrange','Sorts','put in order'],['confirm','Confirm','make sure'],['suggest','Suggests','propose'],['achieve','achieves','reach']];
 function randWord(){
   const w=WORDS[Math.floor(Math.random()*WORDS.length)];
-  $('rwOut').innerHTML='<b dir="ltr">'+w[0]+'</b><br><span class="hint">'+w[1]+'</span>';
+  const gloss = document.documentElement.lang==='en' ? w[2] : w[1];
+  $('rwOut').innerHTML='<b dir="ltr">'+w[0]+'</b><br><span class="hint">'+gloss+'</span>';
 }
 
 function gsGet(){ try{ return JSON.parse(localStorage.getItem('tools_gloss')||'[]'); }catch(e){ return []; } }
@@ -3690,8 +3704,8 @@ function gsPrint(){
   const a=gsGet();
   if(!a.length){ gsMsg('No terms to print — add a term first',1); return; }
   const rows=a.map(function(t){
-    return '<div style="padding:6px 0;border-bottom:1px solid #ddd"><b>'+t.x+'</b>'+
-      (t.d? '<div style="color:#555;font-size:12px;margin-top:2px">'+t.d+'</div>' : '')+'</div>';
+    return '<div style="padding:6px 0;border-bottom:1px solid #ddd"><b>'+shEsc(t.x)+'</b>'+
+      (t.d? '<div style="color:#555;font-size:12px;margin-top:2px">'+shEsc(t.d)+'</div>' : '')+'</div>';
   }).join('');
   printCustom('Glossary', gDate(new Date())+' · '+arCount(a.length,'term','Two terms','Terms','term'), rows);
 }
@@ -3742,7 +3756,7 @@ function makeStudyPlan(){
   for(let d=1; d<=days; d++){
     const sub=subs[(d-1)%subs.length];
     const extra = d % 3 === 0 ? ' + quick review' : '';
-    h+='<div style="display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:4px 0;font-size:12px"><b>Day '+arD(d)+'</b><span>'+sub+extra+'</span></div>';
+    h+='<div style="display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:4px 0;font-size:12px"><b>Day '+arD(d)+'</b><span>'+shEsc(sub)+extra+'</span></div>';
   }
   h+='<span style="font-size:11px;color:#777">Item order repeats when the list ends · quick review every three days.</span></div>';
   $('spPlanOut').innerHTML=h;
@@ -3756,7 +3770,8 @@ function n2Scale(n, sing, dual, plur, acc){
   if(n===2) return dual;
   if(n>=3 && n<=10) return n2w(n)+' '+plur;
   if(n<100) return n2w(n)+' '+acc;
-  return n2w(n)+' '+sing;
+  const last=n%100;
+  return n2w(n)+' '+((last>=11 && last<=99)?acc:sing);
 }
 function n2w(n){
   if(n===0) return 'Zero';
@@ -3775,14 +3790,28 @@ function numToWords(){
   const v=parseFloat(raw);
   if(!raw || isNaN(v)){ out.innerHTML='<span class="bad">Enter a number</span>'; return; }
   const abs=Math.abs(v);
-  if(abs>999999999.99){ out.innerHTML='<span class="bad">Maximum 999,999,999 — enter a smaller number</span>'; return; }
+  if(abs>999999999.99){ out.innerHTML='<span class="bad">Maximum is 999,999,999 — enter a smaller number</span>'; return; }
   let whole=Math.floor(abs), frac=Math.floor((abs-whole)*100+1e-9);
   if(frac>=100){ whole++; frac=0; }
-  let s=n2w(whole);
-  if(v<0) s=s.replace(/مليونان/g,'Two million').replace(/ألفان/g,'Two thousand');
-  s=(v<0?'Negative ':'')+s;
-  if(frac) s+=' and'+arD(frac)+' out of 100';
+  let s=enWords(whole);
+  if(v<0) s='minus '+s;
+  if(frac) s+=' and '+frac+'/100';
   out.innerHTML='<b>'+s+'</b>';
+}
+function enWords(n){
+  const ONES=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+  const TENS=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+  function u3(x){
+    const h=Math.floor(x/100), r=x%100, p=[];
+    if(h) p.push(ONES[h]+' hundred');
+    if(r){ if(r<20) p.push(ONES[r]); else { const t=Math.floor(r/10), o=r%10; p.push(TENS[t]+(o?'-'+ONES[o]:'')); } }
+    return p.join(' ') || ONES[0];
+  }
+  const million=Math.floor(n/1e6), thousand=Math.floor(n/1e3)%1000, rest=n%1000, parts=[];
+  if(million) parts.push(u3(million)+' million');
+  if(thousand) parts.push(u3(thousand)+' thousand');
+  if(rest || !parts.length) parts.push(u3(rest));
+  return parts.join(' ');
 }
 
 let tpInt=null, tpLeft=60, tpStart=0;
