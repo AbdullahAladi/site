@@ -1108,7 +1108,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
 <section class="tool" data-k="colors" data-i="51" data-t="Create a color code and see seven lighter and darker shades; click any shade to copy its code." style="position:relative">
   <div class="favbar"><button class="fav" data-k="colors" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="colors" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="colors" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>52 · Create a color code and view its shades</h3>
-  <p class="hint">Lightest to darkest in seven steps; click any shade to copy its code.</p>
+  <p class="hint">Lighter and darker in seven shades; click any shade to copy its code.</p>
   <button class="tryex" type="button">↺ Try an example</button>
   <label>Pick a color</label><input id="clrIn" type="color" value="#C9A66B">
   <button class="btn" onclick="colorShades()">Show the shades</button>
@@ -3020,7 +3020,7 @@ function genPw2(){
 
 function pwStrength(){
   const p=$('psIn').value, out=$('psOut');
-  if(!p){ out.innerHTML='<span class="bad">Enter the password first</span>'; return; }
+  if(!p || !p.trim()){ out.innerHTML='<span class="bad">Enter the password first</span>'; return; }
   let score=0;
   if(p.length>=8) score++; if(p.length>=12) score++; if(p.length>=16) score++;
   if(/[a-z]/.test(p)&&/[A-Z]/.test(p)) score++;
@@ -3039,7 +3039,7 @@ function colorShades(){
   const steps=[-0.6,-0.4,-0.2,0,0.2,0.4,0.6];
   const cards=steps.map(function(p){
     const h='#'+[mix(r,p),mix(g,p),mix(b,p)].map(function(v){ return v.toString(16).padStart(2,'0'); }).join('');
-    const label=p===0? 'Primary' : (p<0? 'Darker '+arD(Math.round(-p*100))+'%' : 'Open '+arD(Math.round(p*100))+'%');
+    const label=p===0? 'Primary' : (p<0? 'Darker '+arD(Math.round(-p*100))+'%' : 'Lighter '+arD(Math.round(p*100))+'%');
     return '<div onclick="copyColorHex(&quot;'+h+'&quot;)" title="Copy '+h+'" style="cursor:pointer;text-align:center">'+
       '<div style="height:46px;border-radius:8px;background:'+h+';border:1px solid rgba(255,255,255,.12)"></div>'+
       '<div style="font-size:9.5px;color:#8C8A85;margin-top:3px">'+label+'</div>'+
@@ -3101,14 +3101,20 @@ $('iiFile').addEventListener('change',async ()=>{
     '<span class="hint">Format: '+(f.type||'—')+' · Aspect ratio: '+arD((img.naturalWidth/img.naturalHeight).toFixed(2)).replace('.','.')+'</span>';
 });
 
+function mtClean(s){
+  var a=String(s==null?'':s).split(''), o='';
+  for(var i=0;i<a.length;i++){ var c=a[i].charCodeAt(0); o += (c===10||c===13||c===9||c===32||c===160) ? ' ' : a[i]; }
+  return o.replace(/ {2,}/g,' ').trim();
+}
 function mtCount(){
-  const t=$('mtT').value.length, d=$('mtD').value.length;
+  const t=mtClean($('mtT').value).length, d=mtClean($('mtD').value).length;
   const tc=$('mtTC'), dc=$('mtDC');
   if(tc){ tc.innerHTML='<span class="'+(t>60?'bad':'ok')+'">'+arD(t)+'</span> / 60'; }
   if(dc){ dc.innerHTML='<span class="'+(d>160?'bad':'ok')+'">'+arD(d)+'</span> / 160'; }
 }
 function makeMeta(){
-  const t=$('mtT').value.trim(), d=$('mtD').value.trim(), u=$('mtU').value.trim();
+  const t=mtClean($('mtT').value), d=mtClean($('mtD').value), u=$('mtU').value.trim();
+  const lines=$('mtD').value.indexOf(String.fromCharCode(10))>=0;
   const out=$('mtOut'), warn=$('mtWarn');
   if(!t){ out.textContent=''; warn.innerHTML='<span class="bad">Enter the page title first</span>'; return; }
   const esc=function(s){ return s.split('&').join('&amp;').split('"').join('&quot;').split('<').join('&lt;').split('>').join('&gt;'); };
@@ -3125,6 +3131,7 @@ function makeMeta(){
   out.textContent=tags.join(String.fromCharCode(10));
   const msgs=[];
   if(t.length>60) msgs.push('Title '+arD(t.length)+' characters — Google cuts off after 60');
+  if(lines) msgs.push('The description had several lines — merged into one line because the description tag is single-line');
   if(!d) msgs.push('Add a description — the description tag is empty and hurts your Google visibility');
   if(d.length>160) msgs.push('Description '+arD(d.length)+' characters — fewer than 160 is best');
   if(d.length && d.length<50) msgs.push('Description is short — add detail that attracts clicks');

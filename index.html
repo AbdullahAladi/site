@@ -3034,7 +3034,7 @@ function genPw2(){
 
 function pwStrength(){
   const p=$('psIn').value, out=$('psOut');
-  if(!p){ out.innerHTML='<span class="bad">اكتب كلمة المرور أولاً</span>'; return; }
+  if(!p || !p.trim()){ out.innerHTML='<span class="bad">اكتب كلمة المرور أولاً</span>'; return; }
   let score=0;
   if(p.length>=8) score++; if(p.length>=12) score++; if(p.length>=16) score++;
   if(/[a-z]/.test(p)&&/[A-Z]/.test(p)) score++;
@@ -3115,14 +3115,20 @@ $('iiFile').addEventListener('change',async ()=>{
     '<span class="hint">الصيغة: '+(f.type||'—')+' · نسبة العرض للارتفاع: '+arD((img.naturalWidth/img.naturalHeight).toFixed(2)).replace('.','٫')+'</span>';
 });
 
+function mtClean(s){
+  var a=String(s==null?'':s).split(''), o='';
+  for(var i=0;i<a.length;i++){ var c=a[i].charCodeAt(0); o += (c===10||c===13||c===9||c===32||c===160) ? ' ' : a[i]; }
+  return o.replace(/ {2,}/g,' ').trim();
+}
 function mtCount(){
-  const t=$('mtT').value.length, d=$('mtD').value.length;
+  const t=mtClean($('mtT').value).length, d=mtClean($('mtD').value).length;
   const tc=$('mtTC'), dc=$('mtDC');
   if(tc){ tc.innerHTML='<span class="'+(t>60?'bad':'ok')+'">'+arD(t)+'</span> / ٦٠'; }
   if(dc){ dc.innerHTML='<span class="'+(d>160?'bad':'ok')+'">'+arD(d)+'</span> / ١٦٠'; }
 }
 function makeMeta(){
-  const t=$('mtT').value.trim(), d=$('mtD').value.trim(), u=$('mtU').value.trim();
+  const t=mtClean($('mtT').value), d=mtClean($('mtD').value), u=$('mtU').value.trim();
+  const lines=$('mtD').value.indexOf(String.fromCharCode(10))>=0;
   const out=$('mtOut'), warn=$('mtWarn');
   if(!t){ out.textContent=''; warn.innerHTML='<span class="bad">اكتب عنوان الصفحة أولاً</span>'; return; }
   const esc=function(s){ return s.split('&').join('&amp;').split('"').join('&quot;').split('<').join('&lt;').split('>').join('&gt;'); };
@@ -3139,6 +3145,7 @@ function makeMeta(){
   out.textContent=tags.join(String.fromCharCode(10));
   const msgs=[];
   if(t.length>60) msgs.push('العنوان '+arD(t.length)+' حرفاً — جوجل يقطع ما بعد ٦٠');
+  if(lines) msgs.push('الوصف كان عدة أسطر — دُمجت في سطر واحد لأن وسم الوصف سطر واحد');
   if(!d) msgs.push('أضف وصفاً — وسم الوصف فارغ ويضعف ظهورك في جوجل');
   if(d.length>160) msgs.push('الوصف '+arD(d.length)+' حرفاً — الأفضل أقل من ١٦٠');
   if(d.length && d.length<50) msgs.push('الوصف قصير — أضف تفصيلاً يجذب النقر');
