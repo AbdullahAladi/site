@@ -107,13 +107,14 @@ padding:5px 0;border-bottom:1px solid rgba(201,166,107,.09)}
 .pp .pp-back:hover{color:var(--gold2);border-color:rgba(201,166,107,.6)}
 body.viewprivacy .hero,body.viewprivacy .tabs,body.viewprivacy .searchbar,
 body.viewprivacy #toolsGrid,body.viewprivacy #favEmpty{display:none!important}
-.pp{text-align:right;text-wrap:pretty}
+.pp{text-align:start;text-wrap:pretty}
 .disc{font-size:10.5px;color:#7A776F;margin:6px 0 0;line-height:1.7;padding-inline-start:1px}
 .disc b{color:#9A968E;font-weight:600}
 body.viewabout .hero,body.viewabout .tabs,body.viewabout .searchbar,body.viewabout #toolsGrid,
-body.viewabout #favEmpty,body.viewabout #recentBar,body.viewabout .cats,
+body.viewabout #favEmpty,body.viewabout #recentBar,body.viewabout .cats,body.viewabout .legend,
 body.viewterms .hero,body.viewterms .tabs,body.viewterms .searchbar,body.viewterms #toolsGrid,
-body.viewterms #favEmpty,body.viewterms #recentBar,body.viewterms .cats{display:none!important}
+body.viewterms #favEmpty,body.viewterms #recentBar,body.viewterms .cats,body.viewterms .legend,
+body.viewprivacy .legend{display:none!important}
 /* مساعد الاختيار والبطاقة */
 .wiz{border:1px solid rgba(201,166,107,.18);border-radius:14px;padding:14px;background:rgba(255,255,255,.012);margin-top:10px}
 .wrow{margin-bottom:9px}
@@ -182,15 +183,16 @@ body.viewstats .hero,body.viewstats .tabs,body.viewstats .searchbar,
 body.viewstats #toolsGrid,body.viewstats #favEmpty,body.viewstats #recentBar{display:none!important}
 @media(max-width:640px){.sgrid{grid-template-columns:1fr 1fr;gap:8px}.scard b{font-size:20px}}
 @media(max-width:640px){
-  .pp{margin:20px auto 6px;padding:0;line-height:1.95}
-  .pp h1{font-size:22px;line-height:1.5;margin:0 0 6px}
-  .pp .pp-lead{font-size:13px;line-height:1.9;margin-bottom:2px}
-  .pp h2{font-size:13.5px;margin:18px 0 6px;padding-top:12px;letter-spacing:.1px}
-  .pp p{font-size:12.8px;line-height:1.95;margin:0 0 8px}
-  .pp ul{padding-inline-start:15px;margin:4px 0 6px}
-  .pp li{font-size:12.8px;line-height:1.9;margin-bottom:7px;padding-inline-start:2px}
+  .pp{margin:18px auto 6px;padding:0 2px;line-height:1.95}
+  .pp h1{font-size:22px;line-height:1.5;margin:0 0 8px;text-wrap:balance}
+  .pp .pp-lead{font-size:13.6px;line-height:2;margin:0 0 4px;color:#CFCBC4}
+  .pp h2{font-size:14.2px;margin:20px 0 7px;padding-top:14px;letter-spacing:.1px}
+  .pp p{font-size:13.1px;line-height:1.98;margin:0 0 9px}
+  .pp ul{padding-inline-start:15px;margin:5px 0 7px}
+  .pp li{font-size:13.1px;line-height:1.95;margin-bottom:8px;padding-inline-start:2px}
   .pp li::marker{color:#C9A66B}
   body.viewprivacy .wrap{padding:0 14px}
+  body.viewabout .wrap,body.viewterms .wrap{padding:0 15px}
 }
 a{color:var(--gold2)}
 .hp-wrap{position:relative}
@@ -274,9 +276,9 @@ border-radius:10px;padding:11px 14px;font-family:inherit;font-size:13.5px;outlin
 .cp-empty{padding:18px;text-align:center;font-size:12.5px;color:#8C8A85}
 .cp-hint{font-size:10.5px;color:#6E6C67;padding:9px 18px;border-top:1px solid rgba(201,166,107,.1);text-align:center}
 /* سطر توضيحي */
-.skip{position:absolute;right:-9999px;top:8px;z-index:200;background:#E7D3A8;color:#14100A;
+.skip{position:absolute;right:auto;left:0;top:8px;transform:translateY(-200%);opacity:0;pointer-events:none;z-index:200;background:#E7D3A8;color:#14100A;
  padding:9px 16px;border-radius:10px;font-size:13px;font-weight:600;text-decoration:none}
-.skip:focus{right:12px}
+.skip:focus{transform:none;opacity:1;pointer-events:auto;left:12px}
 .legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px;padding:8px 12px;
  border:1px dashed rgba(201,166,107,.24);border-radius:10px;font-size:11.5px;color:#B8B5AD;line-height:1.7}
 .legend .rep{color:#C9A66B;text-decoration:none;border-bottom:1px dotted rgba(201,166,107,.5);margin-inline-start:auto}
@@ -419,14 +421,13 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
  font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;font-size:11.5px;text-align:center;padding:7px 10px}
 .demo-switch a{color:#C9C6BF;text-decoration:none;margin:0 9px;padding-bottom:2px;border-bottom:1px solid transparent}
 .demo-switch a:hover,.demo-switch a.on{color:#E7D3A8;border-bottom-color:#C9A66B}
-@media(max-width:560px){.sh-nav .in{padding:8px 10px;gap:8px}
- .sh-links{gap:7px;font-size:11.5px;margin:0}
+@media(max-width:560px){.sh-nav .in{padding:8px 10px;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .sh-links{gap:7px;font-size:11.5px;margin:0;padding-inline-end:6px}
  .sh-links a{height:32px;padding:0 12px}
  .sh-outro h2{font-size:18px}}
 </style>
 </head><body><nav class="sh-nav"><div class="in">
   <div class="sh-links">
-    <a href="/en" hreflang="en" id="navEn" title="English version" style="border-color:rgba(201,166,107,.55);color:#E7D3A8">English</a>
     <a href="/" id="navHome" title="أعلى الصفحة">الرئيسية</a>
     <a href="/" id="navTools" data-k="/" class="on" title="كل الأدوات">الأدوات</a>
     <a href="#favorites" id="navFav" class="favlink" title="أدواتك المفضلة">★ المفضلة</a>
@@ -434,6 +435,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
     <a href="#guide" id="navGuide" class="favlink" title="مساعد الاختيار">مساعد</a>
     <a href="#stats" id="navStats" class="favlink" title="إحصاءات الموقع">إحصاءات</a>
     <a href="#privacy" id="navPriv" class="favlink" title="سياسة الخصوصية">سياسة الخصوصية</a>
+    <a href="/en" hreflang="en" id="navEn" title="English version" style="border-color:rgba(201,166,107,.55);color:#E7D3A8">English</a>
   </div>
 </div></nav>
 <a class="skip" href="#toolsGrid">تجاوز إلى الأدوات</a>
