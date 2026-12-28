@@ -2451,7 +2451,21 @@ function dedupeLines(){
 
 const ARDIG=String.fromCharCode(1632,1633,1634,1635,1636,1637,1638,1639,1640,1641);
 const ARRE=new RegExp('['+String.fromCharCode(1632)+'-'+String.fromCharCode(1641)+']','g');
+const ARDEC=String.fromCharCode(0x66B);   /* الفاصلة العشرية العربية . */
+const ARTHOU=String.fromCharCode(0x66C);  /* فاصلة الآلاف العربية ٬ */
 const nmEsc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+/* يبدّل الفاصلة العشرية/فاصلة الآلاف فقط حين تقع بين رقمين */
+function nmSwap(s,from,to,isDig){
+  if(s.length<3) return s;
+  let o=s.charAt(0);
+  for(let i=1;i<s.length-1;i++){
+    const ch=s.charAt(i);
+    o += (ch===from && isDig(s.charAt(i-1)) && isDig(s.charAt(i+1))) ? to : ch;
+  }
+  return o+s.charAt(s.length-1);
+}
+function nmIsAr(c){ return ARDIG.indexOf(c)>=0; }
+function nmIsLatin(c){ return c>='0'&&c<='9'; }
 function nmShow(v,n,msg){
   const out=$('nmOut');
   if(!n){ out.innerHTML='<span class="bad">'+msg+'</span>'; return; }
@@ -2461,13 +2475,19 @@ function numToArabic(){
   const v=$('nmIn').value;
   if(!v.trim()){ $('nmOut').innerHTML='<span class="bad">Enter text that contains numbers first</span>'; return; }
   const n=(v.match(/[0-9]/g)||[]).length;
-  nmShow(v.replace(/[0-9]/g,function(d){return ARDIG[+d];}), n, 'No Latin digits in the text');
+  let s=v.replace(/[0-9]/g,function(d){return ARDIG[+d];});
+  s=nmSwap(s,'.',ARDEC,nmIsAr);
+  s=nmSwap(s,',',ARTHOU,nmIsAr);
+  nmShow(s, n, 'No Latin digits in the text');
 }
 function numToLatin(){
   const v=$('nmIn').value;
   if(!v.trim()){ $('nmOut').innerHTML='<span class="bad">Enter text that contains numbers first</span>'; return; }
   const n=(v.match(ARRE)||[]).length;
-  nmShow(v.replace(ARRE,function(d){return ARDIG.indexOf(d);}), n, 'No Arabic-Indic digits in the text');
+  let s=v.replace(ARRE,function(d){return ARDIG.indexOf(d);});
+  s=nmSwap(s,ARDEC,'.',nmIsLatin);
+  s=nmSwap(s,ARTHOU,',',nmIsLatin);
+  nmShow(s, n, 'No Arabic-Indic digits in the text');
 }
 
 
@@ -2570,7 +2590,10 @@ async function cropImg(){
   const out=$('crOut');
   try{
     const img=await readImage($('crFile'));
-    const pct=Math.min(100,Math.max(10,+numVal('crPct')||80))/100;
+    const praw=numVal('crPct').trim();
+    const pv=praw===''?80:Math.round(+praw);
+    if(!isFinite(pv)||pv<10||pv>100){ out.innerHTML='<span class="bad">Enter a crop percentage between 10 and 100%</span>'; return; }
+    const pct=pv/100;
     const side=Math.min(img.naturalWidth,img.naturalHeight)*pct;
     const sw=side, sh=side;
     const sx=(img.naturalWidth-sw)/2, sy=(img.naturalHeight-sh)/2;
@@ -2612,7 +2635,7 @@ async function textOnImage(){
     ctx.fillText(txt, c.width/2, y);
     c.toBlob(function(b){
       const url=URL.createObjectURL(b);
-      out.innerHTML='Text: "'+txt.slice(0,40)+'" · Final font size: <b>'+arD(Math.round(size))+' px</b>'+
+      out.innerHTML='Text: "'+shEsc(txt.slice(0,40))+'" · Final font size: <b>'+arD(Math.round(size))+' px</b>'+
         (size<want? ' · reduced to fit the image':'')+
         '<br><img src="'+url+'" style="max-width:100%;border-radius:8px;margin-top:8px">'+
         '<a class="btn ghost" download="text-image.png" href="'+url+'">Download</a>';
@@ -2728,7 +2751,7 @@ async function imagesToPdf(){
     const data=await pdf.save();
     const url=URL.createObjectURL(new Blob([data],{type:'application/pdf'}));
     out.innerHTML='<span class="ok">PDF created · Page count: '+arD(pdf.getPageCount())+' · '+szAr(data.length)+'</span><br>'+
-      '<span class="hint">'+files.map(function(f){return f.name;}).join(' · ')+'</span><br>'+
+      '<span class="hint">'+files.map(function(f){return shEsc(f.name);}).join(' · ')+'</span><br>'+
       '<a class="btn ghost" download="images.pdf" href="'+url+'">Download PDF</a>';
   }catch(e){ out.innerHTML='<span class="bad">'+(e.message||e)+'</span>'; }
 }
@@ -2751,7 +2774,7 @@ async function mergePdfs(){
     const data=await merged.save();
     const url=URL.createObjectURL(new Blob([data],{type:'application/pdf'}));
     out.innerHTML='Pages: <b>'+arD(merged.getPageCount())+'</b><br><a class="btn ghost" download="merged.pdf" href="'+url+'">Download ('+szAr(data.length)+')</a>';
-  }catch(e){ out.innerHTML='<span class="bad">'+(e.message||e)+'</span>'; }
+  }catch(e){ out.innerHTML='<span class="bad">'+shEsc(e.message||e)+'</span>'; }
 }
 
 async function compressPdf(){
