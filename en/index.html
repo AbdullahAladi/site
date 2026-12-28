@@ -1366,7 +1366,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <label>Round trip?</label><select id="tcR"><option value="2">Yes</option><option value="1">No</option></select>
   <label>Consumption per 100 km (liters)</label><input id="tcC" type="number" placeholder="e.g. 8">
   <label>Price per liter</label><input id="tcP" type="number" value="2.33" placeholder="Example: 2.33">
-  <label>Road fees (optional)</label><input id="tcF" type="number" value="0" placeholder="0">
+  <label>Toll fees (optional)</label><input id="tcF" type="number" value="0" placeholder="0">
   <button class="btn" onclick="tripCost()">Calculate</button>
   <div class="out" id="tcOut"></div>
 </section>
@@ -1887,7 +1887,10 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
     <div class="sgrid">
       <div class="scard"><b id="stTools">—</b><span>A tool that runs in the browser</span></div>
       <div class="scard"><b id="stVisits">—</b><span>Site visit</span></div>
+      <div class="scard"><b id="stToday">—</b><span>visits today</span></div>
       <div class="scard"><b id="stEng">—</b><span>Interaction (like + share)</span></div>
+      <div class="scard"><b id="stOps">—</b><span>operations run on your device</span></div>
+      <div class="scard"><b id="stSpeed">—</b><span>page load time on your device</span></div>
     </div>
     <h2>The five most used tools</h2>
     <div id="stTop" class="sttop"><div class="cp-empty">Calculating…</div></div>
@@ -1919,7 +1922,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <li><b>Domain and IP information and SPF/DMARC checks:</b> public DNS queries.</li>
       <li><b>Prayer times:</b> linked to a free service outside the site.</li>
       <li><b>Currency rates:</b> a daily public rates service from external sources.</li>
-      <li><b>Visits counter and favorites counter:</b> only an anonymous number is sent, with no personal identifier.</li>
+      <li><b>Visits counter and favorites counter:</b> Only an anonymous number is sent, with no personal identifier.</li>
     </ul>
 
     <h2>No tracking, no ads</h2>
@@ -3562,7 +3565,7 @@ function salaryCalc(){
   const a=+numVal('sl2A'), b=+numVal('sl2B')||0, mode=$('sl2M').value, out=$('sl2Out');
   if(!a){ out.innerHTML='<span class="bad">Enter the salary</span>'; return; }
   if(a<0){ out.innerHTML='<span class="bad">Salary cannot be negative</span>'; return; }
-  if(b<0){ out.innerHTML='<span class="bad">Allowances cannot be negative</span>'; return; }
+  if(b<0){ out.innerHTML='<span class="bad">البدلات لا تكون سالبة</span>'; return; }
   const tot=a+b, y = mode==='m'? tot*12 : tot;
   out.innerHTML='Yearly: <b>'+fmtN(y)+'</b> · Monthly: <b>'+fmtN(y/12)+'</b><br>'+
     '<span class="hint">Daily: '+fmtN(y/360)+' (counting the month as 30 days)</span>';
@@ -3664,10 +3667,10 @@ function tripCost(){
   const dist=+numVal('tcD'), rt=+numVal('tcR'), c=+numVal('tcC'), p=+numVal('tcP'), f=+numVal('tcF')||0, out=$('tcOut');
   if(!(dist>0)||!(c>0)){ out.innerHTML='<span class="bad">Enter distance and consumption (greater than zero)</span>'; return; }
   if(!(p>0)){ out.innerHTML='<span class="bad">Enter the price per liter (above zero)</span>'; return; }
-  if(f<0){ out.innerHTML='<span class="bad">Fees cannot be negative</span>'; return; }
+  if(f<0){ out.innerHTML='<span class="bad">الرسوم لا تكون سالبة</span>'; return; }
   const d=dist*rt, liters=d*c/100, fuel=liters*p;
   out.innerHTML='Distance: '+fmtN(d)+' km<br>Fuel: '+fmtN(liters)+' L<br>'+
-    (f>0?'Fees: '+fmtN(f)+' SAR<br>':'')+
+    (f>0?'الرسوم: '+fmtN(f)+' ر.س<br>':'')+
     'Cost: <b>'+fmtN(fuel+f)+'</b> SAR';
 }
 
@@ -5789,6 +5792,8 @@ function savCalc(){
               + Object.keys(sh).reduce(function(a,k){ return a+(sh[k]||0); },0);
     document.getElementById('stEng').textContent=A(total);
     const stt=document.getElementById('stTools'); if(stt) stt.textContent=A(cards.length);
+    const sto=document.getElementById('stOps');
+    if(sto){ let ops=0; try{ ops=Number(localStorage.getItem('aladi_ops_v1')||'0')||0; }catch(e){} sto.textContent=A(ops); }
     top.innerHTML=rows.map(function(r,i){
       return '<div class="strow"><span><span class="n">'+A(i+1)+'</span>'+r.t+'</span><b>'+A(r.v)+'</b></div>';
     }).join('') || '<div class="cp-empty">No engagement recorded yet</div>';
@@ -5839,6 +5844,19 @@ function savCalc(){
   window.addEventListener('hashchange',function(){ show(fromUrl()); });
   show(fromUrl());
 })();
+/* ---------- عدّاد العمليات على الجهاز (محلي فقط، لا يُرسَل لأي مكان) ---------- */
+(function(){
+  document.addEventListener('click',function(e){
+    const el=e.target;
+    const b=el && el.closest ? el.closest('.tool .btn') : null;
+    if(!b) return;
+    try{
+      const k='aladi_ops_v1';
+      const n=Number(localStorage.getItem(k)||'0')||0;
+      localStorage.setItem(k,String(n+1));
+    }catch(err){}
+  },true);
+})();
 /* ---------- تسجيل تطبيق الويب (PWA) + زر التثبيت ---------- */
 let __installEvt=null;
 window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); __installEvt=e; const b=document.getElementById('pwaBtn'); if(b) b.hidden=false; });
@@ -5873,6 +5891,28 @@ window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); _
      num.textContent=fmt(v);
      el.hidden=false;
      const stv=document.getElementById('stVisits'); if(stv) stv.textContent=fmt(v);
+     // زيارات اليوم: مفتاح يومي مستقل
+     const d=new Date();
+     const dayKey='visits-'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+     let seenDay=false;
+     try{ seenDay = sessionStorage.getItem('vd_seen')==='1'; }catch(e){}
+     fetch('https://abacus.jasoncameron.dev/'+(seenDay?'get':'hit')+'/'+NS+'/'+dayKey,{cache:'no-store'})
+       .then(function(r){ return r.ok? r.json(): Promise.reject(); })
+       .then(function(j2){
+         const v2=Number(j2 && (j2.value!=null? j2.value : j2.count));
+         if(!isFinite(v2)) return;
+         const st2=document.getElementById('stToday'); if(st2) st2.textContent=fmt(v2);
+         try{ sessionStorage.setItem('vd_seen','1'); }catch(e){}
+       }).catch(function(){});
+     // زمن تحميل الصفحة على جهاز الزائر
+     try{
+       const nav=performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+       const ms=nav ? (nav.responseEnd||nav.domContentLoadedEventEnd) : (performance.timing.responseEnd-performance.timing.navigationStart);
+       const st3=document.getElementById('stSpeed');
+       if(st3 && isFinite(ms) && ms>0){
+         st3.textContent = ms<1000 ? ar((ms/1000).toFixed(2)).replace('.','.')+'ث' : ar((ms/1000).toFixed(1)).replace('.','.')+'ث';
+       }
+     }catch(e){}
      try{ sessionStorage.setItem('v_seen','1'); }catch(e){}
    }).catch(function(){ el.hidden=true; });
 })();

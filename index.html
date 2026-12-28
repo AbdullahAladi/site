@@ -1885,7 +1885,10 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
     <div class="sgrid">
       <div class="scard"><b id="stTools">—</b><span>أداة تعمل في المتصفح</span></div>
       <div class="scard"><b id="stVisits">—</b><span>زيارة للموقع</span></div>
+      <div class="scard"><b id="stToday">—</b><span>زيارة اليوم</span></div>
       <div class="scard"><b id="stEng">—</b><span>تفاعل (تفضيل + مشاركة)</span></div>
+      <div class="scard"><b id="stOps">—</b><span>عملية نُفّذت على جهازك</span></div>
+      <div class="scard"><b id="stSpeed">—</b><span>زمن تحميل الصفحة عندك</span></div>
     </div>
     <h2>الأدوات الخمس الأكثر تفاعلاً</h2>
     <div id="stTop" class="sttop"><div class="cp-empty">جارٍ حساب الأرقام…</div></div>
@@ -5805,6 +5808,8 @@ function savCalc(){
               + Object.keys(sh).reduce(function(a,k){ return a+(sh[k]||0); },0);
     document.getElementById('stEng').textContent=A(total);
     const stt=document.getElementById('stTools'); if(stt) stt.textContent=A(cards.length);
+    const sto=document.getElementById('stOps');
+    if(sto){ let ops=0; try{ ops=Number(localStorage.getItem('aladi_ops_v1')||'0')||0; }catch(e){} sto.textContent=A(ops); }
     top.innerHTML=rows.map(function(r,i){
       return '<div class="strow"><span><span class="n">'+A(i+1)+'</span>'+r.t+'</span><b>'+A(r.v)+'</b></div>';
     }).join('') || '<div class="cp-empty">لا تفاعل مسجّل بعد</div>';
@@ -5855,6 +5860,19 @@ function savCalc(){
   window.addEventListener('hashchange',function(){ show(fromUrl()); });
   show(fromUrl());
 })();
+/* ---------- عدّاد العمليات على الجهاز (محلي فقط، لا يُرسَل لأي مكان) ---------- */
+(function(){
+  document.addEventListener('click',function(e){
+    const el=e.target;
+    const b=el && el.closest ? el.closest('.tool .btn') : null;
+    if(!b) return;
+    try{
+      const k='aladi_ops_v1';
+      const n=Number(localStorage.getItem(k)||'0')||0;
+      localStorage.setItem(k,String(n+1));
+    }catch(err){}
+  },true);
+})();
 /* ---------- تسجيل تطبيق الويب (PWA) + زر التثبيت ---------- */
 let __installEvt=null;
 window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); __installEvt=e; const b=document.getElementById('pwaBtn'); if(b) b.hidden=false; });
@@ -5889,6 +5907,28 @@ window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); _
      num.textContent=fmt(v);
      el.hidden=false;
      const stv=document.getElementById('stVisits'); if(stv) stv.textContent=fmt(v);
+     // زيارات اليوم: مفتاح يومي مستقل
+     const d=new Date();
+     const dayKey='visits-'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+     let seenDay=false;
+     try{ seenDay = sessionStorage.getItem('vd_seen')==='1'; }catch(e){}
+     fetch('https://abacus.jasoncameron.dev/'+(seenDay?'get':'hit')+'/'+NS+'/'+dayKey,{cache:'no-store'})
+       .then(function(r){ return r.ok? r.json(): Promise.reject(); })
+       .then(function(j2){
+         const v2=Number(j2 && (j2.value!=null? j2.value : j2.count));
+         if(!isFinite(v2)) return;
+         const st2=document.getElementById('stToday'); if(st2) st2.textContent=fmt(v2);
+         try{ sessionStorage.setItem('vd_seen','1'); }catch(e){}
+       }).catch(function(){});
+     // زمن تحميل الصفحة على جهاز الزائر
+     try{
+       const nav=performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+       const ms=nav ? (nav.responseEnd||nav.domContentLoadedEventEnd) : (performance.timing.responseEnd-performance.timing.navigationStart);
+       const st3=document.getElementById('stSpeed');
+       if(st3 && isFinite(ms) && ms>0){
+         st3.textContent = ms<1000 ? ar((ms/1000).toFixed(2)).replace('.','٫')+'ث' : ar((ms/1000).toFixed(1)).replace('.','٫')+'ث';
+       }
+     }catch(e){}
      try{ sessionStorage.setItem('v_seen','1'); }catch(e){}
    }).catch(function(){ el.hidden=true; });
 })();
