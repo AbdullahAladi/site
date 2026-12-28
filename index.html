@@ -5849,14 +5849,14 @@ function savCalc(){
       let topName='—';
       if(topKey){
         const c2=cards.filter(function(x){ return x.dataset.k===topKey; })[0];
-        if(c2) topName=c2.querySelector('h3').innerText.replace(/^[٠-٩0-9]+\s*·\s*/,'').slice(0,18);
+        if(c2) topName=c2.querySelector('h3').innerText.replace(/^[٠-٩0-9]+\s*·\s*/,'').slice(0,30);
       }
       setB('stTopTool', topName||'—');
       setB('stStreak', A(Number(stk&&stk.n)||0));
       setB('stFilesN', A(files));
       setB('stAvg', sess? A(Math.round(opsNow/sess)) : '٠');
       setB('stSavedV', saved>=1048576 ? A((saved/1048576).toFixed(1))+' م.ب' : A(Math.round(saved/1024))+' ك.ب');
-      setB('stLast', last&&last.t ? String(last.t).replace(/^[٠-٩0-9]+\s*·\s*/,'').slice(0,18) : '—');
+      setB('stLast', last&&last.t ? String(last.t).replace(/^[٠-٩0-9]+\s*·\s*/,'').slice(0,30) : '—');
       setB('stDur', (dur&&dur.n)? A(Math.round(dur.sum/dur.n))+' م.ث' : '—');
     }catch(e){}
     top.innerHTML=rows.map(function(r,i){
