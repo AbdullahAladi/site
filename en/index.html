@@ -513,7 +513,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <label>Password</label><input id="wPass" placeholder="••••••••">
       <div class="row2">
         <div><label>Encryption</label>
-          <select id="wEnc"><option value="WPA">WPA/WPA2</option><option value="WEP">WEP</option><option value="nopass">without</option></select>
+          <select id="wEnc"><option value="WPA">WPA/WPA2</option><option value="WEP">WEP</option><option value="nopass">None</option></select>
         </div>
         <div><label>Hidden?</label>
           <select id="wHide"><option value="false">No</option><option value="true">Yes</option></select>
@@ -545,7 +545,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <button class="btn" onclick="makeVcard()">Create the barcode</button>
       <div class="qr" id="vcardBox"></div>
 </section>
-<section class="tool" data-k="short" data-i="4" data-t="Link shortener: turn a long link into a short one" style="position:relative">
+<section class="tool" data-k="short" data-i="4" data-t="Link shortener Convert a long link into a short link" style="position:relative">
   <div class="favbar"><button class="fav" data-k="short" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="short" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="short" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>5 · Link shortener</h3>
   <p class="hint">Convert a long link into a short link</p>
@@ -639,7 +639,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
           <div><label>Hijri year</label><input id="wdHY" type="number" placeholder="1447"></div>
           <div><label>Month</label><input id="wdHM" type="number" min="1" max="12" placeholder="6"></div>
         </div>
-        <label>Today</label><input id="wdHD" type="number" min="1" max="30" placeholder="15">
+        <label>Day</label><input id="wdHD" type="number" min="1" max="30" placeholder="15">
       </div>
       <button class="btn" onclick="weekdayOf()">Know the day</button>
       <div class="out" id="wdOut"></div>
