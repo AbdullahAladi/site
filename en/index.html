@@ -1010,7 +1010,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="tryex" type="button">↺ Try an example</button>
   <label>Value</label><input id="tpV" type="number" placeholder="35">
   <label>Unit</label>
-  <select id="tpU"><option value="C">percent</option><option value="F">Fahrenheit</option><option value="K">Kelvin</option></select>
+  <select id="tpU"><option value="C">Celsius</option><option value="F">Fahrenheit</option><option value="K">Kelvin</option></select>
   <button class="btn" onclick="tempConvert()">Convert</button>
   <div class="out" id="tpOut"></div>
 </section>
@@ -1881,11 +1881,7 @@ function makeQR(srcId, boxId, kind){
 
 
 /* ---------- أرقام عربية-هندية في الحقول الرقمية ---------- */
-function toLatinDigits(v){
-  return String(v==null?'':v)
-    .replace(/[0-9]/g,function(d){ return '0123456789'.indexOf(d); })
-    .replace(/./g,'.').replace(/./g,'.').replace(/,/g,'');
-}
+function toLatinDigits(v){ var A=new RegExp('['+String.fromCharCode(0x660)+'-'+String.fromCharCode(0x669)+']','g'), S=new RegExp(String.fromCharCode(0x66B),'g'); return String(v==null?'':v).replace(A,function(d){ return String(d.charCodeAt(0)-0x660); }).replace(S,'.').replace(/,/g,''); }
 function toArabicDigits(v){
   return String(v==null?'':v)
     .replace(/[0-9]/g,function(d){ return '0123456789'[+d]; })
@@ -2099,7 +2095,7 @@ async function checkUrl(){
   out.textContent='Checking…';
   try{
     const j = await fetch('/api/check?url='+encodeURIComponent(u)).then(r=>r.json());
-    if(!j.ok){ out.innerHTML='<span class="bad">✗ '+(API_ERR[j.error]||j.error||'Not available')+(j.status?' (code '+arD(j.status)+')':'')+'</span>'; return; }
+    if(!j.ok){ out.innerHTML='<span class="bad">✗ '+(API_ERR[j.error]||j.error||'Unavailable')+(j.status?' (code '+arD(j.status)+')':'')+'</span>'; return; }
     const good = j.status>=200 && j.status<400;
     const meta = j.own ? ('Status: '+arD(j.status)+' · internal site check') : ('Status: '+arD(j.status)+' · duration: '+arD(j.ms)+' ms');
     out.innerHTML='<span class="'+(good?'ok':'bad')+'">'+(good?'✓ Link works':'✗ The link is not working')+'</span><br>'+
@@ -2406,7 +2402,7 @@ function dedupeLines(){
   if(!kept.length){ out.innerHTML='<span class="bad">No valid items</span>'; return; }
   const joiner = (mode==='line') ? NL : (mode==='word' ? ' ' : ', ');
   const summary = removed
-    ? '<span class="ok">Removed '+(removed===1? 'one duplicate' : arCount(removed,'Duplicate','Duplicates','Duplicates','Duplicated'))+' · Result '+(kept.length===1? 'One item' : arCount(kept.length,'Item','2 items','items','items'))+'</span>'
+    ? '<span class="ok">Removed '+(removed===1? 'One duplicate' : arCount(removed,'Duplicate','Duplicates','Duplicates','Duplicated'))+' · Result '+(kept.length===1? 'One item' : arCount(kept.length,'Item','2 items','items','items'))+'</span>'
     : '<span class="hint">No duplicates · Count '+arD(kept.length)+'</span>';
   out.innerHTML = summary + '<div style="margin-top:8px;white-space:pre-wrap">'+kept.join(joiner).replace(/</g,'&lt;')+'</div>';
 }
@@ -2773,7 +2769,7 @@ function loanCalc(){
   const n=Y*12;
   const pay = R>0 ? P*R/(1-Math.pow(1+R,-n)) : P/n;
   const total=pay*n;
-  out.innerHTML='Monthly payment: <b>'+fmtN(pay)+'</b><br><span class="hint">Total: '+fmtN(total)+' · benefits: '+fmtN(total-P)+' · Installments: '+arD(n)+'</span>';
+  out.innerHTML='Monthly payment: <b>'+fmtN(pay)+'</b><br><span class="hint">Total: '+fmtN(total)+' · interest: '+fmtN(total-P)+' · Installments: '+arD(n)+'</span>';
 }
 
 function unitCost(){
@@ -2843,7 +2839,7 @@ function tempConvert(){
   let c = u==='C' ? v : u==='F' ? (v-32)*5/9 : v-273.15;
   if(c < -273.15){ out.innerHTML='<span class="bad">Below absolute zero (-273.15 °C) — check the value</span>'; return; }
   const iso=x=>'<span dir="ltr" style="unicode-bidi:isolate">'+fmtN(x)+'</span>';
-  out.innerHTML='<b>'+iso(c)+' percent</b><br>'+
+  out.innerHTML='<b>'+iso(c)+' °C</b><br>'+
     '<span class="hint">Fahrenheit: '+iso(c*9/5+32)+' · Kelvin: '+iso(c+273.15)+'</span>';
 }
 
@@ -2862,7 +2858,7 @@ function calories(){
   const bmr = 10*w + 6.25*h - 5*a + (s==='m'?5:-161);
   const tdee = bmr*act;
   out.innerHTML='Your daily need: <b>'+fmtN(Math.round(tdee))+'</b> calories<br>'+
-    '<span class="hint">To dry: '+fmtN(Math.round(tdee-400))+' · to inflate: '+fmtN(Math.round(tdee+300))+' · base: '+fmtN(Math.round(bmr))+'</span>';
+    '<span class="hint">Cutting: '+fmtN(Math.round(tdee-400))+' · bulking: '+fmtN(Math.round(tdee+300))+' · BMR: '+fmtN(Math.round(bmr))+'</span>';
 }
 
 function jsonErr(msg){
@@ -3225,10 +3221,7 @@ function makeWeek(){
   $('wpOut').innerHTML=h;
 }
 
-function shToLatin(v){
-  return String(v).replace(/[0-9]/g,function(d){ return '0123456789'.indexOf(d); })
-                  .replace(/./g, '.').replace(/,/g, '.');
-}
+function shToLatin(v){ var A=new RegExp('['+String.fromCharCode(0x660)+'-'+String.fromCharCode(0x669)+']','g'), S=new RegExp(String.fromCharCode(0x66B),'g'); return String(v==null?'':v).replace(A,function(d){ return String(d.charCodeAt(0)-0x660); }).replace(S,'.').replace(/,/g,'.'); }
 function shPriceInput(el){
   var v=el.value.replace(/[0-9]/g,function(d){ return '0123456789'[+d]; })
                  .replace(/\./g,'.');
@@ -4123,7 +4116,7 @@ function fpGL(){
     const gl=c.getContext('webgl')||c.getContext('experimental-webgl');
     if(!gl) return 'No WebGL';
     const dbg=gl.getExtension('WEBGL_debug_renderer_info');
-    if(!dbg) return 'Not available';
+    if(!dbg) return 'Unavailable';
     return (gl.getParameter(dbg.UNMASKED_VENDOR_WEBGL)||'')+' · '+(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)||'');
   }catch(e){ return 'na'; }
 }
