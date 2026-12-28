@@ -1464,8 +1464,9 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <h3>80 · Study session timer</h3>
   <p class="hint">45 minutes of study, then 10 of rest.</p>
   <button class="tryex" type="button">↺ Try an example</button>
-  <button class="btn" onclick="stStart(45)">Study 45 min</button>
-  <button class="btn ghost" onclick="stStart(10)">10 min break</button>
+  <button class="btn" onclick="stStart(45,'study')">Study 45 min</button>
+  <button class="btn ghost" onclick="stStart(10,'break')">10 min break</button>
+  <button class="btn ghost" onclick="stStop()">Stop</button>
   <div class="out" id="stOut" style="font-size:26px;text-align:center;font-weight:700"></div>
 </section>
 <section class="tool" data-k="studyplan" data-i="80" data-t="Study schedule maker before exams: spreads subjects across the remaining days." style="position:relative">
@@ -3468,11 +3469,17 @@ function rmItems(){
   const k=$('rmList').value, ex=rmExtra()[k]||[];
   return CHECK[k].concat(ex).map(function(t){ return {t:t, custom: ex.indexOf(t)>=0}; });
 }
+function rmCheckedTexts(){
+  const items=rmItems(), keep=[];
+  items.forEach(function(it,i){ const cb=document.getElementById('rmC'+i); if(cb && cb.checked) keep.push(it.t); });
+  return keep;
+}
 function showChecklist(){
+  const keep=rmCheckedTexts();
   const items=rmItems();
   $('rmOut').innerHTML=items.map(function(it,i){
     return '<div style="display:flex;gap:8px;align-items:center;padding:4px 0">'+
-      '<input type="checkbox" id="rmC'+i+'" onchange="rmCountUpd()" style="width:auto;min-height:auto">'+
+      '<input type="checkbox" id="rmC'+i+'"'+(keep.indexOf(it.t)>=0?' checked':'')+' onchange="rmCountUpd()" style="width:auto;min-height:auto">'+
       '<span style="flex:1">'+shEsc(it.t)+'</span>'+
       (it.custom? '<b onclick="rmDel(&quot;'+encodeURIComponent(it.t)+'&quot;)" style="color:#E88A8A;cursor:pointer;padding:0 6px">×</b>' : '')+
       '</div>';
@@ -3643,7 +3650,7 @@ function fcReview(){
   fcIdx=Math.floor(Math.random()*arr.length);
   const c=arr[fcIdx];
   $('fcOut').innerHTML='<div style="padding:8px;border:1px solid rgba(201,166,107,.3);border-radius:8px">'+
-    '<b>'+c.q+'</b><br><span class="hint" id="fcAns" style="filter:blur(5px);cursor:pointer" onclick="this.style.filter=\'none\'">'+c.a+'</span>'+
+    '<b>'+shEsc(c.q)+'</b><br><span class="hint" id="fcAns" style="filter:blur(5px);cursor:pointer" onclick="this.style.filter=\'none\'">'+shEsc(c.a)+'</span>'+
     '</div><span class="hint">Tap the answer to reveal it · '+arCount(arr.length,'card','Two cards','cards','card')+'</span>';
 }
 
@@ -3691,8 +3698,12 @@ const WORDS=[['improve','Enhanced','better'],['increase','increases','more'],['d
  ['deliver','Delivered','hand over'],['afford','Can cover the cost','can pay for'],['schedule','Schedule / set a time','plan'],['require','Requires','need'],
  ['avoid','Avoids','stay away from'],['explain','Explains','make clear'],['measure','measures','size up'],['compare','compares','weigh up'],
  ['arrange','Sorts','put in order'],['confirm','Confirm','make sure'],['suggest','Suggests','propose'],['achieve','achieves','reach']];
+let rwLast=-1;
 function randWord(){
-  const w=WORDS[Math.floor(Math.random()*WORDS.length)];
+  let i=Math.floor(Math.random()*WORDS.length);
+  if(WORDS.length>1 && i===rwLast) i=(i+1)%WORDS.length;
+  rwLast=i;
+  const w=WORDS[i];
   const gloss = document.documentElement.lang==='en' ? w[2] : w[1];
   $('rwOut').innerHTML='<b dir="ltr">'+w[0]+'</b><br><span class="hint">'+gloss+'</span>';
 }
@@ -3769,14 +3780,27 @@ function mtCheck(){
   mtT=setTimeout(mtNext,800);
 }
 
-let stInt=null;
-function stStart(min){
-  clearInterval(stInt);
-  let left=min*60;
+let stInt=null, stT=null;
+function stStop(){
+  clearInterval(stInt); clearTimeout(stT);
+  $('stOut').textContent='Timer stopped';
+}
+function stStart(min, phase){
+  clearInterval(stInt); clearTimeout(stT);
+  phase=phase||'study';
+  let left=Math.max(1, Math.round(min*60));
   const paint=()=>{ const m=Math.floor(left/60), s=left%60;
     $('stOut').textContent=arD(String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')); };
   paint();
-  stInt=setInterval(()=>{ left--; paint(); if(left<=0){ clearInterval(stInt); $('stOut').textContent='Session ended ✓'; } },1000);
+  stInt=setInterval(()=>{
+    left--; paint();
+    if(left<=0){
+      clearInterval(stInt);
+      if(phase==='break'){ $('stOut').textContent='Break over ✓ — start a new study session'; return; }
+      $('stOut').textContent='Study session over ✓ — a 10-minute break starts now';
+      stT=setTimeout(function(){ stStart(10,'break'); }, 1200);
+    }
+  },1000);
 }
 
 function makeStudyPlan(){
@@ -3793,7 +3817,9 @@ function makeStudyPlan(){
     const extra = d % 3 === 0 ? ' + quick review' : '';
     h+='<div style="display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:4px 0;font-size:12px"><b>Day '+arD(d)+'</b><span>'+shEsc(sub)+extra+'</span></div>';
   }
-  h+='<span style="font-size:11px;color:#777">Item order repeats when the list ends · quick review every three days.</span></div>';
+  let note='Item order repeats when the list ends';
+  if(days>=3) note+=' · quick review every three days';
+  h+='<span style="font-size:11px;color:#777">'+note+'.</span></div>';
   $('spPlanOut').innerHTML=h;
 }
 
@@ -3824,6 +3850,7 @@ function numToWords(){
   const raw=String(numVal('nwIn')).trim(), out=$('nwOut');
   const v=parseFloat(raw);
   if(!raw || isNaN(v)){ out.innerHTML='<span class="bad">Enter a number</span>'; return; }
+  if(!/^-?[0-9]+(\.[0-9]+)?$/.test(raw)){ out.innerHTML='<span class="bad">Enter digits only — no letters or symbols</span>'; return; }
   const abs=Math.abs(v);
   if(abs>999999999.99){ out.innerHTML='<span class="bad">Maximum is 999,999,999 — enter a smaller number</span>'; return; }
   let whole=Math.floor(abs), frac=Math.floor((abs-whole)*100+1e-9);
