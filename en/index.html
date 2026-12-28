@@ -3193,12 +3193,26 @@ function colorShades(){
   const r=parseInt(hex.slice(1,3),16), g=parseInt(hex.slice(3,5),16), b=parseInt(hex.slice(5,7),16);
   function mix(c,p){ return Math.max(0, Math.min(255, Math.round(p>=0 ? c+(255-c)*p : c*(1+p)))); }
   const steps=[-0.6,-0.4,-0.2,0,0.2,0.4,0.6];
-  const cards=steps.map(function(p){
+  /* الأبيض لا يوجد أفتح منه والأسود لا يوجد أغمق منه: الخطوات تُنتج اللون نفسه مكرراً،
+     فتظهر "أفتح 20٪ #FFFFFF" ثلاث مرات. نخفي المكرر ونبقي الأساسي في موضعه. */
+  const all=steps.map(function(p){
     const h='#'+[mix(r,p),mix(g,p),mix(b,p)].map(function(v){ return v.toString(16).padStart(2,'0'); }).join('');
     const label=p===0? 'Primary' : (p<0? 'Darker '+arD(Math.round(-p*100))+'%' : 'Lighter '+arD(Math.round(p*100))+'%');
+    return {p:p, h:h, label:label};
+  });
+  const keep=[];
+  all.forEach(function(it){
+    let dup=-1;
+    for(let j=0;j<keep.length;j++){ if(keep[j].h===it.h){ dup=j; break; } }
+    if(dup<0){ keep.push(it); return; }
+    if(it.p===0) keep[dup]=it;
+  });
+  keep.sort(function(x,y){ return x.p-y.p; });
+  const cards=keep.map(function(it){
+    const h=it.h;
     return '<div onclick="copyColorHex(&quot;'+h+'&quot;)" title="Copy '+h+'" style="cursor:pointer;text-align:center">'+
       '<div style="height:46px;border-radius:8px;background:'+h+';border:1px solid rgba(255,255,255,.12)"></div>'+
-      '<div style="font-size:9.5px;color:#8C8A85;margin-top:3px">'+label+'</div>'+
+      '<div style="font-size:9.5px;color:#8C8A85;margin-top:3px">'+it.label+'</div>'+
       '<div style="font-size:9.5px;color:#B9B6AF;direction:ltr" dir="ltr">'+h.toUpperCase()+'</div></div>';
   }).join('');
   $('clrOut').innerHTML='<div style="margin-bottom:8px"><b dir="ltr">'+hex.toUpperCase()+'</b> <span class="hint" dir="ltr">· rgb('+r+','+g+','+b+')</span></div>'+
@@ -3268,22 +3282,45 @@ function mtCount(){
   if(tc){ tc.innerHTML='<span class="'+(t>60?'bad':'ok')+'">'+arD(t)+'</span> / 60'; }
   if(dc){ dc.innerHTML='<span class="'+(d>160?'bad':'ok')+'">'+arD(d)+'</span> / 160'; }
 }
+function mtUrlNorm(v){
+  var u=String(v==null?'':v).trim();
+  var low=u.toLowerCase();
+  /* "example.com" رابط صالح للزائر لكنه ليس رابطاً مطلقاً: canonical وog:url يحتاجان https:// */
+  if(u && low.indexOf('http://')!==0 && low.indexOf('https://')!==0){
+    while(u.charAt(0)==='/'){ u=u.slice(1); }
+    u='https://'+u;
+  }
+  return u;
+}
+function mtUrlOk(u){
+  if(!u) return true;
+  var rest=u.indexOf('://')>=0 ? u.split('://')[1] : u;
+  var host=rest.split('/')[0].split('?')[0].split('#')[0].split(':')[0];
+  if(host.indexOf('.')<0) return false;
+  for(var i=0;i<host.length;i++){
+    var c=host.charCodeAt(i);
+    var ok=(c>=48&&c<=57)||(c>=65&&c<=90)||(c>=97&&c<=122)||c===46||c===45;
+    if(!ok) return false;
+  }
+  return true;
+}
 function makeMeta(){
-  const t=mtClean($('mtT').value), d=mtClean($('mtD').value), u=$('mtU').value.trim();
+  const t=mtClean($('mtT').value), d=mtClean($('mtD').value);
+  const u=mtUrlNorm($('mtU').value), uOk=mtUrlOk(u);
   const lines=$('mtD').value.indexOf(String.fromCharCode(10))>=0;
   const out=$('mtOut'), warn=$('mtWarn');
   if(!t){ out.textContent=''; warn.innerHTML='<span class="bad">Enter the page title first</span>'; return; }
   const esc=function(s){ return s.split('&').join('&amp;').split('"').join('&quot;').split('<').join('&lt;').split('>').join('&gt;'); };
   const tags=[
     '<title>'+esc(t)+'</title>',
-    '<meta name="description" content="'+esc(d)+'">',
-    '<link rel="canonical" href="'+esc(u)+'">',
-    '<meta property="og:type" content="website">',
-    '<meta property="og:title" content="'+esc(t)+'">',
-    '<meta property="og:description" content="'+esc(d)+'">',
-    '<meta property="og:url" content="https://tools.abdullah-aladi.workers.dev/en">',
-    '<meta name="twitter:card" content="summary_large_image">'
+    '<meta name="description" content="'+esc(d)+'">'
   ];
+  if(u && uOk) tags.push('<link rel="canonical" href="'+esc(u)+'">');
+  tags.push('<meta property="og:type" content="website">');
+  tags.push('<meta property="og:title" content="'+esc(t)+'">');
+  tags.push('<meta property="og:description" content="'+esc(d)+'">');
+  if(u && uOk) tags.push('<meta property="og:url" content="https://tools.abdullah-aladi.workers.dev/en">');
+  tags.push('<meta name="twitter:card" content="summary_large_image">');
   out.textContent=tags.join(String.fromCharCode(10));
   const msgs=[];
   if(t.length>60) msgs.push('Title '+arD(t.length)+' characters — Google cuts off after 60');
@@ -3292,6 +3329,7 @@ function makeMeta(){
   if(d.length>160) msgs.push('Description '+arD(d.length)+' characters — fewer than 160 is best');
   if(d.length && d.length<50) msgs.push('Description is short — add detail that attracts clicks');
   if(!u) msgs.push('Add the page URL so canonical and og:url tags work');
+  else if(!uOk) msgs.push('Invalid link — use a link like https://example.com');
   warn.innerHTML = msgs.length
     ? '<span class="bad">Notes: '+msgs.join(' · ')+'</span>'
     : '<span class="ok">✓ Length matches Google guidance and all tags are complete</span>';
