@@ -2459,7 +2459,7 @@ async function resizeImg(){
     c.getContext('2d').drawImage(img,0,0,w,h);
     c.toBlob(b=>{
       const url=URL.createObjectURL(b);
-      out.innerHTML='الأصلي: '+arD(img.naturalWidth)+'×'+arD(img.naturalHeight)+' · الجديد: <b>'+arD(w)+'×'+arD(h)+'</b> · '+arD(Math.round(b.size/1024))+' كيلوبايت<br>'+
+      out.innerHTML='الأصلي: '+arD(img.naturalWidth)+'×'+arD(img.naturalHeight)+' · الجديد: <b>'+arD(w)+'×'+arD(h)+'</b> · '+(b.size<1024?arD(b.size)+' بايت':arD((b.size/1024).toFixed(1).replace('.0',''))+' كيلوبايت')+'<br>'+
         '<a class="btn ghost" download="resized.png" href="'+url+'">تحميل</a>';
     },'image/png');
   }catch(e){ out.innerHTML='<span class="bad">'+e+'</span>'; }
@@ -2688,8 +2688,9 @@ async function compressPdf(){
     const data=await doc.save({useObjectStreams:true});
     const url=URL.createObjectURL(new Blob([data],{type:'application/pdf'}));
     const saved=before-data.length;
-    out.innerHTML='قبل: '+arD(Math.round(before/1024))+' كيلوبايت → بعد: <b>'+arD(Math.round(data.length/1024))+' كيلوبايت</b>'+
-      (saved>0?' (وفّر '+arD(Math.round(saved/1024))+' كيلوبايت)':'')+
+    const sz=function(n){ return n<1024 ? arD(n)+' بايت' : arD((n/1024).toFixed(1).replace('.0',''))+' كيلوبايت'; };
+    out.innerHTML='قبل: '+sz(before)+' → بعد: <b>'+sz(data.length)+'</b>'+
+      (saved>0?' (وفّر '+sz(saved)+')':(saved<0?' (زاد '+sz(-saved)+')':''))+
       '<br><span class="hint">الضغط الحقيقي للصور داخل PDF يحتاج خادماً — هذه إعادة تحسين للبنية فقط.</span>'+
       '<br><a class="btn ghost" download="compressed.pdf" href="'+url+'">تحميل</a>';
   }catch(e){ out.innerHTML='<span class="bad">'+(e.message||e)+'</span>'; }
@@ -5202,6 +5203,6 @@ window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); _
     <a href="/en" hreflang="en">English</a>
   </div>
   <div class="sh-copy"><span class="sh-name">عبدالله آل عادي</span><span class="sh-mark">©</span><span class="sh-year" dir="ltr">2027</span></div>
-  <div class="sh-ver">آخر تحديث: ٢٠٢٦/١٢/٢٧</div>
+  <div class="sh-ver">آخر تحديث: ٢٠٢٦/١٢/٢٨</div>
 </footer>
 </body></html>

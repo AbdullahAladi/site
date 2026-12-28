@@ -2460,7 +2460,7 @@ async function resizeImg(){
     c.getContext('2d').drawImage(img,0,0,w,h);
     c.toBlob(b=>{
       const url=URL.createObjectURL(b);
-      out.innerHTML='Original: '+arD(img.naturalWidth)+'×'+arD(img.naturalHeight)+' · new: <b>'+arD(w)+'×'+arD(h)+'</b> · '+arD(Math.round(b.size/1024))+' KB<br>'+
+      out.innerHTML='Original: '+arD(img.naturalWidth)+'×'+arD(img.naturalHeight)+' · new: <b>'+arD(w)+'×'+arD(h)+'</b> · '+(b.size<1024?arD(b.size)+' bytes':arD((b.size/1024).toFixed(1).replace('.0',''))+' KB')+'<br>'+
         '<a class="btn ghost" download="resized.png" href="'+url+'">Download</a>';
     },'image/png');
   }catch(e){ out.innerHTML='<span class="bad">'+e+'</span>'; }
@@ -2535,7 +2535,7 @@ async function textOnImage(){
     ctx.fillText(txt, c.width/2, y);
     c.toBlob(function(b){
       const url=URL.createObjectURL(b);
-      out.innerHTML='Text: '+txt.slice(0,40)+'» · Final font size: <b>'+arD(Math.round(size))+' px</b>'+
+      out.innerHTML='Text: '+txt.slice(0,40)+'" · Final font size: <b>'+arD(Math.round(size))+' px</b>'+
         '<br><img src="'+url+'" style="max-width:100%;border-radius:8px;margin-top:8px">'+
         '<a class="btn ghost" download="text-image.png" href="'+url+'">Download</a>';
     },'image/png');
@@ -2666,7 +2666,7 @@ async function mergePdfs(){
     for(const f of files){
       let src;
       try{ src=await PDFDocument.load(await f.arrayBuffer()); }
-      catch(err){ throw 'Could not read «'+(f.name||'File')+' — make sure it is a valid PDF and not password protected'; }
+      catch(err){ throw 'Could not read "'+(f.name||'File')+' — make sure it is a valid PDF and not password protected'; }
       const pages=await merged.copyPages(src, src.getPageIndices());
       pages.forEach(p=>merged.addPage(p));
     }
@@ -2689,8 +2689,9 @@ async function compressPdf(){
     const data=await doc.save({useObjectStreams:true});
     const url=URL.createObjectURL(new Blob([data],{type:'application/pdf'}));
     const saved=before-data.length;
-    out.innerHTML='Before: '+arD(Math.round(before/1024))+' KB → after: <b>'+arD(Math.round(data.length/1024))+' KB</b>'+
-      (saved>0?' (save '+arD(Math.round(saved/1024))+' KB)':'')+
+    const sz=function(n){ return n<1024 ? arD(n)+' bytes' : arD((n/1024).toFixed(1).replace('.0',''))+' KB'; };
+    out.innerHTML='Before: '+sz(before)+' → new: <b>'+sz(data.length)+'</b>'+
+      (saved>0?' (save '+sz(saved)+')':(saved<0?' (grew by '+sz(-saved)+')':''))+
       '<br><span class="hint">Real image compression inside a PDF needs a server — this only re-optimizes the structure.</span>'+
       '<br><a class="btn ghost" download="compressed.pdf" href="'+url+'">Download</a>';
   }catch(e){ out.innerHTML='<span class="bad">'+(e.message||e)+'</span>'; }
@@ -3638,9 +3639,9 @@ function gsAdd(){
   const x=$('gsTerm').value.trim(), d=$('gsDef').value.trim();
   if(!x){ gsMsg('Enter the term first',1); return; }
   const a=gsGet();
-  if(a.some(function(t){ return t.x===x; })){ gsMsg('«'+x+' already exists',1); return; }
+  if(a.some(function(t){ return t.x===x; })){ gsMsg('"'+x+' already exists',1); return; }
   a.unshift({x:x, d:d});
-  gsSave(a); $('gsTerm').value=''; $('gsDef').value=''; gsRender(); gsMsg('✓ Added «'+x+'»',0);
+  gsSave(a); $('gsTerm').value=''; $('gsDef').value=''; gsRender(); gsMsg('✓ Added "'+x+'"',0);
 }
 function gsMsg(t,bad){
   let e=document.getElementById('gsNote');
@@ -3799,7 +3800,7 @@ function vbAdd(){
   const w=$('vbW').value.trim(), m=$('vbM').value.trim();
   if(!w||!m){ vbMsg(!w?'Enter the word first':'Write the meaning first'); return; }
   const a=getVB();
-  if(a.some(function(x){ return String(x.w).toLowerCase()===w.toLowerCase(); })){ vbMsg('«'+w+'» already exists'); return; }
+  if(a.some(function(x){ return String(x.w).toLowerCase()===w.toLowerCase(); })){ vbMsg('"'+w+'" already exists'); return; }
   a.push({w:w,m:m}); localStorage.setItem('tools_vb',JSON.stringify(a));
   $('vbW').value=''; $('vbM').value=''; renderVB();
 }
@@ -5197,6 +5198,27 @@ window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); _
     <a href="/en" hreflang="en">English</a>
   </div>
   <div class="sh-copy"><span class="sh-name">Abdullah Al Adi</span><span class="sh-mark">©</span><span class="sh-year" dir="ltr">2027</span></div>
-  <div class="sh-ver">Last updated: 2026/12/27</div>
+  <div class="sh-ver">Last updated: 2026/12/28</div>
 </footer>
+<script>
+(function(){
+  var P={pages:'page',files:'file',days:'day',items:'item',minutes:'minute',seconds:'second',
+         hours:'hour',months:'month',years:'year',characters:'character',words:'word',entries:'entry',
+         results:'result',votes:'vote',times:'time',subjects:'subject',questions:'question',lines:'line',
+         steps:'step',points:'point',cups:'cup',hours:'hour',weeks:'week'};
+  function fixNode(t){
+    if(!t.nodeValue) return;
+    var s=t.nodeValue.replace(/\b1 ([a-z]+)\b/g,function(m,w){ return P[w]?('1 '+P[w]):m; });
+    if(s!==t.nodeValue) t.nodeValue=s;
+  }
+  function walk(root){
+    if(!root) return;
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false), n;
+    while((n=w.nextNode())) fixNode(n);
+  }
+  new MutationObserver(function(ms){
+    ms.forEach(function(m){ m.addedNodes.forEach(function(nd){ if(nd.nodeType===1) walk(nd); }); });
+  }).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 </body></html>
