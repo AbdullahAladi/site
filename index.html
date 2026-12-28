@@ -1063,7 +1063,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="tryex" type="button">↺ جرّب مثال</button>
   <label>JSON (مصفوفة)</label><textarea id="jcIn" placeholder='[{"a":1,"b":2}]' dir="ltr"></textarea>
   <button class="btn" onclick="jsonToCsv()">حوّل إلى CSV</button>
-  <div class="out" id="jcOut" dir="ltr"></div>
+  <div class="out" id="jcOut" dir="ltr" style="white-space:pre-wrap"></div>
 </section>
 <section class="tool" data-k="encode" data-i="48" data-t="ترميز النص وفك ترميزه URL وBase64 — رسائل واضحة عند النص غير الصالح." style="position:relative">
   <div class="favbar"><button class="fav" data-k="encode" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="encode" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="encode" aria-label="نسخ رابط الإعدادات" title="رابط النتيجة: ينسخ مدخلاتك كاملة لتجربة الغير"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
@@ -2882,7 +2882,7 @@ function fuelCalc(){
   if(!d||!c){ out.innerHTML='<span class="bad">أدخل المسافة والاستهلاك</span>'; return; }
   if(d<0||c<0||p<0){ out.innerHTML='<span class="bad">لا تُدخل قيماً سالبة</span>'; return; }
   const liters=d*c/100;
-  out.innerHTML='الوقود: <b>'+fmtN(liters)+'</b> لتر<br>'+(p? 'التكلفة: <b>'+fmtN(liters*p)+'</b> ر.س':'');
+  out.innerHTML='الوقود: <b>'+fmtN(liters)+'</b> لتر<br>'+(p? 'التكلفة: <b>'+fmtN(liters*p)+'</b> ر.س':'<span class="hint">أدخل سعر اللتر لتظهر التكلفة</span>');
 }
 
 function calories(){
