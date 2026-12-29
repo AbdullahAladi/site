@@ -5826,6 +5826,8 @@ async function pyrPdf(){
     const card=b.closest('.tool'); if(!card) return;
     fillExample(card);
     const key=card.dataset.k;
+    const PSEL={units:[['#unT','lb']]};
+    (PSEL[key]||[]).forEach(function(pr){ var el=card.querySelector(pr[0]); if(el) el.value=pr[1]; });
     if(DXE[key]){
       const rows=card.querySelectorAll('.row3');
       DXE[key].forEach(function(v,i){
