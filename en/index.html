@@ -4526,7 +4526,7 @@ function eanCheck(s){
 }
 function eanGo(){
   const out=document.getElementById('eanOut');
-  let s=(document.getElementById('eanIn').value||'').replace(/\D/g,'');
+  let s=String(document.getElementById('eanIn').value||'').replace(/[0-9]/g,function(c){return String('0123456789'.indexOf(c));}).replace(/\D/g,'');
   if(s.length===13&&+s[12]===eanCheck(s.slice(0,12))) s=s.slice(0,12);
   if(s.length!==12){ out.innerHTML='<span class="bad">Enter exactly 12 digits</span>'; return; }
   const chk=eanCheck(s); const full=s+chk;
@@ -5672,11 +5672,49 @@ async function pyrPdf(){
   window.__loadAllFavs=loadAll;
   window.__loadAllShares=loadAllShares;
   /* جرّب مثال */
-  const TRY_SKIP=['short','check','pagespeed','spf','dns','currency','prayer','ipinfo','typosquat','w2pdf','p2docx','imgmeta'];
+  const TRY_SKIP=['short','check','pagespeed','spf','dns','currency','prayer','ipinfo','typosquat','w2pdf','p2docx','imgmeta','tasks','shopping','reminders','wheel','poll'];
   const todayISO=function(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+  /* أمثلة دقيقة لأدوات لا تصلح لها القواعد العامة (نص JSON، قوائم، حقول خاصة) */
+  const EX={
+    json:[['#jsIn','{"name":"Alex","age":30,"city":"الرياض","tags":["أ","ب"]}']],
+    jsoncsv:[['#jcIn','[{"name":"Alex","age":30},{"name":"سارة","age":27}]']],
+    tasks:[['#tkNew','مراجعة تصميم الصفحة الرئيسية']],
+    shopping:[['#shItem','حليب'],['#shPrice','10']],
+    wheel:[['#whIn','بيت'+String.fromCharCode(10)+'سيارة'+String.fromCharCode(10)+'سفر']],
+    reminders:[['#rmName','يوم الاختبار']],
+    numwords:[['#nwIn','12345']],
+    poll:[['#plIn','الخيار الأول'+String.fromCharCode(10)+'الخيار الثاني']],
+    quran:[['#qnIn','رحمة']],
+    foodcmp:[['#fcA','3017620422003'],['#fcB','8076809513753']],
+    ean:[['#eanIn','628123456789']],
+    save:[['#savP','10000'],['#savM','1000'],['#savR','5'],['#savY','10'],['#savGoal','100000']],
+    zatcaqr:[['#zqName','Sample Trading Est.'],['#zqVat','311111111111113'],['#zqTotal','1150'],['#zqTax','150']],
+    kwhbill:[['#kwUse','6500']],
+    ccmin:[['#ccBal','12000'],['#ccFixed','800']],
+    receipt:[['#rcOrg','Sample Trading Est.'],['#rcFrom','Alex العلي'],['#rcAmount','1500'],['#rcFor','دفعة مقدمة']],
+    payslip:[['#pyrOrg','Sample Trading Est.']],
+    paint:[['#ptL','4'],['#ptW','5'],['#ptH','3']],
+    textcrypt:[['#tcxText','رسالة تجريبية للتشفير'],['#tcxPass','Mithal-1234']],
+    favicon:[['#fvChar','A']],
+    currency:[['#cuA','1000'],['#cuF','USD'],['#cuT','SAR']],
+    typosquat:[['#tsDomain','example.com']],
+    zatca:[],imgmeta:[],w2pdf:[],p2docx:[]
+  };
+  /* أدوات تعتمد على ملف — لا معنى لزر "جرّب مثال" فيها */
+  const FILE_ONLY=['imgcompress','imgconvert','imgcrop','img2pdf','pdfmerge','pdfcompress','pdf2img','pdfpages','pdfwm','batchimg','filecrypt','w2pdf','p2docx','imgmeta','imginfo'];
+  [...document.querySelectorAll('.tool')].forEach(function(c){
+    if(FILE_ONLY.indexOf(c.dataset.k)<0) return;
+    const b=c.querySelector('.tryex'); if(!b) return;
+    const s=document.createElement('span'); s.className='hint'; s.textContent='File tool — choose your file above';
+    b.replaceWith(s);
+  });
   function fillExample(card){
     const lbl=function(el){ return ((el.previousElementSibling && el.previousElementSibling.innerText)||'').trim(); };
     let dateSeen=0;
+    (EX[card.dataset.k]||[]).forEach(function(pair){
+      const el=card.querySelector(pair[0]);
+      if(el){ el.value=pair[1]; el.dispatchEvent(new Event('input',{bubbles:true})); el.dispatchEvent(new Event('change',{bubbles:true})); }
+    });
     [...card.querySelectorAll('input')].forEach(function(inp){
       if(inp.type==='file') return;
       if(inp.type==='checkbox'||inp.type==='radio'){ if(!inp.checked) inp.checked=true; inp.dispatchEvent(new Event('change',{bubbles:true})); return; }
@@ -5690,6 +5728,7 @@ async function pyrPdf(){
       else if(inp.dataset.hijri){
         inp.value = inp.dataset.hijri==='d' ? '15' : (inp.dataset.hijri==='m' ? '6' : '1447');
       }
+      else if(inp.value && String(inp.value).trim()){ /* مثال مضبوط مسبقاً — لا تُغطّه */ }
       else {
         const t=(lbl(inp)+' '+(inp.placeholder||''));
         const ph=(inp.placeholder||'');
@@ -5726,13 +5765,16 @@ async function pyrPdf(){
       inp.dispatchEvent(new Event('change',{bubbles:true}));
     });
     [...card.querySelectorAll('textarea')].forEach(function(ta){
+      if(ta.value && ta.value.trim()) return;
       const t=(lbl(ta)+' '+(ta.placeholder||''));
       ta.value = /اسم|أسماء|قائمة|أعضاء|طلاب|عناصر/.test(t)
         ? ['Muhammad','Khalid','Ahmed','Sarah'].join(String.fromCharCode(10))
         : 'This is sample text for trying the tool — press the button to see the result.';
       ta.dispatchEvent(new Event('input',{bubbles:true}));
     });
+    const exSel=(EX[card.dataset.k]||[]).map(function(p){ return p[0]; });
     [...card.querySelectorAll('select')].forEach(function(sel){
+      if(exSel.indexOf('#'+sel.id)>=0) return;
       if(sel.options.length>1){ sel.selectedIndex=1; sel.dispatchEvent(new Event('change',{bubbles:true})); }
     });
     /* يُطبّع العرض (أرقام هندية · حدود الحقول) كما لو أن المستخدم خرج من الحقل */
