@@ -1328,9 +1328,10 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="btn" onclick="serviceCalc()">احسب</button>
   <div class="out" id="svOut"></div>
 </section>
-<section class="tool" data-k="prayer" data-i="69" data-t="معرفة أوقات الصلاة حسب المدينة " style="position:relative">
+<section class="tool" data-k="prayer" data-i="69" data-t="معرفة أوقات الصلاة حسب المدينة أوقات اليوم حسب تقويم أم القرى — عبر خدمة Aladhan المجانية." style="position:relative">
   <div class="favbar"><button class="fav" data-k="prayer" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="prayer" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="prayer" aria-label="نسخ رابط الإعدادات" title="رابط النتيجة: ينسخ مدخلاتك كاملة لتجربة الغير"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>٧٠ · معرفة أوقات الصلاة حسب المدينة</h3>
+  <p class="hint">أوقات اليوم حسب تقويم أم القرى — عبر خدمة Aladhan المجانية.</p>
   <button class="tryex" type="button"><span class="tx">جرّب مثال</span></button>
   <label>المدينة</label>
   <select id="prCity">
@@ -3665,14 +3666,30 @@ function serviceCalc(){
     : '<b>'+arCount(days,'يوم','يومان','أيام','يوماً')+'</b>';
 }
 
+function hd(j){
+  const d=(j&&j.data&&j.data.date)||{};
+  const h=d.hijri||{};
+  const isEn=(document.documentElement.getAttribute('lang')||'ar').toLowerCase().indexOf('en')===0;
+  if(h.day){
+    if(isEn) return h.day+' '+((h.month&&h.month.en)||'')+' '+h.year+' AH'+(h.weekday&&h.weekday.en?' · '+h.weekday.en:'');
+    return arD(h.day)+' '+((h.month&&h.month.ar)||'').replace(/[ً-ْ]/g,'')+' '+arD(h.year)+'هـ'+(h.weekday&&h.weekday.ar?' · '+h.weekday.ar:'');
+  }
+  return d.readable||'';
+}
 async function prayerTimes(){
   const out=$('prOut'); out.textContent='جارٍ الجلب…';
   try{
-    const j=await fetch('https://api.aladhan.com/v1/timingsByCity?city='+numVal('prCity')+'&country=SA&method=4').then(r=>r.json());
+    const city=encodeURIComponent(($('prCity')&&$('prCity').value)||'Riyadh');
+    const ctl=new AbortController(); const tm=setTimeout(function(){ ctl.abort(); },12000);
+    const r=await fetch('https://api.aladhan.com/v1/timingsByCity?city='+city+'&country=SA&method=4',{signal:ctl.signal,cache:'no-store'});
+    clearTimeout(tm);
+    if(!r.ok) throw new Error('http '+r.status);
+    const j=await r.json();
+    if(!j || !j.data || !j.data.timings) throw new Error('bad payload');
     const t=j.data.timings;
     const rows=[['الفجر',t.Fajr],['الشروق',t.Sunrise],['الظهر',t.Dhuhr],['العصر',t.Asr],['المغرب',t.Maghrib],['العشاء',t.Isha]];
     out.innerHTML=rows.map(r=>'<div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(201,166,107,.12);padding:3px 0"><span>'+r[0]+'</span><b dir="ltr">'+arD(r[1])+'</b></div>').join('')+
-      '<p class="hint" style="margin:6px 0 0">'+arD(j.data.date.day)+' '+j.data.date.month.ar+' '+arD(j.data.date.year)+'هـ</p>';
+      '<p class="hint" style="margin:6px 0 0">'+hd(j)+'</p>';
   }catch(e){ out.innerHTML='<span class="bad">تعذّر جلب الأوقات</span>'; }
 }
 
