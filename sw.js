@@ -2,7 +2,7 @@
    - التنقل (الصفحة وأدواتها): شبكة أولاً ثم كاش، فيعمل الموقع بلا إنترنت بعد أول زيارة.
    - الأصول الثابتة (qr.js · الأيقونات · manifest): كاش أولاً مع تحديث خلفي.
 */
-const V = "tools-pwa-v2";
+const V = "tools-pwa-v3";
 const CORE = ["/", "/qr.js", "/icon-192.png", "/icon-512.png", "/manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {
@@ -31,7 +31,7 @@ self.addEventListener("fetch", (e) => {
   // التنقل: شبكة أولاً، وكاش احتياطاً
   if (req.mode === "navigate") {
     e.respondWith(
-      fetch(req)
+      fetch(new Request(req, { cache: "no-store" }))
         .then((res) => {
           const copy = res.clone();
           caches.open(V).then((c) => c.put("/", copy)).catch(() => {});
