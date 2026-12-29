@@ -50,6 +50,7 @@ color:var(--txt);border-radius:8px;padding:9px 11px;font-family:inherit;font-siz
 .tool textarea{min-height:70px;resize:vertical}
 .tool .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .tool .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.tool .sepd{border-top:1px dashed rgba(201,166,107,.2);margin:14px 0 10px}
 .tool select{min-height:40px}
 .tool input[type=color]{height:42px;padding:3px;cursor:pointer}
 .tool input[type=checkbox]{width:auto;height:18px}
@@ -606,10 +607,10 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <button class="btn" onclick="makeQR('txtIn','txtBox','text')">Create the barcode</button>
       <div class="qr" id="txtBox"></div>
 </section>
-<section class="tool" data-k="hijri" data-i="10" data-t="11 · Convert Hijri dates to Gregorian and back Enter day, month and year — Hijri or Gregorian." style="position:relative">
+<section class="tool" data-k="hijri" data-i="10" data-t="11 · Convert Hijri dates to Gregorian and back Gregorian or Hijri — either way." style="position:relative">
   <div class="favbar"><button class="fav" data-k="hijri" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="hijri" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="hijri" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>11 · Convert Hijri dates to Gregorian and back</h3>
-  <p class="hint">Enter day, month and year — Hijri or Gregorian.</p>
+  <p class="hint">Gregorian or Hijri — either way.</p>
   <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Hijri date</label>
       <div class="row3">
@@ -620,6 +621,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <p class="hint" id="hijriMaxHint" style="margin:6px 0 0"></p>
       <button class="btn" onclick="hijriToGreg()">Convert Hijri to Gregorian</button>
       <div class="out" id="hOut"></div>
+      <div class="sepd"></div>
       <label>or the Gregorian date</label><input id="gIn" type="date">
       <button class="btn" onclick="gregToHijri()">Convert Gregorian to Hijri</button>
       <div class="out" id="gOut"></div>
@@ -655,6 +657,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <p class="hint">In days, weeks, months and years.</p>
   <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>From</label><input id="d1" type="date">
+      <div class="sepd"></div>
       <label>To</label><input id="d2" type="date">
       <button class="btn" onclick="diffDates()">Calculate difference</button>
       <div class="out" id="diffOut"></div>
@@ -664,7 +667,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <h3>14 · Add days or months to a date</h3>
   <p class="hint">Calculate a date before or after a period.</p>
   <button class="tryex" type="button"><span class="tx">Try an example</span></button>
-  <label>Date</label><input id="adBase" type="date">
+  <label>Date</label><input id="adBase" type="date" data-future="1">
       <div class="row2">
         <div><label>Amount</label><input id="adNum" type="number" value="30"></div>
         <div><label>Unit</label>
@@ -679,7 +682,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <h3>15 · Countdown to a user-set date</h3>
   <p class="hint">Updates itself every second.</p>
   <button class="tryex" type="button"><span class="tx">Try an example</span></button>
-  <label>Appointment</label><input id="cdDate" type="datetime-local">
+  <label>Appointment</label><input id="cdDate" type="datetime-local" data-future="1">
       <button class="btn" onclick="startCountdown()">Start the countdown</button>
       <div class="out" id="cdOut"></div>
 </section>
@@ -705,7 +708,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <h3>18 · Time zone converter</h3>
   <p class="hint">Enter a time in one city and see the matching time in another.</p>
   <button class="tryex" type="button"><span class="tx">Try an example</span></button>
-  <label>Date and time</label><input id="tzWhen" type="datetime-local">
+  <label>Date and time</label><input id="tzWhen" type="datetime-local" data-future="1">
       <div class="row2">
         <div><label>From zone</label><select id="tzFrom"></select></div>
         <div><label>To zone</label><select id="tzTo"></select></div>
@@ -1350,13 +1353,16 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
     <option value="umalqura">Umm al-Qura (Saudi Arabia)</option>
     <option value="civil">Islamic civil (estimated)</option>
   </select>
-  <label>Gregorian ← Hijri date</label><input id="hmG" type="date">
+  <label>Gregorian → Hijri</label><input id="hmG" type="date">
   <button class="btn" onclick="hmG2H()">Convert to Hijri</button>
-  <div class="row2" style="margin-top:10px">
-    <div><label>Hijri year</label><input id="hmY" type="text" inputmode="numeric" placeholder="1447"></div>
-    <div><label>Month</label><input id="hmM" type="text" inputmode="numeric" placeholder="6"></div>
+  <div class="sepd"></div>
+  <label>Hijri → Gregorian</label>
+  <div class="row3">
+    <div><label>Day</label><input id="hmD" type="text" inputmode="numeric" maxlength="2" placeholder="15"></div>
+    <div><label>Month</label><input id="hmM" type="text" inputmode="numeric" maxlength="2" placeholder="6"></div>
+    <div><label>Year</label><input id="hmY" type="text" inputmode="numeric" maxlength="4" placeholder="1447"></div>
   </div>
-  <label>Day</label><input id="hmD" type="text" inputmode="numeric" placeholder="15">
+  <p class="hint" id="hijriMaxHint2" style="margin:6px 0 0"></p>
   <button class="btn ghost" onclick="h2g()">Convert to Gregorian</button>
   <div class="out" id="hmOut"></div>
 </section>
@@ -1400,7 +1406,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <div class="row2">
     <div><label>Occasion</label><input id="rmName" placeholder="Example: Eid al-Fitr"></div>
-    <div><label>Date</label><input id="rmDate" type="date"></div>
+    <div><label>Date</label><input id="rmDate" type="date" data-future="1"></div>
   </div>
   <button class="btn" onclick="addReminder()">Add</button>
   <div class="out" id="rmListOut"></div>
@@ -3664,7 +3670,7 @@ function h2g(){
   const hy=parseInt(toLatinDigits($('hmY').value),10),
         hm=parseInt(toLatinDigits($('hmM').value),10),
         hd=parseInt(toLatinDigits($('hmD').value),10);
-  if(!(hy>1300&&hy<1600)||!(hm>=1&&hm<=12)||!(hd>=1&&hd<=30)){
+  if(!(hy>=1300&&hy<=(window.HIJRI_MAX||1500))||!(hm>=1&&hm<=12)||!(hd>=1&&hd<=30)){
     out.innerHTML='<span class="bad">Enter a valid Hijri date (year 1300–1600 · month 1–12 · day 1–30)</span>'; return;
   }
   const cal=hmCal();
@@ -5989,6 +5995,7 @@ function savCalc(){
     if(!inp || inp.dataset.ymd==='1' || (inp.type!=='date' && inp.type!=='datetime-local')) return;
     inp.dataset.ymd='1';
     const isDT = inp.type==='datetime-local';
+    const YMAX = inp.dataset.future==='1' ? (GY+10) : GY;
     const toAr=function(x){ return String(x).replace(/[0-9]/g,function(c){return E[+c];}); };
     const d=fld(L.d,L.pd,2), m=fld(L.m,L.pm,2), y=fld(L.y, EN?String(GY):toAr(GY), 4);
     const box=document.createElement('div'); box.className='row3';
@@ -6015,7 +6022,7 @@ function savCalc(){
       const dd=enD(d.i.value), mm=enD(m.i.value), yy=enD(y.i.value);
       if(!dd||!mm||!yy){ st.v=''; return; }
       let day=+dd, mon=+mm, yr=+yy;
-      if(yr>GY) yr=GY;
+      if(yr>YMAX) yr=YMAX;
       if(yr<1900){ st.v=''; return; }
       if(mon>12) mon=12; if(mon<1) mon=1;
       const mx=dim(yr,mon); if(day>mx) day=mx; if(day<1) day=1;
@@ -6037,7 +6044,7 @@ function savCalc(){
       f.i.addEventListener('input',function(){
         const v=enD(f.i.value); if(v!==f.i.value) f.i.value=v;
         if(f===m && f.i.value.length===2 && +f.i.value>12) f.i.value='12';
-        if(f===y && f.i.value.length===4 && +f.i.value>GY) f.i.value=String(GY);
+        if(f===y && f.i.value.length===4 && +f.i.value>YMAX) f.i.value=String(YMAX);
         sync();
       });
       f.i.addEventListener('blur',function(){ sync(true); });
@@ -6075,6 +6082,9 @@ function savCalc(){
       });
     });
     // تلميح الحد الأقصى للسنة الهجرية
+    const txt = EN ? ('Hijri year up to '+String(HY)+' AH — day 1 to 30')
+                   : ('السنة الهجرية حتى '+String(HY).replace(/[0-9]/g,function(c){return E[+c];})+'هـ — اليوم من 1 إلى 30');
+    ['hijriMaxHint','hijriMaxHint2'].forEach(function(id){ const el=document.getElementById(id); if(el) el.textContent=txt; });
     const hh=document.getElementById('hijriMaxHint');
     if(hh){ hh.textContent = EN ? ('Hijri year up to '+String(HY)+' AH — day 1 to 30')
                                : ('السنة الهجرية حتى '+String(HY).replace(/[0-9]/g,function(c){return E[+c];})+'هـ — اليوم من 1 إلى 30'); }

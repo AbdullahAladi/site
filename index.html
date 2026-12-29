@@ -48,6 +48,7 @@ color:var(--txt);border-radius:8px;padding:9px 11px;font-family:inherit;font-siz
 .tool textarea{min-height:70px;resize:vertical}
 .tool .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .tool .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.tool .sepd{border-top:1px dashed rgba(201,166,107,.2);margin:14px 0 10px}
 .tool select{min-height:40px}
 .tool input[type=color]{height:42px;padding:3px;cursor:pointer}
 .tool input[type=checkbox]{width:auto;height:18px}
@@ -604,10 +605,10 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <button class="btn" onclick="makeQR('txtIn','txtBox','text')">أنشئ الباركود</button>
       <div class="qr" id="txtBox"></div>
 </section>
-<section class="tool" data-k="hijri" data-i="10" data-t="تحويل التاريخ الهجري إلى ميلادي والعكس أدخل اليوم والشهر والسنة — هجرياً أو ميلادياً." style="position:relative">
+<section class="tool" data-k="hijri" data-i="10" data-t="تحويل التاريخ الهجري إلى ميلادي والعكس ميلادي أو هجري — بأي اتجاه." style="position:relative">
   <div class="favbar"><button class="fav" data-k="hijri" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="hijri" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="hijri" aria-label="نسخ رابط الإعدادات" title="رابط النتيجة: ينسخ مدخلاتك كاملة لتجربة الغير"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>١١ · تحويل التاريخ الهجري إلى ميلادي والعكس</h3>
-  <p class="hint">أدخل اليوم والشهر والسنة — هجرياً أو ميلادياً.</p>
+  <p class="hint">ميلادي أو هجري — بأي اتجاه.</p>
   <button class="tryex" type="button"><span class="tx">جرّب مثال</span></button>
   <label>التاريخ الهجري</label>
       <div class="row3">
@@ -618,6 +619,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <p class="hint" id="hijriMaxHint" style="margin:6px 0 0"></p>
       <button class="btn" onclick="hijriToGreg()">حوّل الهجري إلى ميلادي</button>
       <div class="out" id="hOut"></div>
+      <div class="sepd"></div>
       <label>أو التاريخ الميلادي</label><input id="gIn" type="date">
       <button class="btn" onclick="gregToHijri()">حوّل الميلادي إلى هجري</button>
       <div class="out" id="gOut"></div>
@@ -653,6 +655,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <p class="hint">بالأيام والأسابيع والأشهر والسنوات.</p>
   <button class="tryex" type="button"><span class="tx">جرّب مثال</span></button>
   <label>من</label><input id="d1" type="date">
+      <div class="sepd"></div>
       <label>إلى</label><input id="d2" type="date">
       <button class="btn" onclick="diffDates()">احسب الفرق</button>
       <div class="out" id="diffOut"></div>
@@ -662,7 +665,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <h3>١٤ · إضافة أيام أو أشهر إلى تاريخ</h3>
   <p class="hint">احسب تاريخاً بعد مدة أو قبلها.</p>
   <button class="tryex" type="button"><span class="tx">جرّب مثال</span></button>
-  <label>التاريخ</label><input id="adBase" type="date">
+  <label>التاريخ</label><input id="adBase" type="date" data-future="1">
       <div class="row2">
         <div><label>المقدار</label><input id="adNum" type="number" value="30"></div>
         <div><label>الوحدة</label>
@@ -677,7 +680,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <h3>١٥ · عدّ تنازلي لموعد يحدده المستخدم</h3>
   <p class="hint">يحدّث نفسه كل ثانية.</p>
   <button class="tryex" type="button"><span class="tx">جرّب مثال</span></button>
-  <label>الموعد</label><input id="cdDate" type="datetime-local">
+  <label>الموعد</label><input id="cdDate" type="datetime-local" data-future="1">
       <button class="btn" onclick="startCountdown()">ابدأ العد التنازلي</button>
       <div class="out" id="cdOut"></div>
 </section>
@@ -703,7 +706,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <h3>١٨ · تحويل الوقت بين المناطق الزمنية</h3>
   <p class="hint">أدخل وقتاً في مدينة واعرف مقابله في أخرى.</p>
   <button class="tryex" type="button"><span class="tx">جرّب مثال</span></button>
-  <label>التاريخ والوقت</label><input id="tzWhen" type="datetime-local">
+  <label>التاريخ والوقت</label><input id="tzWhen" type="datetime-local" data-future="1">
       <div class="row2">
         <div><label>من منطقة</label><select id="tzFrom"></select></div>
         <div><label>إلى منطقة</label><select id="tzTo"></select></div>
@@ -1348,13 +1351,16 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
     <option value="umalqura">أم القرى (السعودية)</option>
     <option value="civil">إسلامي مدني (تقديري)</option>
   </select>
-  <label>تاريخ ميلادي ← هجري</label><input id="hmG" type="date">
+  <label>ميلادي ← هجري</label><input id="hmG" type="date">
   <button class="btn" onclick="hmG2H()">حوّل إلى هجري</button>
-  <div class="row2" style="margin-top:10px">
-    <div><label>سنة هجرية</label><input id="hmY" type="text" inputmode="numeric" placeholder="١٤٤٧"></div>
-    <div><label>شهر</label><input id="hmM" type="text" inputmode="numeric" placeholder="٦"></div>
+  <div class="sepd"></div>
+  <label>هجري ← ميلادي</label>
+  <div class="row3">
+    <div><label>يوم</label><input id="hmD" type="text" inputmode="numeric" maxlength="2" placeholder="١٥"></div>
+    <div><label>شهر</label><input id="hmM" type="text" inputmode="numeric" maxlength="2" placeholder="٦"></div>
+    <div><label>سنة</label><input id="hmY" type="text" inputmode="numeric" maxlength="4" placeholder="١٤٤٧"></div>
   </div>
-  <label>يوم</label><input id="hmD" type="text" inputmode="numeric" placeholder="١٥">
+  <p class="hint" id="hijriMaxHint2" style="margin:6px 0 0"></p>
   <button class="btn ghost" onclick="h2g()">حوّل إلى ميلادي</button>
   <div class="out" id="hmOut"></div>
 </section>
@@ -1398,7 +1404,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="tryex" type="button"><span class="tx">جرّب مثال</span></button>
   <div class="row2">
     <div><label>المناسبة</label><input id="rmName" placeholder="مثال: عيد الفطر"></div>
-    <div><label>التاريخ</label><input id="rmDate" type="date"></div>
+    <div><label>التاريخ</label><input id="rmDate" type="date" data-future="1"></div>
   </div>
   <button class="btn" onclick="addReminder()">أضف</button>
   <div class="out" id="rmListOut"></div>
@@ -3691,7 +3697,7 @@ function h2g(){
   const hy=parseInt(toLatinDigits($('hmY').value),10),
         hm=parseInt(toLatinDigits($('hmM').value),10),
         hd=parseInt(toLatinDigits($('hmD').value),10);
-  if(!(hy>1300&&hy<1600)||!(hm>=1&&hm<=12)||!(hd>=1&&hd<=30)){
+  if(!(hy>=1300&&hy<=(window.HIJRI_MAX||1500))||!(hm>=1&&hm<=12)||!(hd>=1&&hd<=30)){
     out.innerHTML='<span class="bad">أدخل تاريخاً هجرياً صحيحاً (سنة ١٣٠٠–١٦٠٠ · شهر ١–١٢ · يوم ١–٣٠)</span>'; return;
   }
   const cal=hmCal();
@@ -6005,6 +6011,7 @@ function savCalc(){
     if(!inp || inp.dataset.ymd==='1' || (inp.type!=='date' && inp.type!=='datetime-local')) return;
     inp.dataset.ymd='1';
     const isDT = inp.type==='datetime-local';
+    const YMAX = inp.dataset.future==='1' ? (GY+10) : GY;
     const toAr=function(x){ return String(x).replace(/[0-9]/g,function(c){return E[+c];}); };
     const d=fld(L.d,L.pd,2), m=fld(L.m,L.pm,2), y=fld(L.y, EN?String(GY):toAr(GY), 4);
     const box=document.createElement('div'); box.className='row3';
@@ -6031,7 +6038,7 @@ function savCalc(){
       const dd=enD(d.i.value), mm=enD(m.i.value), yy=enD(y.i.value);
       if(!dd||!mm||!yy){ st.v=''; return; }
       let day=+dd, mon=+mm, yr=+yy;
-      if(yr>GY) yr=GY;
+      if(yr>YMAX) yr=YMAX;
       if(yr<1900){ st.v=''; return; }
       if(mon>12) mon=12; if(mon<1) mon=1;
       const mx=dim(yr,mon); if(day>mx) day=mx; if(day<1) day=1;
@@ -6053,7 +6060,7 @@ function savCalc(){
       f.i.addEventListener('input',function(){
         const v=enD(f.i.value); if(v!==f.i.value) f.i.value=v;
         if(f===m && f.i.value.length===2 && +f.i.value>12) f.i.value='12';
-        if(f===y && f.i.value.length===4 && +f.i.value>GY) f.i.value=String(GY);
+        if(f===y && f.i.value.length===4 && +f.i.value>YMAX) f.i.value=String(YMAX);
         sync();
       });
       f.i.addEventListener('blur',function(){ sync(true); });
@@ -6091,6 +6098,9 @@ function savCalc(){
       });
     });
     // تلميح الحد الأقصى للسنة الهجرية
+    const txt = EN ? ('Hijri year up to '+String(HY)+' AH — day 1 to 30')
+                   : ('السنة الهجرية حتى '+String(HY).replace(/[0-9]/g,function(c){return E[+c];})+'هـ — اليوم من ١ إلى ٣٠');
+    ['hijriMaxHint','hijriMaxHint2'].forEach(function(id){ const el=document.getElementById(id); if(el) el.textContent=txt; });
     const hh=document.getElementById('hijriMaxHint');
     if(hh){ hh.textContent = EN ? ('Hijri year up to '+String(HY)+' AH — day 1 to 30')
                                : ('السنة الهجرية حتى '+String(HY).replace(/[0-9]/g,function(c){return E[+c];})+'هـ — اليوم من ١ إلى ٣٠'); }
