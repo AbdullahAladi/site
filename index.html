@@ -604,26 +604,21 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       <button class="btn" onclick="makeQR('txtIn','txtBox','text')">أنشئ الباركود</button>
       <div class="qr" id="txtBox"></div>
 </section>
-<section class="tool" data-k="hijri" data-i="10" data-t="تحويل التاريخ الهجري إلى ميلادي والعكس تقويم أم القرى — اختر هجرياً أو ميلادياً." style="position:relative">
+<section class="tool" data-k="hijri" data-i="10" data-t="تحويل التاريخ الهجري إلى ميلادي والعكس أدخل اليوم والشهر والسنة — هجرياً أو ميلادياً." style="position:relative">
   <div class="favbar"><button class="fav" data-k="hijri" aria-pressed="false" aria-label="أضف إلى المفضلة" title="أضف إلى المفضلة"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="hijri" aria-label="شارك الأداة" title="شارك الأداة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="hijri" aria-label="نسخ رابط الإعدادات" title="رابط النتيجة: ينسخ مدخلاتك كاملة لتجربة الغير"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>١١ · تحويل التاريخ الهجري إلى ميلادي والعكس</h3>
-  <p class="hint">تقويم أم القرى — اختر هجرياً أو ميلادياً.</p>
+  <p class="hint">أدخل اليوم والشهر والسنة — هجرياً أو ميلادياً.</p>
   <button class="tryex" type="button">↺ جرّب مثال</button>
-  <label>التاريخ الهجري (اضغط للاختيار)</label>
-      <div class="hp-wrap">
-        <input id="hIn" readonly placeholder="اضغط لاختيار التاريخ" style="cursor:pointer">
-        <div class="hp" id="hp" hidden>
-          <div class="hp-head">
-            <button type="button" onclick="hpMove(-1)">›</button>
-            <span id="hpLabel"></span>
-            <button type="button" onclick="hpMove(1)">‹</button>
-          </div>
-          <div class="hp-grid" id="hpGrid"></div>
-        </div>
+  <label>التاريخ الهجري</label>
+      <div class="row3">
+        <div><label>يوم</label><input id="hdD" type="text" inputmode="numeric" maxlength="2" placeholder="١٥"></div>
+        <div><label>شهر</label><input id="hdM" type="text" inputmode="numeric" maxlength="2" placeholder="٦"></div>
+        <div><label>سنة</label><input id="hdY" type="text" inputmode="numeric" maxlength="4" placeholder="١٤٤٧"></div>
       </div>
+      <button class="btn" onclick="hijriToGreg()">حوّل الهجري إلى ميلادي</button>
       <div class="out" id="hOut"></div>
       <label>أو التاريخ الميلادي</label><input id="gIn" type="date">
-      <button class="btn" onclick="g2h()">حوّل الميلادي إلى هجري</button>
+      <button class="btn" onclick="gregToHijri()">حوّل الميلادي إلى هجري</button>
       <div class="out" id="gOut"></div>
       <p class="hint" style="margin:8px 0 0">المرجع: تقويم أم القرى (السعودي الرسمي).</p>
 </section>
@@ -2294,22 +2289,20 @@ function waChat(){
   out.innerHTML='<a href="'+link+'" target="_blank" rel="noopener" dir="ltr">'+link+'</a>';
 }
 
-function hpPickDo(d){
-  hpSel={y:hpY,m:hpM,d:d};
-  $('hIn').value = String(d).padStart(2,'0')+'/'+String(hpM).padStart(2,'0')+'/'+hpY+'هـ';
-  hpClose(); hpRender();
-}
-function hpRender(){
+function hijriToGreg(){
   const out=$('hOut');
-  if(!hpSel){ out.innerHTML='<span class="bad">اختر تاريخاً من التقويم</span>'; return; }
-  const dt=h2gDate(hpSel.y,hpSel.m,hpSel.d);
-  if(!dt){ out.innerHTML='<span class="bad">تاريخ غير موجود</span>'; return; }
-  out.innerHTML='<b>'+gDay(dt)+'، '+gDate(dt)+'</b>'+
-    '<br><span class="hint">التاريخ الميلادي المقابل للهجري المختار</span>';
+  const y=+numVal('hdY'), m=+numVal('hdM'), d=+numVal('hdD');
+  if(!y||!m||!d){ out.innerHTML='<span class="bad">أدخل اليوم والشهر والسنة</span>'; return; }
+  if(m<1||m>12||d<1||d>30||y<1300||(window.HIJRI_MAX&&y>window.HIJRI_MAX)){
+    out.innerHTML='<span class="bad">تاريخ هجري غير موجود</span>'; return;
+  }
+  const dt=h2gDate(y,m,d);
+  if(!dt){ out.innerHTML='<span class="bad">تاريخ هجري غير موجود</span>'; return; }
+  out.innerHTML='<b>'+gDay(dt)+'، '+gDate(dt)+'</b><br><span class="hint">'+hDate(dt)+' — تقويم أم القرى</span>';
 }
-function g2h(){
+function gregToHijri(){
   const v=$('gIn').value, out=$('gOut');
-  if(!v){ out.innerHTML='<span class="bad">اختر التاريخ</span>'; return; }
+  if(!v){ out.innerHTML='<span class="bad">أدخل اليوم والشهر والسنة</span>'; return; }
   const d=new Date(v+'T12:00:00Z');
   out.innerHTML='<b>'+hDate(d)+'</b><br><span class="hint">'+gDay(d)+' · '+gDate(d)+'م — تقويم أم القرى</span>';
 }
@@ -2324,6 +2317,7 @@ function weekdayOf(){
   if($('wdType').value==='h'){
     const y=+numVal('wdHY'), m=+numVal('wdHM'), d=+numVal('wdHD');
     if(!y||!m||!d){ out.innerHTML='<span class="bad">أدخل اليوم والشهر والسنة</span>'; return; }
+    if(m<1||m>12||d<1||d>30||y<1300||(window.HIJRI_MAX&&y>window.HIJRI_MAX)){ out.innerHTML='<span class="bad">تاريخ هجري غير موجود</span>'; return; }
     dt=h2gDate(y,m,d);
     if(!dt){ out.innerHTML='<span class="bad">تاريخ هجري غير موجود</span>'; return; }
   }else{
@@ -5984,6 +5978,111 @@ function savCalc(){
     S('aladi_saved_v1', s+n);
   };
 })();
+/* ---------- التاريخ: ثلاثة حقول (يوم · شهر · سنة) لكل حقل تاريخ في الموقع ---------- */
+(function(){
+  const E='٠١٢٣٤٥٦٧٨٩';
+  const ar2en=function(s){ return String(s==null?'':s)
+    .replace(/[٠-٩]/g,function(c){return String(E.indexOf(c));})
+    .replace(/[۰-۹]/g,function(c){return String('۰۱۲۳۴۵۶۷۸۹'.indexOf(c));}); };
+  const enD=function(s){ return ar2en(s).replace(/[^0-9]/g,''); };
+  const enN=function(s){ return ar2en(s).replace(/[^0-9.\-]/g,''); };
+  const pad=function(n){ return String(n).length<2?('0'+n):String(n); };
+  const GY=new Date().getFullYear();
+  const HY=Math.round((GY-621.57)*33/32);
+  window.HIJRI_MAX=HY;
+  const dim=function(y,m){ return new Date(y,m,0).getDate(); };
+  const fld=function(lbl,ph,len){
+    const w=document.createElement('div'); const l=document.createElement('label'); l.textContent=lbl;
+    const i=document.createElement('input'); i.type='text'; i.inputMode='numeric'; i.maxLength=len;
+    i.placeholder=ph; i.autocomplete='off'; i.className='ymd-f';
+    w.appendChild(l); w.appendChild(i); return {w:w,i:i};
+  };
+  const EN = ((document.documentElement.getAttribute('lang')||'ar').toLowerCase().indexOf('en')===0);
+  const L = EN ? {d:'Day',m:'Month',y:'Year',h:'Hour',mi:'Minute',pd:'27',pm:'12',ph:'00'}
+               : {d:'يوم',m:'شهر',y:'سنة',h:'ساعة',mi:'دقيقة',pd:'٢٧',pm:'١٢',ph:'٠٠'};
+  function enhance(inp){
+    if(!inp || inp.dataset.ymd==='1' || (inp.type!=='date' && inp.type!=='datetime-local')) return;
+    inp.dataset.ymd='1';
+    const isDT = inp.type==='datetime-local';
+    const d=fld(L.d,L.pd,2), m=fld(L.m,L.pm,2), y=fld(L.y,String(GY),4);
+    const box=document.createElement('div'); box.className='row3';
+    box.appendChild(d.w); box.appendChild(m.w); box.appendChild(y.w);
+    inp.parentNode.insertBefore(box,inp);
+    let hh=null, mi=null;
+    if(isDT){
+      hh=fld(L.h,'12',2); mi=fld(L.mi,L.ph,2);
+      const b2=document.createElement('div'); b2.className='row2';
+      b2.appendChild(hh.w); b2.appendChild(mi.w);
+      inp.parentNode.insertBefore(b2, inp);
+    }
+    inp.style.display='none';
+    const st={v:inp.getAttribute('value')||''};
+    const _nd=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
+    const nativeSet=function(v){ try{ _nd.set.call(inp, v||''); }catch(e){} };
+    function paint(){
+      const r=/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(st.v||'');
+      if(!r) return;
+      y.i.value=String(+r[1]); m.i.value=String(+r[2]); d.i.value=String(+r[3]);
+      if(isDT && hh){ hh.i.value=String(+r[4]||0); mi.i.value=String(+r[5]||0); }
+    }
+    function sync(){
+      const dd=enD(d.i.value), mm=enD(m.i.value), yy=enD(y.i.value);
+      if(!dd||!mm||!yy){ st.v=''; return; }
+      let day=+dd, mon=+mm, yr=+yy;
+      if(yr>GY) yr=GY;
+      if(yr<1900){ st.v=''; return; }
+      if(mon>12) mon=12; if(mon<1) mon=1;
+      const mx=dim(yr,mon); if(day>mx) day=mx; if(day<1) day=1;
+      d.i.value=String(day); m.i.value=String(mon); y.i.value=String(yr);
+      st.v=yr+'-'+pad(mon)+'-'+pad(day);
+      if(isDT && hh){
+        let h=enD(hh.i.value), mn=enD(mi.i.value);
+        let hv=h===''?0:+h, mv=mn===''?0:+mn;
+        if(hv>23) hv=23; if(hv<0) hv=0; if(mv>59) mv=59; if(mv<0) mv=0;
+        hh.i.value=String(hv); mi.i.value=String(mv);
+        st.v += 'T'+pad(hv)+':'+pad(mv);
+      }
+      nativeSet(st.v);
+      try{ inp.dispatchEvent(new Event('change',{bubbles:true})); }catch(e){}
+    }
+    [d,m,y].concat(isDT?[hh,mi]:[]).forEach(function(f){
+      f.i.addEventListener('input',function(){
+        const v=enD(f.i.value); if(v!==f.i.value) f.i.value=v;
+        if(f===m && f.i.value.length===2 && +f.i.value>12) f.i.value='12';
+        if(f===y && f.i.value.length===4 && +f.i.value>GY) f.i.value=String(GY);
+        sync();
+      });
+      f.i.addEventListener('blur',sync);
+    });
+    Object.defineProperty(inp,'value',{configurable:true,
+      get:function(){ return st.v; },
+      set:function(v){ st.v=v||''; nativeSet(st.v); paint(); }});
+    paint();
+  }
+  function boot(){
+    document.querySelectorAll('.tool input[type="date"], .tool input[type="datetime-local"]').forEach(enhance);
+    document.querySelectorAll('.tool input[type="number"]').forEach(function(inp){
+      if(inp.dataset.ymd==='1') return;
+      inp.type='text'; inp.inputMode='numeric'; inp.autocomplete='off';
+    });
+    document.querySelectorAll('.tool input[inputmode="numeric"]').forEach(function(inp){
+      if(inp.dataset.numfix==='1') return;
+      inp.dataset.numfix='1';
+      inp.addEventListener('input',function(){
+        const v=enN(inp.value); if(v!==inp.value) inp.value=v;
+      });
+      inp.addEventListener('blur',function(){
+        const v=enN(inp.value); if(!v || v==='-' || v==='.'){ return; }
+        let n=+v;
+        const mn=parseFloat(inp.getAttribute('min')), mx=parseFloat(inp.getAttribute('max'));
+        if(isFinite(mx) && n>mx) n=mx;
+        if(isFinite(mn) && n<mn) n=mn;
+        inp.value=String(n);
+      });
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+})();
 /* ---------- تسجيل تطبيق الويب (PWA) + زر التثبيت ---------- */
 let __installEvt=null;
 window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); __installEvt=e; const b=document.getElementById('pwaBtn'); if(b) b.hidden=false; });
@@ -6063,6 +6162,6 @@ window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); _
     <a href="#terms">شروط الاستخدام</a>
   </div>
   <div class="sh-copy"><span class="sh-name">عبدالله آل عادي</span><span class="sh-mark">©</span><span class="sh-year" dir="ltr">2027</span></div>
-  <div class="sh-ver">آخر تحديث: ٢٠٢٦/١٢/٢٨</div>
+  <div class="sh-ver">آخر تحديث: ٢٠٢٦/١٢/٢٩</div>
 </footer>
 </body></html>
