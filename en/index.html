@@ -4347,6 +4347,13 @@ function savCalc(){
   const catOf={};
   Object.keys(CAT).forEach(function(c){ CAT[c].forEach(function(k){ catOf[k]=catOf[k]||c; }); });
   cards.forEach(function(c){ c.dataset.cat=catOf[c.dataset.k]||'other'; });
+  /* أخفِ أي تصنيف صار فارغاً بعد حذف أدوات — وإلا ضغطه المستخدم فوجد قائمة فارغة */
+  document.querySelectorAll('#catBar .cat[data-cat]').forEach(function(b){
+    const c=b.dataset.cat;
+    if(c==='all') return;
+    const n=cards.filter(function(x){ return x.dataset.cat===c; }).length;
+    if(!n) b.remove();
+  });
   let cat='all';
   const catBar=document.getElementById('catBar');
   if(catBar){
