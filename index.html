@@ -4107,6 +4107,9 @@ function bmiCalc(){
 }
 
 
+function dg(s){ return String(s==null?'':s)
+  .replace(/[٠-٩]/g,function(c){ return String('٠١٢٣٤٥٦٧٨٩'.indexOf(c)); })
+  .replace(/[۰-۹]/g,function(c){ return String('۰۱۲۳۴۵۶۷۸۹'.indexOf(c)); }); }
 function qnEsc(s){ return String(s==null?'':s).split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;'); }
 async function qnSearch(){
   var q=document.getElementById('qnIn').value.trim(), out=document.getElementById('qnOut');
@@ -4223,7 +4226,7 @@ async function bcdFetch(code){
   return j.status===1?j.product:null;
 }
 async function bcdLookup(){
-  var code=String(document.getElementById('bcdCode').value||'').replace(/\D/g,''), out=document.getElementById('bcdOut');
+  var code=dg(document.getElementById('bcdCode').value).replace(/\D/g,''), out=document.getElementById('bcdOut');
   if(!code){ out.innerHTML='<span class="bad">أدخل الباركود</span>'; return; }
   out.textContent='جارٍ البحث…';
   var p=null; try{ p=await bcdFetch(code); }catch(e){}
@@ -4292,8 +4295,8 @@ async function wmGo(){
 
 
 async function fcCompare(){
-  var a=String(document.getElementById('fcA').value||'').replace(/\D/g,'');
-  var b=String(document.getElementById('fcB').value||'').replace(/\D/g,'');
+  var a=dg(document.getElementById('fcA').value).replace(/\D/g,'');
+  var b=dg(document.getElementById('fcB').value).replace(/\D/g,'');
   var out=document.getElementById('fcOut');
   if(!a||!b){ out.innerHTML='<span class="bad">أدخل باركودَي المنتجين</span>'; return; }
   out.textContent='جارٍ الجلب…';
@@ -4351,7 +4354,7 @@ async function biGo(){
 
 
 async function isbnFind(){
-  var isbn=String(document.getElementById('isbnIn').value||'').replace(/[^0-9Xx]/g,'');
+  var isbn=dg(document.getElementById('isbnIn').value).replace(/[^0-9Xx]/g,'');
   var out=document.getElementById('isbnOut');
   if(!isbn){ out.innerHTML='<span class="bad">أدخل رقم ISBN</span>'; return; }
   out.textContent='جارٍ البحث…';
