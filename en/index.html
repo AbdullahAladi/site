@@ -312,7 +312,7 @@ border-radius:10px;padding:11px 14px;font-family:inherit;font-size:13.5px;outlin
 .rate button:hover{border-color:#C9A66B;background:rgba(201,166,107,.11)}
 .rate button.on{border-color:#C9A66B;background:rgba(201,166,107,.16);color:#E7D3A8}
 .rate .thx{color:#7BC98A;font-size:11px}
-.cpres{margin-top:8px;background:none;border:1px solid rgba(201,166,107,.22);border-radius:900px;
+.cpres{display:block;width:max-content;margin:8px auto 0;background:none;border:1px solid rgba(201,166,107,.22);border-radius:900px;
  color:#C9A66B;font-family:inherit;font-size:10.5px;padding:3px 11px;cursor:pointer}
 .cpres:hover{border-color:#C9A66B;background:rgba(201,166,107,.1);color:#E7D3A8}
 .tool{opacity:0;transform:translateY(10px);transition:opacity .45s ease,transform .45s ease}
@@ -501,7 +501,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="qr" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="qr" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="qr" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>1 · Convert a link to a QR code</h3>
   <p class="hint">Any link → a barcode ready to download.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Link</label>
       <input id="qrIn" placeholder="https://example.com" dir="ltr">
       <button class="btn" onclick="makeQR('qrIn','qrBox','url')">Create the barcode</button>
@@ -511,7 +511,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="wifi" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="wifi" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="wifi" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>2 · Wi‑Fi QR code</h3>
   <p class="hint">Example: a guest scans it and joins the network without typing a password.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Network name (SSID)</label><input id="wSsid" placeholder="MyHome">
       <label>Password</label><input id="wPass" placeholder="••••••••">
       <div class="row2">
@@ -529,7 +529,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="telqr" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="telqr" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="telqr" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>3 · QR code for a phone number</h3>
   <p class="hint">When scanned it opens a call to the number directly.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Phone number (international format)</label><input id="phNum" placeholder="+966500000000" dir="ltr">
       <button class="btn" onclick="makePhone()">Create the barcode</button>
       <div class="qr" id="phoneBox"></div>
@@ -538,7 +538,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="vcard" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="vcard" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="vcard" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>4 · QR code for a contact card</h3>
   <p class="hint">vCard: name, mobile and email — added to your contacts in one tap.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Name</label><input id="vName" placeholder="Mohammed Ahmed">
       <div class="row2">
         <div><label>Mobile</label><input id="vPhone" placeholder="+966500000000" dir="ltr"></div>
@@ -552,7 +552,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="short" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="short" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="short" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>5 · Link shortener</h3>
   <p class="hint">Convert a long link into a short one</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Long link</label>
       <input id="shIn" placeholder="https://example.com/very/long/link" dir="ltr">
       <button class="btn" onclick="shorten()">Shorten the link</button>
@@ -562,7 +562,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="check" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="check" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="check" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>6 · Check link validity</h3>
   <p class="hint">It is checked from the site server, not your device, to get around browser limits.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Link</label><input id="chkIn" placeholder="https://example.com" dir="ltr">
       <button class="btn" onclick="checkUrl()">Check the link</button>
       <div class="out" id="chkOut"></div>
@@ -571,7 +571,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="domain" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="domain" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="domain" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>7 · Extract the domain name from a link</h3>
   <p class="hint">It separates the base domain, subdomain, extension and path.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Link</label>
       <input id="domIn" placeholder="https://blog.example.co.uk/page?x=1" dir="ltr">
       <button class="btn" onclick="extractDomain()">Extract the domain</button>
@@ -581,7 +581,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="washare" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="washare" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="washare" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>8 · Ready link to share via WhatsApp</h3>
   <p class="hint">Shortens the link first, then creates a short WhatsApp share link.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Link</label><input id="waLink" placeholder="https://example.com" dir="ltr">
       <label>Caption (optional)</label><input id="waText" placeholder="Watch this">
       <button class="btn" onclick="waShare()">Create the share link</button>
@@ -591,7 +591,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="wachat" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="wachat" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="wachat" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>9 · Direct WhatsApp chat link</h3>
   <p class="hint">Accepts 05…, 9665… or +9665…, with a ready message if you want.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>WhatsApp number</label><input id="waNum" placeholder="0500000000" dir="ltr">
       <label>Ready message (optional)</label><input id="waMsg" placeholder="Hello, I am asking about…">
       <button class="btn" onclick="waChat()">Create the link</button>
@@ -601,7 +601,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="textqr" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="textqr" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="textqr" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>10 · QR code for text or a message</h3>
   <p class="hint">Any short text → barcode.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Text</label><textarea id="txtIn" placeholder="Write the message…"></textarea>
       <button class="btn" onclick="makeQR('txtIn','txtBox','text')">Create the barcode</button>
       <div class="qr" id="txtBox"></div>
@@ -610,13 +610,14 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="hijri" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="hijri" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="hijri" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>11 · Convert Hijri dates to Gregorian and back</h3>
   <p class="hint">Enter day, month and year — Hijri or Gregorian.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Hijri date</label>
       <div class="row3">
         <div><label>Day</label><input id="hdD" type="text" inputmode="numeric" maxlength="2" placeholder="15"></div>
         <div><label>Month</label><input id="hdM" type="text" inputmode="numeric" maxlength="2" placeholder="6"></div>
         <div><label>Year</label><input id="hdY" type="text" inputmode="numeric" maxlength="4" placeholder="1447"></div>
       </div>
+      <p class="hint" id="hijriMaxHint" style="margin:6px 0 0"></p>
       <button class="btn" onclick="hijriToGreg()">Convert Hijri to Gregorian</button>
       <div class="out" id="hOut"></div>
       <label>or the Gregorian date</label><input id="gIn" type="date">
@@ -628,7 +629,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="weekday" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="weekday" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="weekday" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>12 · Find the weekday of any date</h3>
   <p class="hint">Gregorian or Hijri.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Date type</label>
       <select id="wdType" onchange="wdToggle()"><option value="g">Gregorian</option><option value="h">Hijri</option></select>
       <div id="wdG">
@@ -652,7 +653,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="diffdates" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="diffdates" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="diffdates" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>13 · Calculate the difference between two dates</h3>
   <p class="hint">In days, weeks, months and years.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>From</label><input id="d1" type="date">
       <label>To</label><input id="d2" type="date">
       <button class="btn" onclick="diffDates()">Calculate difference</button>
@@ -662,7 +663,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="adddate" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="adddate" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="adddate" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>14 · Add days or months to a date</h3>
   <p class="hint">Calculate a date before or after a period.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Date</label><input id="adBase" type="date">
       <div class="row2">
         <div><label>Amount</label><input id="adNum" type="number" value="30"></div>
@@ -677,7 +678,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="countdown" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="countdown" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="countdown" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>15 · Countdown to a user-set date</h3>
   <p class="hint">Updates itself every second.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Appointment</label><input id="cdDate" type="datetime-local">
       <button class="btn" onclick="startCountdown()">Start the countdown</button>
       <div class="out" id="cdOut"></div>
@@ -686,7 +687,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="age" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="age" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="age" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>16 · Age calculator in years, months and days</h3>
   <p class="hint">With the Hijri date and the number of days.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Date of birth</label><input id="bIn" type="date">
       <button class="btn" onclick="ageCalc()">Calculate age</button>
       <div class="out" id="ageOut"></div>
@@ -695,7 +696,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="worldtime" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="worldtime" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="worldtime" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>17 · Time in different cities</h3>
   <p class="hint">Now in several cities, updated every second.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <button class="btn" onclick="worldTime()">Show the times</button>
       <div class="out" id="wtOut"></div>
 </section>
@@ -703,7 +704,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="tzconvert" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="tzconvert" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="tzconvert" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>18 · Time zone converter</h3>
   <p class="hint">Enter a time in one city and see the matching time in another.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Date and time</label><input id="tzWhen" type="datetime-local">
       <div class="row2">
         <div><label>From zone</label><select id="tzFrom"></select></div>
@@ -716,7 +717,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="holidays" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="holidays" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="holidays" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>19 · Public holidays and official occasions</h3>
   <p class="hint">Eids, National Day and Founding Day — calculated for the Hijri calendar.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Gregorian year</label><input id="holYear" type="number" value="2027">
       <button class="btn" onclick="listHolidays()">Show occasions</button>
       <div class="out" id="holOut"></div>
@@ -725,7 +726,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="tashkeel" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="tashkeel" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="tashkeel" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>20 · Remove diacritics from Arabic text</h3>
   <p class="hint">Removes fatha, damma, kasra, sukun, tanween and shadda.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Text</label><textarea id="tkIn" placeholder="The vocalized text…"></textarea>
   <button class="btn" onclick="removeTashkeel()">Remove diacritics</button>
   <div class="out" id="tkOut" style="white-space:pre-wrap"></div>
@@ -734,7 +735,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="spaces" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="spaces" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="spaces" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>21 · Fix extra spaces and blank lines</h3>
   <p class="hint">Cleans text of repeated spaces and blank lines.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Text</label><textarea id="spIn" placeholder="Text with    extra spaces…"></textarea>
   <button class="btn" onclick="cleanSpaces()">Clean text</button>
   <div class="out" id="spOut" style="white-space:pre-wrap"></div>
@@ -743,7 +744,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="case" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="case" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="case" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>22 · Convert Latin letters to upper or lower case</h3>
   <p class="hint">Converts Latin letters: uppercase · lowercase · title case.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Text</label><textarea id="csIn" placeholder="Text…"></textarea>
   <div class="row2" style="margin-top:11px">
     <button class="btn" onclick="doCase('upper')">UPPERCASE</button>
@@ -756,7 +757,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="compare" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="compare" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="compare" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>23 · Compare two texts and show the differences</h3>
   <p class="hint">Word by word: deletions in red and additions in green.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>First text</label><textarea id="cmpA" placeholder="Original text"></textarea>
   <label>Second text</label><textarea id="cmpB" placeholder="Modified text"></textarea>
   <button class="btn" onclick="compareTexts()">Compare</button>
@@ -766,7 +767,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="dedupe" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="dedupe" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="dedupe" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>24 · Remove duplicate words or lines</h3>
   <p class="hint">Picks lines or words and removes duplicates while keeping the order.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Input method</label>
   <select id="ddMode" onchange="ddHint()">
     <option value="line">Lines (one line per item)</option>
@@ -782,7 +783,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="numerals" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="numerals" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="numerals" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>25 · Arabic and Hindi numeral converter</h3>
   <p class="hint">Arabic-Indic digits ↔ Latin digits (123).</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Text</label><input id="nmIn" placeholder="Arabic or Latin digits, e.g. 123">
   <div class="row2" style="margin-top:11px">
     <button class="btn" onclick="numToArabic()">to Arabic digits</button>
@@ -794,7 +795,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="lorem" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="lorem" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="lorem" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>26 · Generate placeholder text for design</h3>
   <p class="hint">Ready-made Arabic paragraphs for design.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Paragraph count</label><input id="loN" type="number" value="3" min="1" max="20">
   <button class="btn" onclick="makeLorem()">Generate text</button>
   <div class="out" id="loOut"></div>
@@ -803,7 +804,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="imgcompress" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="imgcompress" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="imgcompress" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>27 · Compress images to reduce their size</h3>
   <p class="hint">The quality and format you choose, compared with the original size.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Image</label><input id="icFile" type="file" accept="image/*">
   <div class="row2">
     <div><label>Quality (1–100)</label><input id="icQ" type="number" value="70" min="10" max="100"></div>
@@ -818,7 +819,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="imgresize" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="imgresize" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="imgresize" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>28 · Change image dimensions</h3>
   <p class="hint">Enter width or height — one is enough, the other scales to match.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Image</label><input id="rsFile" type="file" accept="image/*">
   <div class="row2">
     <div><label>Width</label><input id="rsW" type="number" placeholder="800"></div>
@@ -831,7 +832,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="imgconvert" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="imgconvert" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="imgconvert" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>29 · Convert images between PNG, JPG and WebP</h3>
   <p class="hint">Saves transparency as PNG and gives you the actual size and format.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Image</label><input id="cvFile" type="file" accept="image/*">
   <label>To format</label>
   <select id="cvFmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select>
@@ -842,7 +843,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="imgcrop" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="imgcrop" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="imgcrop" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>30 · Crop and rotate image</h3>
   <p class="hint">Crop a square from the center + rotate 90°.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Image</label><input id="crFile" type="file" accept="image/*">
   <div class="row2">
     <div><label>Square crop (%)</label><input id="crPct" type="number" value="80" min="10" max="100"></div>
@@ -855,7 +856,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="imgtext" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="imgtext" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="imgtext" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>31 · Add text to an image</h3>
   <p class="hint">Arabic text is auto-shrunk to fit the image width, with a black outline for clarity.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Image</label><input id="itFile" type="file" accept="image/*">
   <label>Text</label><input id="itText" placeholder="Type here…">
   <div class="row2">
@@ -871,7 +872,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="imgcolor" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="imgcolor" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="imgcolor" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>32 · Pick a color from an image and show its code</h3>
   <p class="hint">Click any point to get HEX and RGB, with copy and recent colors history.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Image</label><input id="pcFile" type="file" accept="image/*">
   <div class="out" id="pcOut"></div>
   <canvas id="pcCanvas" style="max-width:100%;border-radius:8px;margin-top:8px;cursor:crosshair"></canvas>
@@ -881,7 +882,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="ogcard" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="ogcard" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="ogcard" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>33 · Create a link thumbnail</h3>
   <p class="hint">Preview card 1200×630 with the site name and title.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Title</label><input id="ogTitle" placeholder="Page title">
   <label>Site name</label><input id="ogSite" placeholder="example.com" dir="ltr">
   <label>Primary color</label><input id="ogColor" type="color" value="#0A0B0D">
@@ -892,7 +893,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="img2pdf" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="img2pdf" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="img2pdf" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>34 · Convert images to PDF</h3>
   <p class="hint">One page per image (A4 or Letter) — accepts PNG, JPG and WebP.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Images (you can pick more than one)</label>
   <input id="ipFiles" type="file" accept="image/*" multiple>
   <label>Page size</label>
@@ -907,7 +908,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="pdfmerge" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="pdfmerge" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="pdfmerge" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>35 · Merge PDF files</h3>
   <p class="hint">Choose two or more files in order.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>PDF files</label><input id="pmFiles" type="file" accept="application/pdf" multiple>
   <button class="btn" onclick="mergePdfs()">Merge</button>
   <div class="out" id="pmOut"></div>
@@ -916,7 +917,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="pdfcompress" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="pdfcompress" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="pdfcompress" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>36 · Compress a PDF file</h3>
   <p class="hint">Re-save with optimized objects — size may drop slightly.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>PDF file</label><input id="pcfFile" type="file" accept="application/pdf">
   <button class="btn" onclick="compressPdf()">Tap</button>
   <div class="out" id="pcfOut"></div>
@@ -925,7 +926,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="pctcalc" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="pctcalc" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="pctcalc" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>37 · Percentage calculator</h3>
   <p class="hint">What is a percent of a number? And the remaining amount.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Percentage %</label><input id="pc1" type="number" placeholder="15">
   <label>Of the number</label><input id="pc2" type="number" placeholder="200">
   <button class="btn" onclick="pctCalc()">Calculate</button>
@@ -935,7 +936,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="discount" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="discount" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="discount" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>38 · Discount and post-discount price</h3>
   <p class="hint">Final price and the amount saved.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Price</label><input id="dcP" type="number" placeholder="500">
   <label>Discount %</label><input id="dcD" type="number" placeholder="25">
   <button class="btn" onclick="discountCalc()">Calculate</button>
@@ -945,7 +946,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="vat" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="vat" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="vat" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>39 · Calculate VAT</h3>
   <p class="hint">Add 15% or extract it from an amount that already includes VAT.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Amount</label><input id="vtA" type="number" placeholder="1000">
   <label>Percentage %</label><input id="vtR" type="number" value="15">
   <div class="row2" style="margin-top:11px">
@@ -958,7 +959,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="loan" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="loan" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="loan" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>40 · Monthly installment calculator</h3>
   <p class="hint">Installment, total interest and payments.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Financing amount</label><input id="lnP" type="number" placeholder="100000">
   <label>Annual interest rate %</label><input id="lnR" type="number" placeholder="5.5">
   <label>Number of years</label><input id="lnY" type="number" placeholder="5">
@@ -969,7 +970,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="unitcost" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="unitcost" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="unitcost" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>41 · Unit or product cost calculation</h3>
   <p class="hint">Enter the costs to get the unit cost and a suggested selling price. The numbers are examples only.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Material cost per item</label><input id="ucM" type="number" placeholder="e.g. 20 SAR (materials + packaging)">
   <label>Total fixed cost</label><input id="ucF" type="number" placeholder="Example: 100 SAR (software · design · ads)">
   <label>Number of units</label><input id="ucN" type="number" placeholder="Example: 10 units">
@@ -981,7 +982,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="currency" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="currency" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="currency" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>42 · Currency converter</h3>
   <p class="hint">Daily rates from a free public service.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Amount</label><input id="cuA" type="number" value="100">
   <div class="row2">
     <div><label>From</label><select id="cuF"></select></div>
@@ -994,7 +995,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="units" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="units" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="units" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>43 · Length, weight and volume unit converter</h3>
   <p class="hint">Pick a category first (length · weight · volume), then convert within the same category only.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Category</label>
   <select id="unCat" onchange="unFill()">
     <option value="len">Length</option>
@@ -1013,7 +1014,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="temp" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="temp" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="temp" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>44 · Temperature converter</h3>
   <p class="hint">Celsius · Fahrenheit · Kelvin.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Value</label><input id="tpV" type="number" placeholder="35">
   <label>Unit</label>
   <select id="tpU"><option value="C">Celsius</option><option value="F">Fahrenheit</option><option value="K">Kelvin</option></select>
@@ -1024,7 +1025,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="fuel" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="fuel" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="fuel" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>45 · Fuel consumption and cost calculator</h3>
   <p class="hint">trip liters and their cost.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Distance (km)</label><input id="flD" type="number" placeholder="450">
   <label>Consumption per 100 km (liters)</label><input id="flC" type="number" placeholder="8">
   <label>Price per liter</label><input id="flP" type="number" placeholder="2.33">
@@ -1035,7 +1036,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="calories" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="calories" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="calories" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>46 · Estimated daily calorie calculator</h3>
   <p class="hint">Estimate your daily calorie needs from weight, height, age, gender and activity level.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <div class="row2">
     <div><label>Weight (kg)</label><input id="clW" type="number" placeholder="70"></div>
     <div><label>Length (cm)</label><input id="clH" type="number" placeholder="175"></div>
@@ -1052,7 +1053,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="json" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="json" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="json" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>47 · Format and validate JSON</h3>
   <p class="hint">Shows errors in Arabic and formats or minifies the output.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>JSON</label><textarea id="jsIn" placeholder='{"name":"Alex","age":30}' dir="ltr" style="min-height:110px"></textarea>
   <div class="row2" style="margin-top:11px">
     <button class="btn" onclick="formatJson()">Format</button>
@@ -1066,7 +1067,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="jsoncsv" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="jsoncsv" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="jsoncsv" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>48 · Convert JSON to CSV</h3>
   <p class="hint">Array of objects → CSV ready for Excel.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>JSON (array)</label><textarea id="jcIn" placeholder='[{"a":1,"b":2}]' dir="ltr"></textarea>
   <button class="btn" onclick="jsonToCsv()">Convert to CSV</button>
   <div class="out" id="jcOut" dir="ltr" style="white-space:pre-wrap"></div>
@@ -1075,7 +1076,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="encode" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="encode" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="encode" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>49 · Encode and decode text</h3>
   <p class="hint">URL and Base64 — clear messages for invalid input.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Text</label><textarea id="enIn" dir="auto" placeholder="Text, link or encoded string to decode…"></textarea>
   <div class="row2" style="margin-top:11px">
     <button class="btn" onclick="encDo('urlenc')">URL encoding</button>
@@ -1093,7 +1094,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="password" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="password" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="password" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>50 · Generate a random password</h3>
   <p class="hint">Adjustable length and characters.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Length</label><input id="pw2Len" type="number" value="16" min="6" max="64">
   <label class="hint" style="margin-top:8px"><input type="checkbox" id="pw2Sym" checked style="width:auto"> Include symbols</label>
   <button class="btn" onclick="genPw2()">Create</button>
@@ -1104,7 +1105,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="pwstrength" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="pwstrength" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="pwstrength" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>51 · Check password strength locally</h3>
   <p class="hint">The password is never sent to anyone.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Password</label><input id="psIn" placeholder="••••••••">
   <button class="btn" onclick="pwStrength()">Check</button>
   <div class="out" id="psOut"></div>
@@ -1113,7 +1114,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="colors" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="colors" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="colors" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>52 · Create a color code and view its shades</h3>
   <p class="hint">Lighter and darker in seven shades; click any shade to copy its code.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Pick a color</label><input id="clrIn" type="color" value="#C9A66B">
   <button class="btn" onclick="colorShades()">Show the shades</button>
   <div class="out" id="clrOut"></div>
@@ -1122,7 +1123,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="fontprev" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="fontprev" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="fontprev" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>53 · Preview fonts and colors on a sample page</h3>
   <p class="hint">Pick the font, the text and the color, then copy the ready style code.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Font</label>
   <select id="fpFont" onchange="fontPreview()">
     <option value="Tajawal" selected>Tajawal</option>
@@ -1152,7 +1153,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="imginfo" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="imginfo" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="imginfo" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>54 · Check image size and dimensions</h3>
   <p class="hint">Dimensions, weight and format without uploading it.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Image</label><input id="iiFile" type="file" accept="image/*">
   <div class="out" id="iiOut"></div>
 </section>
@@ -1160,7 +1161,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="metatags" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="metatags" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="metatags" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>55 · Generate basic Meta tags for a web page</h3>
   <p class="hint">Character counter for each field (60/160) and a copy button for the tags.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Page title <span id="mtTC" class="hint">0 / 60</span></label>
   <input id="mtT" oninput="mtCount()" placeholder="Free tools">
   <label>Description <span id="mtDC" class="hint">0 / 160</span></label>
@@ -1175,7 +1176,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="pagespeed" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="pagespeed" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="pagespeed" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>56 · Web page load speed test</h3>
   <p class="hint">Response time and HTML page size, with a one-line grade.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Link</label><input id="psUrl" placeholder="https://example.com" dir="ltr">
   <button class="btn" onclick="pageSpeed()">Test</button>
   <div class="out" id="pslOut"></div>
@@ -1184,7 +1185,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="tasks" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="tasks" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="tasks" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>57 · Daily task list saved on the device</h3>
   <p class="hint">Stored in your browser and kept after you close it.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>New task</label>
   <div class="row2">
     <input id="tkNew" placeholder="Type a task…">
@@ -1200,7 +1201,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="pomodoro" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="pomodoro" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="pomodoro" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>58 · Pomodoro focus timer</h3>
   <p class="hint">25 minutes of work · 5 of rest.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <button class="btn" onclick="pomoStart()">Start 25 minutes</button>
   <button class="btn ghost" onclick="pomoReset()">Stop</button>
   <div class="out" id="pm2Out" style="font-size:26px;text-align:center;font-weight:700"></div>
@@ -1209,7 +1210,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="timer" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="timer" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="timer" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>59 · Countdown timer</h3>
   <p class="hint">Enter the minutes and counting starts.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <div class="row2">
     <div><label>Minutes</label><input id="tmMin" type="number" value="10" min="1" placeholder="minutes"></div>
     <button class="btn" onclick="timerStart()">Start</button>
@@ -1220,7 +1221,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="stopwatch" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="stopwatch" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="stopwatch" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>60 · Stopwatch</h3>
   <p class="hint">Start · Pause · Reset.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <div class="row2">
     <button class="btn" onclick="swStart()">Start</button>
     <button class="btn ghost" onclick="swStop()">Stop</button>
@@ -1232,7 +1233,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="weekplan" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="weekplan" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="weekplan" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>61 · Weekly planner generator</h3>
   <p class="hint">Ready-made Sunday-to-Saturday table for printing.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Number of sessions per day</label>
   <select id="wpSlot"><option value="3">3 periods</option><option value="2">Two periods</option><option value="1">Single period</option></select>
   <button class="btn" onclick="makeWeek()">Create table</button>
@@ -1242,7 +1243,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="shopping" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="shopping" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="shopping" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>62 · Shopping list builder</h3>
   <p class="hint">Add the items and their prices, then print only what you select.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <div class="row2">
     <div><label>Item</label><input id="shItem" placeholder="Item"></div>
     <div><label>Price</label><input id="shPrice" type="text" inputmode="decimal" placeholder="Example: 10" oninput="shPriceInput(this)"></div>
@@ -1255,7 +1256,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="split" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="split" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="split" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>63 · Split a bill between a group of people</h3>
   <p class="hint">with the option to apply a discount percentage to the total.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Bill total</label><input id="spTotal" type="text" inputmode="decimal" placeholder="Example: 300" oninput="shPriceInput(this)">
   <div class="row2">
     <div><label>Number of people</label><input id="spN" type="text" inputmode="numeric" value="4" oninput="shPriceInput(this)"></div>
@@ -1268,7 +1269,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="wheel" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="wheel" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="wheel" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>64 · Wheel of names or random options</h3>
   <p class="hint">Write each option on its own line — example:<br>Muhammad<br>Khalid<br>Ahmed</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Options</label><textarea id="whIn" dir="rtl" placeholder="Type here…"></textarea>
   <button class="btn" onclick="spinWheel()">Random pick</button>
   <div class="out" id="whOut" style="font-size:20px;text-align:center;font-weight:700"></div>
@@ -1277,7 +1278,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="notes" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="notes" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="notes" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>65 · Quick notes saved locally</h3>
   <p class="hint">One long note, saved automatically.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Your note</label><textarea id="ntIn" placeholder="Type what you want…" style="min-height:130px" oninput="noteAuto()"></textarea>
   <button class="btn" onclick="saveNote()">Save</button>
   <div class="out" id="ntOut"></div>
@@ -1286,7 +1287,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="vatsa" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="vatsa" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="vatsa" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>66 · Saudi VAT calculator</h3>
   <p class="hint">15% with a bill breakdown.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Amount</label><input id="vsA" type="number" placeholder="1000">
   <button class="btn" onclick="vatSaudi()">Calculate</button>
   <div class="out" id="vsOut"></div>
@@ -1295,7 +1296,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="salary" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="salary" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="salary" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>67 · Salary converter from monthly to yearly</h3>
   <p class="hint">Monthly ↔ yearly with allowances.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <div class="row2">
     <div><label>Salary</label><input id="sl2A" type="number" placeholder="8000"></div>
     <div><label>Allowances (optional)</label><input id="sl2B" type="number" placeholder="0"></div>
@@ -1308,7 +1309,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="gratuity" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="gratuity" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="gratuity" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>68 · Estimated end-of-service gratuity calculator</h3>
   <p class="hint">Saudi labor law: half a month for the first 5 years, then a full month.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Last salary</label><input id="grS" type="number" placeholder="8000">
   <label>Years of service</label><input id="grY" type="number" step="0.1" placeholder="6">
   <label>Resignation type</label>
@@ -1320,7 +1321,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="service" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="service" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="service" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>69 · Leave or service-period calculator between two dates</h3>
   <p class="hint">Years, months and days of service.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Start date</label><input id="svA" type="date">
   <label>End date</label><input id="svB" type="date">
   <button class="btn" onclick="serviceCalc()">Calculate</button>
@@ -1329,7 +1330,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
 <section class="tool" data-k="prayer" data-i="69" data-t="70 · Prayer times by city" style="position:relative">
   <div class="favbar"><button class="fav" data-k="prayer" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="prayer" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="prayer" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>70 · Prayer times by city</h3>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>City</label>
   <select id="prCity">
     <option value="Riyadh">Riyadh</option><option value="Makkah">Makkah</option>
@@ -1343,7 +1344,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="hijrimethod" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="hijrimethod" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="hijrimethod" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>71 · Hijri/Gregorian converter with a selectable calculation method</h3>
   <p class="hint">Umm al-Qura or the Islamic civil calendar.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Calculation method</label>
   <select id="hmMethod">
     <option value="umalqura">Umm al-Qura (Saudi Arabia)</option>
@@ -1363,7 +1364,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="tripcost" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="tripcost" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="tripcost" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>72 · Trip cost calculator by distance and car fuel consumption</h3>
   <p class="hint">Fuel + fees, if any.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>One-way distance (km)</label><input id="tcD" type="number" placeholder="e.g. 40">
   <label>Round trip?</label><select id="tcR"><option value="2">Yes</option><option value="1">No</option></select>
   <label>Consumption per 100 km (liters)</label><input id="tcC" type="number" placeholder="e.g. 8">
@@ -1376,7 +1377,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="ramadan" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="ramadan" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="ramadan" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>73 · Ramadan or Eid preparation checklist</h3>
   <p class="hint">Add your items, tick what you want printed, then print only the selection.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>List</label>
   <select id="rmList" onchange="showChecklist()"><option value="ramadan">Ramadan preparation</option><option value="eid">Eid preparations</option></select>
   <button class="btn" onclick="showChecklist()">Show the list</button>
@@ -1396,7 +1397,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="reminders" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="reminders" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="reminders" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>74 · Occasion date reminders</h3>
   <p class="hint">Appointments saved on your device with the remaining count.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <div class="row2">
     <div><label>Occasion</label><input id="rmName" placeholder="Example: Eid al-Fitr"></div>
     <div><label>Date</label><input id="rmDate" type="date"></div>
@@ -1409,7 +1410,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="flashcards" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="flashcards" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="flashcards" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>75 · Educational flashcards</h3>
   <p class="hint">Add a question and answer and review them.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <div class="row2">
     <div><label>Question</label><input id="fcQ" placeholder="Question"></div>
     <div><label>Answer</label><input id="fcA" placeholder="Answer"></div>
@@ -1422,7 +1423,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="quizmaker" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="quizmaker" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="quizmaker" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>76 · Quick quiz with multiple-choice questions</h3>
   <p class="hint">Add the question and options and mark the correct one.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Question</label><input id="qzQ" placeholder="What is the capital of Saudi Arabia?">
   <div class="row2">
     <input id="qz1" placeholder="Option 1"><input id="qz2" placeholder="Option 2">
@@ -1437,7 +1438,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="randword" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="randword" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="randword" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>77 · Random word generator for language learning</h3>
   <p class="hint">An English word and its Arabic meaning.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <button class="btn" onclick="randWord()">New word</button>
   <div class="out" id="rwOut" style="font-size:18px"></div>
 </section>
@@ -1445,7 +1446,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="glossary" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="glossary" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="glossary" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>78 · Personal glossary</h3>
   <p class="hint">Add a term and its definition, search them, and print what you need.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <div class="row2">
     <div><label>Term</label><input id="gsTerm" placeholder="Example: inflation"></div>
     <div><label>Definition</label><input id="gsDef" placeholder="e.g. rising prices"></div>
@@ -1463,7 +1464,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="mathtrain" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="mathtrain" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="mathtrain" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>79 · Multiplication table practice tool</h3>
   <p class="hint">Sequential questions with an instant result.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <button class="btn" onclick="mtStart()">Start practice</button>
   <div class="out" id="mtzOut"></div>
 </section>
@@ -1471,7 +1472,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="studyplan" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="studyplan" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="studyplan" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>80 · Exam study plan builder</h3>
   <p class="hint">Spreads the items over the remaining days.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Days remaining</label><input id="spDays" type="number" value="10">
   <label>Ingredients (one per line)</label><textarea id="spSubs" placeholder="Write each ingredient on a separate line"></textarea>
   <button class="btn" onclick="makeStudyPlan()">Create the plan</button>
@@ -1481,7 +1482,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="numwords" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="numwords" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="numwords" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>81 · Numbers to Arabic words</h3>
   <p class="hint">Up to millions, with decimals.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Number</label><input id="nwIn" type="number" placeholder="12345">
   <button class="btn" onclick="numToWords()">Convert</button>
   <div class="out" id="nwOut"></div>
@@ -1490,7 +1491,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="poll" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="poll" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="poll" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>82 · Simple poll between options</h3>
   <p class="hint">Votes are saved on your device.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Options (one per line)</label><textarea id="plIn" placeholder="Write each option on a separate line"></textarea>
   <button class="btn" onclick="pollSetup()">Create poll</button>
   <div class="out" id="plOut"></div>
@@ -1499,7 +1500,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="filecrypt" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="filecrypt" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="filecrypt" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>83 · Encrypt and decrypt a file</h3>
   <p class="hint">AES-256-GCM in the browser — the file never leaves your device.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>File</label><input id="fcvFile" type="file">
   <label>Password</label><input id="fcvPw" type="password" placeholder="Strong password">
   <div class="row2" style="margin-top:11px">
@@ -1512,7 +1513,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="keysign" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="keysign" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="keysign" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>84 · Generate keys, sign text and verify</h3>
   <p class="hint">RSA-2048 or ECDSA P-256 in your browser.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Key type</label>
   <select id="ksType"><option value="rsa">RSA-2048</option><option value="ec">ECDSA P-256</option></select>
   <button class="btn" onclick="ksGen()">Generate the key pair</button>
@@ -1531,7 +1532,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="dnsmail" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="dnsmail" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="dnsmail" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>85 · Domain email protection SPF and DMARC</h3>
   <p class="hint">Can your email be spoofed using your domain?</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Domain</label><input id="dmDomain" dir="ltr" placeholder="example.com">
   <button class="btn" onclick="dmCheck()">Check now</button>
   <div class="out" id="dmOut"></div>
@@ -1540,7 +1541,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="typosquat" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="typosquat" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="typosquat" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>86 · Look-alike domain detector</h3>
   <p class="hint">Generates the domains scammers might use.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Your domain</label><input id="tsDomain" dir="ltr" placeholder="aladi.sa">
   <button class="btn" onclick="tsGen()">Generate the list</button>
   <div class="out" id="tsOut"></div>
@@ -1549,7 +1550,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="fingerprint" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="fingerprint" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="fingerprint" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>87 · Browser fingerprint: what sites know about you</h3>
   <p class="hint">Privacy awareness — all calculation happens on your device.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <button class="btn" onclick="fpRun()">Show my fingerprint</button>
   <div class="out" id="fpOut2"></div>
 </section>
@@ -1557,7 +1558,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="privacygen" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="privacygen" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="privacygen" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>88 · Privacy policy generator</h3>
   <p class="hint">Fill in your details and get text ready to paste and print.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <div class="row2">
     <div><label>Site or business name</label><input id="pvName" placeholder="Example: Al Nakhlah Store"></div>
     <div><label>Link</label><input id="pvUrl" dir="ltr" placeholder="https://example.com"></div>
@@ -1584,7 +1585,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="cv" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="cv" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="cv" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>89 · Arabic CV builder</h3>
   <p class="hint">Enter your details once and get a clean resume ready to print or export to PDF.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <div class="row2">
     <div><label>Full name</label><input id="rsmName" placeholder="Example: Abdullah Al Aadi"></div>
     <div><label>Job title</label><input id="rsmTitle" placeholder="Example: web developer"></div>
@@ -1612,7 +1613,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="pdf2img" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="pdf2img" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="pdf2img" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>90 · PDF text extraction and page split</h3>
   <p class="hint">Copy text from any PDF, or split it into a separate file per page — on your device.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>PDF file</label><input id="p2iFile" type="file" accept="application/pdf">
   <div class="row2" style="margin-top:11px">
     <button class="btn" onclick="p2iText()">Extract text</button>
@@ -1624,7 +1625,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="zakat" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="zakat" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="zakat" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>91 · Zakat calculator</h3>
   <p class="hint">Zakat on cash, gold and shares at 2.5% with nisab check.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <div class="row2">
     <div><label>Cash and savings</label><input id="zkCash" type="number" placeholder="Example: 50000"></div>
     <div><label>Gold and silver value</label><input id="zkGold" type="number" placeholder="Example: 10000"></div>
@@ -1644,7 +1645,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="invoice" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="invoice" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="invoice" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>92 · Saudi simplified invoice generator</h3>
   <p class="hint">Invoice with 15% tax plus seller and customer details, ready to print or save as PDF.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <div class="row2">
     <div><label>Business or freelancer name</label><input id="invFrom" placeholder="Example: Abdullah Aladi — web services"></div>
     <div><label>Tax Number (optional)</label><input id="invVatNo" placeholder="300000000000003" dir="ltr"></div>
@@ -1666,7 +1667,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="bmi" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="bmi" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="bmi" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>93 · BMI and ideal weight calculator</h3>
   <p class="hint">Compute your body mass index and the healthy weight range for your height.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <div class="row2">
     <div><label>Weight (kg)</label><input id="bmiW" type="number" placeholder="Example: 75"></div>
     <div><label>Length (cm)</label><input id="bmiH" type="number" placeholder="Example: 175"></div>
@@ -1678,7 +1679,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="due" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="due" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="due" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>94 · Expected delivery date calculator</h3>
   <p class="hint">From the first day of your last period — with the current pregnancy age and trimester.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>First day of last period</label><input id="dueLmp" type="date">
   <label>Cycle length (days) — optional</label><input id="dueCycle" type="number" placeholder="28">
   <button class="btn" onclick="dueCalc()">Calculate</button>
@@ -1688,7 +1689,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="pdfpages" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="pdfpages" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="pdfpages" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>95 · Delete and rotate PDF pages</h3>
   <p class="hint">Remove pages you do not want or rotate the sideways ones — the file never leaves your device.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>PDF file</label><input id="ppFile" type="file" accept="application/pdf">
   <label>Page numbers to delete (e.g. 2, 5-7)</label><input id="ppDel" placeholder="Optional" dir="ltr">
   <label>Rotate all pages</label>
@@ -1700,7 +1701,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="pdfwm" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="pdfwm" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="pdfwm" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>96 · PDF watermark and page numbers</h3>
   <p class="hint">Add a transparent Arabic watermark or page numbers before sharing.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>PDF file</label><input id="wmFile" type="file" accept="application/pdf">
   <label>Watermark text</label><input id="wmText" placeholder="Example: review copy">
   <div class="row2">
@@ -1714,7 +1715,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="batchimg" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="batchimg" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="batchimg" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>97 · Batch image compressor</h3>
   <p class="hint">Pick dozens of images and shrink them all at one quality — no uploads.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>Images (you can pick more than one)</label><input id="biFiles" type="file" accept="image/*" multiple>
   <label>Quality</label>
   <select id="biQ"><option value="0.8">High (80%)</option><option value="0.6">Medium (60%)</option><option value="0.45">Small (45%)</option></select>
@@ -1725,7 +1726,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="ean" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="ean" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="ean" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>98 · EAN-13 barcode generator</h3>
   <p class="hint">Create a standard product barcode as a print-ready PNG.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>12 digits (the 13th is computed automatically)</label>
   <input id="eanIn" placeholder="Example: 628123456789" dir="ltr" inputmode="numeric">
   <button class="btn" onclick="eanGo()">Create the barcode</button>
@@ -1735,7 +1736,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="iban" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="iban" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="iban" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>99 · Saudi IBAN checker</h3>
   <p class="hint">Validate an IBAN and show the bank and grouped digits.</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>IBAN number</label>
   <input id="ibanIn" placeholder="SA0000000000000000000000" dir="ltr" inputmode="text">
   <button class="btn" onclick="ibanGo()">Verify</button>
@@ -1745,7 +1746,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="favbar"><button class="fav" data-k="save" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><span class="fs">☆</span><span class="fc"></span></button><button class="shr" data-k="save" aria-label="Share the tool" title="Share the tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V19a1 1 0 001 1h14a1 1 0 001-1v-6.5"/><path d="M12 15.5V4"/><path d="M8.2 7.8L12 4l3.8 3.8"/></svg></button><button class="lnk" data-k="save" aria-label="Copy settings link" title="Result link: copies all your inputs so others can try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 005 0l3-3a3.5 3.5 0 00-5-5l-1 1"/><path d="M14 10.5a3.5 3.5 0 00-5 0l-3 3a3.5 3.5 0 005 5l1-1"/></svg></button></div>
   <h3>100 · Savings and compound interest calculator</h3>
   <p class="hint">How much will your money grow in a few years? And what monthly amount reaches a target?</p>
-  <button class="tryex" type="button">↺ Try an example</button>
+  <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <div class="row2">
     <div><label>Starting amount</label><input id="savP" type="number" placeholder="Example: 10000"></div>
     <div><label>Monthly deposit</label><input id="savM" type="number" placeholder="Example: 1000"></div>
@@ -5988,7 +5989,8 @@ function savCalc(){
     if(!inp || inp.dataset.ymd==='1' || (inp.type!=='date' && inp.type!=='datetime-local')) return;
     inp.dataset.ymd='1';
     const isDT = inp.type==='datetime-local';
-    const d=fld(L.d,L.pd,2), m=fld(L.m,L.pm,2), y=fld(L.y,String(GY),4);
+    const toAr=function(x){ return String(x).replace(/[0-9]/g,function(c){return E[+c];}); };
+    const d=fld(L.d,L.pd,2), m=fld(L.m,L.pm,2), y=fld(L.y, EN?String(GY):toAr(GY), 4);
     const box=document.createElement('div'); box.className='row3';
     box.appendChild(d.w); box.appendChild(m.w); box.appendChild(y.w);
     inp.parentNode.insertBefore(box,inp);
@@ -6009,7 +6011,7 @@ function savCalc(){
       y.i.value=String(+r[1]); m.i.value=String(+r[2]); d.i.value=String(+r[3]);
       if(isDT && hh){ hh.i.value=String(+r[4]||0); mi.i.value=String(+r[5]||0); }
     }
-    function sync(){
+    function sync(fmt){
       const dd=enD(d.i.value), mm=enD(m.i.value), yy=enD(y.i.value);
       if(!dd||!mm||!yy){ st.v=''; return; }
       let day=+dd, mon=+mm, yr=+yy;
@@ -6017,13 +6019,15 @@ function savCalc(){
       if(yr<1900){ st.v=''; return; }
       if(mon>12) mon=12; if(mon<1) mon=1;
       const mx=dim(yr,mon); if(day>mx) day=mx; if(day<1) day=1;
-      d.i.value=String(day); m.i.value=String(mon); y.i.value=String(yr);
+      d.i.value=fmt?toAr(day):String(day);
+      m.i.value=fmt?toAr(mon):String(mon);
+      y.i.value=fmt?toAr(yr):String(yr);
       st.v=yr+'-'+pad(mon)+'-'+pad(day);
       if(isDT && hh){
         let h=enD(hh.i.value), mn=enD(mi.i.value);
         let hv=h===''?0:+h, mv=mn===''?0:+mn;
         if(hv>23) hv=23; if(hv<0) hv=0; if(mv>59) mv=59; if(mv<0) mv=0;
-        hh.i.value=String(hv); mi.i.value=String(mv);
+        hh.i.value=fmt?toAr(hv):String(hv); mi.i.value=fmt?toAr(mv):String(mv);
         st.v += 'T'+pad(hv)+':'+pad(mv);
       }
       nativeSet(st.v);
@@ -6036,7 +6040,7 @@ function savCalc(){
         if(f===y && f.i.value.length===4 && +f.i.value>GY) f.i.value=String(GY);
         sync();
       });
-      f.i.addEventListener('blur',sync);
+      f.i.addEventListener('blur',function(){ sync(true); });
     });
     Object.defineProperty(inp,'value',{configurable:true,
       get:function(){ return st.v; },
@@ -6052,18 +6056,28 @@ function savCalc(){
     document.querySelectorAll('.tool input[inputmode="numeric"]').forEach(function(inp){
       if(inp.dataset.numfix==='1') return;
       inp.dataset.numfix='1';
+      inp.addEventListener('focus',function(){
+        const v=enN(inp.value); if(v!==inp.value) inp.value=v;
+      });
       inp.addEventListener('input',function(){
         const v=enN(inp.value); if(v!==inp.value) inp.value=v;
       });
       inp.addEventListener('blur',function(){
-        const v=enN(inp.value); if(!v || v==='-' || v==='.'){ return; }
-        let n=+v;
-        const mn=parseFloat(inp.getAttribute('min')), mx=parseFloat(inp.getAttribute('max'));
-        if(isFinite(mx) && n>mx) n=mx;
-        if(isFinite(mn) && n<mn) n=mn;
-        inp.value=String(n);
+        const v=enN(inp.value);
+        if(v && v!=='-' && v!=='.'){
+          let n=+v;
+          const mn=parseFloat(inp.getAttribute('min')), mx=parseFloat(inp.getAttribute('max'));
+          if(isFinite(mx) && n>mx) n=mx;
+          if(isFinite(mn) && n<mn) n=mn;
+          inp.value=String(n);
+        }
+        if(inp.value) inp.value=String(inp.value).replace(/[0-9]/g,function(c){ return E[+c]; });
       });
     });
+    // تلميح الحد الأقصى للسنة الهجرية
+    const hh=document.getElementById('hijriMaxHint');
+    if(hh){ hh.textContent = EN ? ('Hijri year up to '+String(HY)+' AH — day 1 to 30')
+                               : ('السنة الهجرية حتى '+String(HY).replace(/[0-9]/g,function(c){return E[+c];})+'هـ — اليوم من 1 إلى 30'); }
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
 })();
