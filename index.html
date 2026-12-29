@@ -5244,7 +5244,7 @@ function pyrBuild(){
     '</table>'+
     '<div style="margin-top:30px;font-size:11px;color:#888">عدد الموظفين: '+arD(data.rows.length)+' · صافي المسير: '+fmtN(data.net)+' ريال</div>'+
   '</div>';
-  out.innerHTML='<div style="color:#7BC98A">✓ جاهز — '+arD(data.rows.length)+' موظفاً · الصافي '+fmtN(data.net)+' ر.س</div>'+
+  out.innerHTML='<div style="color:#7BC98A">✓ جاهز — عدد الموظفين: '+arD(data.rows.length)+' · الصافي '+fmtN(data.net)+' ر.س</div>'+
     '<button class="btn ghost" onclick="pyrPdf()">تنزيل PDF</button><div id="pyrStage" class="hint"></div>';
 }
 async function pyrPdf(){
@@ -5713,9 +5713,27 @@ async function pyrPdf(){
     textcrypt:[['#tcxText','رسالة تجريبية للتشفير'],['#tcxPass','Mithal-1234']],
     favicon:[['#fvChar','ع']],
     currency:[['#cuA','1000'],['#cuF','USD'],['#cuT','SAR']],
+    pctcalc:[['#pc1','15'],['#pc2','250']],
+    loan:[['#lnP','50000'],['#lnR','5'],['#lnY','3']],
+    unitcost:[['#ucM','300'],['#ucN','10'],['#ucF','0'],['#ucP','30']],
+    units:[['#unV','10']],
+    temp:[['#tpV','30'],['#tpU','C']],
+    fuel:[['#flD','400'],['#flC','8'],['#flP','2.33']],
+    tripcost:[['#tcD','300'],['#tcC','8'],['#tcP','2.33']],
+    salary:[['#sl2A','12000']],
+    service:[['#svA','2020-03-01']],
+    diffdates:[['#d1','2026-01-01'],['#d2','2026-12-29']],
+    age:[['#bIn','1995-06-15']],
+    zakat:[['#zkCash','100000']],
+    invoice:[['#invFrom','مؤسسة الاختبار'],['#invVatNo','311111111111113'],['#invTo','عميل تجريبي'],['#invRate','15']],
+    gosi:[['#gsBasic','8000'],['#gsHouse','2000']],
+    bio:[['#bioName','عبدالله'],['#bioAbout','أبني مواقع للعملاء.'],['#bioLinks','واتساب | https://wa.me/9665566771188']],
+    hijrimethod:[['#hmMethod','umalqura']],
     typosquat:[['#tsDomain','example.com']],
     zatca:[],imgmeta:[],w2pdf:[],p2docx:[]
   };
+  /* أمثلة تواريخ تُحقن في الحقول الثلاثة الظاهرة */
+  const DXE={ age:[['1995','6','15']], service:[['2020','3','1']], diffdates:[['2026','1','1'],['2026','12','29']] };
   /* أدوات تعتمد على ملف — لا معنى لزر «جرّب مثال» فيها */
   const FILE_ONLY=['imgcompress','imgconvert','imgcrop','img2pdf','pdfmerge','pdfcompress','pdf2img','pdfpages','pdfwm','batchimg','filecrypt','w2pdf','p2docx','imgmeta','imginfo'];
   [...document.querySelectorAll('.tool')].forEach(function(c){
@@ -5729,7 +5747,11 @@ async function pyrPdf(){
     let dateSeen=0;
     (EX[card.dataset.k]||[]).forEach(function(pair){
       const el=card.querySelector(pair[0]);
-      if(el){ el.value=pair[1]; el.dispatchEvent(new Event('input',{bubbles:true})); el.dispatchEvent(new Event('change',{bubbles:true})); }
+      if(!el) return;
+      if(el.type==='date'||el.type==='datetime-local'){ return; }
+      el.value=pair[1];
+      el.dispatchEvent(new Event('input',{bubbles:true}));
+      el.dispatchEvent(new Event('change',{bubbles:true}));
     });
     [...card.querySelectorAll('input')].forEach(function(inp){
       if(inp.type==='file') return;
@@ -5804,6 +5826,15 @@ async function pyrPdf(){
     const card=b.closest('.tool'); if(!card) return;
     fillExample(card);
     const key=card.dataset.k;
+    if(DXE[key]){
+      const rows=card.querySelectorAll('.row3');
+      DXE[key].forEach(function(v,i){
+        const r=rows[i]; if(!r) return;
+        const fs=r.querySelectorAll('input');
+        if(fs.length>=3){ fs[2].value=v[0]; fs[1].value=v[1]; fs[0].value=v[2]; }
+        [].forEach.call(fs,function(f){ f.dispatchEvent(new Event('input',{bubbles:true})); });
+      });
+    }
     if(TRY_SKIP.indexOf(key)<0){
       const btn=[...card.querySelectorAll('button.btn')].filter(function(x){ return !x.classList.contains('ghost'); })[0] || card.querySelector('button.btn');
       if(btn) btn.click();
