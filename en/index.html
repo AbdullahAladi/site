@@ -1745,7 +1745,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <p class="hint">Validate an IBAN and show the bank and grouped digits.</p>
   <button class="tryex" type="button"><span class="tx">Try an example</span></button>
   <label>IBAN number</label>
-  <input id="ibanIn" placeholder="SA0000000000000000000000" dir="ltr" inputmode="text">
+  <input id="ibanIn" placeholder="SA2900112233445566778899" dir="ltr" inputmode="text">
   <button class="btn" onclick="ibanGo()">Verify</button>
   <div class="out" id="ibanOut"></div>
 </section>
@@ -1877,7 +1877,7 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
     <div class="wiz">
       <div class="wrow"><label>Name</label><input id="bcName" placeholder="Example: Abdullah Al Aadi"></div>
       <div class="wrow"><label>Job title or activity</label><input id="bcRole" placeholder="Example: web and store design"></div>
-      <div class="wrow"><label>Mobile</label><input id="bcPhone" placeholder="Example: 0556677188" inputmode="tel"></div>
+      <div class="wrow"><label>Mobile</label><input id="bcPhone" placeholder="e.g. 0551234567" inputmode="tel"></div>
       <div class="wrow"><label>Email (optional)</label><input id="bcMail" placeholder="Example: name@example.com"></div>
       <div class="wrow"><label>Website or account (optional)</label><input id="bcSite" placeholder="Example: https://example.com"></div>
       <button class="btn" type="button" id="bcGo">Create the card</button>
@@ -5362,8 +5362,8 @@ function savCalc(){
         if(/خيار/.test(ph)){ inp.value=['Riyadh','Jeddah','Dammam','Makkah'][Math.min(3,inp.id?+((inp.id.match(/\d$/)||[0])[0]||1)-1:0)] || 'خيار'; }
         else if(/الخيار الصحيح|رقم الخيار|correct/i.test(t)) inp.value='1';
         else if(/@|بريد|ايميل|email/i.test(t)) inp.value='name@example.com';
-        else if(/آيبان|iban/i.test(t)) inp.value='SA0380000000608010167519';
-        else if(/واتس|جوال|هاتف|رقم|phone|mobile|whats/i.test(t)) inp.value='966556677188';
+        else if(/آيبان|iban/i.test(t)) inp.value='SA2900112233445566778899';
+        else if(/واتس|جوال|هاتف|رقم|phone|mobile|whats/i.test(t)) inp.value='966551234567';
         else if(/رسالة|نص|تعليق|ملاحظة|وصف|message|text/i.test(t)) inp.value='مرحباً، أريد الاستفسار عن الخدمة.';
         else if(/كلمة المرور|كلمة مرور|password|passcode/i.test(t)) inp.value='Mithal-1234';
         else if(/عنوان|title|subject|موضوع/i.test(t)) inp.value='عنوان تجريبي';
