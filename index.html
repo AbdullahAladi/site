@@ -3671,7 +3671,13 @@ function hd(j){
   const h=d.hijri||{};
   const isEn=(document.documentElement.getAttribute('lang')||'ar').toLowerCase().indexOf('en')===0;
   if(h.day){
-    if(isEn) return h.day+' '+((h.month&&h.month.en)||'')+' '+h.year+' AH'+(h.weekday&&h.weekday.en?' · '+h.weekday.en:'');
+    if(isEn){
+      let wd='';
+      const g=(d.gregorian&&d.gregorian.date)||'';
+      const q=g.split('-');
+      if(q.length===3){ const dt=new Date(Date.UTC(+q[2], +q[1]-1, +q[0])); wd=dt.toLocaleDateString('en-GB',{weekday:'long',timeZone:'UTC'}); }
+      return h.day+' '+((h.month&&h.month.en)||'')+' '+h.year+' AH'+(wd?' · '+wd:'');
+    }
     return arD(h.day)+' '+((h.month&&h.month.ar)||'').replace(/[ً-ْ]/g,'')+' '+arD(h.year)+'هـ'+(h.weekday&&h.weekday.ar?' · '+h.weekday.ar:'');
   }
   return d.readable||'';
