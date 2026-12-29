@@ -612,9 +612,9 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <button class="tryex" type="button"><span class="tx">جرّب مثال</span></button>
   <label>التاريخ الهجري</label>
       <div class="row3">
-        <div><label>يوم</label><input id="hdD" type="text" inputmode="numeric" maxlength="2" placeholder="١٥"></div>
-        <div><label>شهر</label><input id="hdM" type="text" inputmode="numeric" maxlength="2" placeholder="٦"></div>
-        <div><label>سنة</label><input id="hdY" type="text" inputmode="numeric" maxlength="4" placeholder="١٤٤٧"></div>
+        <div><label>يوم</label><input id="hdD" data-hijri="d" type="text" inputmode="numeric" maxlength="2" placeholder="١٥"></div>
+        <div><label>شهر</label><input id="hdM" data-hijri="m" type="text" inputmode="numeric" maxlength="2" placeholder="٦"></div>
+        <div><label>سنة</label><input id="hdY" data-hijri="y" type="text" inputmode="numeric" maxlength="4" placeholder="١٤٤٧"></div>
       </div>
       <p class="hint" id="hijriMaxHint" style="margin:6px 0 0"></p>
       <button class="btn" onclick="hijriToGreg()">حوّل الهجري إلى ميلادي</button>
@@ -641,9 +641,9 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
       </div>
       <div id="wdH" hidden>
         <div class="row3">
-          <div><label>يوم</label><input id="wdHD" type="number" min="1" max="30" placeholder="١٥"></div>
-          <div><label>الشهر</label><input id="wdHM" type="number" min="1" max="12" placeholder="٦"></div>
-          <div><label>السنة</label><input id="wdHY" type="number" placeholder="١٤٤٧"></div>
+          <div><label>يوم</label><input id="wdHD" data-hijri="d" type="number" min="1" max="30" placeholder="١٥"></div>
+          <div><label>الشهر</label><input id="wdHM" data-hijri="m" type="number" min="1" max="12" placeholder="٦"></div>
+          <div><label>السنة</label><input id="wdHY" data-hijri="y" type="number" placeholder="١٤٤٧"></div>
         </div>
       </div>
       <button class="btn" onclick="weekdayOf()">اعرف اليوم</button>
@@ -1357,9 +1357,9 @@ a:focus-visible{outline:2px solid #E7D3A8;outline-offset:2px}
   <div class="sepd"></div>
   <label>هجري ← ميلادي</label>
   <div class="row3">
-    <div><label>يوم</label><input id="hmD" type="text" inputmode="numeric" maxlength="2" placeholder="١٥"></div>
-    <div><label>شهر</label><input id="hmM" type="text" inputmode="numeric" maxlength="2" placeholder="٦"></div>
-    <div><label>سنة</label><input id="hmY" type="text" inputmode="numeric" maxlength="4" placeholder="١٤٤٧"></div>
+    <div><label>يوم</label><input id="hmD" data-hijri="d" type="text" inputmode="numeric" maxlength="2" placeholder="١٥"></div>
+    <div><label>شهر</label><input id="hmM" data-hijri="m" type="text" inputmode="numeric" maxlength="2" placeholder="٦"></div>
+    <div><label>سنة</label><input id="hmY" data-hijri="y" type="text" inputmode="numeric" maxlength="4" placeholder="١٤٤٧"></div>
   </div>
   <p class="hint" id="hijriMaxHint2" style="margin:6px 0 0"></p>
   <button class="btn ghost" onclick="h2g()">حوّل إلى ميلادي</button>
@@ -5367,10 +5367,13 @@ function savCalc(){
       if(inp.type==='color'){ inp.value='#C9A66B'; }
       else if(inp.type==='date'){
         const dt=(lbl(inp)+' '+(inp.placeholder||''));
-        inp.value = (/ميلاد|بداية|من تاريخ|^من\b|من:/.test(dt)) ? '1995-06-15' : (dateSeen++ === 0 ? '1995-06-15' : todayISO());
+        inp.value = (/الميلاد|تاريخ الميلاد|birth/i.test(dt)) ? '1995-06-15' : todayISO();
       }
       else if(inp.type==='datetime-local'){ inp.value=todayISO()+'T10:00'; }
       else if(inp.type==='password'){ inp.value='Mithal-1234'; }
+      else if(inp.dataset.hijri){
+        inp.value = inp.dataset.hijri==='d' ? '15' : (inp.dataset.hijri==='m' ? '6' : '1447');
+      }
       else {
         const t=(lbl(inp)+' '+(inp.placeholder||''));
         const ph=(inp.placeholder||'');
