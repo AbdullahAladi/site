@@ -5401,6 +5401,10 @@ function savCalc(){
     [...card.querySelectorAll('select')].forEach(function(sel){
       if(sel.options.length>1){ sel.selectedIndex=1; sel.dispatchEvent(new Event('change',{bubbles:true})); }
     });
+    /* يُطبّع العرض (أرقام هندية · حدود الحقول) كما لو أن المستخدم خرج من الحقل */
+    [...card.querySelectorAll('input')].forEach(function(inp){
+      try{ inp.dispatchEvent(new Event('blur',{bubbles:true})); }catch(e){}
+    });
   }
   document.addEventListener('click',function(e){
     const b=e.target.closest && e.target.closest('.tryex'); if(!b) return;
